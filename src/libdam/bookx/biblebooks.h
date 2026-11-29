@@ -44,7 +44,7 @@ struct biblebooks_head {
 typedef	BIBLEBOOKS		biblebooks ;
 typedef	BIBLEBOOKS_OBJ		biblebooks_obj ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	biblebooks_open		(biblebooks *,cchar *,cchar *) noex ;
 extern int	biblebooks_count	(biblebooks *) noex ;
