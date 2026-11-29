@@ -25,19 +25,19 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int cfbinsi	(cchar *,int,sint *)		noex ;
 extern int cfbinsl	(cchar *,int,slong *)		noex ;
 extern int cfbinsll	(cchar *,int,slonglong *)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int cfbinui	(cchar *,int,uint *)		noex ;
 extern int cfbinul	(cchar *,int,ulong *)		noex ;
 extern int cfbinull	(cchar *,int,ulonglong *)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int cfbini(cchar *sp,int sl,int *rp)		noex {
 	return cfbinsi(sp,sl,rp) ;
 } /* end */
