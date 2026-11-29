@@ -64,7 +64,7 @@ typedef SVCFILE		svcfile ;
 typedef SVCFILE_CUR	svcfile_cur ;
 typedef SVCFILE_ENT	svcfile_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int svcfile_open(svcfile *,cchar *) noex ;
 extern int svcfile_fileadd(svcfile *,cchar *) noex ;
