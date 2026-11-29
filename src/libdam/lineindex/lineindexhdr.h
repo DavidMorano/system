@@ -50,7 +50,7 @@ struct lineindexhdr : lineindexhdr_head {
 typedef LINEINDEXHDR	lineindexhdr ;
 #endif	/* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	lineindexhdr_rd(lineindexhdr *,char *,int) noex ;
 extern int	lineindexhdr_wr(lineindexhdr *,cchar *,int) noex ;
