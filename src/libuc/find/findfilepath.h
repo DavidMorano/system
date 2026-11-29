@@ -24,10 +24,8 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int findfilepath(char *,cchar *,cchar *,int) noex ;
-
+EXTERNC_beg
+    extern int findfilepath(char *,cchar *,cchar *,int) noex ;
 EXTERNC_end
 
 
