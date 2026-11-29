@@ -66,7 +66,7 @@ struct termnote_head {
 typedef TERMNOTE	termnote ;
 typedef TERMNOTE_FL	termnote_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int termnote_open(termnote *,cchar *) noex ;
 extern int termnote_printf(termnote *,cchar **,int,int,cchar *,...) noex ;
