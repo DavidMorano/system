@@ -127,7 +127,7 @@ int findfilepath(char *rbuf,cchar *path,cchar *fn,int am) noex {
 	                    int		dnl = -1 ;
 	                    cchar	*dnp = path ;
 			    rs = SR_OK ;
-	                    for (cc *tp ; (tp = strchr(dnp,':')) != np ; ) {
+	                    for (cc *tp ; (tp = strochr(dnp,':')) != np ; ) {
 			        {
 	                            dnl = intconv(tp - dnp) ;
 	                            rs = checkone(&id,rbuf,dnp,dnl,fn,am) ;
