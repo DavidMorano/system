@@ -28,28 +28,28 @@
 #include	<strnwht.h>
 
 
-EXTERNC_begin
-extern char *strnalpha(cchar *,int) noex ;
-extern char *strnalnum(cchar *,int) noex ;
-extern char *strndigit(cchar *,int) noex ;
-extern char *strndigex(cchar *,int) noex ;
-extern char *strnoctal(cchar *,int) noex ;
-extern char *strnblank(cchar *,int) noex ;
+EXTERNC_beg
+    extern char *strnalpha(cchar *,int) noex ;
+    extern char *strnalnum(cchar *,int) noex ;
+    extern char *strndigit(cchar *,int) noex ;
+    extern char *strndigex(cchar *,int) noex ;
+    extern char *strnoctal(cchar *,int) noex ;
+    extern char *strnblank(cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline char *strndig(cchar *sp,int sl) noex {
+EXTERNC_beg
+    local inline char *strndig(cchar *sp,int sl) noex {
 	return strndigit(sp,sl) ;
-} /* end */
-local inline char *strnoct(cchar *sp,int sl) noex {
+    } /* end */
+    local inline char *strnoct(cchar *sp,int sl) noex {
 	return strnoctal(sp,sl) ;
-} /* end */
-local inline char *strndec(cchar *sp,int sl) noex {
+    } /* end */
+    local inline char *strndec(cchar *sp,int sl) noex {
 	return strndigit(sp,sl) ;
-} /* end */
-local inline char *strnhex(cchar *sp,int sl) noex {
+    } /* end */
+    local inline char *strnhex(cchar *sp,int sl) noex {
 	return strndigex(sp,sl) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
