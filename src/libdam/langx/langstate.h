@@ -109,7 +109,7 @@ struct langstate : langstate_head {
 typedef LANGSTATE	langstate ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int langstate_start	(langstate *) noex ;
 extern int langstate_proc	(langstate *,int,int) noex ;
