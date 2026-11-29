@@ -104,7 +104,7 @@ typedef TERMDISP_FL	termdisp_fl ;
 typedef TERMDISP_POS	termdisp_pos ;
 typedef TERMDISP_WIN	termdisp_win ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int termdisp_start	(termdisp *,int,cchar *,int,int) noex ;
 extern int termdisp_finish	(termdisp *) noex ;
