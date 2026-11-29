@@ -26,15 +26,15 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern char *strnobrk(cchar *,int,cchar *) noex ;
-extern char *strnrbrk(cchar *,int,cchar *) noex ;
+EXTERNC_beg
+    extern char *strnobrk(cchar *,int,cchar *) noex ;
+    extern char *strnrbrk(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline char *strnbrk(cchar *sp,int sl,cchar *ss) noex {
+EXTERNC_beg
+    local inline char *strnbrk(cchar *sp,int sl,cchar *ss) noex {
 	return strnobrk(sp,sl,ss) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
