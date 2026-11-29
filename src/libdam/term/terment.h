@@ -70,7 +70,7 @@ struct terment_head {
 
 typedef TERMENT		terment ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int terment_start(terment *) noex ;
 extern int terment_settype(terment *,int) noex ;
