@@ -80,7 +80,7 @@ typedef SVCENTRY	svcentry ;
 typedef SVCENTRY_FL	svcentry_fl ;
 typedef SVCENTRY_ARGS	svcentry_args ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int svcentry_start(svcentry *,varsub *,svcfile_ent *,
 		svcentry_args *) noex ;
