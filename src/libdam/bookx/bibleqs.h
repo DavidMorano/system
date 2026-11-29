@@ -96,7 +96,7 @@ typedef	BIBLEQS_OBJ	bibleqs_obj ;
 typedef	BIBLEQS_Q	bibleqs_q ;
 typedef	BIBLEQS_CITE	bibleqs_cite ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int bibleqs_open(bibleqs *,cchar	 *,cchar *) noex ;
 extern int bibleqs_count(bibleqs *) noex ;
