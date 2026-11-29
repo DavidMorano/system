@@ -110,6 +110,7 @@ using libu::sncpy ;			/* subroutine */
 using libu::snwcpy ;			/* subroutine */
 using libu::strwcpy ;			/* subroutine */
 using libu::rmdot ;			/* subroutine */
+using libu::siochr ;			/* subroutine */
 using usysauxinfo::ugetauxinfo ;	/* subroutine */
 
 
@@ -242,9 +243,14 @@ int u_getnodename(char *rbuf,int rlen) noex {
 	int		len = 0 ;
 	if (rbuf) ylikely {
 	    rs = SR_NOMEM ;
-	    if (utsname *utsp = new(nt) utsname) ylikely {
+	    if (UTSNAME *utsp = new(nt) UTSNAME) ylikely {
 		if ((rs = u_uname(utsp)) >= 0) {
-	            rs = sncpy(rbuf,rlen,utsp->nodename) ;
+		    int nodel = -1 ;
+		    ccp nodep = utsp->nodename ;
+		    if (int si ; (si = siochr(nodep,nodel,'.')) >= 0) {
+			nodel = si ;
+		    } /* end if (siochr) */
+	            rs = usys::sncpy(rbuf,rlen,nodep,nodel) ;
 		    len = rs ;
 		} /* end */
 	        delete utsp ;
