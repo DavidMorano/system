@@ -24,11 +24,11 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int getchostname(char *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int getcname(char *cbuf,cchar *name) noex {
 	return getchostname(cbuf,name) ;
     } /* end */
