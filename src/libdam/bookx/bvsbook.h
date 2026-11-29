@@ -38,7 +38,7 @@ struct bvsbook_head {
 
 typedef	BVSBOOK		bvsbook ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvsbook_set(bvsbook *,ushort *) noex ;
 extern int	bvsbook_get(bvsbook *,ushort *) noex ;
