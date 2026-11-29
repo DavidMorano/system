@@ -45,7 +45,7 @@ struct splitfname : splitfname_head {
 typedef SPLITFNAME	splitfname ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	splitfname_split(splitfname *,cchar *,int) noex ;
 
