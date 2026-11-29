@@ -19,7 +19,7 @@
 
 
 EXTERNC_beg
-    extern int getpr_begin	(int) noex ;
+    extern int getpr_beg	(int) noex ;
     extern int getpr_ent	(ucentpr *,char *,int) noex ;
     extern int getpr_name	(ucentpr *,char *,int,cchar *) noex ;
     extern int getpr_num	(ucentpr *,char *,int,int) noex ;
