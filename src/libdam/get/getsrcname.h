@@ -47,7 +47,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	getsrcname(char *,int,int) noex ;
 
