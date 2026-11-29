@@ -35,7 +35,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	filereadstrs(char *,int,cchar *) noex ;
 EXTERNC_end
 
