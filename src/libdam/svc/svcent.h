@@ -39,7 +39,7 @@ struct svcent : svcfile_ent {
 typedef	SVCENT		svcent ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	svcent_islib	(svcent *,cchar **) noex ;
 extern int	svcent_getval	(svcent *,cchar *,cchar **) noex ;
