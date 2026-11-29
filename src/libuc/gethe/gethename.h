@@ -25,7 +25,7 @@
 #include	<ucent.h>		/* LIBUC |ucentho(3uc)| */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	gethename(ucentho *,char *,int,cchar *) noex ;
 
