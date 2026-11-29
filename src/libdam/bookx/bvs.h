@@ -71,7 +71,7 @@ typedef	BVS_V		bvs_v ;
 typedef	BVS_INFO	bvs_info ;
 typedef	BVS_CA		bvs_ca ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvs_open	(bvs *,cchar *,cchar *) noex ;
 extern int	bvs_count	(bvs *) noex ;
