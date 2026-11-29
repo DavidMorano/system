@@ -35,7 +35,7 @@ struct bcspec_head {
 
 typedef BCSPEC		bcspec ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int bcspec_load(bcspec *,cchar *,int) noex ;
 
