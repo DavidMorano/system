@@ -53,7 +53,7 @@ struct linecenter_head {
 typedef	LINECENTER		linecenter ;
 typedef	LINECENTER_CENT		linecenter_cent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	linecenter_start	(linecenter *,cchar *) noex ;
 extern int	linecenter_addword	(linecenter *,cchar *,int) noex ;
