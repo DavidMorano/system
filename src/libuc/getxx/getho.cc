@@ -90,9 +90,9 @@
 
 /* exported subroutines */
 
-int getho_begin(int stayopen) noex {
+int getho_beg(int stayopen) noex {
 	return uc_gethobeg(stayopen) ;
-} /* end subroutine (getho_begin) */
+} /* end subroutine (getho_beg) */
 
 int getho_end() noex {
 	return uc_gethoend() ;
