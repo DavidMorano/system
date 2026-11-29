@@ -52,7 +52,7 @@ struct bvshdr : bvshdr_head {
 typedef	BVSHDR		bvshdr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvshdr_rd(bvshdr *,char *,int) noex ;
 extern int	bvshdr_wr(bvshdr *,cchar *,int) noex ;
