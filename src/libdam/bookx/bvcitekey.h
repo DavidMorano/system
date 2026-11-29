@@ -38,7 +38,7 @@ struct bvcitekey_head {
 
 typedef BVCITEKEY	bvcitekey ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvcitekey_set(bvcitekey *,uint *) noex ;
 extern int	bvcitekey_get(bvcitekey *,uint *) noex ;
