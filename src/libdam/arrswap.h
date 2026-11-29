@@ -49,7 +49,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern void	arrswapi	(int *,int,int) noex ;
 extern void	arrswapl	(long *,int,int) noex ;
 extern void	arrswapll	(longlong *,int,int) noex ;
