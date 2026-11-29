@@ -107,7 +107,7 @@ typedef	TEXTLOOK_OBJ	textlook_obj ;
 typedef	TEXTLOOK_TAG	textlook_tag ;
 typedef	TEXTLOOK_INFO	textlook_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int textlook_open(textlook *,cchar *,cchar *,cchar *) noex ;
 extern int textlook_count(textlook *) noex ;
