@@ -27,10 +27,11 @@
 
 #include	<strnwcpyx.h>
 
-EXTERNC_begin
-local inline char *strnncpy(char *dp,cchar *sp,int sl,int sz) noex {
+
+EXTERNC_beg
+    local inline char *strnncpy(char *dp,cchar *sp,int sl,int sz) noex {
     	return strnwcpy(dp,sz,sp,sl) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
