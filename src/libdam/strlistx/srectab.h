@@ -28,7 +28,7 @@ struct srectab_head {
 
 typedef	SRECTAB		srectab ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	srectab_start	(srectab *,int) noex ;
 extern int	srectab_add	(srectab *,uint) noex ;
