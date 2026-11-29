@@ -26,14 +26,14 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern char	*strnset(char *dp,int ch,int n) noex ;
+EXTERNC_beg
+    extern char	*strnset(char *dp,int ch,int n) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline char *strnblanks(char *dp,int n) noex {
+EXTERNC_beg
+    local inline char *strnblanks(char *dp,int n) noex {
 	return strnset(dp,' ',n) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
