@@ -28,7 +28,7 @@
 #include	<usysrets.h>		/* LIBU */
 #include	<instropts.h>		/* LIBDAM */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	instrclean(char *,int,int) noex ;
 
