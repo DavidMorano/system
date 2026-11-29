@@ -88,7 +88,7 @@ struct langproc : langproc_head {
 typedef LANGPROC	langproc ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int langproc_start	(langproc *,cchar *) noex ;
 extern int langproc_proc	(langproc *,int,cchar *,int) noex ;
