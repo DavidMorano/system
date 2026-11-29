@@ -66,9 +66,9 @@
 
 /* exported subroutines */
 
-int getpr_begin(int sf) noex {
+int getpr_beg(int sf) noex {
 	return uc_getprbeg(sf) ;
-} /* end subroutine (getpr_begin) */
+} /* end subroutine (getpr_beg) */
 
 int getpr_end() noex {
 	return uc_getprend() ;
