@@ -74,7 +74,7 @@ struct rmermsg : rmermsg_head {
 typedef	RMERMSG		rmermsg ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	rmermsg_start	(rmermsg *) noex ;
 extern int	rmermsg_finish	(rmermsg *) noex ;
