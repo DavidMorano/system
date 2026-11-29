@@ -104,7 +104,7 @@ typedef	TXTINDEXMKS_TAG		txtindexmks_tag ;
 typedef	TXTINDEXMKS_KEY		txtindexmks_key ;
 typedef	TXTINDEXMKS_TI		txtindexmks_ti ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int txtindexmks_open(txtindexmks *,txtindexmks_pa *,cchar *,int,
 		mode_t) noex ;
