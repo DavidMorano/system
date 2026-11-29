@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
-/* convert a single character to a given case */
+/* find a file within a given list of directories */
 /* version %I% last-modified %G% */
 
 
@@ -26,10 +26,8 @@
 #include	<vecstr.h>		/* LIBUC */
 
 
-EXTERNC_begin
-
-extern int	findfile(ids *,vecstr *,int,char *,cc *,int) noex ;
-
+EXTERNC_beg
+    extern int	findfile(ids *,vecstr *,int,char *,cc *,int) noex ;
 EXTERNC_end
 
 
