@@ -26,8 +26,8 @@
 
 EXTERNC_beg
     extern int	getnodedomain	(char *,char *) noex ;
-    extern int	getsysdomain	(char *,int) noex ;
     extern int	getinetdomain	(char *,int) noex ;
+    extern int	getsysdomain	(char *,int) noex ;
 EXTERNC_end
 
 EXTERNC_beg
