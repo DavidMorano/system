@@ -49,7 +49,7 @@ struct uux_head {
 typedef	UUX		uux ;
 typedef	UUX_FL		uux_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uux_open(UUX *,SYSDIALER_ARGS *,
 		cchar *,cchar *,cchar **) noex ;
