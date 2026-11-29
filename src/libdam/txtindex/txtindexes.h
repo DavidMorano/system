@@ -100,7 +100,7 @@ typedef	TXTINDEXES_FI		txtindexes_fi ;
 typedef	TXTINDEXES_MI		txtindexes_mi ;
 typedef	TXTINDEXES_INFO		txtindexes_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	txtindexes_open(txtindexes *,cchar *) noex ;
 extern int	txtindexes_count(txtindexes *) noex ;
