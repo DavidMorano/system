@@ -77,7 +77,7 @@ typedef	BVSES_V		bvses_v ;
 typedef	BVSES_INFO	bvses_info ;
 typedef	BVSES_FMI	bvses_fmi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvses_open	(bvses *,cchar *,cchar *) noex ;
 extern int	bvses_count	(bvses *) noex ;
