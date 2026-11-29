@@ -28,7 +28,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	hashmunchui	(cvoid *,int,uint *)		noex ;
 extern int	hashmunchul	(cvoid *,int,ulong *)		noex ;
