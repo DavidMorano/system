@@ -38,7 +38,7 @@ enum providerids {
 #define	PROVIDERID_OVERLAST	providerid_overlast
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int getproviderid	(cchar *,int) noex ;
 extern int getprovider		(char *,int) noex ;
