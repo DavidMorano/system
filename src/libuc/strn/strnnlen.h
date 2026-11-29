@@ -26,8 +26,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int strnnlen(cchar *,int,int) noex ;
+EXTERNC_beg
+    extern int strnnlen(cchar *,int,int) noex ;
 EXTERNC_end
 
 
