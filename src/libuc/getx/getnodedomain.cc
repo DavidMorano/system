@@ -6,7 +6,7 @@
 /* version %I% last-modified %G% */
 
 #define	CF_DEBUG	1		/* debugging */
-#define	CF_GUESS	1		/* try to guess domain names? */
+#define	CF_GUESS	0		/* try to guess domain names? */
 
 /* revision history:
 
@@ -21,6 +21,7 @@
 
 	Names:
 	getnodedomain
+    	getinetdomain
     	getsysdomain
 
 	Description:
@@ -28,6 +29,7 @@
 
 	Synopsis:
 	int getnodedomain	(char *nrbuf,char *drbuf) noex
+    	int getinetdomain	(char *rbuf,int rlen) noex
     	int getsysdomain	(char *rbuf,int rlen) noex
 
 	Arguments:
@@ -101,11 +103,13 @@
 #include	<uclibmem.h>		/* LIBUC */
 #include	<ucopen.h>		/* LIBUC */
 #include	<ucdesc.h>		/* LIBUC */
+#include	<ucgetx.h>		/* LIBUC */
 #include	<ucgetho.h>		/* LIBUC */
-#include	<bufsizevar.hh>		/* LIBUC */
+#include	<bufsize.h>		/* LIBUC */
 #include	<estrings.h>		/* LIBUC most all string subroutines */
 #include	<filer.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
+#include	<six.h>			/* LIBUC */
 #include	<sfx.h>			/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
 #include	<snwcpy.h>		/* LIBUC */
@@ -130,6 +134,7 @@ import deb ;				/* debugging */
 #define	RESOLVFNAME	"/etc/resolv.conf"
 #define	LOCALHOSTNAME	"localhost"
 
+#define	DEFDOMAIN	"local"
 #define	FILERLEN	1024		/* initial size for FILER */
 #define	TO_READ		30		/* time-out for read */
 
@@ -164,23 +169,47 @@ using libuc::libmem ;			/* variable */
 /* local structures */
 
 namespace {
+    struct initer {
+	operator int () noex ;
+    } ; /* end struct (initer) */
+    struct vars {
+	int		maxnodelen ;
+	int		maxhostlen ;
+	operator int () noex ;
+    } ; /* end struct (vars) */
     struct tryer_fl {
-	uint		initvarnode:1 ;
+	uint		initenvnode:1 ;
 	uint		inituname:1 ;
 	uint		initnode:1 ;
-	uint		varnode:1 ;
+	uint		envnode:1 ;
 	uint		uname:1 ;
 	uint		node:1 ;
     } ; /* end struct (tryer_flags) */
+    struct tryer_un {
+	ccharp		unodename ;
+	int		syslen ;
+	int		reglen ;
+    } ; /* end struct (tryer_un) */
     struct tryer {
+	tryer_un	un ;
 	char		*nrbuf ;	/* passed caller argument (returned) */
 	char		*drbuf ;	/* passed caller argument (returned) */
 	char		*ntbuf ;	/* allocation tracking */
-	cchar		*varnode ;
-	cchar		*sysnodename ;
+	char		*utsp ;		/* buffer for |utsname(2)| */
+	cchar		*vnode ;
 	tryer_fl	fl ;
 	int		dlen ;
+	int ºenvdomain	() noex ;
+	int ºenvlocdom	() noex ;
+	int ºenvnode	() noex ;
+	int ºuname	() noex ;
+	int ºgethost	() noex ;
+	int ºresolve	() noex ;
+	int ºguess	() noex ;
+	int ºhostname	() noex ;
+	int ºdefdom	() noex ;
     } ; /* end struct (try) */
+    typedef int (tryer::*tryer_m)() noex ;
     struct guess {
 	cchar		*name ;
 	cchar		*domain ;
@@ -199,17 +228,16 @@ local int	try_start	(TRY *,char *,char *,int) noex ;
 local int	try_finish	(TRY *) noex ;
 local int	try_resolvefd	(TRY *,char *,int,int) noex ;
 local int	try_resolvefile	(TRY *,cchar *) noex ;
+local int	try_finix	(TRY *) noex ;
 
-local int	try_initvarnode	(TRY *) noex ;
-local int	try_inituname	(TRY *) noex ;
-local int	try_initnode	(TRY *) noex ;
-local int	try_vardomain	(TRY *) noex ;
-local int	try_varlocaldom	(TRY *) noex ;
-local int	try_varnode	(TRY *) noex ;
-local int	try_uname	(TRY *) noex ;
-local int	try_gethost	(TRY *) noex ;
-local int	try_resolve	(TRY *) noex ;
-local int	try_guess	(TRY *) noex ;
+local int	try_envnodeinit	(TRY *) noex ;
+local int	try_envnodefini	(TRY *) noex ;
+local int	try_unameinit	(TRY *) noex ;
+local int	try_unamefini	(TRY *) noex ;
+local int	try_nodeinit	(TRY *) noex ;
+local int	try_nodefini	(TRY *) noex ;
+local int	try_utsinit	(TRY *) noex ;
+local int	try_utsfini	(TRY *) noex ;
 
 local con guess	*guesser	(ccharp) noex ;
 
@@ -218,28 +246,30 @@ local int	rmwhitedot	(char *,int) noex ;
 
 /* local variables */
 
-constexpr try_f		tries[] = {
-	try_vardomain,
-	try_varlocaldom,
-	try_varnode,
-	try_uname,
-	try_gethost,
-	try_resolve,
-	try_guess,
-	nullptr
+constexpr tryer_m	tryusrs[] = {
+	&tryer::ºenvdomain,
+	&tryer::ºenvlocdom,
+	&tryer::ºenvnode,
+	&tryer::ºuname,
+	&tryer::ºgethost,
+	&tryer::ºresolve,
+	&tryer::ºguess,
+	&tryer::ºhostname,
+	&tryer::ºdefdom
 } ; /* end array */
 
-constexpr try_f		systries[] = {
-	try_uname,
-	try_gethost,
-	try_resolve,
-	try_guess,
-	nullptr
+constexpr tryer_m	trygens[] = {
+	&tryer::ºuname,
+	&tryer::ºgethost,
+	&tryer::ºresolve,
+	&tryer::ºguess,
+	&tryer::ºhostname,
+	&tryer::ºdefdom
 } ; /* end array */
 
 constexpr cpcchar	resolvefnames[] = {
 	RESOLVFNAME,			/* most operating systems */
-	"/var/run/resolv.conf",		/* for example: MacOS */
+	"/var/run/resolv.conf",		/* for example: macOS */
 	nullptr
 } ; /* end array */
 
@@ -256,8 +286,9 @@ constexpr guess		ga[] = {
 	{ nullptr,	nullptr }
 } ; /* end array (ga) */
 
-static bufsizevar	maxnodelen	(bufsize_nn) ;
-static bufsizevar	maxhostlen	(bufsize_hostname) ;
+static initer		init ;
+static vars		var ;
+constexpr char		defdom[]	= DEFDOMAIN ;
 constexpr bool		f_debug		= CF_DEBUG ;
 constexpr bool		f_guess		= CF_GUESS ;
 
@@ -271,7 +302,7 @@ int getnodedomain(char *nrbuf,char *drbuf) noex {
 	int		rs ;
 	int		rs1 ;
 	DEBPRINTF("ent\n") ;
-	if ((rs = maxhostlen) >= 0) ylikely {
+	if ((rs = init) >= 0) ylikely {
 	    if (TRY ti ; (rs = try_start(&ti,nrbuf,drbuf,rs)) >= 0) ylikely {
 		if ((rs = getnode(&ti,nrbuf)) >= 0) {
 		    rs = getdomain(&ti,drbuf) ;
@@ -279,7 +310,7 @@ int getnodedomain(char *nrbuf,char *drbuf) noex {
 	        rs1 = try_finish(&ti) ;
 	        if (rs >= 0) rs = rs1 ;
 	    } /* end if (try) */
-	} /* end if (maxhostlen) */
+	} /* end if (init) */
 	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (getnodedomain) */
@@ -291,26 +322,29 @@ int getsysdomain(char *drbuf,int drlen) noex {
 	int		len = 0 ; /* return-value */
 	if (drbuf) ylikely {
 	    drbuf[0] = eos ;
-	    if (TRY ti ; (rs = try_start(&ti,np,drbuf,drlen)) >= 0) ylikely {
-		rs = SR_OK ; /* <- preparation for below */
-	        for (int i = 0 ; (rs == SR_OK) && systries[i] ; i += 1) {
-	            rs = (*systries[i])(&ti) ;
-	        } /* end for */
-		/* remove any stupid trailing dots if any */
-	        if ((rs >= 0) && (drbuf[0] != '\0')) {
-	            rs = rmwhitedot(drbuf,rs) ;
-		    len = rs ;
-	        } /* end */
-	        rs1 = try_finish(&ti) ;
-	        if (rs >= 0) rs = rs1 ;
-	    } /* end if (try) */
+	    if ((rs = init) >= 0) ylikely {
+	        if (TRY ti ; (rs = try_start(&ti,np,drbuf,drlen)) >= 0) {
+		    rs = SR_OK ; /* <- preparation for below */
+	            for (cauto &m : trygens) {
+	                rs = (ti.*m)() ;
+			if (rs) break ;
+	            } /* end for */
+		    /* remove any stupid trailing dots if any */
+	            if ((rs >= 0) && drbuf[0]) {
+	                rs = rmwhitedot(drbuf,rs) ;
+		        len = rs ;
+	            } /* end */
+	            rs1 = try_finish(&ti) ;
+	            if (rs >= 0) rs = rs1 ;
+	        } /* end if (try) */
+	    } /* end if (init) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (getsysdomain) */
 
 int getinetdomain(char *drbuf,int drlen) noex {
     	cnullptr	np{} ;
-    	int		rs ;
+	int		rs ;
 	int		rs1 ;
 	int		len = 0 ; /* return-value */
 	if (char *tbuf ; (rs = libmem.hostname(&tbuf)) >= 0) {
@@ -330,62 +364,66 @@ int getinetdomain(char *drbuf,int drlen) noex {
 /* do we need a nodename? */
 local int getnode(TRY *tip,charp nrbuf) noex {
     	int		rs = SR_OK ;
+	DEBPRINTF("ent\n") ;
 	if (nrbuf) {
 	    DEBPRINTF("req node\n") ;
 	    nrbuf[0] = eos ;
-	    if (! tip->fl.initnode) {
-	        rs = try_initnode(tip) ;
-	    } /* end */
+	    rs = try_nodeinit(tip) ;
 	} /* end if (trying to get a nodename) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (getnode) */
 
 /* do we need a domainname? */
 local int getdomain(TRY *tip,charp drbuf) noex {
     	int		rs = SR_OK ;
+	DEBPRINTF("ent\n") ;
 	if (drbuf) {
 	    DEBPRINTF("req domain\n") ;
 	    drbuf[0] = eos ;
 	    rs = SR_OK ; /* <- need for check below */
-	    for (int i = 0 ; (rs == SR_OK) && tries[i] ; i += 1) {
-		DEBPRINTF("try i=%d\n",i) ;
-	        rs = (*tries[i])(tip) ;
+	    for (cauto &m : tryusrs) {
+	        rs = (tip->*m)() ;
+		if (rs) break ;
 	    } /* end for */
 	    /* remove any stupid trailing dots if any */
-	    if ((rs >= 0) && (drbuf[0] != '\0')) {
+	    if ((rs >= 0) && drbuf[0]) {
 	        rs = rmwhitedot(drbuf,rs) ;
 	    } /* end */
+	    DEBPRINTF("mid rs=%d dn=%s\n",rs,drbuf) ;
 	} /* end if (trying to get a domainname) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (getdomain) */
 
 local int try_start(TRY *tip,char *nb,char *db,int dl) noex {
 	int		rs = SR_FAULT ;
+	DEBPRINTF("ent\n") ;
 	if (tip) ylikely {
 	    int sz = 0 ;
 	    memclear(tip) ;
-	    if ((rs = maxnodelen) >= 0) ylikely {
-		cint nl = rs ;
-		sz += rs ;
-	        if ((rs = maxhostlen) >= 0) ylikely {
-		    cint hl = rs ;
-	            tip->fl = {} ;
-	            tip->nrbuf = nb ;
-	            tip->drbuf = db ;
-	            tip->varnode = nullptr ;
-	            tip->sysnodename = nullptr ;
-		    tip->dlen = (dl >= 0) ? dl : hl ;
-	            if (nb == nullptr) {
-		        int ai = 1 ;
-	                if (char *bp ; (rs = lm_mall(sz,&bp)) >= 0) ylikely {
-			    *bp = eos ;
-		            tip->ntbuf = bp + (--ai * nl) ;
-			    tip->nrbuf = tip->ntbuf ;
-		        } /* memory-acquire) */
-	            } /* end if (memory-acquire) */
-	        } /* end if (maxhostlen) */
-	    } /* end if (maxnodelen) */
+	    if ((rs = init) >= 0) ylikely {
+		cint nl = var.maxnodelen ;
+		cint hl = var.maxhostlen ;
+		sz += nl ;
+	        tip->fl = {} ;
+	        tip->un = {} ;
+	        tip->nrbuf = nb ;
+	        tip->drbuf = db ;
+	        tip->vnode = nullptr ;
+		tip->dlen = (dl >= 0) ? dl : hl ;
+		DEBPRINTF("dlen=%d\n",tip->dlen) ;
+	        if (nb == nullptr) {
+		    int ai = 1 ;
+	            if (char *bp ; (rs = lm_mall(sz,&bp)) >= 0) ylikely {
+			*bp = eos ;
+		        tip->ntbuf = bp + (--ai * nl) ;
+			tip->nrbuf = tip->ntbuf ;
+		    } /* memory-acquire) */
+	        } /* end if (memory-acquire) */
+	    } /* end if (init) */
 	} /* end if (non-null) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (try_start) */
 
@@ -394,146 +432,210 @@ local int try_finish(TRY *tip) noex {
 	int		rs1 ;
 	if (tip) ylikely {
 	    rs = SR_OK ;
-	    if (tip->sysnodename) {
-		void *vp = voidp(tip->sysnodename) ;
-	        rs1 = libmem.free(vp) ;
+	    {
+	        rs1 = try_finix(tip) ;
 	        if (rs >= 0) rs = rs1 ;
-	        tip->sysnodename = nullptr ;
-	    } /* end */
-	    if (tip->ntbuf) {
-	        rs1 = lm_free(tip->ntbuf) ;
-	        if (rs >= 0) rs = rs1 ;
-	        tip->ntbuf = nullptr ;
-	    } /* end if (memory-release) */
-	    tip->varnode = nullptr ;
+	    }
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (try_finish) */
 
-local int try_initvarnode(TRY *tip) noex {
+local int try_finix(TRY *tip) noex {
+    	int		rs = SR_OK ;
+	int		rs1 ;
+	DEBPRINTF("ent\n") ;
+	{
+	    rs1 = try_utsfini(tip) ;
+	    if (rs >= 0) rs = rs1 ;
+	}
+	DEBPRINTF("mid1 rs=%d\n",rs) ;
+	{
+	    rs1 = try_envnodefini(tip) ;
+	    if (rs >= 0) rs = rs1 ;
+	} /* end */
+	DEBPRINTF("mid2 rs=%d\n",rs) ;
+	{
+	    rs1 = try_unamefini(tip) ;
+	    if (rs >= 0) rs = rs1 ;
+	} /* end */
+	DEBPRINTF("mid3 rs=%d\n",rs) ;
+	{
+	    rs1 = try_nodefini(tip) ;
+	    if (rs >= 0) rs = rs1 ;
+	} /* end */
+	DEBPRINTF("ret rs=%d\n",rs) ;
+	return rs ;
+} /* end subroutine (try_fini) */
+
+local int try_envnodeinit(TRY *tip) noex {
 	int		rs = SR_FAULT ;
 	DEBPRINTF("ent\n") ;
 	if (tip) ylikely {
 	    rs = SR_OK ;
-	    if (! tip->fl.initvarnode) {
+	    if (! tip->fl.initenvnode) {
 	        static ccharp v_node = getenver(varname.node) ;
-	        tip->fl.initvarnode = true ;
+	        tip->fl.initenvnode = true ;
 		if (v_node) {
-	            tip->fl.varnode = true ;
-	            tip->varnode = v_node ;
+	            tip->fl.envnode = true ;
+	            tip->vnode = v_node ;
 		    DEBPRINTF("v_node=%s\n",v_node) ;
 	        } /* end */
 	    } /* end */
 	} /* end if (non-null) */
 	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
-} /* end subroutine (try_initvarnode) */
+} /* end subroutine (try_envnodeinit) */
 
-local int try_inituname(TRY *tip) noex {
-	int		rs = SR_FAULT ;
-	if (tip) ylikely {
-	    rs = SR_OK ;
-	    if (! tip->fl.inituname) {
-	        tip->fl.inituname = true ;
-	        if (ucinfo_names uin ; (rs = ucinfo_name(&uin)) >= 0) ylikely {
-	            ccharp	sp = uin.nodename ;
-	            int		sl = lenstr(uin.nodename) ;
+local int try_envnodefini(TRY *tip) noex {
+    	int		rs = SR_OK ;
+	tip->vnode = nullptr ;
+	return rs ;
+} /* end subroutine (try_envnodefini) */
+
+local int try_unameinit(TRY *tip) noex {
+	int		rs = SR_OK ;
+	int		rs1 ;
+	DEBPRINTF("ent\n") ;
+	if (! tip->fl.inituname) {
+            cint usz = szof(UTSNAME) ;
+	    tip->fl.inituname = true ;
+	    tip->un.syslen = -1 ;
+	    tip->un.reglen = -1 ;
+            if (UTSNAME *utp ; (rs = libmem.mall(usz,&utp)) >= 0) {
+		if ((rs = u_uname(utp)) >= 0) {
+	            ccharp	sp = utp->nodename ;
+		    DEBPRINTF("nodesys=%s\n",sp) ;
+	            int	sl = lenstr(utp->nodename) ;
 	            if (cc *cp ; (rs = libmem.strw(sp,sl,&cp)) >= 0) {
 	                tip->fl.uname = true ;
-	                tip->sysnodename = cp ;
-	                rs = 0 ;
+	                tip->un.unodename = cp ;
+			tip->un.syslen = rs ;
+		        if (int cl ; (cl = siochr(sp,sl,'.')) > 0) {
+		            tip->un.reglen = cl ;
+                            DEBPRINTSTR("nodereg=",cp,cl) ;
+			} else {
+		            tip->un.reglen = sl ;
+			} /* end if (siochr) */
 	            } /* end if (memory-acquire) */
-	        } /* end if (uname) */
-	    } /* end if (needed initialization) */
-	} /* end if (magic) */
+	        } /* end if (u_uname) */
+		rs1 = libmem.free(utp) ;
+		if (rs >= 0) rs = rs1 ;
+            } /* end if (m-a-f) */
+	} /* end if (needed initialization) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
-} /* end subroutine (try_inituname) */
+} /* end subroutine (try_unameinit) */
 
-local int try_initnode(TRY *tip) noex {
-	int		rs = SR_FAULT ;
+local int try_unamefini(TRY *tip) noex {
+    	int		rs = SR_OK ;
+	int		rs1 ;
+	if (tip->un.unodename) {
+	    voidp vp = voidp(tip->un.unodename) ;
+	    rs1 = libmem.free(vp) ;
+	    if (rs >= 0) rs = rs1 ;
+	    tip->un.unodename = nullptr ;
+	    tip->un.syslen = 0 ;
+	    tip->un.reglen = 0 ;
+	} /* end if (memory-release) */
+	tip->fl.uname = false ;
+	return rs ;
+} /* end subroutine (try_unamefini) */
+
+local int try_nodeinit(TRY *tip) noex {
+	int		rs = SR_OK ;
 	DEBPRINTF("ent\n") ;
-	if (tip) ylikely {
-	    rs = SR_OK ;
-	    if (! tip->fl.initnode) {
-	        tip->fl.initnode = true ;
-	        if ((rs = maxnodelen) >= 0) ylikely {
-		    cint maxnode = rs ;
-	            int		sl = -1 ;
-	            ccharp	sp = nullptr ;
-	            cchar	*cp ;
-	            if ((rs >= 0) && (sp == nullptr)) {
-	                if (! tip->fl.initvarnode) {
-		            rs = try_initvarnode(tip) ;
-		        }
-	                cp = tip->varnode ;
-	                if (tip->fl.varnode && cp && (cp[0] != '\0')) {
-		            sp = cp ;
-		        }
-	            } /* end if (ok) */
-		    DEBPRINTF("mid1 rs=%d sp=%s\n",rs,sp) ;
-	            if ((rs >= 0) && (sp == nullptr)) {
-	                if (! tip->fl.inituname) {
-			    rs = try_inituname(tip) ;
-		        }
-	                if (rs >= 0) {
-	                    cp = tip->sysnodename ;
-	                    if (tip->fl.inituname && cp && (cp[0] != '\0')) {
-			        sp = cp ;
-		            }
-	                } /* end if (ok) */
-	            } /* end if (ok) */
-		    DEBPRINTF("mid2 rs=%d sp=%s\n",rs,sp) ;
-	            if (rs >= 0) ylikely {
-	                if (sp != nullptr) {
-			    int cl = -1 ;
-		    DEBPRINTF("mid2 go sl=%d sp=%s\n",sl,sp) ;
-		    DEBPRINTSTR("mid2 go ss=",sp,sl) ;
-	                    if ((cl = sfwhitedot(sp,sl,&cp)) >= 0) {
-				sp = cp ;
-				sl = cl ;
-			    } /* end if (sfwhitedot) */
-			    {
-			        ccp rp{} ;
-		    DEBPRINTSTR("mid2 res ss=",sp,sl) ;
-	                        tip->fl.node = true ;
-	                        rp = strdcpy1w(tip->nrbuf,maxnode,sp,sl) ;
-				rs = intconv(rp - tip->nrbuf) ;
-		    DEBPRINTF("mid2 nrbuf=%s\n",tip->nrbuf) ;
-	                    } /* end block */
-		        } else {
-		            rs = SR_IDRM ;
-		        } /* end if (error) */
-	            } /* end if (ok) */
-		    DEBPRINTF("mid3 rs=%d\n",rs) ;
-	        } /* end if (maxnodelen) */
-	    } /* end if (needed initialization) */
-	} /* end if (non-null) */
+	if (! tip->fl.initnode) {
+	    cint maxnode = var.maxnodelen ;
+	    int		sl = -1 ;
+	    ccharp	sp = nullptr ;
+	    ccharp	cp ;
+	    tip->fl.initnode = true ;
+	    if ((rs >= 0) && (sp == nullptr)) {
+		if ((rs = try_envnodeinit(tip)) >= 0) {
+	            cp = tip->vnode ;
+	            if (tip->fl.envnode && cp && cp[0]) {
+		        sp = cp ;
+		    } /* end */
+		} /* end if (try_envnodeinit) */
+	    } /* end if (ok) */
+	    DEBPRINTF("mid1 rs=%d sp=%s\n",rs,sp) ;
+	    if ((rs >= 0) && (sp == nullptr)) {
+	        if ((rs = try_unameinit(tip)) >= 0) {
+	            cp = tip->un.unodename ;
+	            if (tip->fl.inituname && cp && cp[0]) {
+			sp = cp ;
+	                sl = tip->un.reglen ;
+		    } /* end */
+	        } /* end if (try_unameinit) */
+	    } /* end if (ok) */
+	    DEBPRINTF("mid2 rs=%d sp=%s\n",rs,sp) ;
+	    if (rs >= 0) ylikely {
+	        if (sp) {
+	            if (int cl ; (cl = sfwhitedot(sp,sl,&cp)) >= 0) {
+	                sp = cp ;
+	                sl = cl ;
+	            } /* end if (sfwhitedot) */
+	            {
+			ccp rp{} ;
+	                tip->fl.node = true ;
+	                rp = strdcpy1w(tip->nrbuf,maxnode,sp,sl) ;
+	                rs = intconv(rp - tip->nrbuf) ;
+	            } /* end block */
+		} else {
+		    rs = SR_IDRM ;
+		} /* end if (error) */
+	    } /* end if (ok) */
+	} /* end if (initialization-needed) */
 	DEBPRINTF("ret rs=%d\n",rs) ;
 	return (rs >= 0) ? 0 : rs ;
-} /* end subroutine (try_initnode) */
+} /* end subroutine (try_nodeinit) */
 
-local int try_vardomain(TRY *tip) noex {
+local int try_nodefini(TRY *tip) noex {
+    	int		rs = SR_OK ;
+	(void) tip ;
+	return rs ;
+} /* end subroutine (try_nodefini) */
+
+[[maybe_unused]]
+local int try_utsinit(TRY *tip) noex {
+    	int		rs = SR_OK ;
+	(void) tip ;
+	return rs ;
+} /* end subroutine (try_utsinit) */
+
+[[maybe_unused]]
+local int try_utsfini(TRY *tip) noex {
+    	int		rs = SR_OK ;
+	int		rs1 ;
+	if (tip->utsp) {
+	    rs1 = libmem.free(tip->utsp) ;
+	    if (rs >= 0) rs = rs1 ;
+	    tip->utsp = nullptr ;
+	} /* end if (memory-release) */
+	return rs ;
+} /* end subroutine (try_utsfini) */
+
+int tryer::ºenvdomain() noex {
 	static cchar	*vap = getenver(varname.domain) ;
 	int		rs = SR_OK ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
 	DEBPRINTF("ent\n") ;
 	if (vap) {
 	    cchar	*cp{} ;
 	    if (int cl ; (cl = sfshrink(vap,-1,&cp)) > 0) {
-		cint	dlen = tip->dlen ;
-	        rs = snwcpy(tip->drbuf,dlen,cp,cl) ;
+	        rs = snwcpy(drbuf,dlen,cp,cl) ;
 		len = rs ;
-	        DEBPRINTF("drbuf=%s\n",tip->drbuf) ;
+	        DEBPRINTF("drbuf=%s\n",drbuf) ;
 	    } /* end */
 	} /* end if */
 	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
-} /* end subroutine (try_vardomain) */
+} /* end subroutine (tryer::ºenvdomain) */
 
-local int try_varlocaldom(TRY *tip) noex {
+int tryer::ºenvlocdom() noex {
 	static cchar	*vap = getenver(varname.localdomain) ;
 	int		rs = SR_OK ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
 	if (vap) {
 	    int		cl ;
 	    cchar	*sp = vap ;
@@ -546,133 +648,119 @@ local int try_varlocaldom(TRY *tip) noex {
 	        sp += 1 ;
 	    } /* end while */
 	    if ((cl = intconv(sp - cp)) > 0) {
-		cint	dlen = tip->dlen ;
-	        rs = snwcpy(tip->drbuf,dlen,cp,cl) ;
+	        rs = snwcpy(drbuf,dlen,cp,cl) ;
 		len = rs ;
 	    } /* end if */
 	} /* end if (localdomain) */
 	return (rs >= 0) ? len : rs ;
-} /* end subroutine (try_varlocaldom) */
+} /* end subroutine (tryer::ºenvlocdom) */
 
-local int try_varnode(TRY *tip) noex {
+int tryer::ºenvnode() noex {
 	int		rs = SR_OK ;
-	int		len = 0 ;
-	if (! tip->fl.initvarnode) {
-	    rs = try_initvarnode(tip) ;
-	} /* end if */
-	if ((rs >= 0) && tip->fl.varnode) ylikely {
-	    if (ccharp sp = tip->varnode ; sp[0]) {
-		cint	dlen = tip->dlen ;
-	        int sl = -1 ;
-	        if (cchar *tp = strochr(sp,'.')) {
-		    sl = intconv(tp - sp) ;
-	        } /* end */
-	        rs = snwcpy(tip->drbuf,dlen,sp,sl) ;
-		len = rs ;
-	    } /* end if */
-	} /* end if */
-	return (rs >= 0) ? len : rs ;
-} /* end subroutine (try_varnode) */
-
-local int try_uname(TRY *tip) noex {
-	int		rs = SR_OK ;
-	int		len = 0 ;
-	DEBPRINTF("ent\n") ;
-	if (! tip->fl.inituname) {
-	    rs = try_inituname(tip) ;
-	} /* end */
-	if ((rs >= 0) && tip->fl.uname) ylikely {
-	    if (ccharp sp = tip->sysnodename ; sp[0]) {
-	        DEBPRINTF("node=»%s«\n",sp) ;
-	        if (cchar *tp = strochr(sp,'.')) {
-	            if (cchar *cp = (tp + 1) ; cp[0]) {
-		        cint	dlen = tip->dlen ;
-	                rs = sncpy(tip->drbuf,dlen,cp) ;
-		        len = rs ;
-		    } /* end if (non-empty) */
+	int		len = 0 ; /* return-value */
+	if ((rs = try_envnodeinit(this)) >= 0) {
+	    if (fl.envnode) ylikely {
+	        if (ccharp sp = vnode ; sp[0]) {
+	            int sl = -1 ;
+	            if (cchar *tp = strochr(sp,'.')) {
+		        sl = intconv(tp - sp) ;
+	            } /* end */
+	            rs = snwcpy(drbuf,dlen,sp,sl) ;
+		    len = rs ;
 	        } /* end if */
 	    } /* end if */
-	} /* end if */
+	} /* end if (try_envnodeinit) */
+	return (rs >= 0) ? len : rs ;
+} /* end subroutine (tryer::ºenvnode) */
+
+int tryer::ºuname() noex {
+	int		rs = SR_OK ;
+	int		len = 0 ; /* return-value */
+	DEBPRINTF("ent\n") ;
+	if ((rs = try_unameinit(this)) >= 0) {
+	    if (fl.uname) ylikely {
+	        if (ccharp sp = un.unodename ; sp[0]) {
+		    cint sl = lenstr(sp) ;
+	            un.syslen = sl ;
+	            un.reglen = sl ;
+		    cchar *cp ;
+	            DEBPRINTF("unode=»%s«\n",sp) ;
+		    if (int cl ; (cl = sfdomain(sp,sl,&cp)) > 0) {
+                        DEBPRINTSTR("udomain=",cp,cl) ;
+		        un.reglen = intconv((cp - sp) - 1) ;
+		        if (cmpstrn(defdom,cp,cl) != 0) {
+	                    rs = sncpy(drbuf,dlen,cp,cl) ;
+		            len = rs ;
+		        } /* end if (cmp-not-equal) */
+	            } /* end if (sfdomain) */
+	        } /* end if */
+	    } /* end if */
+	} /* end if (try_ºunameinit) */
 	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
-} /* end subroutine (try_uname) */
+} /* end subroutine (tryer::ºuname) */
 
-local int try_gethost(TRY *tip) noex {
+int tryer::ºgethost() noex {
 	cnullptr	np{} ;
 	int		rs = SR_OK ;
 	int		rs1 ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
 	DEBPRINTF("ent\n") ;
-	if (! tip->fl.initnode) {
-	    rs = try_initnode(tip) ;
-	} /* end */
-	DEBPRINTF("mid1 rs=%d\n",rs) ;
-	if ((rs >= 0) && tip->fl.node) ylikely {
-	    if (char *hbuf ; (rs = lm_ho(&hbuf)) >= 0) ylikely {
-	        cint		hlen = rs ;
-	        cchar		*nn = tip->nrbuf ;
-	DEBPRINTF("mid2 bef nn=%s rs=%d\n",nn,rs) ;
-		if (ucentho he ; (rs = he.getnam(hbuf,hlen,nn)) >= 0) {
-		    cint	dlen = tip->dlen ;
-	            cchar	*tp{} ; /* used-multiple */
-		    char	*dbuf = tip->drbuf ;
-		    bool	f = true ;
-		    rs = 0 ; /* <- set-up */
-	            f = f && (he.h_name != np) ;
-		    f = f && ((tp = strochr(he.h_name,'.')) != np) ;
-		    if (f) {
-	                rs = sncpy(dbuf,dlen,(tp + 1)) ;
-			len = rs ;
-	            } /* end if (official name) */
-	DEBPRINTF("mid2 alias-bef in rs=%d\n",rs) ;
-	            if ((rs == 0) && he.h_aliases) ylikely {
-	DEBPRINTF("mid2 for-bef rs=%d\n",rs) ;
-	DEBPRINTF("mid2 for-test-bef h_aliases=%p\n",he.h_aliases) ;
-	DEBPRINTF("mid2 for-test-bef h_aliases[0]=%p\n",he.h_aliases[0]) ;
-	DEBPRINTF("mid2 for-test-alias=%s\n",he.h_aliases[0]) ;
-	DEBPRINTF("mid2 for-test-aft\n") ;
-	                for (int i = 0 ; he.h_aliases[i] ; i += 1) {
-			    cchar	*ap = he.h_aliases[i] ;
-	DEBPRINTF("mid2 for i=%d ap=%s\n",i,ap) ;
-	                    if ((tp = strochr(ap,'.')) != np) {
-	                        rs = sncpy(dbuf,dlen,(tp+1)) ;
-				len = rs ;
-	                    } /* end if */
-	DEBPRINTF("mid2 for i=%d out=%d\n",i,rs) ;
-			    if (rs != 0) break ;
-	                } /* end for */
-	DEBPRINTF("mid2 for-aft rs=%d\n",rs) ;
-	            } /* end if (alias names) */
-	DEBPRINTF("mid2 alias-aft rs=%d\n",rs) ;
-	        } else if (isNotPresent(rs)) {
-	DEBPRINTF("mid2 not-present rs=%d\n",rs) ;
-	            rs = SR_OK ;
-	        } /* end if */
-	DEBPRINTF("mid2 get-aft rs=%d\n",rs) ;
-		rs1 = lm_free(hbuf) ;
-		if (rs >= 0) rs = rs1 ;
-	    } /* end if (m-a-f) */
-	} /* end if (have node) */
+	if ((rs = try_nodeinit(this)) >= 0) {
+	    if (fl.node) ylikely {
+	        if (char *hbuf ; (rs = lm_ho(&hbuf)) >= 0) ylikely {
+	            cint	hlen = rs ;
+	            cchar	*nn = nrbuf ;
+		    if (ucentho he ; (rs = he.getnam(hbuf,hlen,nn)) >= 0) {
+	                cchar	*tp{} ; /* used-multiple */
+		        bool	f = true ;
+		        rs = 0 ; /* <- set-up */
+	                f = f && (he.h_name != np) ;
+		        f = f && ((tp = strochr(he.h_name,'.')) != np) ;
+		        if (f && tp[1]) {
+	                    rs = sncpy(drbuf,dlen,(tp + 1)) ;
+			    len = rs ;
+	                } /* end if (official name) */
+	                if ((rs == 0) && he.h_aliases) ylikely {
+	                    for (int i = 0 ; he.h_aliases[i] ; i += 1) {
+			        cchar	*ap = he.h_aliases[i] ;
+	                        if (((tp = strochr(ap,'.')) != np) && tp[1]) {
+	                            rs = sncpy(drbuf,dlen,(tp+1)) ;
+				    len = rs ;
+	                        } /* end if */
+			        if (rs != 0) break ;
+	                    } /* end for */
+	                } /* end if (alias names) */
+	            } else if (isNotPresent(rs)) {
+	                rs = SR_OK ;
+	            } /* end if */
+		    rs1 = lm_free(hbuf) ;
+		    if (rs >= 0) rs = rs1 ;
+	        } /* end if (m-a-f) */
+	    } /* end if (have node) */
+	} /* end if (envnodeinit) */
 	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
-} /* end subroutine (try_gethost) */
+} /* end subroutine (tryer::ºgethost) */
 
-local int try_resolve(TRY *tip) noex {
+int tryer::ºresolve() noex {
 	int		rs = SR_OK ;
 	for (int i = 0 ; (rs == SR_OK) && resolvefnames[i] ; i += 1) ylikely {
-	    cchar	*fn = resolvefnames[i] ;
-	    rs = try_resolvefile(tip,fn) ;
+	    ccharp fn = resolvefnames[i] ;
+	    rs = try_resolvefile(this,fn) ;
 	} /* end for */
 	return rs ;
-} /* end subroutine (try_resolve) */
+} /* end subroutine (tryer::ºresolve) */
 
 local int try_resolvefile(TRY *tip,cchar *fname) noex {
 	int		rs ;
 	int		rs1 ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
 	if (char *lbuf ; (rs = lm_ml(&lbuf)) >= 0) ylikely {
+	    cint	of = O_RDONLY ;
 	    cint	llen = rs ;
-	    if ((rs = uc_open(fname,O_RDONLY,0666)) >= 0) ylikely {
+	    cmode	om = 0 ;
+	    if ((rs = uc_open(fname,of,om)) >= 0) ylikely {
 		cint	fd = rs ;
 		{
 		    rs = try_resolvefd(tip,lbuf,llen,fd) ;
@@ -723,49 +811,87 @@ local int tryreader(int fd,char *lbuf,int llen,cchar **rpp) noex {
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (tryreader) */
 
-local int try_guess(TRY *tip) noex {
+int tryer::ºguess() noex {
 	int		rs = SR_OK ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
+	DEBPRINTF("ent\n") ;
 	if_constexpr (f_guess) {
-	    if (! tip->fl.initnode) {
-	        rs = try_initnode(tip) ;
-	    } /* end */
-	    if ((rs >= 0) && tip->fl.node) {
-	        cchar	*nn = tip->nrbuf ;
-		if (con guess *resp = guesser(nn)) {
-		    cint	mhl = maxhostlen ;
-	            rs = sncpy(tip->drbuf,mhl,resp->domain) ;
-		    len = rs ;
-	        } /* end if */
-	    } /* end if (have node) */
+	    if ((rs = try_nodeinit(this)) >= 0) {
+	        if (fl.node) {
+	            ccharp nn = nrbuf ;
+		    if (con guess *resp = guesser(nn)) {
+	                rs = sncpy(drbuf,dlen,resp->domain) ;
+		        len = rs ;
+	            } /* end if */
+	        } /* end if (have node) */
+	    } /* end if (try_nodeinit) */
 	} /* end if_constexpr (f_guess) */
+	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
-} /* end subroutine (try_guess) */
+} /* end subroutine (tryer::ºguess) */
+
+int tryer::ºhostname() noex {
+    	int		rs ;
+	int		rs1 ;
+	int		len = 0 ; ; /* return-value */
+	DEBPRINTF("ent\n") ;
+	if (char *hbuf ; (rs = lm_ho(&hbuf)) >= 0) ylikely {
+	    cint hlen = rs ;
+	    if ((rs = uc_gethostname(hbuf,hlen)) >= 0) {
+		cchar *cp ;
+		if (int cl = sfdomain(hbuf,rs,&cp) ; cl > 0) {
+		    if (cmpstrn(defdom,cp,cl) != 0) {
+		        rs = sncpy(drbuf,hlen,cp,cl) ;
+		        len = rs ;
+		    } /* end if (cmpstr) */
+		} /* end if (sfdomain) */
+	    } /* end if (uc_gethostname) */
+	    rs1 = lm_free(hbuf) ;
+	    if (rs >= 0) rs = rs1 ;
+	} /* end if (m-a-f) */
+	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
+	return (rs >= 0) ? len : rs ;
+} /* end subroutine (tryer::ºhostname) */
+
+int tryer::ºdefdom() noex {
+	DEBPRINTF("ent dlen=%d\n",dlen) ;
+	return sncpy(drbuf,dlen,defdom) ;
+} /* end subroutine (tryer::ºdefdom) */
+
+initer::operator int () noex {
+    	int		rs ;
+    	if (static cint rsv = var ; (rs = rsv) >= 0) {
+	    rs = var.maxhostlen ;
+	} /* end if (vars) */
+	return rs ;
+} /* end method (initer::operator) */
+
+vars::operator int () noex {
+    	int		rs ;
+	if ((rs = bufsizeget(bufsize_nn)) >= 0) {
+	    maxnodelen = rs ;
+	    if ((rs = bufsizeget(bufsize_hostname)) >= 0) {
+	        maxhostlen = rs ;
+	    } /* end if */
+	} /* end if (bufsizeget) */
+	return rs ;
+} /* end method (vars::operator) */
 
 local con guess *guesser(ccharp nn) noex {
     	con guess	*resp = nullptr ;
-	int	si = -1 ;
-	int	m_max = 0 ;
 	for (int i = 0 ; ga[i].name ; i += 1) {
-	    ccharp	gnp = ga[i].name ;
-	    cint	gnl = lenstr(ga[i].name) ;
-	    if (int m ; (m = comstr(gnp,nn,-1)) >= gnl) {
-	        if (m > m_max) {
-	            m_max = m ;
-	            si = i ;
-	        }
+	    if (cmpstr(nn,ga[i].name) == 0) {
+	        resp = (ga + i) ;
+		break ;
 	    } /* end if */
 	} /* end for */
-	if (si >= 0) {
-	    resp = (ga + si) ;
-	} /* end if */
 	return resp ;
 } /* end subroutine (guesser) */
 
 /* remove trailing whitespace and dots */
 local int rmwhitedot(char *bp,int bl) noex {
 	cauto isrm = [] (int ch) -> bool {
-	    return (ch == '.') || char_iswhite(ch) ;
+	    return (ch == '.') || ISWHT(ch) ;
 	} ;
 	while ((bl > 0) && isrm(bp[bl - 1])) {
 	    bp[--bl] = eos ;
