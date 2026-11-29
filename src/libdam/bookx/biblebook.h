@@ -53,7 +53,7 @@ struct biblebook_head {
 typedef	BIBLEBOOK		biblebook ;
 typedef	BIBLEBOOK_FL		biblebook_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	biblebook_open	(biblebook *,cchar *,cchar *) noex ;
 extern int	biblebook_count	(biblebook *) noex ;
