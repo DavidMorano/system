@@ -68,7 +68,7 @@ typedef	BVSMK		bvsmk ;
 typedef	BVSMK_FL	bvsmk_fl ;
 typedef	BVSMK_OBJ	bvsmk_obj ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvsmk_open	(bvsmk *,cchar *,cchar *,int,mode_t) noex ;
 extern int	bvsmk_add	(bvsmk *,int,uchar *,int) noex ;
