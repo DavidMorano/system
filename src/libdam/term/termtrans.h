@@ -51,7 +51,7 @@ struct termtrans_head {
 typedef TERMTRANS	termtrans ;
 typedef TERMTRANS_FL	termtrans_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int termtrans_start(termtrans *,cchar *,cchar *,int,int) noex ;
 extern int termtrans_load(termtrans *,const wchar_t *,int) noex ;
