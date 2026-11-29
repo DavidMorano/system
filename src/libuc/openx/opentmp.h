@@ -37,7 +37,7 @@ enum opentmps {
 #define	OTM_STREAM	(1<< opentmp_stream)	/* open-type-mask STREAM */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int opentmpfile	(cchar *,int,mode_t,char *)	noex ;
 extern int opentmpusd	(cchar *,int,mode_t,char *)	noex ;
