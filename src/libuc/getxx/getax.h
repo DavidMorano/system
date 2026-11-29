@@ -30,7 +30,7 @@
 
 
 EXTERNC_beg
-    extern int getpw_begin	() noex ;
+    extern int getpw_beg	() noex ;
     extern int getpw_end	() noex ;
     extern int getpw_ent	(ucentpw *,char *,int) noex ;
     extern int getpw_name	(ucentpw *,char *,int,cchar *) noex ;
@@ -38,7 +38,7 @@ EXTERNC_beg
 EXTERNC_end
 
 EXTERNC_beg
-    extern int getua_begin	() noex ;
+    extern int getua_beg	() noex ;
     extern int getua_end	() noex ;
     extern int getua_ent	(ucentua *,char *,int) noex ;
     extern int getua_entnam	(ucentua *,char *,int,cchar *) noex ;
@@ -46,14 +46,14 @@ EXTERNC_beg
 EXTERNC_end
 
 EXTERNC_beg
-    extern int getsp_begin	() noex ;
+    extern int getsp_beg	() noex ;
     extern int getsp_end	() noex ;
     extern int getsp_ent	(ucentsp *sp,char *,int) noex ;
     extern int getsp_name	(ucentsp *sp,char *,int,cchar *) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-    extern int getgr_begin	() noex ;
+    extern int getgr_beg	() noex ;
     extern int getgr_end	() noex ;
     extern int getgr_ent	(ucentgr *,char *,int) noex ;
     extern int getgr_name	(ucentgr *,char *,int,cchar *name) noex ;
@@ -61,7 +61,7 @@ EXTERNC_beg
 EXTERNC_end
 
 EXTERNC_beg
-    extern int getpj_begin	() noex ;
+    extern int getpj_beg	() noex ;
     extern int getpj_end	() noex ;
     extern int getpj_ent	(ucentpj *,char *,int) noex ;
     extern int getpj_name	(ucentpj *,char *,int,cchar *) noex ;
