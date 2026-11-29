@@ -28,7 +28,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	instrcaselower	(char *,int) noex ;
 extern int	instrcaseupper	(char *,int) noex ;
