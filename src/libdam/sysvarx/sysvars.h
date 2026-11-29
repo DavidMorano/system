@@ -56,7 +56,7 @@ typedef SYSVARS_FL	sysvars_fl ;
 typedef SYSVARS_CUR	sysvars_cur ;
 typedef SYSVARS_OBJ	sysvars_obj ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sysvars_open(sysvars *,char *,char *) noex ;
 extern int sysvars_count(sysvars *) noex ;
