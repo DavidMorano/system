@@ -28,7 +28,7 @@
 #include	<nextpowtwo.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 local inline bool ispowtwo(int v) noex {
 	return (v && !(v & (v - 1))) ;
