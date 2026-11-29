@@ -119,7 +119,7 @@ typedef	IPASSWD_ENT		ipasswd_ent ;
 typedef IPASSWD_INFO		ipasswd_info ;
 typedef	IPASSWD_OBJ		ipasswd_obj ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int ipasswd_open(ipasswd *,cchar *) noex ;
 extern int ipasswd_getinfo(ipasswd *,ipasswd_info *) noex ;
