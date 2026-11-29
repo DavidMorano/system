@@ -96,7 +96,7 @@ typedef	BVIMK_V		bvimk_v ;
 typedef	BVIMK_LINE	bvimk_line ;
 typedef	BVIMK_INFO	bvimk_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvimk_open	(bvimk *,cchar *,int,mode_t) noex ;
 extern int	bvimk_add	(bvimk *,bvimk_v *) noex ;
