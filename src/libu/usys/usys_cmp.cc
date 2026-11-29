@@ -68,6 +68,10 @@
 
 /* exported subroutines */
 
+int cmpmem(cvoidp s1,cvoidp s2,int n) noex {
+	return memcmp(s1,s2,size_t(n)) ;
+} /* end if (cmpmem) */
+
 int cmpstr(ccharp s1,ccharp s2) noex {
 	return strcmp(s1,s2) ;
 } /* end if (cmpstr) */
@@ -75,5 +79,4 @@ int cmpstr(ccharp s1,ccharp s2) noex {
 int cmpstrn(ccharp s1,ccharp s2,int n) noex {
 	return strncmp(s1,s2,size_t(n)) ;
 } /* end if (cmpstrn) */
-
 
