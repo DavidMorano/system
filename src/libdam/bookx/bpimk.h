@@ -85,7 +85,7 @@ typedef	BPIMK_OBJ	bpimk_obj ;
 typedef	BPIMK_V		bpimk_v ;
 typedef	BPIMK_INFO	bpimk_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bpimk_open	(bpimk *,cchar *,int,mode_t) noex ;
 extern int	bpimk_add	(bpimk *,bpimk_v *) noex ;
