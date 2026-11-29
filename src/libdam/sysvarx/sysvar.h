@@ -53,7 +53,7 @@ typedef SYSVAR		sysvar ;
 typedef SYSVAR_FL	sysvar_fl ;
 typedef SYSVAR_CUR	sysvar_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sysvar_open(sysvar *,cchar *,cchar *) noex ;
 extern int sysvar_count(sysvar *) noex ;
