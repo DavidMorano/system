@@ -59,7 +59,7 @@ typedef	BIBLEQ_CA	bibleq_ca ;
 typedef	BIBLEQ_Q	bibleq_q ;
 typedef	BIBLEQ_CUR	bibleq_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int bibleq_open(bibleq *,cchar *,cchar *) noex ;
 extern int bibleq_count(bibleq *) noex ;
