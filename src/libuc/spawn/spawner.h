@@ -106,7 +106,7 @@ struct spawner_head {
 
 typedef SPAWNER		spawner ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int spawner_start	(spawner *,cchar *,mainv,mainv) noex ;
 extern int spawner_setsid	(spawner *) noex ;
