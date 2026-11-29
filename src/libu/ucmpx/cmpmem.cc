@@ -79,7 +79,7 @@
 
 /* exported subroutines */
 
-int cmpmem(cvoid *v1p,cvoid *v2p,int n) noex {
+int cmpmemø(cvoid *v1p,cvoid *v2p,int n) noex {
 	int		rc = 0 ;
 	if ((n >= 0) && (v1p || v2p)) ylikely {
 	    rc = +1 ;
@@ -92,6 +92,6 @@ int cmpmem(cvoid *v1p,cvoid *v2p,int n) noex {
 	    } /* end if */
 	} /* end if */
 	return rc ;
-} /* end subroutine (cmpmem) */
+} /* end subroutine (cmpmemø) */
 
 
