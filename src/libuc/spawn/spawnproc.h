@@ -120,7 +120,7 @@ struct spawnproc_control {
 
 typedef SPAWNPROC_CON	spawnproc_con ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int spawnproc(spawnproc_con *,cchar *,mainv,mainv) noex ;
 
