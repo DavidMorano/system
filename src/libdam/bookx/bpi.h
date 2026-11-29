@@ -89,7 +89,7 @@ typedef	BPI_OBJ		bpi_obj ;
 typedef	BPI_CUR		bpi_cur ;
 typedef	BPI_INFO	bpi_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bpi_open	(bpi *,cchar *) noex ;
 extern int	bpi_count	(bpi *) noex ;
