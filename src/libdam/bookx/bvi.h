@@ -101,7 +101,7 @@ typedef	BVI_LINE	bvi_line ;
 typedef	BVI_INFO	bvi_info ;
 typedef	BVI_FMI		bvi_fmi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvi_open	(bvi *,cchar *) noex ;
 extern int	bvi_count	(bvi *) noex ;
