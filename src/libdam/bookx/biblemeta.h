@@ -57,7 +57,7 @@ struct biblemeta_head {
 typedef	BIBLEMETA	biblemeta ;
 typedef	BIBLEMETA_OBJ	biblemeta_obj ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	biblemeta_open		(biblemeta *,cchar *,cchar *) noex ;
 extern int	biblemeta_count		(biblemeta *) noex ;
