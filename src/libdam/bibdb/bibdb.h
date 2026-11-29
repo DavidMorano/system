@@ -89,7 +89,7 @@ typedef	BIBDB		bibdb ;
 typedef	BIBDB_CUR	bibdb_cur ;
 typedef	BIBDB_ENT	bibdb_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bibdb_start	(bibdb *,cchar *,int) noex ;
 extern int	bibdb_finish	(bibdb *) noex ;
