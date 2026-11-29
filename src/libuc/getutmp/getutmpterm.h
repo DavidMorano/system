@@ -32,7 +32,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	getutmpterm(char *,int,pid_t) noex ;
 
