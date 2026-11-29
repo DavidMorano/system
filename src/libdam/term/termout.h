@@ -46,7 +46,7 @@ struct termout_head {
 typedef TERMOUT		termout ;
 typedef TERMOUT_FL	termout_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int termout_start(termout *,cchar *,int,int) noex ;
 extern int termout_load(termout *,cchar *,int) noex ;
