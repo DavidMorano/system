@@ -27,7 +27,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	ipow	(int,int) noex ;
 extern long	lpow	(long,int) noex ;
