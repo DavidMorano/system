@@ -39,7 +39,7 @@ struct termstore {
 
 typedef TERMSTORE	termstore ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int termstore_save	(termstore *,int) noex ;
 extern int termstore_restore	(termstore *) noex ;
 EXTERNC_end
