@@ -1,4 +1,4 @@
-/* findutil dwdeb HEADER */
+/* findutil HEADER */
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
