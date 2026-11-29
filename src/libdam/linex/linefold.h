@@ -125,7 +125,7 @@ typedef LINEFOLD	linefold ;
 
 typedef	LINEFOLD_FL	linefold_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int linefold_start	(linefold *,int,int,cchar *,int) noex ;
 extern int linefold_get		(linefold *,int,cchar **) noex ;
