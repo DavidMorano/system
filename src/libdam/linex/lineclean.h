@@ -73,7 +73,7 @@ typedef	LINECLEAN		lineclean ;
 
 typedef	LINECLEAN_FL		lineclean_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int lineclean_start(lineclean *,cchar *,int,int,cchar **) noex ;
 extern int lineclean_finish(lineclean *) noex ;
