@@ -55,7 +55,7 @@ typedef	TXTINDEXMK_PA	txtindexmk_pa ;
 typedef	TXTINDEXMK_TAG	txtindexmk_tag ;
 typedef	TXTINDEXMK_KEY	txtindexmk_key ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int txtindexmk_open(txtindexmk *,txtindexmk_pa *,cc *,int,mode_t) noex ;
 extern int txtindexmk_addeigens(txtindexmk *,txtindexmk_key *,int) noex ;
