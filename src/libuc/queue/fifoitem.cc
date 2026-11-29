@@ -161,7 +161,7 @@ int fifoitem_rem(fifoitem *op,void *vbuf,int vlen) noex {
 	        if ((vlen < 0) || (ep->dl <= vlen)) {
 		    rs = SR_OK ;
 	            dl = ep->dl ;
-	            memcpy(vbuf,ep->dp,ep->dl) ;
+	            memcopy(vbuf,ep->dp,ep->dl) ;
 	            op->head = ep->next ;
 	            if (op->head == nullptr) {
 	                op->tail = nullptr ;
