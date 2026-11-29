@@ -1,0 +1,83 @@
+/* findnode MODULE (primary) */
+/* charset=ISO8859-1 */
+/* lang=C++20 */
+
+/* find a node in the system HOSTS file and return a domain if found */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 1998-05-06, David A­D­ Morano
+	This subroutine was written for Rightcore Network Services.
+
+	= 2026-11-28, David A­D­ Morano
+	I changed this into a module.
+
+*/
+
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
+
+module ;
+
+#include	<envstandards.h>	/* MUST be first to configure */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<ucstream.hh>		/* LIBUC */
+
+#include	<findnode.hh>
+
+#pragma		GCC dependency		"mod/ucstream.ccm"
+
+export module findnode ;
+
+import ucstream ;
+
+export {
+    struct findnode ;
+    struct findnode_st {
+	findnode	*op = nullptr ;
+	int		w = -1 ;
+	void operator () (findnode *p,int m) noex {
+	    op = p ;
+	    w = m ;
+	} ; /* end */
+	int operator () (ccharp = nullptr) noex ;
+	operator int	() noex {
+	    return operator () (nullptr) ;
+	} ; /* end */
+    } ; /* end struct (findnode_st) */
+    struct findnode_co {
+	findnode	*op = nullptr ;
+	int		w = -1 ;
+	void operator () (findnode *p,int m) noex {
+	    op = p ;
+	    w = m ;
+	} ; /* end */
+	int operator () (int = -1) noex ;
+	operator int	() noex {
+	    return operator () (-1) ;
+	} ; /* end */
+    } ; /* end struct (findnode_co) */
+    struct findnode {
+	friend		findnode_st ;
+	friend		findnode_co ;
+	findnode_st	open ;
+	findnode_co	close ;
+    	int find	(char *,int,ccharp) noex ;
+	findnode() noex {
+	    open	(this,0) ;
+	    close	(this,0) ;
+	    magval	= 0 ;
+	} ; /* end ctor */
+    private:
+    	ucstream	*strp ;
+    	ccharp		lbuf ;
+	int		llen ;
+	int popen	(ccharp) noex ;
+	int pclose	() noex ;
+	uint		magval ;
+    } ; /* end struct (findnode) */
+} /* end export */
+
+
