@@ -76,7 +76,7 @@ typedef	LINEFILTER	linefilter ;
 
 typedef	LINEFILTER_FL	linefilter_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int linefilter_start(linefilter *,cchar *,cchar *) noex ;
 extern int linefilter_check(linefilter *,cchar *,int) noex ;
