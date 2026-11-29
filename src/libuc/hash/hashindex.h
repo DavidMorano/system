@@ -47,7 +47,7 @@
 #include	<localmisc.h>		/* LIBU |MODP2| */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 local inline int hashindex(uint i,int n) noex {
 	int		hi = MODP2(i,n) ;
