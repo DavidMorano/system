@@ -77,7 +77,7 @@ typedef	BIBLEPARA_Q		biblepara_q ;
 typedef	BIBLEPARA_CUR		biblepara_cur ;
 typedef	BIBLEPARA_INFO		biblepara_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	biblepara_open(biblepara *,cchar *,cchar *) noex ;
 extern int	biblepara_count(biblepara *) noex ;
