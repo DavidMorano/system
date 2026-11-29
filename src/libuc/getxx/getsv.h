@@ -19,7 +19,7 @@
 
 
 EXTERNC_beg
-    extern int getsv_begin	(int) noex ;
+    extern int getsv_beg	(int) noex ;
     extern int getsv_ent	(ucentsv *,char *,int) noex ;
     extern int getsv_name	(ucentsv *,char *,int,cchar *,cchar *) noex ;
     extern int getsv_port	(ucentsv *,char *,int,int,cchar *) noex ;
