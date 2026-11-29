@@ -34,7 +34,7 @@ namespace libu {
 
 namespace libu {
     inline int rmchr(cchar *sp,int sl,int sch) noex {
-	return libu::rmochr(sp,sl,sch) ;
+	return libu::rmrchr(sp,sl,sch) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
