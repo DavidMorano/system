@@ -74,9 +74,9 @@
 
 /* exported subroutines */
 
-int getnw_begin(int sf) noex {
+int getnw_beg(int sf) noex {
 	return uc_getnwbeg(sf) ;
-} /* end subroutine (getnw_begin) */
+} /* end subroutine (getnw_beg) */
 
 int getnw_end() noex {
 	return uc_getnwend() ;
