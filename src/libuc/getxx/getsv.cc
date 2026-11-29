@@ -75,9 +75,9 @@
 
 /* exported subroutines */
 
-int getsv_begin(int sf) noex {
+int getsv_beg(int sf) noex {
 	return uc_getsvbeg(sf) ;
-} /* end subroutine (getsv_begin) */
+} /* end subroutine (getsv_beg) */
 
 int getsv_end() noex {
 	return uc_getsvend() ;
