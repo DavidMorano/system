@@ -73,9 +73,9 @@ constexpr int		rsn = SR_NOTFOUND ;
 
 /* exported subroutines */
 
-int getpw_begin() noex {
+int getpw_beg() noex {
 	return uc_getpwbeg() ;
-} /* end subroutine (getpw_begin) */
+} /* end subroutine (getpw_beg) */
 
 int getpw_end() noex {
 	return uc_getpwend() ;
@@ -98,7 +98,7 @@ int getpw_uid(ucentpw *pwp,char *pwbuf,int pwlen,uid_t uid) noex {
 } /* end subroutine (getpw_uid) */
 
 
-int getua_begin() noex {
+int getua_beg() noex {
 	return uc_getuabeg() ;
 } /* end */
 
@@ -119,9 +119,9 @@ int getua_entuid(ucentua *ep,char *ebuf,int elen,uid_t uid) noex {
 } /* end */
 
 
-int getsp_begin() noex {
+int getsp_beg() noex {
 	return uc_getspbeg() ;
-} /* end subroutine (getsp_begin) */
+} /* end subroutine (getsp_beg) */
 
 int getsp_end() noex {
 	return uc_getspend() ;
@@ -140,9 +140,9 @@ int getsp_name(ucentsp *spp,char *rbuf,int rlen,cchar *name) noex {
 } /* end subroutine (getsp_name) */
 
 
-int getgr_begin() noex {
+int getgr_beg() noex {
 	return uc_getgrbeg() ;
-} /* end subroutine (getgr_begin) */
+} /* end subroutine (getgr_beg) */
 
 int getgr_end() noex {
 	return uc_getgrend() ;
@@ -165,9 +165,9 @@ int getgr_gid(ucentgr *grp,char *rbuf,int rlen,gid_t gid) noex {
 } /* end subroutine (getgr_gid) */
 
 
-int getpj_begin() noex {
+int getpj_beg() noex {
 	return uc_getpjbeg() ;
-} /* end subroutine (getpj_begin) */
+} /* end subroutine (getpj_beg) */
 
 int getpj_end() noex {
 	return uc_getpjend() ;
