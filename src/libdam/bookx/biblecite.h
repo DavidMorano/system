@@ -33,7 +33,7 @@ struct biblecite_head {
 
 typedef	BIBLECITE	biblecite ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	biblecite_ver(biblecite *,cchar *,int) noex ;
 
