@@ -68,7 +68,7 @@ typedef	TERMENQ_FL	termenq_fl ;
 typedef	TERMENQ_ENT	termenq_ent ;
 typedef	TERMENQ_CUR	termenq_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int termenq_open(termenq *,cchar *,int) noex ;
 extern int termenq_read(termenq *,int,termenq_ent *) noex ;
