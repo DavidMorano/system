@@ -202,7 +202,7 @@ struct arginfo {
 	int		ai_continue ;
 } ; /* end struct */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int proginfo_start(PROGINFO *,cchar **,cchar *,cchar *) noex ;
 extern int proginfo_setentry(PROGINFO *,cchar **,cchar *,int) noex ;
