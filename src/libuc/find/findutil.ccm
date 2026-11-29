@@ -27,6 +27,7 @@
 	specified parameters.
 
 	Synopsis:
+    	int mkourpath(char *pbuf,cc *dnp,int dnl,cc *fn) noex
 
 	Arguments:
 
