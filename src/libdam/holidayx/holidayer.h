@@ -65,7 +65,7 @@ typedef	HOLIDAYER_CUR	holidayer_cur ;
 typedef	HOLIDAYER_CITE	holidayer_cite ;
 typedef	HOLIDAYER_Q	holidayer_q ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int holidayer_open(holidayer *,cchar *) noex ;
 extern int holidayer_curbegin(holidayer *,holidayer_cur *) noex ;
