@@ -56,7 +56,7 @@ struct svckey_head {
 
 typedef	SVCKEY		svckey ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	svckey_load(svckey *,svcfile_ent *) noex ;
 
