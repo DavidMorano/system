@@ -47,7 +47,7 @@ struct fifoelem_cursor {
 typedef FIFOELEM_ENT	fifoelem_ent ;
 typedef FIFOELEM_CUR	fifoelem_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*fifoelem_cmp)(cvoid *,cvoid *) noex ;
 EXTERNC_end
 
@@ -103,7 +103,7 @@ struct fifoelem : fifoelem_head {
 typedef FIFOSTR		fifoelem ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int fifoelem_start    (fifoelem *,int) noex ;
 extern int fifoelem_finish   (fifoelem *) noex ;
