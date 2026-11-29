@@ -57,7 +57,7 @@ struct filegrp_head {
 typedef FILEGRP		filegrp ;
 typedef FILEGRP_ST	filegrp_st ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int filegrp_start	(filegrp *,int,int) noex ;
     extern int filegrp_add	(filegrp *,gid_t,cchar *) noex ;
     extern int filegrp_lookname	(filegrp *,cchar *,int) noex ;
