@@ -37,7 +37,7 @@
 #include	<vecstr.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int permsched(mainv,vecstr *,char *,int,cc *,mode_t) noex ;
 
