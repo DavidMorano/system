@@ -38,7 +38,7 @@ struct linehist_head {
 
 typedef LINEHIST	linehist ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int linehist_start	(linehist *,cchar *) noex ;
 extern int linehist_proc	(linehist *,int,cchar *,int) noex ;
