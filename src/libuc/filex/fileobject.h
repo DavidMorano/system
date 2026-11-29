@@ -35,7 +35,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	fileobject(cchar *) noex ;
 EXTERNC_end
 
