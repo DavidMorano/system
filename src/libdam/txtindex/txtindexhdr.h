@@ -60,7 +60,7 @@ struct txtindexhdr : txtindexhdr_head {
 typedef	TXTINDEXHDR	txtindexhdr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	txtindexhdr_rd(txtindexhdr *,char *,int) noex ;
 extern int	txtindexhdr_wr(txtindexhdr *,cchar *,int) noex ;
