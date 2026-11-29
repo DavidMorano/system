@@ -72,7 +72,7 @@ typedef	HOLIDAYS_OBJ	holidays_obj ;
 typedef	HOLIDAYS_CITE	holidays_cite ;
 typedef	HOLIDAYS_CUR	holidays_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int holidays_open(holidays *,cchar *,int,cchar *) noex ;
 extern int holidays_count(holidays *) noex ;
