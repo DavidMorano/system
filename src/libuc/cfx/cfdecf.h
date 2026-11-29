@@ -25,14 +25,14 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	cfdecf	(cchar *,int,float *)		noex ;
 extern int	cfdecd	(cchar *,int,double *)		noex ;
 extern int	cfdecld	(cchar *,int,longdouble *)	noex ;
 EXTERNC_end
 
 /* historical (from about 1995 or earlier) */
-EXTERNC_begin
+EXTERNC_beg
 local inline int cfdouble(cchar *sp,int sl,double *rp)	noex {
     	return cfdecd(sp,sl,rp) ;
 } /* end */
