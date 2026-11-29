@@ -53,7 +53,7 @@ struct bvihdr : bvihdr_head {
 typedef	BVIHDR		bvihdr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bvihdr_rd(bvihdr *,char *,int) noex ;
 extern int	bvihdr_wr(bvihdr *,cchar *,int) noex ;
