@@ -77,9 +77,9 @@
 
 /* exported subroutines */
 
-int getus_begin() noex {
+int getus_beg() noex {
 	return uc_getusbegin() ;
-} /* end subroutine (getus_begin) */
+} /* end subroutine (getus_beg) */
 
 int getus_end() noex {
 	return uc_getusend() ;
