@@ -72,7 +72,7 @@ struct utmpentx : utmpentx_head {
 typedef	UTMPENTX	utmpentx ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int getutmpent	(utmpentx *,pid_t) noex ;
 
