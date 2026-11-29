@@ -27,7 +27,7 @@
 
 
 EXTERNC_begin
-    extern int cmpmem(cvoid *,cvoid *,int) noex ;
+    extern int cmpmemø(cvoid *,cvoid *,int) noex ;
 EXTERNC_end
 
 
