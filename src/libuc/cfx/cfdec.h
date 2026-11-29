@@ -29,19 +29,19 @@
 #include	<cfdecf.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int cfdecsi	(cchar *,int,sint *)		noex ;
 extern int cfdecsl	(cchar *,int,slong *)		noex ;
 extern int cfdecsll	(cchar *,int,slonglong *)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int cfdecui	(cchar *,int,uint *)		noex ;
 extern int cfdecul	(cchar *,int,ulong *)		noex ;
 extern int cfdecull	(cchar *,int,ulonglong *)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local  inline int cfdeci(cchar *sp,int sl,int *rp)		noex {
 	return cfdecsi(sp,sl,rp) ;
 } /* end */
