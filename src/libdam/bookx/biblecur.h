@@ -49,7 +49,7 @@ struct biblecur_head {
 typedef	BIBLECUR	biblecur ;
 typedef	BIBLECUR_FL	biblecur_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int biblecur_start	(biblecur *) noex ;
 extern int biblecur_finish	(biblecur *) noex ;
