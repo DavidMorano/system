@@ -25,10 +25,8 @@
 #include	<ids.h>			/* LIBUC */
 
 
-EXTERNC_begin
-
-extern int	findfilex(ids *,char *,cchar *) noex ;
-
+EXTERNC_beg
+    extern int	findfilex(ids *,char *,cchar *) noex ;
 EXTERNC_end
 
 
