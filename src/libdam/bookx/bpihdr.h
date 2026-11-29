@@ -53,7 +53,7 @@ typedef	BPIHDR		bpihdr ;
 #endif /* __cplusplus */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	bpihdr_rd(bpihdr *,char *,int)	noex ;
 extern int	bpihdr_wr(bpihdr *,cchar *,int)	noex ;
