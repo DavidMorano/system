@@ -28,7 +28,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	instrcompact(char *,int) noex ;
 
