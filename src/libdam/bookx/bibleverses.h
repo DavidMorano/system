@@ -86,7 +86,7 @@ typedef	BIBLEVERSES_Q		bibleverses_q ;
 typedef	BIBLEVERSES_CUR		bibleverses_cur ;
 typedef	BIBLEVERSES_INFO	bibleverses_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int bibleverses_open(bibleverses *,cchar *,cchar *) noex ;
 extern int bibleverses_count(bibleverses *) noex ;
