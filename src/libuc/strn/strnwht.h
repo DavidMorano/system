@@ -48,16 +48,16 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern char *strnwht(cchar *,int) noex ;
-extern char *strnwhtchr(cchar *,int,int) noex ;
-extern char *strnwhtbrk(cchar *,int,cchar *) noex ;
+EXTERNC_beg
+    extern char *strnwht(cchar *,int) noex ;
+    extern char *strnwhtchr(cchar *,int,int) noex ;
+    extern char *strnwhtbrk(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline char *strnwhite(cchar *sp,int sl) noex {
+EXTERNC_beg
+    local inline char *strnwhite(cchar *sp,int sl) noex {
 	return strnwht(sp,sl) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
