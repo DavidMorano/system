@@ -107,8 +107,8 @@ import libutil ;			/* |lenstr(3u)| */
 
 namespace {
     struct suber {
-	cchar		*un = nullptr ;
-	char		*dbuf ;
+	ccharp		un ;
+	charp		dbuf ;
 	int		dlen ;
 	int		ul = 0 ;
 	int		maxfilesz ;
@@ -132,6 +132,8 @@ namespace {
 
 /* local variables */
 
+cchar		domfname[]	= UDOMASTDFNIN ;
+
 
 /* exported variables */
 
@@ -144,13 +146,12 @@ int userdomain(cchar *pr,char *dbuf,int dlen,cchar *un) noex {
 	int		len = 0 ; /* return-value */
 	if (dbuf && un) ylikely {
 	    rs = SR_INVALID ;
-	    dbuf[0] = '\0' ;
+	    dbuf[0] = eos ;
 	    if (un[0]) ylikely {
 	        suber	a(dbuf,dlen,un,MAXFILESIZE) ;
-	        cchar	*fname = UDOMASTDFNIN ;
 	        if (pr && (pr[0] != '\0') && (cmpstr(pr,"/") != 0)) {
 		     if (char *fbuf ; (rs = lm_mp(&fbuf)) >= 0) {
-	    	         if ((rs = mkpath(fbuf,pr,fname)) >= 0) {
+	    	         if ((rs = mkpath(fbuf,pr,domfname)) >= 0) {
 	             	    rs = a.udomer(fbuf) ;
 		     	    len = rs ;
 		         }
@@ -158,7 +159,7 @@ int userdomain(cchar *pr,char *dbuf,int dlen,cchar *un) noex {
 		         if (rs >= 0) rs = rs1 ;
 		     } /* end if (m-a-f) */
 	         } else {
-	             rs = a.udomer(fname) ;
+	             rs = a.udomer(domfname) ;
 		     len = rs ;
 	         } /* end */
 	    } /* end if (valid) */
@@ -211,10 +212,12 @@ int suber::udomerf(cchar *fname) noex {
 	int		rs1 ;
 	int		len = 0 ;
 	if (char *lbuf ; (rs = lm_ml(&lbuf)) >= 0) ylikely {
+	    cint	of = O_RDONLY ;
 	    cint	llen = rs ;
-	    if ((rs = uc_open(fname,O_RDONLY,0666)) >= 0) ylikely {
+	    cmode	om = 0 ;
+	    if ((rs = uc_open(fname,of,om)) >= 0) ylikely {
 	        cint	fd = rs ;
-	        if (filer b ; (rs = b.start(fd,0L,0,0)) >= 0) ylikely {
+	        if (filer b ; (rs = b.start(fd,0z,0,0)) >= 0) ylikely {
 	            while ((rs = b.readln(lbuf,llen,-1)) > 0) {
 			{
 	                    rs = parseln(lbuf,rs) ;
