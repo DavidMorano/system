@@ -26,16 +26,14 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool	haseol(cchar *,int) noex ;
-
+EXTERNC_beg
+    extern bool	haseol(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline bool haseol(cchar *sp) noex {
+    inline bool haseol(cchar *sp) noex {
     	return haseol(sp,-1) ;
-} /* end subroutine */
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
