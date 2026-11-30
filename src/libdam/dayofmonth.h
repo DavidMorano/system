@@ -75,7 +75,7 @@ typedef DAYOFMONTH	dayofmonth ;
 
 typedef	DAYOFMONTH_MON	dayofmonth_mon ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int dayofmonth_start	(dayofmonth *,int) noex ;
 extern int dayofmonth_lookup	(dayofmonth *,int,int,int) noex ;
