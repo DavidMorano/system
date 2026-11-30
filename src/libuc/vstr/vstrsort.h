@@ -26,11 +26,11 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int	(*vstrsort_f)(cchar **,cchar **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern void	vstrsort(cchar **,int,vstrsort_f) noex ;
 EXTERNC_end
 
