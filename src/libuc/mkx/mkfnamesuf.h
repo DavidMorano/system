@@ -25,11 +25,11 @@
 #include	<uconcepts.hh>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkfnamesufx(char *,int,cc *,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkfnamesuf1(char *,cc *,cc *) noex ;
     extern int mkfnamesuf2(char *,cc *,cc *,cc *) noex ;
     extern int mkfnamesuf3(char *,cc *,cc *,cc *,cc *) noex ;
