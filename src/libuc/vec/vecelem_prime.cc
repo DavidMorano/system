@@ -36,7 +36,6 @@
 #include	<cstddef>		/* CSTD |nullptr_t| */
 #include	<cstdlib>		/* CSTD |qsort(3c)| */
 #include	<cstdint>		/* CSTD |uintptr_t| */
-#include	<cstring>		/* CSTD |memcmp(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
@@ -183,16 +182,16 @@ int vecelem_adduniq(vecelem *op,cvoid *ep) noex {
 	int		rs ;
 	if ((rs = vecelem_magic(op,ep)) >= 0) ylikely {
 	    caddr_t	vp = caddr_t(op->va) ;
-	    csize	esize = size_t(op->esz) ;
+	    cint	esz = op->esz ;
 	    int	i{} ; /* used-afterwards */
 	    rs = INT_MAX ;
 	    for (i = 0 ; i < op->i ; i += 1) {
-	        if (memcmp(vp,ep,esize) == 0) break ;
-	        vp += esize ;
+	        if (cmpmem(vp,ep,esz) == 0) break ;
+	        vp += esz ;
 	    } /* end for */
 	    if (i >= op->i) {
 	        rs = vecelem_add(op,ep) ;
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (vecelem_adduniq) */
