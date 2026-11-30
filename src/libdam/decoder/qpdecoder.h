@@ -46,7 +46,7 @@ struct qpdecoder_head {
 typedef	QPDECODER	qpdecoder ;
 typedef	QPDECODER_FL	qpdecoder_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int qpdecoder_start	(qpdecoder *,int) noex ;
 extern int qpdecoder_load	(qpdecoder *,cchar *,int) noex ;
