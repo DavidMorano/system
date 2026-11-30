@@ -17,7 +17,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	listenpass(cchar *,mode_t,int) noex ;
 
