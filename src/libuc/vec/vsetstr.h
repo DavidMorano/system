@@ -36,7 +36,7 @@ struct vsetstr_cursor {
 typedef	VSETSTR		vsetstr ;
 typedef	VSETSTR_CUR	vsetstr_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int vsetstr_start	(vsetstr *,int) noex ;
 extern int vsetstr_already	(vsetstr *,cchar *,int) noex ;
 extern int vsetstr_del		(vsetstr *,cchar *,int) noex ;
