@@ -102,7 +102,7 @@ typedef	UTMPACC_SB	utmpacc_sb ;
 typedef	UTMPACC_CUR	utmpacc_cur ;
 typedef	UTMPACC_ENT	utmpacc_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int utmpacc_init		() noex ;
 extern int utmpacc_boottime	(time_t *) noex ;
