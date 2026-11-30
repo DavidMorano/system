@@ -23,7 +23,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int uc_addrinfoget(ccp,ccp,con ADDRINFO *,ADDRINFO **) noex ;
     extern int uc_addrinfofree(ADDRINFO *) noex ;
 EXTERNC_end
