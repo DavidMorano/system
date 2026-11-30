@@ -41,7 +41,7 @@ struct varmk_head {
 typedef VARMK		varmk ;
 typedef VARMK_FL	varmk_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	varmk_open	(varmk *,cchar *,int,mode_t,int) noex ;
 extern int	varmk_chgrp	(varmk *,gid_t) noex ;
