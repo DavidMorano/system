@@ -27,7 +27,7 @@ struct calcite_head {
 
 typedef	CALCITE		calcite ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	calcite_load(calcite *,int,int,int) noex ;
 
