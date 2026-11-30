@@ -163,7 +163,7 @@ typedef FSDIRS		fsdirs ;
 
 typedef	FSDIRS_FL	fsdirs_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int fsdirs_open	(fsdirs *,cchar *,int) noex ;
 extern int fsdirs_prune	(fsdirs *,cchar **) noex ;
 extern int fsdirs_read	(fsdirs *,ustat *,char *,int) noex ;
