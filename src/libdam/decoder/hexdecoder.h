@@ -38,7 +38,7 @@ struct hexdecoder_head {
 
 typedef HEXDECODER	hexdecoder ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int hexdecoder_start	(hexdecoder *) noex ;
 extern int hexdecoder_load	(hexdecoder *,cchar *,int) noex ;
