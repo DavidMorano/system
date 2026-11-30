@@ -92,7 +92,7 @@ struct gecos : gecos_head {
 typedef GECOS		gecos ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	gecos_start	(gecos *,cchar *,int) noex ;
 extern int	gecos_compose	(gecos *,char *,int) noex ;
