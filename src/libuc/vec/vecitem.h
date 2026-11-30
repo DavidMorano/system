@@ -102,7 +102,7 @@ struct vecitem_cursor  {
 typedef VECITEM_FL	vecitem_fl ;
 typedef VECITEM_CUR	vecitem_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*vecitem_cmpf)(cvoid **,cvoid **) noex ;
 typedef int (*vecitem_f)(cvoid **,cvoid **) noex ;
 EXTERNC_end
@@ -204,12 +204,12 @@ struct vecitem : vecitem_head {
 typedef VECITEM		vecitem ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*vecitem_cmpf)(cvoid **,cvoid **) noex ;
 typedef int (*vecitem_f)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int vecitem_start	(vecitem *,int,int) noex ;
 extern int vecitem_finish	(vecitem *) noex ;
 extern int vecitem_add		(vecitem *,cvoid *,int) noex ;
