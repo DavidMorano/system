@@ -163,7 +163,7 @@ typedef FSDIRTREE	fsdirtree ;
 
 typedef	FSDIRTREE_FL	fsdirtree_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int fsdirtree_open	(fsdirtree *,cchar *,int) noex ;
 extern int fsdirtree_prune	(fsdirtree *,con mainv) noex ;
