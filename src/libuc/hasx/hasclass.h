@@ -27,39 +27,41 @@
 
 
 EXTERNC_beg
+    extern bool hasalpha(cchar *,int) noex ;
+    extern bool hasalnum(cchar *,int) noex ;
+    extern bool hasdigit(cchar *,int) noex ;
+    extern bool hasoctal(cchar *,int) noex ;
+    extern bool hasdigex(cchar *,int) noex ;
+    extern bool haswhite(cchar *,int) noex ;
+    extern bool hasblank(cchar *,int) noex ;
+    extern bool hasprint(cchar *,int) noex ;
+    extern bool hasterm(cchar *,int) noex ;
+EXTERNC_end
 
-extern bool hasalpha(cchar *,int) noex ;
-extern bool hasalnum(cchar *,int) noex ;
-extern bool hasdigit(cchar *,int) noex ;
-extern bool hasoctal(cchar *,int) noex ;
-extern bool hasdigex(cchar *,int) noex ;
-extern bool haswhite(cchar *,int) noex ;
-extern bool hasblank(cchar *,int) noex ;
-extern bool hasprint(cchar *,int) noex ;
-extern bool hasterm(cchar *,int) noex ;
+EXTERNC_beg
+    extern bool haslc(cchar *,int) noex ;
+    extern bool hasuc(cchar *,int) noex ;
+EXTERNC_end
 
-extern bool haslc(cchar *,int) noex ;
-extern bool hasuc(cchar *,int) noex ;
-
-local inline bool hasdig(cchar *sp,int sl) noex {
+EXTERNC_beg
+    local inline bool hasdig(cchar *sp,int sl) noex {
     	return hasdigit(sp,sl) ;
-} /* end */
-local inline bool hasoct(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasoct(cchar *sp,int sl) noex {
     	return hasoctal(sp,sl) ;
-} /* end */
-local inline bool hasdec(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasdec(cchar *sp,int sl) noex {
     	return hasdigit(sp,sl) ;
-} /* end */
-local inline bool hashex(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hashex(cchar *sp,int sl) noex {
     	return hasdigex(sp,sl) ;
-} /* end */
-local inline bool haswht(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool haswht(cchar *sp,int sl) noex {
     	return haswhite(sp,sl) ;
-} /* end */
-local inline bool hasblk(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasblk(cchar *sp,int sl) noex {
     	return hasblank(sp,sl) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
