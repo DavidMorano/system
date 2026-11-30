@@ -74,7 +74,7 @@ typedef	CALMGR_Q	calmgr_q ;
 typedef CALMGR_CUR	calmgr_cur ;
 typedef CALMGR_ENT	calmgr_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int calmgr_start		(calmgr *,calyears *,int,cchar *,cchar *) noex ;
 extern int calmgr_finish	(calmgr *) noex ;
