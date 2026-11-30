@@ -159,5 +159,14 @@ obj.o:			$(OBJ)
 
 userattrdb.o:		userattrdb.cc	userattrdb.h			$(INCS)
 userports.o:		userports.cc	userports.h			$(INCS)
+userdomain.o:		userdomain.cc	userdomain.h			$(INCS)
+
+userdom.o:		userdom0.o userdom1.o
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+userdom0.o:		userdom.ccm 			userdom.hh	$(INCS)
+	gxx -c -x c++ -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
+
+userdom1.o:		userdom1.cc	userdom0.o	userdom.hh	$(INCS)
 
 
