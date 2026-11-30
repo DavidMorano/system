@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	hasallof(cchar *,int,cchar *) noex ;
-
+    extern int	hasallof(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
