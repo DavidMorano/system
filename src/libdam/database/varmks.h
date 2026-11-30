@@ -69,7 +69,7 @@ typedef	VARMKS_FL	varmks_fl ;
 typedef	VARMKS_OBJ	varmks_obj ;
 typedef	VARMKS_REC	varmks_rec ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	varmks_open	(varmks *,cchar *,int,mode_t,int) noex ;
 extern int	varmks_add	(varmks *,cchar *,cchar *,int) noex ;
