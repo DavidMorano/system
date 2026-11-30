@@ -26,17 +26,15 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool	hasneedchr	(cchar *,int,int) noex ;
-extern bool	hasneedslash	(cchar *,int) noex ;
-
+EXTERNC_beg
+    extern bool	hasneedchr	(cchar *,int,int) noex ;
+    extern bool	hasneedslash	(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline bool hasneedslash(cchar *sp) noex {
+    inline bool hasneedslash(cchar *sp) noex {
     	return hasneedslash(sp,-1) ;
-} /* end subroutine */
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
