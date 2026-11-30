@@ -35,7 +35,7 @@ struct pwi_head {
 typedef PWI		pwi ;
 typedef PWI_CUR		pwi_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int pwi_open	(pwi *,cchar *,cchar *) noex ;
 extern int pwi_lookup	(pwi *,char *,int,cchar *) noex ;
