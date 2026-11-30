@@ -20,7 +20,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int denpercentsi(uint *,int,double *) noex ;
 extern int denpercentsl(ulong *,int,double *) noex ;
