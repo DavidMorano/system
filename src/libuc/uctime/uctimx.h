@@ -45,7 +45,7 @@
 #define	UCTIMXNOTE	struct uctimxnote_head
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*uctimx_f)(void *objp,int timid,int notarg) noex ;
 
@@ -66,7 +66,7 @@ struct uctimxnote : uctimxnote_head {
 typedef	UCTIMXNOTE	uctimxnote ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uctimxnote_load	(uctimxnote *,void *,psem *,uctimx_f,int) noex ;
 
