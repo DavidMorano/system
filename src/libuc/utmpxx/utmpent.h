@@ -50,7 +50,7 @@
 
 typedef	UTMPENT		utmpent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int utmpent_start	(utmpent *) noex ;
 extern int utmpent_settype	(utmpent *,int) noex ;
