@@ -28,8 +28,8 @@
 
 #ifndef	DECLARATION_HASPATHMULTI
 #define	DECLARATION_HASPATHMULTI
-EXTERNC_begin
-extern bool	haspathmulti(cchar *,int) noex ;
+EXTERNC_beg
+    extern bool	haspathmulti(cchar *,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_HASPATHMULTI */
 
