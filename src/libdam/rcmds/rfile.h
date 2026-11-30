@@ -23,7 +23,7 @@
 #include	<netfile.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	rfile(cc *,rex_au *,cc *,int,mode_t) noex ;
 
