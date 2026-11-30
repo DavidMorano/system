@@ -81,7 +81,7 @@ typedef	DENSITYDB_FL		densitydb_fl ;
 typedef	DENSITYDB_CUR		densitydb_cur ;
 typedef	DENSITYDB_ENT		densitydb_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int densitydb_open(densitydb *,cchar *,int,int,int) noex ;
 extern int densitydb_close(densitydb *) noex ;
