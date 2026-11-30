@@ -74,7 +74,7 @@ typedef GRMEMS		grmems ;
 typedef GRMEMS_CUR	grmems_cur ;
 typedef GRMEMS_ST	grmems_st ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int grmems_start		(grmems *,int,int) noex ;
 extern int grmems_curbegin	(grmems *,grmems_cur *) noex ;
