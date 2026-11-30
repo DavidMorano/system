@@ -116,7 +116,7 @@ typedef	LISTENSPEC_USS		listenspec_uss ;
 typedef	LISTENSPEC_TCP		listenspec_tcp ;
 typedef	LISTENSPEC_CONN		listenspec_conn ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int listenspec_start	(listenspec *,int,mainv) noex ;
 extern int listenspec_issame	(listenspec *,listenspec *) noex ;
