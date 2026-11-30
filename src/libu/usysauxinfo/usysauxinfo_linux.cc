@@ -40,15 +40,15 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
-#include	<usysrets.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
 #include	"usysauxinfo_linux.h"
 
 using namespace	libu ;
+
+using usys::sncpy ;			/* subroutine */
 
 extern ugetnisdom(char *,int) noex ;
 
@@ -60,20 +60,20 @@ namespace usysauxinfo {
     sysret_t ugetauxinfo(char *rbuf,int rlen,int req) noex {
 	int		rs = SR_FAULT ;
 	if (rbuf) ylikely {
-	    ccar	*vp = nullptr ;
+	    ccharp vap = nullptr ;
 	    rs = SR_NOENT ;
 	    switch (req) {
 	    case SAI_ARCHITECTURE:
-	 	vp = "x86_64" ;
+	 	vap = "x86_64" ;
 		break ;
 	    case SAI_MACHINE:
-	 	vp = "Intel(R) Core(TM) i7" ;
+	 	vap = "Intel(R) Core(TM) i7" ;
 		break ;
 	    case SAI_PLATFORM:
-	 	vp = "Mac-Mini" ;
+	 	vap = "Mac-Mini" ;
 		break ;
 	    case SAI_HWPROVIDER:
-	 	vp = "Apple" ;
+	 	vap = "Apple" ;
 		break ;
 	    case SAI_HWSERIAL:
 		rs = loadhwserial(rbuf,rlen) ;
@@ -82,8 +82,8 @@ namespace usysauxinfo {
 		rs = ugetnisdom(rbuf,rlen) ;
 		break ;
 	    } /* end switch */
-	    if (vp) {
-		rs = sncpy(rbuf,rlen,vp) ;
+	    if (vap) {
+		rs = sncpy(rbuf,rlen,vap) ;
 	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
