@@ -17,7 +17,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkgecosname	(char *,int,cchar *)	noex ;
     extern int getgecosname	(cchar *,int,cchar **)	noex ;
 EXTERNC_end
