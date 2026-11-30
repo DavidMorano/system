@@ -26,12 +26,12 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	vstrkeydictcmpo(cchar **,cchar **) noex ;
 extern int	vstrkeydictcmpr(cchar **,cchar **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrkeydictcmp(cchar **s1pp,cchar **s2pp) noex {
     	return vstrkeydictcmpo(s1pp,s2pp) ;
 } /* end */
