@@ -103,7 +103,7 @@ struct vecobj_cursor {
 
 typedef VECOBJ_CUR	vecobj_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*vecobj_vcf)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
@@ -165,11 +165,11 @@ struct vecobj : vecobj_head {
 typedef VECOBJ		vecobj ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*vecobj_vcf)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int vecobj_start		(vecobj *,int,int,int) noex ;
 extern int vecobj_add		(vecobj *,cvoid *) noex ;
 extern int vecobj_adduniq	(vecobj *,cvoid *) noex ;
