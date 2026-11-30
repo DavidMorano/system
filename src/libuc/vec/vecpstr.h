@@ -121,7 +121,7 @@ struct vecpstr_head {
 	int		stsz ;		/* string table size */
 } ; /* end struct (vecpstr_head) */
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*vecpstr_vcmp)(cchar **,cchar **) noex ;
 typedef int (*vecpstr_f)(cchar **,cchar **) noex ;
 EXTERNC_end
@@ -192,7 +192,7 @@ struct vecpstr_so {
 	    op = p ;
 	} ; /* end */
 	int operator () (vecpstr_f = nullptr) noex ;
-	operator int () noex {
+	operator int	() noex {
 	    return operator () (nullptr) ;
 	} ; /* end */
 } ; /* end struct (vecpstr_so) */
@@ -203,7 +203,7 @@ struct vecpstr_co {
 	    op = p ;
 	    w = m ;
 	} ; /* end */
-	operator int () noex ;
+	operator int	() noex ;
 	int operator () () noex { 
 	    return operator int () ;
 	} ; /* end */
@@ -278,7 +278,7 @@ typedef VECPSTR		vecpstr ;
 typedef VECPSTR_FL	vecpstr_fl ;
 typedef VECPSTR_CH	vecpstr_ch ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int vecpstr_start	(vecpstr *,int,int,int) noex ;
 extern int vecpstr_finish	(vecpstr *) noex ;
 extern int vecpstr_add		(vecpstr *,cchar *,int) noex ;
@@ -333,7 +333,7 @@ extern int vecpstr_srvargs	(vecpstr *,cchar *) noex ;
 extern int vecpstr_svcargs	(vecpstr *,int *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vecpstr_loaddirs(vecpstr *op,cchar *newsdname) noex {
 	return vecpstr_addsubdirs(op,newsdname) ;
 } /* end */
