@@ -166,7 +166,7 @@ local int nisfile(char *rbuf,int rlen,cchar *fname) noex {
 	    len = rs ;
 	} else if (isNotAccess(rs)) {
 	    rs = SR_OK ;
-	}
+	} /* end */
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (nisfile) */
 
