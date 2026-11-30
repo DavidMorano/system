@@ -16,7 +16,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	listentcp(int,cchar *,cchar *,int) noex ;
 
