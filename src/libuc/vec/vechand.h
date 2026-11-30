@@ -93,7 +93,7 @@ struct vechand_head {
 	VECHAND_FL	fl ;
 } ; /* end struct (vechand_head) */
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*vechand_vcmp)(cvoid **,cvoid **) noex ;
 typedef int (*vechand_f)(cvoid **,cvoid **) noex ;
 EXTERNC_end
@@ -164,7 +164,7 @@ struct vechand : vechand_head {
 typedef VECHAND		vechand ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int vechand_start	(vechand *,int,int) noex ;
 extern int vechand_add		(vechand *,cvoid *) noex ;
 extern int vechand_count	(vechand *) noex ;
