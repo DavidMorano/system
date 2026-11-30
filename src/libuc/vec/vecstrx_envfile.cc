@@ -50,7 +50,6 @@
 #include	<cstddef>		/* CSTD |nullptr_t| */
 #include	<cstdlib>		/* CSTD */
 #include	<cstdarg>		/* CSTD */
-#include	<cstring>		/* CSTD |strncasecmp(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
@@ -252,7 +251,7 @@ int subinfo::line(cchar *lp,int ll) noex {
 	if (field fsb ; (rs = fsb.start(lp,ll)) >= 0) ylikely {
 	    cchar	*fp{} ;
 	    if (int fl ; (fl = fsb.get(ft,&fp)) > 0) {
-	        if ((fl == ew.l) && (strncasecmp(ew.p,fp,fl) == 0)) {
+	        if ((fl == ew.l) && (cmpstrnic(ew.p,fp,fl) == 0)) {
 	            fl = fsb.get(ft,&fp) ;
 	        } /* end */
 	        if (fl > 0) {
