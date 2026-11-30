@@ -100,7 +100,7 @@ typedef	SRVREG_BUF	srvreg_buf ;
 typedef	SRVREG_CUR	srvreg_cur ;
 typedef	SRVREG_ENT	srvreg_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int srvreg_open(srvreg *,cchar *,int,int) noex ;
 extern int srvreg_check(srvreg *,time_t) noex ;
