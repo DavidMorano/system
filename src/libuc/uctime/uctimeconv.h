@@ -37,7 +37,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_timelocal	(custime *,mut TM *) noex ;
 extern int	uc_timegm	(custime *,mut TM *) noex ;
