@@ -101,7 +101,7 @@ typedef	CYI_LINE	cyi_line ;
 typedef	CYI_INFO	cyi_info ;
 typedef	CYI_FMI		cyi_fmi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	cyi_open(cyi *,int,cchar *,cchar *) noex ;
 extern int	cyi_count(cyi *) noex ;
