@@ -96,7 +96,7 @@ typedef	CMI_LINE	cmi_line ;
 typedef	CMI_INFO	cmi_info ;
 typedef	CMI_FMI		cmi_fmi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	cmi_open	(cmi *,cchar *) noex ;
 extern int	cmi_count	(cmi *) noex ;
