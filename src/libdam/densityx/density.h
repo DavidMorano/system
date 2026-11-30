@@ -46,7 +46,7 @@ struct density_stats {
 typedef	DENSITY		density ;
 typedef	DENSITY_ST	density_st ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	density_start		(density *,int) noex ;
 extern int	density_update		(density *,int) noex ;
