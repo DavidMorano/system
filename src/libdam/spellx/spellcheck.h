@@ -62,7 +62,7 @@ struct spellcheck_head {
 typedef SPELLCHECK		spellcheck ;
 typedef SPELLCHECK_CUR		spellcheck_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int spellcheck_start	(spellcheck *,cchar *,cchar *) noex ;
 extern int spellcheck_count	(spellcheck *) noex ;
