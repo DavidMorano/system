@@ -70,7 +70,7 @@ struct utmpaccent_s {
 typedef UTMPACCENT	utmpaccent ;
 typedef CUTMPACCENT	cutmpaccent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int utmpaccent_load(utmpaccent *,char *,int,CUTMPX *) noex ;
 extern int utmpaccent_size(cutmpaccent *) noex ;
