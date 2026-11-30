@@ -53,7 +53,7 @@ typedef	CALENT_FL	calent_fl ;
 typedef	CALENT_LN	calent_ln ;
 typedef	CALENT_Q	calent_q ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	calent_start	(calent *,con calent_q *,uint,int) noex ;
 extern int	calent_setidx	(calent *,int) noex ;
