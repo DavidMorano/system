@@ -83,7 +83,7 @@ typedef	DENSITYDBE	densitydbe ;
 #endif /* __cplusplus */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int densitydbe_start	(densitydbe *) noex ;
 extern int densitydbe_finish	(densitydbe *) noex ;
