@@ -27,11 +27,11 @@
 #include	<mkfnamesuf.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkfnamex(char *,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkfname1(char *,cc *) noex ;
     extern int mkfname2(char *,cc *,cc *) noex ;
     extern int mkfname3(char *,cc *,cc *,cc *) noex ;
