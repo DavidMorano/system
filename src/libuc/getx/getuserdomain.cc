@@ -25,12 +25,12 @@
 	for a given user.
 
 	Synopsis:
-	int getuserdomain(char *rbuf,int rlen,cchar *username) noex
+	int getuserdomain(char *rbuf,int rlen,cchar *un) noex
 
 	Arguments:
 	rbuf		user supplied buffer to hold result
 	rlen		length of user supplied buffer
-	username	username to look up
+	un		username to look up
 
 	Returns:
 	>=0		length of return organization string
@@ -44,7 +44,6 @@
 #include	<fcntl.h>		/* POSIX® */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
@@ -104,7 +103,7 @@ int getuserdomain(char *rbuf,int rlen,cchar *un) noex {
 	    if (un) {
 		rs = SR_INVALID ;
 		if (un[0]) {
-		    if (strcmp(un,"-") != 0) {
+		    if (cmpstr(un,"-") != 0) {
 		        rs = getuserdomu(rbuf,rlen,un) ;
 		        len = rs ;
 		    } else {
