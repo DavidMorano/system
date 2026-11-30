@@ -1,0 +1,15 @@
+# USERDOMAIN (this is the User-Domain database)
+#
+#
+
+#
+# Comments are indicated with the start of a pound ('#') character.
+#
+# Format of entries:
+#
+#
+# username	domain-name
+#
+#-------------------------------------------------------------------------------
+
+
