@@ -26,10 +26,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool	hasext	(cchar *,int,cchar *) noex ;
-
+EXTERNC_beg
+    extern bool	hasext	(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
