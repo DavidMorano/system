@@ -106,9 +106,9 @@ struct vecstr_head {
 	int		vstsz ;		/* total string-table length */
 } ; /* end struct (vecstr_head) */
 
-EXTERNC_begin
-typedef int (*vecstr_vcmp)	(cchar **,cchar **) noex ;
-typedef int (*vecstr_f)		(cchar **,cchar **) noex ;
+EXTERNC_beg
+    typedef int (*vecstr_vcmp)	(cchar **,cchar **) noex ;
+    typedef int (*vecstr_f)	(cchar **,cchar **) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
@@ -167,7 +167,7 @@ struct vecstr_st {
 	    op = p ;
 	} ; /* end */
 	int operator () (int = 0,int = 0) noex ;
-	operator int () noex {
+	operator int	() noex {
 	    return operator () () ;
 	} ; /* end */
 } ; /* end struct (vecstr_st) */
@@ -177,7 +177,7 @@ struct vecstr_so {
 	    op = p ;
 	} ; /* end */
 	int operator () (vecstr_f = nullptr) noex ;
-	operator int () noex {
+	operator int	() noex {
 	    return operator () (nullptr) ;
 	} ; /* end */
 } ; /* end struct (vecstr_so) */
@@ -263,60 +263,60 @@ typedef VECSTR		vecstr ;
 
 typedef	VECSTR_FL	vecstr_fl ;
 
-EXTERNC_begin
-extern int vecstr_start		(vecstr *,int,int) noex ;
-extern int vecstr_add		(vecstr *,cchar *,int) noex ;
-extern int vecstr_adduniq	(vecstr *,cchar *,int) noex ;
-extern int vecstr_addkeyval	(vecstr *,cchar *,int,cchar *,int) noex ;
-extern int vecstr_insert	(vecstr *,int,cchar *,int) noex ;
-extern int vecstr_store		(vecstr *,cchar *,int,cchar **) noex ;
-extern int vecstr_already	(vecstr *,cchar *,int) noex ;
-extern int vecstr_get		(vecstr *,int,cchar **) noex ;
-extern int vecstr_getlast	(vecstr *,cchar **) noex ;
-extern int vecstr_del		(vecstr *,int) noex ;
-extern int vecstr_delall	(vecstr *) noex ;
-extern int vecstr_count		(vecstr *) noex ;
-extern int vecstr_sort		(vecstr *,vecstr_vcmp) noex ;
-extern int vecstr_search	(vecstr *,cc *,vecstr_vcmp,cc **) noex ;
-extern int vecstr_searchl	(vecstr *,cc *,int,vecstr_vcmp,cc **) noex ;
-extern int vecstr_find		(vecstr *,cchar *) noex ;
-extern int vecstr_findn		(vecstr *,cchar *,int) noex ;
-extern int vecstr_finder	(vecstr *,cchar *,vecstr_vcmp,cchar **) noex ;
-extern int vecstr_findaddr	(vecstr *,cchar *) noex ;
-extern int vecstr_getvec	(vecstr *,mainv *) noex ;
-extern int vecstr_strsize	(vecstr *) noex ;
-extern int vecstr_strmk		(vecstr *,char *,int) noex ;
-extern int vecstr_recsize	(vecstr *) noex ;
-extern int vecstr_cksize	(vecstr *) noex ;
-extern int vecstr_recmk		(vecstr *,int *,int) noex ;
-extern int vecstr_recmkstr	(vecstr *,int *,int,char *,int) noex ;
-extern int vecstr_avmkstr	(vecstr *,cchar **,int,char *,int) noex ;
-extern int vecstr_audit		(vecstr *) noex ;
-extern int vecstr_finish	(vecstr *) noex ;
+EXTERNC_beg
+    extern int vecstr_start	(vecstr *,int,int) noex ;
+    extern int vecstr_add	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_adduniq	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_addkeyval	(vecstr *,cchar *,int,cchar *,int) noex ;
+    extern int vecstr_insert	(vecstr *,int,cchar *,int) noex ;
+    extern int vecstr_store	(vecstr *,cchar *,int,cchar **) noex ;
+    extern int vecstr_already	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_get	(vecstr *,int,cchar **) noex ;
+    extern int vecstr_getlast	(vecstr *,cchar **) noex ;
+    extern int vecstr_del	(vecstr *,int) noex ;
+    extern int vecstr_delall	(vecstr *) noex ;
+    extern int vecstr_count	(vecstr *) noex ;
+    extern int vecstr_sort	(vecstr *,vecstr_vcmp) noex ;
+    extern int vecstr_search	(vecstr *,cc *,vecstr_vcmp,cc **) noex ;
+    extern int vecstr_searchl	(vecstr *,cc *,int,vecstr_vcmp,cc **) noex ;
+    extern int vecstr_find	(vecstr *,cchar *) noex ;
+    extern int vecstr_findn	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_finder	(vecstr *,cchar *,vecstr_vcmp,cchar **) noex ;
+    extern int vecstr_findaddr	(vecstr *,cchar *) noex ;
+    extern int vecstr_getvec	(vecstr *,mainv *) noex ;
+    extern int vecstr_strsize	(vecstr *) noex ;
+    extern int vecstr_strmk	(vecstr *,char *,int) noex ;
+    extern int vecstr_recsize	(vecstr *) noex ;
+    extern int vecstr_cksize	(vecstr *) noex ;
+    extern int vecstr_recmk	(vecstr *,int *,int) noex ;
+    extern int vecstr_recmkstr	(vecstr *,int *,int,char *,int) noex ;
+    extern int vecstr_avmkstr	(vecstr *,cchar **,int,char *,int) noex ;
+    extern int vecstr_audit	(vecstr *) noex ;
+    extern int vecstr_finish	(vecstr *) noex ;
 /* extras (so-called) */
-extern int vecstr_addpathclean	(vecstr *,cchar *,int) noex ;
-extern int vecstr_addpath	(vecstr *,cchar *,int) noex ;
-extern int vecstr_addcspath	(vecstr *) noex ;
-extern int vecstr_adds		(vecstr *,cchar *,int) noex ;
-extern int vecstr_addsyms	(vecstr *,cchar *,mainv) noex ;
-extern int vecstr_addsubdirs	(vecstr *,cchar *) noex ;
-extern int vecstr_adduniqs	(vecstr *,cchar *,int) noex ;
-extern int vecstr_envadd	(vecstr *,cchar *,cchar *,int) noex ;
-extern int vecstr_envadds	(vecstr *,cchar *,int) noex ;
-extern int vecstr_envset	(vecstr *,cchar *,cchar *,int) noex ;
-extern int vecstr_envget	(vecstr *,cchar *,cchar **) noex ;
-extern int vecstr_envfile	(vecstr *,cchar *) noex ;
-extern int vecstr_foilcmp	(vecstr *,vecstr *) noex ;
-extern int vecstr_loadfile	(vecstr *,int,cchar *) noex ;
-extern int vecstr_loadgrusers	(vecstr *,gid_t) noex ;
-extern int vecstr_srvargs	(vecstr *,cchar *) noex ;
-extern int vecstr_svcargs	(vecstr *,int *,cchar *) noex ;
+    extern int vecstr_addpathclean	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_addpath	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_addcspath	(vecstr *) noex ;
+    extern int vecstr_adds	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_addsyms	(vecstr *,cchar *,mainv) noex ;
+    extern int vecstr_addsubdirs	(vecstr *,cchar *) noex ;
+    extern int vecstr_adduniqs	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_envadd	(vecstr *,cchar *,cchar *,int) noex ;
+    extern int vecstr_envadds	(vecstr *,cchar *,int) noex ;
+    extern int vecstr_envset	(vecstr *,cchar *,cchar *,int) noex ;
+    extern int vecstr_envget	(vecstr *,cchar *,cchar **) noex ;
+    extern int vecstr_envfile	(vecstr *,cchar *) noex ;
+    extern int vecstr_foilcmp	(vecstr *,vecstr *) noex ;
+    extern int vecstr_loadfile	(vecstr *,int,cchar *) noex ;
+    extern int vecstr_loadgrusers	(vecstr *,gid_t) noex ;
+    extern int vecstr_srvargs	(vecstr *,cchar *) noex ;
+    extern int vecstr_svcargs	(vecstr *,int *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline int vecstr_loaddirs(vecstr *op,cchar *newsdname) noex {
+EXTERNC_beg
+    local inline int vecstr_loaddirs(vecstr *op,cchar *newsdname) noex {
 	return vecstr_addsubdirs(op,newsdname) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 #ifdef	__cplusplus
