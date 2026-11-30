@@ -26,10 +26,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool	hasuniq(cchar *,int) noex ;
-
+EXTERNC_beg
+    extern bool	hasuniq(cchar *,int) noex ;
 EXTERNC_end
 
 
