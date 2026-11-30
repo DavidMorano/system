@@ -67,7 +67,7 @@ typedef	UUNAMES_FL	uunames_fl ;
 typedef	UUNAMES_OBJ	uunames_obj ;
 typedef	UUNAMES_CUR	uunames_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uunames_open		(uunames *,cchar *,cchar *) noex ;
 extern int uunames_count	(uunames *) noex ;
