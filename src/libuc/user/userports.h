@@ -65,17 +65,16 @@ typedef	USERPORTS_CUR	userports_cur ;
 typedef	USERPORTS_ENT	userports_ent ;
 typedef	USERPORTS_FI	userports_fi ;
 
-EXTERNC_begin
-
-extern int userports_open(userports *,cchar *) noex ;
-extern int userports_query(userports *,uid_t,cchar *,int) noex ;
-extern int userports_curbegin(userports *,userports_cur *) noex ;
-extern int userports_curenum(userports *,userports_cur *,userports_ent *) noex ;
-extern int userports_fetch(userports *,userports_cur *,uid_t,
+EXTERNC_beg
+    extern int userports_open(userports *,cchar *) noex ;
+    extern int userports_query(userports *,uid_t,cchar *,int) noex ;
+    extern int userports_curbegin(userports *,userports_cur *) noex ;
+    extern int userports_curenum(userports *,userports_cur *,
 		userports_ent *) noex ;
-extern int userports_curend(userports *,userports_cur *) noex ;
-extern int userports_close(userports *) noex ;
-
+    extern int userports_fetch(userports *,userports_cur *,uid_t,
+		userports_ent *) noex ;
+    extern int userports_curend(userports *,userports_cur *) noex ;
+    extern int userports_close(userports *) noex ;
 EXTERNC_end
 
 
