@@ -655,9 +655,9 @@ int vecpstr_strmk(vecpstr *op,char *tab,int tabsize) noex {
                     VPS_CH  *chkp = (vecpstr_ch *) vp ;
                     if (chkp && chkp->tab) {
                         c += chkp->count ;
-                        memcpy(bp,chkp->tab,chkp->tablen) ;
+                        memcopy(bp,chkp->tab,chkp->tablen) ;
                         bp += chkp->tablen ;
-                    }
+                    } /* end */
                 } /* end for */
                 while (bp < (tab + tabsize)) {
                     *bp++ = '\0' ;
