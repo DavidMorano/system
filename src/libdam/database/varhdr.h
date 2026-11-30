@@ -49,7 +49,7 @@ struct varhdr : varhdr_head {
 typedef	VARHDR		varhdr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	varhdr_rd(varhdr *,char *,int) noex ;
 extern int	varhdr_wr(varhdr *,cchar *,int) noex ;
