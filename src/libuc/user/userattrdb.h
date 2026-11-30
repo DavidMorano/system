@@ -95,7 +95,7 @@ typedef USERATTRDB	userattrdb ;
 
 typedef	USERATTRDB_FL	userattrdb_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int userattrdb_open	(userattrdb *,cchar *) noex ;
     extern int userattrdb_look	(userattrdb *,char *,int,cchar *) noex ;
     extern int userattrdb_count	(userattrdb *) noex ;
