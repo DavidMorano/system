@@ -67,7 +67,7 @@ typedef VAR_FL		var_fl ;
 typedef VAR_CUR		var_cur ;
 typedef VAR_INFO	var_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	var_open(var *,cchar *) noex ;
 extern int	var_count(var *) noex ;
