@@ -110,26 +110,24 @@ typedef	UCTERM_FL	ucterm_fl ;
 typedef	UCTERM_LD	ucterm_ld ;
 typedef	UCTERM_PR	ucterm_pr ;
 
-EXTERNC_begin
-
-extern int ucterm_start		(ucterm *,int) noex ;
-extern int ucterm_control	(ucterm *,int,...) noex ;
-extern int ucterm_status	(ucterm *,int,...) noex ;
-extern int ucterm_read		(ucterm *,char *,int) noex ;
-extern int ucterm_reade		(ucterm *,char *,int,int,int,
+EXTERNC_beg
+    extern int ucterm_start	(ucterm *,int) noex ;
+    extern int ucterm_control	(ucterm *,int,...) noex ;
+    extern int ucterm_status	(ucterm *,int,...) noex ;
+    extern int ucterm_read	(ucterm *,char *,int) noex ;
+    extern int ucterm_reade	(ucterm *,char *,int,int,int,
 					ucterm_pr *,ucterm_ld *) noex ;
-extern int ucterm_readcmd	(ucterm *,termcmd *,int,int) noex ;
-extern int ucterm_write		(ucterm *,cchar *,int) noex ;
-extern int ucterm_suspend	(ucterm *) noex ;
-extern int ucterm_resume	(ucterm *) noex ;
-extern int ucterm_restore	(ucterm *) noex ;
-extern int ucterm_ensure	(ucterm *) noex ;
-extern int ucterm_getmesg	(ucterm *) noex ;
-extern int ucterm_getbiff	(ucterm *) noex ;
-extern int ucterm_getpop	(ucterm *) noex ;
-extern int ucterm_setpop	(ucterm *,int) noex ;
-extern int ucterm_finish	(ucterm *) noex ;
-
+    extern int ucterm_readcmd	(ucterm *,termcmd *,int,int) noex ;
+    extern int ucterm_write	(ucterm *,cchar *,int) noex ;
+    extern int ucterm_suspend	(ucterm *) noex ;
+    extern int ucterm_resume	(ucterm *) noex ;
+    extern int ucterm_restore	(ucterm *) noex ;
+    extern int ucterm_ensure	(ucterm *) noex ;
+    extern int ucterm_getmesg	(ucterm *) noex ;
+    extern int ucterm_getbiff	(ucterm *) noex ;
+    extern int ucterm_getpop	(ucterm *) noex ;
+    extern int ucterm_setpop	(ucterm *,int) noex ;
+    extern int ucterm_finish	(ucterm *) noex ;
 EXTERNC_end
 
 
