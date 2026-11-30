@@ -29,9 +29,10 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<new>			/* C++STD |nothrow(3c++) */
+#include	<new>			/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
+#include	<ucmpx.h>		/* LIBU */
 #include	<ulogerror.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<lookaside.h>		/* LIBUC */
@@ -295,8 +296,7 @@ int varray_find(varray *op,void *oep) noex {
 		cint	esz = op->esz ;
 		for (i = 0 ; i < op->ext ; i += 1) {
 		    if (void *ep = op->va[i]) {
-			csize	esize = size_t(esz) ;
-	                if (memcmp(oep,ep,esize) == 0) break ;
+	                if (cmpmem(oep,ep,esz) == 0) break ;
 		    } /* end */
 	        } /* end for */
 	        rs = (i < op->ext) ? SR_OK : SR_NOTFOUND ;
