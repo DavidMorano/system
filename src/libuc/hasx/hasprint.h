@@ -26,11 +26,9 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool hasprintcmd	(cchar *,int) noex ;
-extern bool hasprintbad	(cchar *,int) noex ;
-
+EXTERNC_beg
+    extern bool hasprintcmd	(cchar *,int) noex ;
+    extern bool hasprintbad	(cchar *,int) noex ;
 EXTERNC_end
 
 
