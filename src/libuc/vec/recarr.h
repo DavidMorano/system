@@ -94,11 +94,11 @@ struct recarr_head {
 typedef	RECARR		recarr ;
 typedef	RECARR_FL	recarr_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*recarr_cf)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int recarr_start		(recarr *,int,int) noex ;
 extern int recarr_add		(recarr *,cvoid *) noex ;
 extern int recarr_count		(recarr *) noex ;
