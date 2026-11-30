@@ -27,42 +27,42 @@
 
 
 EXTERNC_beg
+    extern bool hasallalpha	(cchar *,int) noex ;
+    extern bool hasallalnum	(cchar *,int) noex ;
+    extern bool hasalldigit	(cchar *,int) noex ;
+    extern bool hasalldigex	(cchar *,int) noex ;
+    extern bool hasalloctal	(cchar *,int) noex ;
+    extern bool hasallwhite	(cchar *,int) noex ;
+    extern bool hasallblank	(cchar *,int) noex ;
+    extern bool hasallprint	(cchar *,int) noex ;
+    extern bool hasalllc	(cchar *,int) noex ;
+    extern bool hasalluc	(cchar *,int) noex ;
+    extern bool hasallhdrkey	(cchar *,int) noex ;
+    extern bool hasallterm	(cchar *,int) noex ;
+    extern bool hasallbase	(cchar *,int,int) noex ;
+    extern bool hasallchr	(cchar *,int,int) noex ;
+    extern bool hasallset	(cchar *,int,cchar *) noex ;
+EXTERNC_end
 
-extern bool hasallalpha	(cchar *,int) noex ;
-extern bool hasallalnum	(cchar *,int) noex ;
-extern bool hasalldigit	(cchar *,int) noex ;
-extern bool hasalldigex	(cchar *,int) noex ;
-extern bool hasalloctal	(cchar *,int) noex ;
-extern bool hasallwhite	(cchar *,int) noex ;
-extern bool hasallblank	(cchar *,int) noex ;
-extern bool hasallprint	(cchar *,int) noex ;
-extern bool hasalllc	(cchar *,int) noex ;
-extern bool hasalluc	(cchar *,int) noex ;
-extern bool hasallhdrkey(cchar *,int) noex ;
-extern bool hasallterm	(cchar *,int) noex ;
-extern bool hasallbase	(cchar *,int,int) noex ;
-extern bool hasallchr	(cchar *,int,int) noex ;
-extern bool hasallset	(cchar *,int,cchar *) noex ;
-
-local inline bool hasalldig(cchar *sp,int sl) noex {
+EXTERNC_beg
+    local inline bool hasalldig(cchar *sp,int sl) noex {
     	return hasalldigit(sp,sl) ;
-} /* end */
-local inline bool hasalloct(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasalloct(cchar *sp,int sl) noex {
     	return hasalloctal(sp,sl) ;
-} /* end */
-local inline bool hasalldec(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasalldec(cchar *sp,int sl) noex {
     	return hasalldigit(sp,sl) ;
-} /* end */
-local inline bool hasallhex(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasallhex(cchar *sp,int sl) noex {
     	return hasalldigex(sp,sl) ;
-} /* end */
-local inline bool hasallwht(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasallwht(cchar *sp,int sl) noex {
     	return hasallwhite(sp,sl) ;
-} /* end */
-local inline bool hasallblk(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasallblk(cchar *sp,int sl) noex {
     	return hasallblank(sp,sl) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
