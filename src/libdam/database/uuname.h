@@ -56,7 +56,7 @@ struct uuname_head {
 typedef	UUNAME		uuname ;
 typedef	UUNAME_CUR	uuname_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uuname_open(uuname *,cchar *,cchar *) noex ;
 extern int uuname_count(uuname *) noex  ;
