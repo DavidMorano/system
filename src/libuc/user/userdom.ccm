@@ -1,0 +1,83 @@
+/* userdom MODULE (primary) */
+/* charset=ISO8859-1 */
+/* lang=C20 */
+
+/* retrieve a domain-name for a given username */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 1998-05-06, David A­D­ Morano
+	This subroutine was written for Rightcore Network Services.
+
+	= 2026-11-28, David A­D­ Morano
+	I modularized this.
+
+*/
+
+/* Copyright © 1998,2026 David A­D­ Morano.  All rights reserved. */
+
+module ;
+
+#include	<envstandards.h>	/* MUST be first to configure */
+#include	<clanguage.h>
+#include	<usysbase.h>
+
+export module userdom ;
+
+import ucstream ;
+
+export {
+    struct findnode_fl {
+	uint		open:1 ;
+    } ; /* end struct (findnode_fl) */
+    struct findnode ;
+    struct findnode_st {
+	findnode	*op = nullptr ;
+	int		w = -1 ;
+	void operator () (findnode *p,int m) noex {
+	    op = p ;
+	    w = m ;
+	} ; /* end */
+	int operator () (ccharp = nullptr) noex ;
+	operator int	() noex {
+	    return operator () (nullptr) ;
+	} ; /* end */
+    } ; /* end struct (findnode_st) */
+    struct findnode_co {
+	findnode	*op = nullptr ;
+	int		w = -1 ;
+	void operator () (findnode *p,int m) noex {
+	    op = p ;
+	    w = m ;
+	} ; /* end */
+	int operator () (int = -1) noex ;
+	operator int	() noex {
+	    return operator () (-1) ;
+	} ; /* end */
+    } ; /* end struct (findnode_co) */
+    struct findnode {
+	friend		findnode_st ;
+	friend		findnode_co ;
+	findnode_st	open ;
+	findnode_co	close ;
+	findnode_fl	fl ;
+    	int find	(char *,int,ccharp) noex ;
+	findnode() noex {
+	    open	(this,0) ;
+	    close	(this,0) ;
+	    magval	= 0 ;
+	    fl		= {} ;
+	} ; /* end ctor */
+    private:
+    	ucstream	*strp ;
+    	charp		lbuf ;
+	int		llen ;
+	int popen	(ccharp) noex ;
+	int pclose	() noex ;
+	uint		magval ;
+    } ; /* end struct (findnode) */
+} /* end export */
+
+
