@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int attachso(mainv,cchar *,mainv,mainv,int,void **) noex ;
 
