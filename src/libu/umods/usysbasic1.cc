@@ -1,4 +1,4 @@
-/* usysbasic MODULE (System-Basic-Library) */
+/* usysbasic1 MODULE (System-Basic-Library) */
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
@@ -41,7 +41,6 @@ module ;
 #include	<cerrno>		/* CSTD */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD |atexit(3c)| */
-#include	<cstring>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
