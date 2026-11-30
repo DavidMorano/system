@@ -91,7 +91,7 @@ typedef	VARS_CUR	vars_cur ;
 typedef	VARS_FM		vars_fm ;
 typedef	VARS_MI		vars_mi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int vars_open		(vars *,cchar *) noex ;
 extern int vars_count		(vars *) noex ;
