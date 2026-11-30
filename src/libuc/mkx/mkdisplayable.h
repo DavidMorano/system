@@ -17,7 +17,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkdisplayable(char *,int,cchar *,int) noex ;
 EXTERNC_end
 
