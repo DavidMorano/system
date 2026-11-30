@@ -47,7 +47,7 @@ struct cyihdr : cyihdr_head {
 typedef	CYIHDR		cyihdr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int cyihdr_rd(cyihdr *,char *,int) noex ;
 extern int cyihdr_wr(cyihdr *,cchar *,int) noex ;
