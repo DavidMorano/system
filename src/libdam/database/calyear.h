@@ -57,7 +57,7 @@ typedef	CALYEAR_FL	calyear_fl ;
 typedef	CALYEAR_Q	calyear_q ;
 typedef	CALYEAR_CUR	calyear_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int calyear_open(calyear *,cchar *,con mainv,con mainv) noex ;
 extern int calyear_count(calyear *) noex ;
