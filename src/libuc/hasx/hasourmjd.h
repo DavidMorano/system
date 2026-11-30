@@ -55,10 +55,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool	hasourmjd(cchar *,int) noex ;
-
+EXTERNC_beg
+    extern bool	hasourmjd(cchar *,int) noex ;
 EXTERNC_end
 
 
