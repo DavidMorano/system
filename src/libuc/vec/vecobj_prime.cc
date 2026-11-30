@@ -35,7 +35,6 @@
 #include	<climits>		/* CSTD |INT_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |memcmp(3c)| */
 #include	<new>			/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
@@ -45,6 +44,9 @@
 
 #include	"vecobj.h"
 
+#pragma		GCC dependency		"mod/libutil.ccm"
+
+import libutil ;			/* |lenstr(3u)| */
 
 /* local defines */
 
@@ -138,10 +140,10 @@ int vecobj_finish(vecobj *op) noex {
 		op->i = 0 ;
 		op->n = 0 ;
 	    } /* end if (open) */
-		{
-		    rs1 = vecobj_dtor(op) ;
-		    if (rs >= 0) rs = rs1 ;
-		}
+	    {
+		rs1 = vecobj_dtor(op) ;
+		if (rs >= 0) rs = rs1 ;
+	    }
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (vecobj_finish) */
@@ -149,8 +151,8 @@ int vecobj_finish(vecobj *op) noex {
 int vecobj_add(vecobj *op,cvoid *s) noex {
 	int		rs ;
 	if (void *ep ; (rs = vecobj_addnew(op,&ep)) >= 0) ylikely {
-	    memcpy(ep,s,op->esz) ;
-	}
+	    memcopy(ep,s,op->esz) ;
+	} /* end */
 	return rs ;
 } /* end subroutine (vecobj_add) */
 
@@ -160,17 +162,17 @@ int vecobj_adduniq(vecobj *op,cvoid *ep) noex {
 	    rs = SR_NOTOPEN ;
 	    if (op->va) ylikely {
 	        const caddr_t	*vepp ; 
-	        csize		esize = size_t(op->esz) ;
+	        cint		esz = op->esz ;
 		int		i ; /* used-afterwards */
 	        rs = INT_MAX ;
 	        for (i = 0 ; i < op->i ; i += 1) {
 	            vepp = (caddr_t *) op->va ;
 	            vepp += i ;
-	            if (memcmp(*vepp,ep,esize) == 0) break ;
+	            if (cmpmem(*vepp,ep,esz) == 0) break ;
 	        } /* end for */
 	        if (i >= op->i) {
 	            rs = vecobj_add(op,ep) ;
-	        }
+	        } /* end */
 	    } /* end if (open) */
 	} /* end if (non-null) */
 	return rs ;
@@ -216,7 +218,7 @@ int vecobj_addnew(vecobj *op,void **epp) noex {
 	                op->fl.issorted = false ;
 	            } else {
 	                lookaside_release(op->lap,sp) ;
-	            }
+	            } /* end */
 	        } /* end if (entry allocated) */
 	        if (epp) *epp = (rs >= 0) ? sp : nullptr ;
 	    } /* end if (open) */
@@ -281,14 +283,14 @@ int vecobj_inorder(vecobj *op,cvoid *cep,vecobj_vcf vcf,int cn) noex {
 	                    ei = rs ;
 	                } else {
 	                    rs = SR_NOTFOUND ;
-		        }
+		        } /* end */
 	            } else {
 	                rs = SR_NOTFOUND ;
-	            }
+	            } /* end */
 	        } else {
 	            rs = vecobj_add(op,cep) ;
 	            ei = rs ;
-	        }
+	        } /* end */
 	    } /* end if (open) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? ei : rs ;
@@ -302,7 +304,7 @@ int vecobj_store(vecobj *op,cvoid *s,void **rpp) noex {
 	    if (rpp) {
 	        rs = vecobj_get(op,i,rpp) ;
 	    }
-	}
+	} /* end */
 	return (rs >= 0) ? i : rs ;
 } /* end subroutine (vecobj_store) */
 
@@ -491,7 +493,7 @@ namespace {
 	sub_fetch(vecobj *p,cvoid *e,c_f c,void **r) noex : op(p), vcf(c) {
 	    ep = e ;
 	    rpp = r ;
-	} ;
+	} ; /* end */
 	int first(cur *) noex ;
 	int next(cur *) noex ;
     } ; /* end struct (sub_fetch) */
@@ -554,7 +556,7 @@ int vecobj_search(vecobj *op,cvoid *ep,vecobj_vcf vcf,void **rpp) noex {
 	        } /* end if (sorted or not) */
 	        if (rpp) {
 	            *rpp = (rs >= 0) ? op->va[i] : nullptr ;
-	        }
+	        } /* end */
 	    } /* end if (open) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? i : rs ;
@@ -566,11 +568,12 @@ int vecobj_find(vecobj *op,cvoid *cep) noex {
 	if (op) ylikely {
 	    rs = SR_NOTOPEN ;
 	    if (op->va) ylikely {
+		cint esz = op->esz ;
 	        for (i = 0 ; i < op->i ; i += 1) {
-		    cvoid	*ep = op->va[i] ;
+		    cvoid *ep = op->va[i] ;
 	            if (ep) {
-	                if (memcmp(cep,ep,op->esz) == 0) break ;
-	            }
+	                if (cmpmem(cep,ep,esz) == 0) break ;
+	            } /* end */
 	        } /* end for */
 	        rs = (i < op->i) ? SR_OK : SR_NOTFOUND ;
 	    } /* end if (open) */
@@ -608,7 +611,7 @@ int vecobj_audit(vecobj *op) noex {
 	        rs = (c == op->c) ? SR_OK : SR_BADFMT ;
 	        if (rs >= 0) {
 	            rs = lookaside_audit(op->lap) ;
-	        }
+	        } /* end */
 	    } /* end if (open) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? c : rs ;
@@ -706,7 +709,7 @@ local int vecobj_iget(vecobj *op,int i,void **rpp) noex {
 	    rs = i ;
 	} else {
 	    *rpp = nullptr ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (vecobj_iget) */
 
@@ -827,14 +830,14 @@ int vecobj::curfetch(cvoid *ep,cur *curp,c_f vcf,void **rpp) noex {
 void vecobj::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("vecobj",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (vecobj::dtor) */
 
 vecobj::operator int () noex {
     	int		rs = SR_NOTOPEN ;
 	if (lap) {
 	    rs = c ;
-	}
+	} /* end */
 	return rs ;
 } /* end method (vecobj::operator) */
 
