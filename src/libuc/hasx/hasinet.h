@@ -49,18 +49,18 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
+    extern bool hasinet4addrstr(cchar *,int) noex ;
+    extern bool hasinet6addrstr(cchar *,int) noex ;
+EXTERNC_end
 
-extern bool hasinet4addrstr(cchar *,int) noex ;
-extern bool hasinet6addrstr(cchar *,int) noex ;
-
-local inline bool hasINET4addrstr(cchar *sp,int sl) noex {
+EXTERNC_beg
+    local inline bool hasINET4addrstr(cchar *sp,int sl) noex {
     	return hasinet4addrstr(sp,sl) ;
-} /* end */
-local inline bool hasINET6addrstr(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasINET6addrstr(cchar *sp,int sl) noex {
     	return hasinet6addrstr(sp,sl) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
