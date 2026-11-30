@@ -26,24 +26,21 @@
 #include	<ucmincore.h>
 
 
-EXTERNC_begin
-
-extern int	uc_nprocessors	(int) noex ;
-extern int	uc_gethz	(int) noex ;
-extern int	uc_syspages	(int) noex ;
-extern int	uc_pagesize	() noex ;
-extern int	uc_ftime	(TIMEB *) noex ;
-extern int	uc_syncer	(int) noex ;
-
+EXTERNC_beg
+    extern int	uc_nprocessors	(int) noex ;
+    extern int	uc_gethz	(int) noex ;
+    extern int	uc_syspages	(int) noex ;
+    extern int	uc_pagesize	() noex ;
+    extern int	uc_ftime	(TIMEB *) noex ;
+    extern int	uc_syncer	(int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-extern int	ucsyncer_init() noex ;
-extern int	ucsyncer_fini() noex ;
+EXTERNC_beg
+    extern int	ucsyncer_init() noex ;
+    extern int	ucsyncer_fini() noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace libuc {
     struct ucpagesizer {
     	int		pagesz ;
@@ -53,17 +50,17 @@ namespace libuc {
 	} ;
     } ; /* end struct (ucpagesizer) */
 } /* end namespace (libuc) */
-
 namespace libuc {
     struct ucnprocesser {
     	operator int () noex ;
 	int operator () (int = 0) noex ;
     } ; /* end struct (ucnprocesser) */
 } /* end namespace (libuc) */
+#endif /* __cplusplus */
 
+#ifdef	__cplusplus
 extern libuc::ucpagesizer	ucpagesize ;
 extern libuc::ucnprocesser	ucnprocessors ;
-
 #endif /* __cplusplus */
 
 
