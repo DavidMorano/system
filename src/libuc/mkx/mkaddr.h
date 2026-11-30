@@ -31,7 +31,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkaddrbest(char *,int,cchar *,int) noex ;
     extern int mkaddrfrom(char *,int,cchar *,int) noex ;
     extern int mkaddrname(char *,int,cchar *,int) noex ;
