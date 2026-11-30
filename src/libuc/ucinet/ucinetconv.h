@@ -35,7 +35,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int uc_inetnetpton	(void *,int,int,cchar *) noex ;
     extern int uc_inetpton	(void *,int,cchar *) noex ;
     extern int uc_inetntop	(char *,int,int,cvoid *) noex ;
