@@ -80,7 +80,7 @@ typedef	CYIMK_LN	cyimk_ln ;
 typedef	CYIMK_OBJ	cyimk_obj ;
 typedef	CYIMK_ENT	cyimk_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	cyimk_open	(cyimk *,int,cchar *,cchar *,int,mode_t) noex ;
 extern int	cyimk_add	(cyimk *,cyimk_ent *) noex ;
