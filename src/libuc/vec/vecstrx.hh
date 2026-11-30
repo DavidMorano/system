@@ -36,7 +36,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*vecstrx_f)(cchar **,cchar **) noex ;
 
