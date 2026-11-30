@@ -80,10 +80,10 @@ using libu::ugetnisdom ;		/* subroutine */
 
 int uc_getnisdomain(char *rbuf,int rlen) noex {
 	int		rs = SR_FAULT ;
-	if (rbuf) {
-	    rbuf[0] = '\0' ;
+	if (rbuf) ylikely {
+	    rbuf[0] = eos ;
 	    rs = SR_INVALID ;
-	    if (rlen >= 0) {
+	    if (rlen >= 0) ylikely {
 		rs = ugetnisdom(rbuf,rlen) ;
 	    } /* end if (valid) */
 	} /* end if (non-null) */
