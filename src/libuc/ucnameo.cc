@@ -75,12 +75,12 @@ local inline int ucnameo_ctor(ucnameo *op,Args ... args) noex {
 	int		rs = SR_FAULT ;
 	if (op && (args && ...)) ylikely {
 	    rs = SR_OK ;
-	    op->a = nullptr ;
-	    op->sysname = nullptr ;
-	    op->nodename = nullptr ;
-	    op->release = nullptr ;
-	    op->version = nullptr ;
-	    op->machine = nullptr ;
+	    op->a		= nullptr ;
+	    op->sysname		= nullptr ;
+	    op->nodename	= nullptr ;
+	    op->release		= nullptr ;
+	    op->version		= nullptr ;
+	    op->machine		= nullptr ;
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (ucnameo_ctor) */
@@ -89,7 +89,7 @@ local inline int ucnameo_dtor(ucnameo *op) noex {
 	int		rs = SR_FAULT ;
 	if (op) ylikely {
 	    rs = SR_OK ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (ucnameo_dtor) */
 
@@ -151,21 +151,49 @@ int ucnameo_finish(ucnameo *op) noex {
 	if (op) ylikely {
 	    rs = SR_OK ;
 	    if (op->a) ylikely {
-	        rs1 = lm_free(op->a) ;
-	        if (rs >= 0) rs = rs1 ;
-	        op->a = nullptr ;
-	        op->sysname = nullptr ;
-	        op->nodename = nullptr ;
-	        op->release = nullptr ;
-	        op->version = nullptr ;
-	        op->machine = nullptr ;
+		{
+	            rs1 = lm_free(op->a) ;
+	            if (rs >= 0) rs = rs1 ;
+	            op->a = nullptr ;
+		} /* end if (memory-release) */
+	    } /* end */
+	    {
+	        op->sysname	= nullptr ;
+	        op->nodename	= nullptr ;
+	        op->release	= nullptr ;
+	        op->version	= nullptr ;
+	        op->machine	= nullptr ;
 	    } /* end if (memory-release) */
 	    {
 	        rs1 = ucnameo_dtor(op) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (ucnameo_finish) */
+
+
+/* local subroutines */
+
+void ucnameo::dtor() noex {
+	if (cint rs = finish ; rs < 0) {
+	    ulogerror("ucnameo",rs,"fini-finish") ;
+	} /* end */
+} /* end method (ucnameo::dtor) */
+
+ucnameo_co::operator int () noex {
+	int		rs = SR_BUGCHECK ;
+	if (op) ylikely {
+	    switch (w) {
+	    case ucnameomem_start:
+	        rs = ucnameo_start(op) ;
+	        break ;
+	    case ucnameomem_finish:
+	        rs = ucnameo_finish(op) ;
+	        break ;
+	    } /* end switch */
+	} /* end if (non-null) */
+	return rs ;
+} /* end method (ucnameo_co::operator) */
 
 
