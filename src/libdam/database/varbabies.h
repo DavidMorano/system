@@ -42,7 +42,7 @@ typedef VARBABIES	varbabies ;
 typedef VARBABIES_CUR	varbabies_cur ;
 typedef VARBABIES_VAR	varbabies_var ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int varbabies_set(varbabies *) noex ;
 extern int varbabies_store(varbabies *,varbabies_var *) noex ;
