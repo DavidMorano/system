@@ -27,19 +27,19 @@
 #include	<vstrorders.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	vstrkeybasecmp(cchar **,cchar **) noex ;
 extern int	vstrkeycasecmp(cchar **,cchar **) noex ;
 extern int	vstrkeyfoldcmp(cchar **,cchar **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	vstrkeybasecmpx(cchar **,cchar **,vstrorders) noex ;
 extern int	vstrkeycasecmpx(cchar **,cchar **,vstrorders) noex ;
 extern int	vstrkeyfoldcmpx(cchar **,cchar **,vstrorders) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrkeycmp(cchar **s1pp,cchar **s2pp) noex {
 	return vstrkeybasecmp(s1pp,s2pp) ;
 } /* end */
@@ -51,7 +51,7 @@ local inline int vstrkeycmpr(cchar **s1pp,cchar **s2pp) noex {
 } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrkeybasecmpo(cchar **s1pp,cchar **s2pp) noex {
 	return vstrkeybasecmpx(s1pp,s2pp,vstrorder_obverse) ;
 } /* end */
@@ -60,7 +60,7 @@ local inline int vstrkeybasecmpr(cchar **s1pp,cchar **s2pp) noex {
 } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrkeycasecmpo(cchar **s1pp,cchar **s2pp) noex {
 	return vstrkeycasecmpx(s1pp,s2pp,vstrorder_obverse) ;
 } /* end */
@@ -69,7 +69,7 @@ local inline int vstrkeycasecmpr(cchar **s1pp,cchar **s2pp) noex {
 } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrkeyfoldcmpo(cchar **s1pp,cchar **s2pp) noex {
 	return vstrkeyfoldcmpx(s1pp,s2pp,vstrorder_obverse) ;
 } /* end */
