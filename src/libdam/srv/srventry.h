@@ -54,7 +54,7 @@ struct srventry_head {
 typedef	SRVENTRY	srventry ;
 typedef	SRVENTRY_ARGS	srventry_args ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int srventry_start(srventry *) noex ;
 extern int srventry_finish(srventry *) noex ;
