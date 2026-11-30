@@ -26,11 +26,9 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool	haslead(cchar *,int,int) noex ;
-extern bool	hasleadcolon(cchar *,int) noex ;
-
+EXTERNC_beg
+    extern bool	haslead		(cchar *,int,int) noex ;
+    extern bool	hasleadcolon	(cchar *,int) noex ;
 EXTERNC_end
 
 
