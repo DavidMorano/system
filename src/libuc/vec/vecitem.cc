@@ -280,7 +280,7 @@ int vecitem_del(vecitem *op,int i) noex {
 	        } /* end if */
 	        if (f_fi && (i < op->fi)) {
 	            op->fi = i ;
-	        }
+	        } /* end */
 	        rs = op->c ;
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -306,8 +306,8 @@ int vecitem_sort(vecitem *op,cmpf cf) noex {
 		    csize	esize = sizeof(void *) ;
 		    qsort_f	scf = qsort_f(cf) ;
 	            qsort(op->va,alen,esize,scf) ;
-	        }
-	    }
+	        } /* end */
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (vecitem_sort) */
@@ -341,10 +341,10 @@ int vecitem_fetch(vecitem *op,cvoid *cep,cur *curp,cmpf cf,void *vrp) noex {
 	    rs = SR_OK ;
 	    if (curp == nullptr) {
 	        curp = &acur ;
-	    }
+	    } /* end */
 	    if (rpp == nullptr) {
 		rpp = &aep ;
-	    }
+	    } /* end */
 	    a(cep,curp,cf,rpp) ;
 	    if (curp->i < 0) {
 		rs = vecitem_fetchbeg(op,&a) ;
@@ -355,7 +355,7 @@ int vecitem_fetch(vecitem *op,cvoid *cep,cur *curp,cmpf cf,void *vrp) noex {
 	    } /* end if (first or subsequent fetch) */
 	    if (rpp) {
 	        if (rs < 0) *rpp = nullptr ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return (rs >= 0) ? i : rs ;
 } /* end subroutine (vecitem_fetch) */
@@ -395,22 +395,22 @@ int vecitem_search(vecitem *op,cvoid *cep,cmpf cf,void *vrp) noex {
 	    } /* end if (sorted or not) */
 	    if (rpp) {
 	        *rpp = (rs >= 0) ? op->va[i] : nullptr ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return (rs >= 0) ? i : rs ;
 } /* end subroutine (vecitem_search) */
 
 int vecitem_find(vecitem *op,cvoid *cep,int len) noex {
 	int		rs = SR_FAULT ;
-	int		i = 0 ;
+	int		i = 0 ; /* return-value */
 	if (op && cep) ylikely {
 	    rs = SR_INVALID ;
 	    if (len > 0) ylikely {
 	        for (i = 0 ; i < op->i ; i += 1) {
-		    void	*ep = op->va[i] ;
+		    void *ep = op->va[i] ;
 	            if (ep) {
-	                if (memcmp(cep,cep,len) == 0) break ;
-		    }
+	                if (cmpmem(ep,cep,len) == 0) break ;
+		    } /* end */
 	        } /* end for */
 	        rs = (i < op->i) ? SR_OK : SR_NOTFOUND ;
 	    } /* end if (valid) */
@@ -511,7 +511,7 @@ local int vecitem_iget(vecitem *op,int i,void **gpp) noex {
 	    if ((i >= 0) && (i < op->i)) {
 		rs = SR_OK ;
 	        *gpp = (op->va)[i] ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (vecitem_iget) */
@@ -544,12 +544,12 @@ local int vecitem_fetchbeg(vecitem *op,fetchargs *ap) noex {
                 rs = curp->i ;
             } else {
                 curp->i = rs ;
-            }
+            } /* end */
 	} /* end if (search) */
 	if (rs >= 0) ylikely {
 	    curp->i = i ;
 	    curp->c = 1 ;
-	}
+	} /* end */
 	return (rs >= 0) ? i : rs ;
 } /* end subroutine (vecitem_fetchbeg) */
 
@@ -701,7 +701,7 @@ bool vecitem_iter::operator != (const vecitem_iter &oit) noex {
 	f = f || (ii != oit.ii) ;
 	if (!f) {
 	    f = (i < oit.i) ;
-	}
+	} /* end */
 	return f ;
 } /* end method (vecitem_iter::operator) */
 
