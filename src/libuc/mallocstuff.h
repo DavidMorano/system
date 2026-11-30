@@ -26,7 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern char	*mallocbuf	(void *,int) noex ;
 extern char	*mallocstr	(cchar *) noex ;
