@@ -29,6 +29,7 @@
 
 
 #define	FINDNODE_MAGIC		0x86543495
+#define	FINDNODE_HOSTSFN	"/etc/hosts"
 
 
 #endif /* __cplusplus */
