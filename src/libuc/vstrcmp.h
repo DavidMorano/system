@@ -28,19 +28,19 @@
 #include	<vstrkeycmp.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	vstrbasecmp(cchar **,cchar **) noex ;
 extern int	vstrcasecmp(cchar **,cchar **) noex ;
 extern int	vstrfoldcmp(cchar **,cchar **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	vstrbasecmpx(cchar **,cchar **,vstrorders) noex ;
 extern int	vstrcasecmpx(cchar **,cchar **,vstrorders) noex ;
 extern int	vstrfoldcmpx(cchar **,cchar **,vstrorders) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrcmp(cchar **s1pp,cchar **s2pp) noex {
 	return vstrbasecmp(s1pp,s2pp) ;
 } /* end */
@@ -52,7 +52,7 @@ local inline int vstrcmpr(cchar **s1pp,cchar **s2pp) noex {
 } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrbasecmpo(cchar **s1pp,cchar **s2pp) noex {
 	return vstrbasecmpx(s1pp,s2pp,vstrorder_obverse) ;
 } /* end */
@@ -61,7 +61,7 @@ local inline int vstrbasecmpr(cchar **s1pp,cchar **s2pp) noex {
 } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrcasecmpo(cchar **s1pp,cchar **s2pp) noex {
 	return vstrcasecmpx(s1pp,s2pp,vstrorder_obverse) ;
 } /* end */
@@ -70,7 +70,7 @@ local inline int vstrcasecmpr(cchar **s1pp,cchar **s2pp) noex {
 } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int vstrfoldcmpo(cchar **s1pp,cchar **s2pp) noex {
 	return vstrfoldcmpx(s1pp,s2pp,vstrorder_obverse) ;
 } /* end */
