@@ -30,6 +30,7 @@
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysrets.h>		/* LIBU */
 #include	<intsat.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
 #include	"usys.h"
 #include	"usys_sunos.h"
@@ -56,10 +57,10 @@ static sysret_t sunos_sysinfo(char *ubuf,int ulen,int req) noex {
 			} else {
 			    rs = intsat(res) ;
 			    len = rs ;
-			}
+			} /* end */
 		    } else {
 		        rs = (neg errno) ;
-	            }
+	            } /* end */
 	        } /* end if (not-overflow) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -83,7 +84,7 @@ namespace usys {
 	if (la) {
 	    if ((rs = __getloadavg(la,n)) < 0) {
 		rs = (neg errno) ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
     } /* end subroutine (kloadavg) */
