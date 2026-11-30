@@ -26,7 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern float		binexpf	(float,int) noex ;
 extern double		binexp	(double,int) noex ;
