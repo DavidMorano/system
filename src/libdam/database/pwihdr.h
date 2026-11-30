@@ -73,7 +73,7 @@ struct pwihdr : pwihdr_head {
 typedef PWIHDR		pwihdr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	pwihdr_rd(pwihdr *,char *,int) noex ;
 extern int	pwihdr_wr(pwihdr *,cchar *,int) noex ;
