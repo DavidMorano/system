@@ -26,7 +26,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uc_timercreate	(clockid_t,SIGEVENT *,timer_t *) noex ;
 extern int uc_timerdestroy	(timer_t) noex ;
