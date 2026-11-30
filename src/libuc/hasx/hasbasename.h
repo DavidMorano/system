@@ -27,10 +27,8 @@
 
 
 EXTERNC_beg
-
-extern bool	hasbasename(cchar *,int,cchar *) noex ;
-extern bool	hasbasestem(cchar *,int,cchar *) noex ;
-
+    extern bool	hasbasename(cchar *,int,cchar *) noex ;
+    extern bool	hasbasestem(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
