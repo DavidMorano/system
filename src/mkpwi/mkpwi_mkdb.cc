@@ -384,7 +384,7 @@ local int procpwsys(PI *pip,STRTAB *stp,RECORDER *rtp) noex {
 	    cint	pwlen = bufsizeget(bufsize_pw) ;
 	    char	*pwbuf ;
 	    if ((rs = uc_malloc((pwlen+1),&pwbuf)) >= 0) {
-	        if ((rs = getpw_begin()) >= 0) {
+	        if ((rs = getpw_beg()) >= 0) {
 	            while ((rs = getpw_ent(&pw,pwbuf,pwlen)) > 0) {
 	                cchar	*un = pw.pw_name ;
 	                if ((rs = setstr_add(&u,un,-1)) > 0) {
