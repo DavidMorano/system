@@ -126,9 +126,9 @@
 
 /* exported subroutines */
 
-int uc_gethostbegin(int stayopen) noex {
+int uc_gethostbeg(int stayopen) noex {
     	return uc_gethobeg(stayopen) ;
-} /* end subrouttine (uc_gethostbegin) */
+} /* end subrouttine (uc_gethostbeg) */
 
 int uc_gethostend() noex {
     	return uc_gethoend() ;
