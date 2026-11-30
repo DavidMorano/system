@@ -66,7 +66,7 @@ typedef SRVTAB		srvtab ;
 typedef SRVTAB_ENT	srvtab_ent ;
 typedef	SRVTAB_FILE	srvtab_file ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int srvtab_open	(srvtab *,cchar *,vecitem *) noex ;
 extern int srvtab_match	(srvtab *,cchar *,srvtab_ent **) noex ;
