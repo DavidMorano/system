@@ -34,6 +34,9 @@ export module findnode ;
 import ucstream ;
 
 export {
+    struct findnode_fl {
+	uint		open:1 ;
+    } ; /* end struct (findnode_fl) */
     struct findnode ;
     struct findnode_st {
 	findnode	*op = nullptr ;
@@ -64,15 +67,17 @@ export {
 	friend		findnode_co ;
 	findnode_st	open ;
 	findnode_co	close ;
+	findnode_fl	fl ;
     	int find	(char *,int,ccharp) noex ;
 	findnode() noex {
 	    open	(this,0) ;
 	    close	(this,0) ;
 	    magval	= 0 ;
+	    fl		= {} ;
 	} ; /* end ctor */
     private:
     	ucstream	*strp ;
-    	ccharp		lbuf ;
+    	charp		lbuf ;
 	int		llen ;
 	int popen	(ccharp) noex ;
 	int pclose	() noex ;
