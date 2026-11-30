@@ -43,13 +43,11 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern bool hasonlypl(cchar *,int) noex ;	/* has-plus */
-extern bool hasonlymi(cchar *,int) noex ;	/* has-minus */
-extern bool hasonlypm(cchar *,int) noex ;	/* has-plus-minus */
-extern bool hasonlyme(cchar *,int) noex ;	/* has-me */
-
+EXTERNC_beg
+    extern bool hasonlypl(cchar *,int) noex ;	/* has-plus */
+    extern bool hasonlymi(cchar *,int) noex ;	/* has-minus */
+    extern bool hasonlypm(cchar *,int) noex ;	/* has-plus-minus */
+    extern bool hasonlyme(cchar *,int) noex ;	/* has-me */
 EXTERNC_end
 
 
