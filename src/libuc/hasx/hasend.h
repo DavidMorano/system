@@ -27,22 +27,22 @@
 
 
 EXTERNC_beg
+    extern bool	hasendchr	(cchar *,int,int) noex ;
+    extern bool	hasendslash	(cchar *,int) noex ;
+EXTERNC_end
 
-extern bool	hasendchr	(cchar *,int,int) noex ;
-extern bool	hasendslash	(cchar *,int) noex ;
-
-extern bool	hastrailchr	(cchar *,int,int) noex ;
-extern bool	hastrailslash	(cchar *,int) noex ;
-
+EXTERNC_beg
+    extern bool	hastrailchr	(cchar *,int,int) noex ;
+    extern bool	hastrailslash	(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline bool hasendslash(cchar *sp) noex {
+    inline bool hasendslash(cchar *sp) noex {
     	return hasendslash(sp,-1) ;
-} /* end subroutine */
-inline bool hastrailslash(cchar *sp) noex {
+    } /* end subroutine */
+    inline bool hastrailslash(cchar *sp) noex {
     	return hasendslash(sp,-1) ;
-} /* end subroutine */
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
