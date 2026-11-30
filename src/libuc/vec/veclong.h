@@ -234,7 +234,7 @@ struct veclong : veclong_head {
 typedef VECLONG		veclong ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int veclong_start	(veclong *,int,int) noex ;
 extern int veclong_finish	(veclong *) noex ;
 extern int veclong_add		(veclong *,VECLONG_TYPE) noex ;
