@@ -69,7 +69,7 @@ struct absfn : absfn_head {
 typedef ABSFN		absfn ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	absfn_start(absfn *,cchar *,int,cchar **) noex ;
 extern int	absfn_finish(absfn *) noex ;
