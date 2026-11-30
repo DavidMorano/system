@@ -25,7 +25,7 @@
 #include	<ema.h>			/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int emaentry_getbestaddr(ema_ent *,cchar **) noex ;
 
