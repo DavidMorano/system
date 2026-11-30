@@ -43,16 +43,17 @@ LIBS +=
 OBJ0= findfilepath.o
 OBJ1= findfile.o
 OBJ2= findfilex.o
-OBJ3= $(MODS)
-OBJ4=
+OBJ3= findnode.o
+OBJ4= $(MODS)
 OBJ5=
 OBJ6=
 OBJ7=
 
 OBJA= obj0.o obj1.o obj2.o obj3.o
-OBJB= obj4.o obj5.o obj6.o obj7.o
+OBJB= obj4.o 
+#OBJB= obj4.o obj5.o obj6.o obj7.o
 
-OBJ= obja.o
+OBJ= obja.o objb.o
 
 
 INCDIRS +=
@@ -165,6 +166,7 @@ findfilepath.o:		findfilepath.cc	findfilepath.h		$(MODS)	$(INCS)
 findfile.o:		findfile.cc	findfile.h		$(MODS)	$(INCS)
 findfilex.o:		findfilex.cc	findfilex.h		$(MODS)	$(INCS)
 
+# FINDUTIL
 findutil.o:		findutil0.o findutil1.o
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
@@ -173,5 +175,14 @@ findutil0.o:		findutil.ccm findutil.hh			$(INCS)
 
 findutil1.:		findutil1.cc findutil0.o findutil.hh		$(INCS)
 	$(COMPILE.cc) $<
+
+# FINDNODE
+findnode.o:		findnode0.o findnode1.o
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+findnode0.o:		findnode.ccm			findnode.hh	$(INCS)
+	gxx -c -x c++ -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
+
+findnode1.o:		findnode1.cc findnode0.o	findnode.hh	$(INCS)
 
 
