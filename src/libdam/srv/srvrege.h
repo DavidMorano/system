@@ -105,7 +105,7 @@ typedef	SRVREGE_ALL		srvrege_all ;
 typedef	SRVREGE_UT		srvrege_ut ;
 typedef	SRVREGE_ADDR		srvrege_addr ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int srvrege_all		(char *,int,int,srvrege_all *) noex ;
 extern int srvrege_utime	(char *,int,int,srvrege_ut *) noex ;
