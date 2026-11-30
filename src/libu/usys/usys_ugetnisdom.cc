@@ -62,6 +62,7 @@
 #include	"usys_lenstr.hh"
 #include	"usys_ugetnisdom.h"
 
+
 using usys::lenstr ;			/* subroutine */
 
 #if	F_SUNOS || F_DARWIN
@@ -82,13 +83,11 @@ local unixret_t getdom(char *rbuf,int rlen) noex {
 
 namespace libu {
     sysret_t ugetnisdom(char *rbuf,int rlen) noex {
-        cint		maxlen = (2 * 1024) ; /* pseudo-random value */
 	int		rs = SR_FAULT ;
 	int		len = 0 ; /* return-value */
 	if (rbuf) ylikely {
 	    rs = SR_INVALID ;
 	    if (rlen > 0) ylikely {
-	        if (rlen > maxlen) rlen = maxlen ;
 	        if ((rs = getdom(rbuf,rlen)) >= 0) ylikely {
 	            rbuf[rlen] = eos ; /* for safety */
 		    len = lenstr(rbuf) ;
