@@ -38,7 +38,7 @@ struct varray_head {
 	int		umax ;		/* maximum used */
 } ; /* end struct (varray_head) */
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*varray_vcmp)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
@@ -94,7 +94,7 @@ struct varray : varray_head {
 typedef VARRAY		varray ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int varray_start		(varray *,int,int) noex ;
 extern int varray_enumer	(varray *,int,void *) noex ;
 extern int varray_acc		(varray *,int,void *) noex ;
