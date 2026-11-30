@@ -41,7 +41,7 @@ LIBS +=
 
 
 OBJ0= ucgetarch.o ucgetcwd.o ucgethost.o
-OBJ1= ucgethostname.o ucgetipnodeby.o ucgetloadavg.o
+OBJ1= ucgethostx.o ucgetipnodeby.o ucgetloadavg.o
 OBJ2= ucgetlogin.o ucgetnameinfo.o ucgetnisdomain.o
 OBJ3= ucgetpid.o ucgetpuid.o ucgetrandom.o
 OBJ4= ucgetrusage.o ucgetsocktype.o ucgetnetname.o
@@ -152,7 +152,7 @@ ucgetauid.o:		ucgetauid.cc				$(INCS)
 ucgetcwd.o:		ucgetcwd.cc				$(INCS)
 ucgetprojdef.o:		ucgetprojdef.cc				$(INCS)
 ucgethost.o:		ucgethost.cc		ucgethost.h	$(INCS)
-ucgethostname.o:	ucgethostname.cc			$(INCS)
+ucgethostx.o:		ucgethostx.cc				$(INCS)
 ucgetipnodeby.o:	ucgetipnodeby.cc			$(INCS)
 ucgetloadavg.o:		ucgetloadavg.cc		ucgetloadavg.h	$(INCS)
 ucgetlogin.o:		ucgetlogin.cc				$(INCS)
