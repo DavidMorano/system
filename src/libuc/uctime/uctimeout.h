@@ -39,7 +39,7 @@
 #define	TIMEOUT		struct timeout_entry
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*timeout_f)(void *,uint,int) noex ;
 
@@ -62,7 +62,7 @@ struct timeout_entry {
 
 typedef TIMEOUT		timeout ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int timeout_load(timeout *,time_t,void *,timeout_f,uint,int) noex ;
 
