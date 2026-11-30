@@ -39,7 +39,7 @@ struct utf8decoder_head {
 
 typedef UTF8DECODER	utf8decoder ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int utf8decoder_start	(utf8decoder *) noex ;
 extern int utf8decoder_load	(utf8decoder *,cchar *,int) noex ;
