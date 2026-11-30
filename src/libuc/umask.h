@@ -24,14 +24,14 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
+EXTERNC_beg
 extern int umask_init() noex ;
 extern int umask_fini() noex ;
+EXTERNC_end
 
+EXTERNC_beg
 extern int umaskset(mode_t) noex ;
 extern int umaskget() noex ;
-
 EXTERNC_end
 
 
