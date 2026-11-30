@@ -80,7 +80,7 @@ struct b64decoder : b64decoder_head {
 typedef B64DECODER	b64decoder ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int b64decoder_start	(b64decoder *) noex ;
 extern int b64decoder_load	(b64decoder *,cchar *,int) noex ;
