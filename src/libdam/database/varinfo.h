@@ -34,7 +34,7 @@ struct varinfo_data {
 
 typedef VARINFOINFO_DAT	varinfo_dat ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	varinfo_get(varinfo_dat *,cchar *,int) noex ;
 extern int	varunlink(cchar *,int) noex ;
