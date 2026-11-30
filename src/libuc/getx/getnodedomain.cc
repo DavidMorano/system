@@ -127,6 +127,7 @@
 
 import libutil ;			/* |memclear(3u)| + |lenstr(3u)| */
 import uconstants ;			/* |varname(3u)| */
+import findnode ;			/* find a user-domain */
 import deb ;				/* debugging */
 
 /* local defines */
@@ -198,15 +199,16 @@ namespace {
 	char		*utsp ;		/* buffer for |utsname(2)| */
 	cchar		*vnode ;
 	tryer_fl	fl ;
-	int		dlen ;
+	int		drlen ;
 	int ºenvdomain	() noex ;
 	int ºenvlocdom	() noex ;
 	int ºenvnode	() noex ;
 	int ºuname	() noex ;
+	int ºhostname	() noex ;
 	int ºgethost	() noex ;
 	int ºresolve	() noex ;
 	int ºguess	() noex ;
-	int ºhostname	() noex ;
+	int ºhostsdom	() noex ;
 	int ºdefdom	() noex ;
     } ; /* end struct (try) */
     typedef int (tryer::*tryer_m)() noex ;
@@ -251,19 +253,21 @@ constexpr tryer_m	tryusrs[] = {
 	&tryer::ºenvlocdom,
 	&tryer::ºenvnode,
 	&tryer::ºuname,
+	&tryer::ºhostname,
 	&tryer::ºgethost,
 	&tryer::ºresolve,
 	&tryer::ºguess,
-	&tryer::ºhostname,
+	&tryer::ºhostsdom,
 	&tryer::ºdefdom
 } ; /* end array */
 
 constexpr tryer_m	trygens[] = {
 	&tryer::ºuname,
+	&tryer::ºhostname,
 	&tryer::ºgethost,
 	&tryer::ºresolve,
 	&tryer::ºguess,
-	&tryer::ºhostname,
+	&tryer::ºhostsdom,
 	&tryer::ºdefdom
 } ; /* end array */
 
@@ -411,8 +415,8 @@ local int try_start(TRY *tip,char *nb,char *db,int dl) noex {
 	        tip->nrbuf = nb ;
 	        tip->drbuf = db ;
 	        tip->vnode = nullptr ;
-		tip->dlen = (dl >= 0) ? dl : hl ;
-		DEBPRINTF("dlen=%d\n",tip->dlen) ;
+		tip->drlen = (dl >= 0) ? dl : hl ;
+		DEBPRINTF("drlen=%d\n",tip->drlen) ;
 	        if (nb == nullptr) {
 		    int ai = 1 ;
 	            if (char *bp ; (rs = lm_mall(sz,&bp)) >= 0) ylikely {
@@ -623,7 +627,7 @@ int tryer::ºenvdomain() noex {
 	if (vap) {
 	    cchar	*cp{} ;
 	    if (int cl ; (cl = sfshrink(vap,-1,&cp)) > 0) {
-	        rs = snwcpy(drbuf,dlen,cp,cl) ;
+	        rs = snwcpy(drbuf,drlen,cp,cl) ;
 		len = rs ;
 	        DEBPRINTF("drbuf=%s\n",drbuf) ;
 	    } /* end */
@@ -648,7 +652,7 @@ int tryer::ºenvlocdom() noex {
 	        sp += 1 ;
 	    } /* end while */
 	    if ((cl = intconv(sp - cp)) > 0) {
-	        rs = snwcpy(drbuf,dlen,cp,cl) ;
+	        rs = snwcpy(drbuf,drlen,cp,cl) ;
 		len = rs ;
 	    } /* end if */
 	} /* end if (localdomain) */
@@ -656,7 +660,7 @@ int tryer::ºenvlocdom() noex {
 } /* end subroutine (tryer::ºenvlocdom) */
 
 int tryer::ºenvnode() noex {
-	int		rs = SR_OK ;
+	int		rs ;
 	int		len = 0 ; /* return-value */
 	if ((rs = try_envnodeinit(this)) >= 0) {
 	    if (fl.envnode) ylikely {
@@ -665,7 +669,7 @@ int tryer::ºenvnode() noex {
 	            if (cchar *tp = strochr(sp,'.')) {
 		        sl = intconv(tp - sp) ;
 	            } /* end */
-	            rs = snwcpy(drbuf,dlen,sp,sl) ;
+	            rs = snwcpy(drbuf,drlen,sp,sl) ;
 		    len = rs ;
 	        } /* end if */
 	    } /* end if */
@@ -674,7 +678,7 @@ int tryer::ºenvnode() noex {
 } /* end subroutine (tryer::ºenvnode) */
 
 int tryer::ºuname() noex {
-	int		rs = SR_OK ;
+	int		rs ;
 	int		len = 0 ; /* return-value */
 	DEBPRINTF("ent\n") ;
 	if ((rs = try_unameinit(this)) >= 0) {
@@ -689,7 +693,7 @@ int tryer::ºuname() noex {
                         DEBPRINTSTR("udomain=",cp,cl) ;
 		        un.reglen = intconv((cp - sp) - 1) ;
 		        if (cmpstrn(defdom,cp,cl) != 0) {
-	                    rs = sncpy(drbuf,dlen,cp,cl) ;
+	                    rs = sncpy(drbuf,drlen,cp,cl) ;
 		            len = rs ;
 		        } /* end if (cmp-not-equal) */
 	            } /* end if (sfdomain) */
@@ -702,7 +706,7 @@ int tryer::ºuname() noex {
 
 int tryer::ºgethost() noex {
 	cnullptr	np{} ;
-	int		rs = SR_OK ;
+	int		rs ;
 	int		rs1 ;
 	int		len = 0 ; /* return-value */
 	DEBPRINTF("ent\n") ;
@@ -718,14 +722,14 @@ int tryer::ºgethost() noex {
 	                f = f && (he.h_name != np) ;
 		        f = f && ((tp = strochr(he.h_name,'.')) != np) ;
 		        if (f && tp[1]) {
-	                    rs = sncpy(drbuf,dlen,(tp + 1)) ;
+	                    rs = sncpy(drbuf,drlen,(tp + 1)) ;
 			    len = rs ;
 	                } /* end if (official name) */
 	                if ((rs == 0) && he.h_aliases) ylikely {
 	                    for (int i = 0 ; he.h_aliases[i] ; i += 1) {
 			        cchar	*ap = he.h_aliases[i] ;
 	                        if (((tp = strochr(ap,'.')) != np) && tp[1]) {
-	                            rs = sncpy(drbuf,dlen,(tp+1)) ;
+	                            rs = sncpy(drbuf,drlen,(tp+1)) ;
 				    len = rs ;
 	                        } /* end if */
 			        if (rs != 0) break ;
@@ -783,11 +787,11 @@ local int try_resolvefd(TRY *tip,char *lbuf,int llen,int fd) noex {
 	int		rs ;
 	int		len = 0 ; /* return-value */
 	if (cchar *dp{} ; (rs = tryreader(fd,lbuf,llen,&dp)) > 0) ylikely {
+	    charp	drbuf = tip->drbuf ;
+	    cint	drlen = tip->drlen ;
             if (dp) {
-	        cint	dlen = tip->dlen ;
-	        charp	dbuf = tip->drbuf ;
 		len = rs ;
-                rs = snwcpy(dbuf,dlen,dp,rs) ;
+                rs = snwcpy(drbuf,drlen,dp,rs) ;
 	    } /* end */
         } /* end if (tryreader) */
 	return (rs >= 0) ? len : rs ;
@@ -820,7 +824,7 @@ int tryer::ºguess() noex {
 	        if (fl.node) {
 	            ccharp nn = nrbuf ;
 		    if (con guess *resp = guesser(nn)) {
-	                rs = sncpy(drbuf,dlen,resp->domain) ;
+	                rs = sncpy(drbuf,drlen,resp->domain) ;
 		        len = rs ;
 	            } /* end if */
 	        } /* end if (have node) */
@@ -829,6 +833,25 @@ int tryer::ºguess() noex {
 	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (tryer::ºguess) */
+
+int tryer::ºhostsdom() noex {
+    	int		rs ;
+	int		rs1 ;
+	int		len = 0 ; /* return-value */
+	DEBPRINTF("ent\n") ;
+	if (findnode noder ; (rs = noder.open) >= 0) {
+	    if (nrbuf) {
+		DEBPRINTF("nrbuf=%s\n",nrbuf) ;
+		rs = noder.find(drbuf,drlen,nrbuf) ;
+		len = rs ;
+		DEBPRINTF("find() rs=%d drbuf=%s\n",rs,drbuf) ;
+	    } /* end if (nrbuf) */
+	    rs1 = noder.close ;
+	    if (rs >= 0) rs = rs1 ;
+	} /* end if (findnode) */
+	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
+	return (rs >= 0) ? len : rs ;
+} /* end subroutine (tryer::ºhostsdom) */
 
 int tryer::ºhostname() noex {
     	int		rs ;
@@ -854,8 +877,8 @@ int tryer::ºhostname() noex {
 } /* end subroutine (tryer::ºhostname) */
 
 int tryer::ºdefdom() noex {
-	DEBPRINTF("ent dlen=%d\n",dlen) ;
-	return sncpy(drbuf,dlen,defdom) ;
+	DEBPRINTF("ent drlen=%d\n",drlen) ;
+	return sncpy(drbuf,drlen,defdom) ;
 } /* end subroutine (tryer::ºdefdom) */
 
 initer::operator int () noex {
