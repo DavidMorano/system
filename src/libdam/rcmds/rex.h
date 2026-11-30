@@ -54,7 +54,7 @@ struct rex_auth {
 typedef	REX_FL		rex_fl ;
 typedef	REX_AU		rex_au ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int rex(cc *,rex_au *,int,cc *,mainv,mainv,int *,
 	netfile_ent **mpp) noex ;
