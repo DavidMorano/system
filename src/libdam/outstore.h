@@ -92,7 +92,7 @@ typedef OUTSTORE	outstore ;
 
 typedef OUTSTORE_FL	outstore_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	outstore_start	(outstore *) noex ;
 extern int	outstore_strw	(outstore *,cchar *,int) noex ;
