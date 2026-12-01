@@ -80,8 +80,8 @@
 
 	Implemention-notes:
 	1. If a node-name is **not** requested by the caller, we
-	need to allocated a buffer to hold a temporary resuling
-	node-name anyway.  This is needed to that when serching for
+	need to allocate a buffer to hold a temporary resuling
+	node-name anyway.  This is needed so that when serching for
 	a domain-name, if one was also requested, I can use the
 	information in the stored node-name information for a
 	possible domain-name.  The stored note-name information
@@ -692,7 +692,7 @@ int tryer::ºuname() noex {
 		    if (int cl ; (cl = sfdomain(sp,sl,&cp)) > 0) {
                         DEBPRINTSTR("udomain=",cp,cl) ;
 		        un.reglen = intconv((cp - sp) - 1) ;
-		        if (cmpstrn(defdom,cp,cl) != 0) {
+		        if (cmpstrw(defdom,cp,cl) != 0) {
 	                    rs = sncpy(drbuf,drlen,cp,cl) ;
 		            len = rs ;
 		        } /* end if (cmp-not-equal) */
@@ -856,15 +856,15 @@ int tryer::ºhostsdom() noex {
 int tryer::ºhostname() noex {
     	int		rs ;
 	int		rs1 ;
-	int		len = 0 ; ; /* return-value */
+	int		len = 0 ; /* return-value */
 	DEBPRINTF("ent\n") ;
 	if (char *hbuf ; (rs = lm_ho(&hbuf)) >= 0) ylikely {
 	    cint hlen = rs ;
 	    if ((rs = uc_gethostname(hbuf,hlen)) >= 0) {
 		cchar *cp ;
 		if (int cl = sfdomain(hbuf,rs,&cp) ; cl > 0) {
-		    if (cmpstrn(defdom,cp,cl) != 0) {
-		        rs = sncpy(drbuf,hlen,cp,cl) ;
+		    if (cmpstrw(defdom,cp,cl) != 0) {
+		        rs = sncpy(drbuf,drlen,cp,cl) ;
 		        len = rs ;
 		    } /* end if (cmpstr) */
 		} /* end if (sfdomain) */
