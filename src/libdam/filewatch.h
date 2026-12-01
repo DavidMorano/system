@@ -122,7 +122,7 @@ struct filewatch : filewatch_head {
 typedef	FILEWATCH	filewatch ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int filewatch_start(filewatch *,filewatch_ar *,linefilter *,
 		cchar *) noex ;
