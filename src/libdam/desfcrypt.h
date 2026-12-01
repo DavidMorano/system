@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern cchar *des_fcrypt(cchar *,cchar *,char *) noex ;
 
