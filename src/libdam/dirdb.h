@@ -56,7 +56,7 @@ typedef	DIRDB_ENT	dirdb_ent ;
 typedef	DIRDB_FID	dirdb_fid ;
 typedef	DIRDB_CUR	dirdb_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int dirdb_start		(dirdb *,int) noex ;
 extern int dirdb_add		(dirdb *,cchar *,int) noex ;
