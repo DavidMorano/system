@@ -126,7 +126,7 @@ nodeinfo::operator int () noex {
 	int		rs = SR_OK ;
 	for (cauto &m : tries) {
 	    rs = (this->*m)() ;
-	    if (rs < 0) break ;
+	    if (rs) break ;
 	} /* end for */
 	return rs ;
 } /* end method (nodeinfo::operator) */
