@@ -45,7 +45,7 @@ struct procse_head {
 typedef	PROCSE		procse ;
 typedef	PROCSE_ARGS	procse_args ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int procse_start(procse *,con mainv,varsub *,procse_args *) noex ;
 extern int procse_process(procse *,expcook *) noex ;
