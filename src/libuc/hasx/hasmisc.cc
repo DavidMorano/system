@@ -129,7 +129,7 @@ bool hasempty(cchar *sp,int sl) noex {
 		sl -= 1 ;
 	    } /* end for */
 	    if ((! f) && sl && *sp) {
-	        f = (*sp == '\n') ;
+	        f = (*sp == CH_NL) ;
 	    } /* end if */
 	} /* end if (non-null) */
 	return f ;
@@ -151,8 +151,8 @@ bool haseoh(cchar *sp,int sl) noex {
 	bool		f = false ;
 	if (sp) ylikely {
 	    if (sl > 0) {
-	        f = (sp[0] == '\n') ;
-	        f = f || ((sl > 1) && (sp[0] == '\r') && (sp[1] == '\n')) ;
+	        f = (sp[0] == CH_NL) ;
+	        f = f || ((sl > 1) && (sp[0] == CH_CR) && (sp[1] == CH_NL)) ;
 	    } /* end if */
 	} /* end if (non-null) */
 	return f ;
@@ -193,8 +193,8 @@ bool hasvalidmagic(cchar *tbuf,int tlen,cchar *ms) noex {
 	if (tbuf && ms) ylikely {
 	    if (cint ml = lenstr(ms) ; tlen >= (ml + 1)) {
 	        f = true ;
-	        f = f && (cmpstrn(tbuf,ms,ml) == 0) ;
-	        f = f && (tbuf[ml] == '\n') ;
+	        f = f && (cmpstrn(tbuf,ms,ml) == 0) ; /* <- good! */
+	        f = f && (tbuf[ml] == CH_NL) ;
 	    } /* end if */
 	} /* end if (non-null) */
 	return f ;
@@ -214,7 +214,7 @@ local int twochars(char *tbuf,cchar *sp,int sl) noex {
 		tbuf[c++] = *sp ;
 	    } /* end if */
 	} /* end for */
-	tbuf[c] = '\0' ;
+	tbuf[c] = eos ;
 	return c ;
 } /* end subroutine (twochars) */
 
