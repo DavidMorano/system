@@ -48,7 +48,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	getenv3(cchar *,int,cchar **) noex ;
 EXTERNC_end
 
