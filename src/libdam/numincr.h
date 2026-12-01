@@ -46,7 +46,7 @@ struct numincr_head {
 typedef	NUMINCR		numincr ;
 typedef	NUMINCR_FL	numincr_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int numincr_start	(numincr *,cchar *,int) noex ;
 extern int numincr_load		(numincr *,cchar *,int) noex ;
