@@ -71,7 +71,7 @@ struct ecmsg : ecmsg_head {
 typedef ECMSG		ecmsg ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int ecmsg_start		(ecmsg *) noex ;
 extern int ecmsg_loadbuf	(ecmsg *,cchar *,int) noex ;
