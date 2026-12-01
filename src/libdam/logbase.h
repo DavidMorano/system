@@ -51,7 +51,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern float		logbasef	(float,float)			noex ;
 extern double		logbase		(double,double)			noex ;
