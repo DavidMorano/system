@@ -46,7 +46,7 @@ struct htm_head {
 typedef	HTM		htm ;
 typedef	HTM_FL		htm_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int htm_start(htm *,shio *,cchar *) noex ;
 extern int htm_finish(htm *) noex ;
