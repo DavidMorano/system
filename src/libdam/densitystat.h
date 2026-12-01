@@ -20,7 +20,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int densitystati(uint *,int,double *,double *) noex ;
 extern int densitystatl(ulong *,int,double *,double *) noex ;
