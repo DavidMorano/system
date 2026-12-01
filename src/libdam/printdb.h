@@ -61,7 +61,7 @@ struct printdb_head {
 typedef	PRINTDB		printdb ;
 typedef	PRINTDB_DB	printdb_db ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	printdb_open	(printdb *,cc *,cc *,cc *,cc *) noex ;
 extern int	printdb_fetch	(printdb *,char *,int,cc *,cc *) noex ;
