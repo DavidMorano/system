@@ -102,7 +102,7 @@ typedef DIRLIST		dirlist ;
 #endif /* __cplusplus */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int dirlist_start	(dirlist *) noex ;
 extern int dirlist_semi		(dirlist *) noex ;
