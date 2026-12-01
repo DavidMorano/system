@@ -40,7 +40,7 @@ struct dialtab_head {
 typedef	DIALTAB		dialtab ;
 typedef	DIALTAB_ENT	dialtab_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	dialtab_open(dialtab *,cchar *) noex ;
 extern int	dialtab_fileadd(dialtab *,cchar *) noex ;
