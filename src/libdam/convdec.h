@@ -26,13 +26,13 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern char	*convdecsi	(sint,		char *) noex ;
 extern char	*convdecsl	(slong,		char *) noex ;
 extern char	*convdecsll	(slonglong,	char *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern char	*convdecui	(uint,		char *) noex ;
 extern char	*convdecul	(ulong,		char *) noex ;
 extern char	*convdecull	(ulonglong,	char *) noex ;
