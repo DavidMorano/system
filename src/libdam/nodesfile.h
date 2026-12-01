@@ -59,7 +59,7 @@ struct nodesfile_head {
 typedef NODESFILE	nodesfile ;
 typedef NODESFILE_CUR	nodesfile_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	nodesfile_open(nodesfile *,cchar *,int) noex ;
 extern int	nodesfile_add(nodesfile *,cchar *) noex ;
