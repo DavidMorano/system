@@ -69,12 +69,16 @@ export {
 	findnode_co	close ;
 	findnode_fl	fl ;
     	int find	(char *,int,ccharp) noex ;
+	void dtor	() noex ;
 	findnode() noex {
 	    open	(this,0) ;
 	    close	(this,0) ;
 	    magval	= 0 ;
 	    fl		= {} ;
 	} ; /* end ctor */
+	destruct findnode() {
+	    if (magval || fl.open) dtor() ;
+	} ; /* end destruct */
     private:
     	ucstream	*strp ;
     	charp		lbuf ;
