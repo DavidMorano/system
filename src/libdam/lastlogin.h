@@ -27,7 +27,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int lastlogin(cc *,uid_t,time_t *,char *,char *) noex ;
 
