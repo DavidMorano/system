@@ -45,7 +45,7 @@ struct cmbuf_head {
 typedef	CMBUF		cmbuf ;
 typedef	CMBUF_SP	cmbuf_sp ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int cmbuf_start		(cmbuf *,cchar *,int) noex ;
 extern int cmbuf_added		(cmbuf *,int) noex ;
