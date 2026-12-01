@@ -82,7 +82,7 @@ struct eigendb : eigendb_head {
 typedef EIGENDB		eigendb ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int eigendb_open		(eigendb *,cchar *) noex ;
 extern int eigendb_addfile	(eigendb *,cchar *) noex ;
