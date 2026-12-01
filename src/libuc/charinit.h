@@ -74,7 +74,7 @@ extern const short		char_dictorder[] ;
 /* dictionary-collating-ordinal */
 #define	CHARINIT_DICTORDER(c)	(char_dictorder[(c) & 0xff])
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern bool char_iswhite(int) noex ;
 extern bool char_islc(int) noex ;
