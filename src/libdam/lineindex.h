@@ -93,7 +93,7 @@ typedef	LINEINDEX_FL		lineindex_fl ;
 typedef	LINEINDEX_CUR		lineindex_cur ;
 typedef	LINEINDEX_INFO		lineindex_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int lineindex_open(lineindex *,cchar *,int,mode_t,cchar *) noex ;
 extern int lineindex_lookup(lineindex *,int,off_t *) noex ;
