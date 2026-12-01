@@ -59,7 +59,7 @@ typedef	MXALIAS		mxalias ;
 typedef	MXALIAS_FL	mxalias_fl ;
 typedef	MXALIAS_CUR	mxalias_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	mxalias_open(mxalias *,cchar *,cchar *) noex ;
 extern int	mxalias_count(mxalias *) noex ;
