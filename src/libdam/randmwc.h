@@ -27,7 +27,7 @@ struct randmwc_head {
 
 typedef	RANDMWC		randmwc ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int randmwc_start	(randmwc *,int,uint) noex ;
 extern int randmwc_finish	(randmwc *) noex ;
