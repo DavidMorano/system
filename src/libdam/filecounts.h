@@ -72,7 +72,7 @@ typedef	FILECOUNTS_CUR		filecounts_cur ;
 typedef	FILECOUNTS_II		filecounts_ii ;
 typedef	FILECOUNTS_FL		filecounts_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int filecounts_open(filecounts *,cchar *,int,mode_t) noex ;
 extern int filecounts_process(filecounts *,filecounts_n *) noex ;
