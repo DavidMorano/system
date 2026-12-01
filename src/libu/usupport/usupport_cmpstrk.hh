@@ -28,55 +28,55 @@
 
 
 namespace libu {
-    extern int cmpstrkbc(cchar *,cchar *) noex ;
-    extern int cmpstrkic(cchar *,cchar *) noex ;
-    extern int cmpstrkfc(cchar *,cchar *) noex ;
+    extern int cmpstrkbc	(cchar *,cchar *) noex ;
+    extern int cmpstrkic	(cchar *,cchar *) noex ;
+    extern int cmpstrkfc	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int cmpstrkbco(cchar *,cchar *) noex ;
-    extern int cmpstrkbcr(cchar *,cchar *) noex ;
+    extern int cmpstrkbco	(cchar *,cchar *) noex ;
+    extern int cmpstrkbcr	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int cmpstrkico(cchar *,cchar *) noex ;
-    extern int cmpstrkicr(cchar *,cchar *) noex ;
+    extern int cmpstrkico	(cchar *,cchar *) noex ;
+    extern int cmpstrkicr	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int cmpstrkfco(cchar *,cchar *) noex ;
-    extern int cmpstrkfcr(cchar *,cchar *) noex ;
+    extern int cmpstrkfco	(cchar *,cchar *) noex ;
+    extern int cmpstrkfcr	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    local inline int cmpstrk(cchar *s1,cchar *s2) noex {
+    local inline int cmpstrk	(cchar *s1,cchar *s2) noex {
     	return cmpstrkbc(s1,s2) ;
     } /* end */
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int cmpstrkøbco(cchar *,cchar *) noex ;
-    extern int cmpstrkøbcr(cchar *,cchar *) noex ;
+    extern int cmpstrkøbco	(cchar *,cchar *) noex ;
+    extern int cmpstrkøbcr	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int cmpstrkøico(cchar *,cchar *) noex ;
-    extern int cmpstrkøicr(cchar *,cchar *) noex ;
+    extern int cmpstrkøico	(cchar *,cchar *) noex ;
+    extern int cmpstrkøicr	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int cmpstrkøfco(cchar *,cchar *) noex ;
-    extern int cmpstrkøfcr(cchar *,cchar *) noex ;
+    extern int cmpstrkøfco	(cchar *,cchar *) noex ;
+    extern int cmpstrkøfcr	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    inline int cmpstrkøbc(cchar *s1,cchar *s2) noex {
+    inline int cmpstrkøbc	(cchar *s1,cchar *s2) noex {
     	return cmpstrkøbco(s1,s2) ;
     } /* end */
-    inline int cmpstrkøic(cchar *s1,cchar *s2) noex {
+    inline int cmpstrkøic	(cchar *s1,cchar *s2) noex {
     	return cmpstrkøico(s1,s2) ;
     } /* end */
-    inline int cmpstrkøfc(cchar *s1,cchar *s2) noex {
+    inline int cmpstrkøfc	(cchar *s1,cchar *s2) noex {
     	return cmpstrkøfco(s1,s2) ;
     } /* end */
 } /* end namespace (libu) */
