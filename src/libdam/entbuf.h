@@ -56,7 +56,7 @@ struct entbuf_head {
 typedef ENTBUF		entbuf ;
 typedef	ENTBUF_WAY	entbuf_way ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int entbuf_start(entbuf *,int,uint,int,int,int) noex ;
 extern int entbuf_finish(entbuf *) noex ;
