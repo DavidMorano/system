@@ -25,6 +25,7 @@
 
 #include	<getchostname.h>
 #include	<getclustername.h>
+#include	<getehostname.h>
 #include	<getfname.h>
 #include	<getgroupname.h>
 #include	<getnodename.h>
