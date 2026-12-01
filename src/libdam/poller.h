@@ -51,7 +51,7 @@ typedef	POLLER		poller ;
 typedef	POLLER_SPEC	poller_spec ;
 typedef	POLLER_CUR	poller_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int poller_start		(poller*) noex ;
 extern int poller_reg		(poller*,poller_spec *) noex ;
