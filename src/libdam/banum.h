@@ -35,7 +35,7 @@ struct banum_head {
 
 typedef	BANUM		banum ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	banum_start	(banum *) noex ;
 extern int	banum_prepare	(banum *) noex ;
