@@ -40,7 +40,7 @@
 #define	ITCONTROL	struct itcontrol_head
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*itcontrol_f)(void *objp,int timid,int arg) noex ;
 
@@ -57,7 +57,7 @@ struct itcontrol_head {
 
 typedef ITCONTROL	itcontrol ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int itcontrol_load(itcontrol *,void *,psem *,itcontrol_f,int) noex ;
 
