@@ -41,7 +41,7 @@ struct cgi_head {
 typedef	CGI		cgi ;
 typedef	CGI_FL		cgi_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	cgi_start	(cgi *,shio *) noex ;
 extern int	cgi_finish	(cgi *) noex ;
