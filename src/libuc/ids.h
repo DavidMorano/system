@@ -79,7 +79,7 @@ struct ids : ids_head {
 typedef IDS		ids ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	ids_load	(ids *) noex ;
     extern int	ids_ngroups	(ids *) noex ;
     extern int	ids_release	(ids *) noex ;
