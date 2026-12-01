@@ -112,7 +112,7 @@ typedef MODLOAD		modload ;
 
 typedef MODLOAD_MI	modload_mi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int modload_open(modload *,cchar *,cchar *,cchar *,int,mainv) noex ;
 extern int modload_getmv(modload *,int) noex ;
