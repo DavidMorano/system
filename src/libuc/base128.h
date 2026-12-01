@@ -21,7 +21,7 @@
 #define	BASE128_OUTLEN		8	/* output buffer length */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	base128_e(cchar *,int,char *) noex ;
 extern int	base128_d(cchar *,int,char *) noex ;
