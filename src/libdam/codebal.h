@@ -37,7 +37,7 @@ struct codebal_head {
 
 typedef	CODEBAL		codebal ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int codebal_start	(codebal *) noex ;
 extern int codebal_load		(codebal *,cchar *,int) noex ;
