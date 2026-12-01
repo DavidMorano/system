@@ -80,3 +80,4 @@ int cmpstrn(ccharp s1,ccharp s2,int n) noex {
 	return strncmp(s1,s2,size_t(n)) ;
 } /* end if (cmpstrn) */
 
+
