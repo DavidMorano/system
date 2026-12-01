@@ -19,7 +19,7 @@
 #include	<vecstr.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int procxpath(vecstr *,cchar *) noex ;
 
