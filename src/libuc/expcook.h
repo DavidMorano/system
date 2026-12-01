@@ -86,7 +86,7 @@ struct expcook : expcook_head {
 typedef EXPCOOK		expcook ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int expcook_start	(expcook *) noex ;
 extern int expcook_add		(expcook *,cchar *,cchar *,int) noex ;
