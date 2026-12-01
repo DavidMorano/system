@@ -65,7 +65,7 @@ typedef	LOOKWORD_FL	lookword_fl ;
 typedef	LOOKWORD_CUR	lookword_cur ;
 typedef	LOOKWORD_WORD	lookword_word ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int lookword_open(lookword *,cchar *,int) noex ;
 extern int lookword_close(lookword *) noex ;
