@@ -38,7 +38,7 @@ struct egs_head {
 
 typedef EGS		egs ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int egs_open	(egs *,cchar *) noex ;
 extern int egs_read	(egs *,char *,int) noex ;
