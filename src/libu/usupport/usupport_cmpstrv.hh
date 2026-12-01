@@ -20,8 +20,8 @@
 
 
 namespace libu {
-extern int	cmpstrval	(cchar *,cchar *) noex ;
-extern int	cmpstrvalø	(cchar *,cchar *) noex ;
+extern int	cmpstrv		(cchar *,cchar *) noex ;
+extern int	cmpstrvø	(cchar *,cchar *) noex ;
 } /* end namespace (libu) */
 
 
