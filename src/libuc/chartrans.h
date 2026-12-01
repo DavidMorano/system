@@ -55,7 +55,7 @@ typedef CHARTRANS	chartrans ;
 typedef	CHARTRANS_FL	chartrans_fl ;
 typedef	CHARTRANS_SET	chartrans_set ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int chartrans_open(chartrans *,cc *,int) noex ;
 extern int chartrans_close(chartrans *) noex ;
