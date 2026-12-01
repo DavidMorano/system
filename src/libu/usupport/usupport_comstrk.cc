@@ -27,13 +27,13 @@
 	matched.  If we do not match, we return a negative number.
 
 	Synopsis:
-	int comstrk{x}c(cchar *bs,cchar *sp,int sl) noex
+	int comstrk{x}c(cchar *bs,cchar *sp,int n) noex
 
 	Arguments:
 	{x}		one of: b, i, f
 	bs		base string to compare against
 	sp		test-string to test against the base string
-	sl		length of test-string
+	n		length of test-string
 
 	Returns:
 	>=0		match found and it matched up to this length
@@ -84,15 +84,16 @@ extern "C" {
 
 /* forward references */
 
-local int comstrkxc(toxc_f toxc,cchar *bs,cchar *sp,int sl) noex {
+local int comstrkxc(toxc_f tox,cchar *bs,cchar *sp,int n) noex {
 	int		i = -1 ; /* return-value */
 	if (bs && sp) ylikely {
-	    if (sl < 0) sl = INT_MAX ;
-	    for (i = 0 ; (i < sl) && bs[i] && sp[i] ; i += 1) {
-		cint ch1 = mkchar(bs[i]) ;
-		cint ch2 = mkchar(sp[i]) ;
-	        if (toxc(ch1) != toxc(ch2)) break ;
+	    int ch1, ch2 ;
+	    if (n < 0) n = INT_MAX ;
+	    for (i = 0 ; (i < n) && bs[i] && sp[i] ; i += 1) {
+		ch1 = mkchar(bs[i]) ;
+		ch2 = mkchar(sp[i]) ;
 	        if ((ch1 == '=') || (ch2 == '=')) break ;
+	        if (tox(ch1) != tox(ch2)) break ;
 	    } /* end for */
 	} /* end if (non-null) */
 	return i ;
