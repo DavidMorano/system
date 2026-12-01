@@ -69,15 +69,20 @@ OBJ21= usupport_strdcpyxw.o
 OBJ22= usupport_strnwcpy.o
 OBJ23= usupport_sixbrk.o
 
-OBJ24= usupport_cmpstrk.o usupport_cmpstrkn.o
-OBJ25= usupport_cmpstrw.o
-OBJ26= usupport_cmpstrn.o
-OBJ27= usupport_comstrk.o usupport_comstrx.o
+OBJ24= usupport_cmpstrk.o 
+OBJ25= usupport_cmpstrkn.o usupport_cmpstrkw.o
+OBJ26= usupport_cmpstrv.o 
+#OBJ27= usupport_cmpstrvn.o usupport_cmpstrvw.o
 
-OBJ28= usupport_matstrx.o usupport_matstrk.o 
-OBJ29= usupport_matstro.o 
-OBJ30= vstrorders.o
-OBJ32= 
+OBJ28= usupport_cmpstrn.o
+OBJ29= usupport_cmpstrw.o 
+OBJ30= usupport_cmpstrx.o 
+OBJ31= usupport_comstrk.o usupport_comstrx.o
+
+OBJ32= usupport_matstrk.o usupport_matstro.o 
+OBJ33= usupport_matstrx.o 
+OBJ34= vstrorders.o
+OBJ35= 
 
 OBJA= obj00.o obj01.o obj02.o obj03.o
 OBJB= obj04.o obj05.o obj06.o obj07.o
@@ -85,11 +90,13 @@ OBJC= obj08.o obj09.o obj10.o obj11.o
 OBJD= obj12.o obj13.o obj14.o obj15.o
 OBJE= obj16.o obj17.o obj18.o obj19.o
 OBJF= obj20.o obj21.o obj22.o obj23.o
-OBJG= obj24.o obj25.o obj26.o obj27.o
-OBJH= obj28.o obj29.o obj30.o
+OBJG= obj24.o obj25.o obj26.o 
+OBJH= obj28.o obj29.o obj30.o obj31.o
+OBJI= obj32.o obj33.o obj34.o
 
 OBJ += obja.o objb.o objc.o objd.o
 OBJ += obje.o objf.o objg.o objh.o
+OBJ += obji.o
 
 
 INCDIRS +=
@@ -258,6 +265,19 @@ obj31.o:		$(OBJ31)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
+obj32.o:		$(OBJ32)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj33.o:		$(OBJ33)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj34.o:		$(OBJ34)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj35.o:		$(OBJ35)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+
 obja.o:			$(OBJA)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
@@ -280,6 +300,12 @@ objg.o:			$(OBJG)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 objh.o:			$(OBJH)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obji.o:			$(OBJI)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+objj.o:			$(OBJJ)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
@@ -328,6 +354,7 @@ usupport_ustrftime.o:	usupport_ustrftime.cc	usupport_ustrftime.hh	$(INCS)
 
 usupport_cmpstrk.o:	usupport_cmpstrk.cc	usupport_cmpstrk.hh	$(INCS)
 usupport_cmpstrkn.o:	usupport_cmpstrkn.cc	usupport_cmpstrkn.hh	$(INCS)
+usupport_cmpstrkw.o:	usupport_cmpstrkw.cc	usupport_cmpstrkw.hh	$(INCS)
 usupport_cmpstrv.o:	usupport_cmpstrv.cc	usupport_cmpstrv.hh	$(INCS)
 usupport_cmpstrw.o:	usupport_cmpstrw.cc	usupport_cmpstrw.hh	$(INCS)
 usupport_cmpstrx.o:	usupport_cmpstrx.cc	usupport_cmpstrx.hh	$(INCS)
