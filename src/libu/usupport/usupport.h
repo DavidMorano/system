@@ -72,6 +72,7 @@
 
 #include	<usupport_cmpstrk.hh>
 #include	<usupport_cmpstrkn.hh>
+#include	<usupport_cmpstrkw.hh>
 #include	<usupport_cmpstrn.hh>
 #include	<usupport_cmpstrv.hh>
 #include	<usupport_cmpstrw.hh>
