@@ -30,7 +30,7 @@ struct nettime_head {
 
 typedef	NETTIME		nettime ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int getnettime(nettime *,int,int,cchar *,cchar *,int) noex ;
 
