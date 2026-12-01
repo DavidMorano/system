@@ -37,7 +37,7 @@ struct pathtrack_head {
 
 typedef	PATHTRACK	pathtrack ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int pathtrack_start	(pathtrack *) noex ;
 extern int pathtrack_finish	(pathtrack *) noex ;
