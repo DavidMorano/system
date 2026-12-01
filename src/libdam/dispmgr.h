@@ -60,7 +60,7 @@ struct dispmgr_head {
 typedef	DISPMGR		dispmgr ;
 typedef	DISPMGR_FL	dispmgr_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int dispmgr_start	(dispmgr *,int,cchar *,int,int) noex ;
 extern int dispmgr_subnew	(dispmgr *,int,int,int,int) noex ;
