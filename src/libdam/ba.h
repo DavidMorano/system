@@ -36,7 +36,7 @@ struct ba_head {
 
 typedef	BA		ba ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	ba_start	(ba *,int) noex ;
 extern int	ba_setones	(ba *) noex ;
