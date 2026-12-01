@@ -58,7 +58,7 @@ typedef	FINDUID		finduid ;
 typedef	FINDUID_FL	finduid_fl ;
 typedef	FINDUID_ST	finduid_st ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int finduid_start(finduid *,int,int) noex ;
 extern int finduid_lookup(finduid *,char *,int,uid_t) noex ;
