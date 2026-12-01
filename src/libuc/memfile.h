@@ -44,7 +44,7 @@ struct memfile_head {
 
 typedef MEMFILE		memfile ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	memfile_open	(memfile *,cchar *,int,mode_t) noex ;
 extern int	memfile_write	(memfile *,cvoid *,int) noex ;
