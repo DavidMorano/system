@@ -55,7 +55,7 @@ struct dispatcher_head {
 
 typedef	DISPATCHER	dispatcher ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	dispatcher_start(dispatcher *,int,void *,void *) noex ;
 extern int	dispatcher_add(dispatcher *,void *) noex ;
