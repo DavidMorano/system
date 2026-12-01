@@ -47,7 +47,7 @@ struct defvar_cursor {
 typedef	DEFVAR		defvar ;
 typedef	DEFVAR_CUR	defvar_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int defvar_open		(defvar *,cchar *) noex ;
 extern int defvar_curbegin	(defvar *,defvar_cur *) noex ;
