@@ -32,7 +32,7 @@ struct netfile_entry {
 typedef	NETFILE		netfile ;
 typedef	NETFILE_ENT	netfile_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int netfile_open		(netfile *,cchar *) noex ;
 extern int netfile_get		(netfile *,int,netfile_ent **) noex ;
