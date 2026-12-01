@@ -44,7 +44,7 @@ struct lookaside_head {
 
 typedef LOOKASIDE	lookaside ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int lookaside_start	(lookaside *,int,int) noex ;
 extern int lookaside_get	(lookaside *,void *) noex ;
