@@ -52,11 +52,12 @@ module ;
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
+#include	<ulogerror.h>		/* LIBU */
 #include	<ucmem.h>		/* LIBUC */
 #include	<bufsize.h>		/* LIBUC */
 #include	<sncpy.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnchr(3uc)| */
-#include	<rmx.h>			/* LIBUC |rmslashes(3uc)| */
+#include	<rmx.h>			/* LIBUC |rmcomment(3uc)| */
 #include	<sfx.h>			/* LIBUC |sfcontent(3uc)| */
 #include	<six.h>			/* LIBUC |sfxchr(3uc)| */
 #include	<isnot.h>		/* LIBUC */
@@ -154,7 +155,7 @@ int findnode::popen(ccharp fn) noex {
 			} /* end if (error) */
 		    } /* end if (memory-acquire) */
 		} /* end if (vars) */
-	    } /* end if (rmslash) */
+	    } /* end if (valid) */
 	} /* end if (non-null) */
 	DEBPRINTF("ret rs=%d\n",rs) ;
 	return (rs >= 0) ? rv : rs ;
@@ -166,23 +167,19 @@ int findnode::pclose() noex {
 	DEBPRINTF("ent\n") ;
 	if (strp) ylikely {
 	    rs = SR_OK ;
-	DEBPRINTF("mid1 rs=%d\n",rs) ;
-		if (fl.open) {
-		    rs1 = strp->close ;
-		    if (rs >= 0) rs = rs1 ;
-		    fl.open = false ;
-		} /* end */
-	DEBPRINTF("mid2 rs=%d\n",rs) ;
-		{
-		    destroy_at(strp) ;
-		} /* end */
-	DEBPRINTF("mid3 rs=%d\n",rs) ;
-		{
-		    rs1 = mem.free(strp) ;
-		    if (rs >= 0) rs = rs1 ;
-		    strp = nullptr ;
-		} /* end */
-	DEBPRINTF("mid4 rs=%d\n",rs) ;
+	    if (fl.open) {
+		rs1 = strp->close ;
+		if (rs >= 0) rs = rs1 ;
+		fl.open = false ;
+	    } /* end */
+	    {
+		destroy_at(strp) ;
+	    } /* end */
+	    {
+		rs1 = mem.free(strp) ;
+		if (rs >= 0) rs = rs1 ;
+		strp = nullptr ;
+	    } /* end */
 	    if (lbuf) ylikely {
 		rs1 = mem.free(lbuf) ;
 		if (rs >= 0) rs = rs1 ;
@@ -199,27 +196,24 @@ namespace {
 	ucstream	*strp ;
 	charp		lbuf ;
 	int		llen ;
-	finder(ucstream *p,char *lp,int ll) noex : strp(p) {
-	    lbuf	= lp ;
+	finder(ucstream *p,char *lb,int ll) noex : strp(p) {
+	    lbuf	= lb ;
 	    llen	= ll ;
 	} /* end ctor */
 	int operator () (char *rb,int rl,ccp n) noex ;
-	int procln(char *,int,ccp,ccp,int) noex ;
+	int procln	(char *,int,ccp,ccp,int) noex ;
     } ; /* end struct (finder) */
 } /* end namespace */
 
 int finder::operator () (char *rb,int rl,ccp nn) noex {
-    	int		rs = SR_OK ;
+    	int		rs ;
 	int		len = 0 ; /* return-value */
 	if ((rs = strp->rewind) >= 0) {
 	    while ((rs = strp->readln(lbuf,llen)) > 0) {
-	DEBPRINTSTR("readln() ln=",lbuf,rs) ;
-		ccharp sp ;
-		if (int sl ; (sl = sfcontent(lbuf,rs,&sp)) > 0) {
-	DEBPRINTSTR("content() ln=",sp,sl) ;
-		    rs = procln(rb,rl,nn,sp,sl) ;
+		if (int ll ; (ll = rmcomment(lbuf,rs)) > 0) {
+		    rs = procln(rb,rl,nn,lbuf,ll) ;
 		    len = rs ;
-		} /* end if (sfcontent) */
+		} /* end if (rmcomment) */
 		if ((rs < 0) || (len > 0)) break ;
 	    } /* end while */
 	} /* end if (ucstream_rewind) */
@@ -238,18 +232,18 @@ int finder::procln(char *rb,int rl,ccp nn,ccp sp,int sl) noex {
 	        DEBPRINTSTR("next=",cp,cl) ;
 	        if (int ni ; (ni = siochr(cp,cl,'.')) > 0) {
 	            DEBPRINTSTR("before-dot=",cp,ni) ;
-		    if (cmpstrn(nn,cp,ni) == 0) {
+		    if (cmpstrw(nn,cp,ni) == 0) {
 	                DEBPRINTF("cmp EQ\n") ;
 		        ccharp dop ;
 		        if (int dol ; (dol = sfdomain(cp,cl,&dop)) > 0) {
 			    DEBPRINTSTR("dn=",dop,dol) ;
-			    if (cmpstrn(locdom,dop,dol) != 0) {
+			    if (cmpstrw(locdom,dop,dol) != 0) {
 		                rs = sncpy(rb,rl,dop,dol) ;
 			        len = rs ;
 			    } /* end if (not-local) */
 	                } /* end if (sfdomain) */
 		    } /* end if (cmpstr) */
-	        } /* end if (sfdomain) */
+	        } /* end if (siochr) */
 	        sl -= intconv((cp + cl) - sp) ;
 	        sp = (cp + cl) ;
 	        if ((rs < 0) || (len > 0)) break ;
@@ -286,6 +280,12 @@ vars::operator int () noex {
 	} /* end */
 	return rs ;
 } /* end method (vars::operator) */
+
+void findnode::dtor() noex {
+	if (cint rs = close ; rs < 0) {
+	    ulogerror("findnode",rs,"fini-finish") ;
+	} /* end */
+} /* end method (findnode::dtor) */
 
 int findnode_st::operator () (ccharp fn) noex {
     	int		rs = SR_BUGCHECK ;
