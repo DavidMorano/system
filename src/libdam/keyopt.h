@@ -120,7 +120,7 @@ typedef	KEYOPT_NA	keyopt_na ;
 typedef	KEYOPT_VAL	keyopt_val ;
 typedef	KEYOPT_CUR	keyopt_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int keyopt_start		(keyopt *) noex ;
 extern int keyopt_loads		(keyopt *,cchar *,int) noex ;
