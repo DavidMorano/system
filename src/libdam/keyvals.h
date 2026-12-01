@@ -93,7 +93,7 @@ struct keyvals : keyvals_head {
 typedef VECSTR		keyvals ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int keyvals_start(keyvals *,int) noex ;
 extern int keyvals_add(keyvals *,int,cchar *,cchar *,int) noex ;
