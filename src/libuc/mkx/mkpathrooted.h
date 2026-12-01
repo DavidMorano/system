@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int		mkpathrooted(char *,cchar *) noex ;
     local inline int	mkpathabs(char *rbuf,cchar *sp) noex {
     	return mkpathrooted(rbuf,sp) ;
