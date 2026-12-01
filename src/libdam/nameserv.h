@@ -47,7 +47,7 @@ struct nameserv_head {
 typedef	NAMESERV	nameserv ;
 typedef	NAMESERV_AR	nameserv_args ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	nameserv_open(nameserv *,nameserv_args *,cc *,cc *) noex ;
 extern int	nameserv_read(nameserv *,char *,int,int) noex ;
