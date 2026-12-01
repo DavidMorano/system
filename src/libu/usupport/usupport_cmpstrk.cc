@@ -75,7 +75,7 @@ typedef cmporders	co ;
 
 extern "C" {
     typedef int (*toxc_f)	(int) noex ;
-    typedef int (*strcmp_f)	(cchar *,cchar *) noex ;
+    typedef int (*cmpx_f)	(cchar *,cchar *) noex ;
 } /* end extern (C) */
 
 
@@ -91,23 +91,24 @@ extern "C" {
 /* forward references */
 
 local inline bool isend(int ch) noex {
-    	return (ch == '=') || (ch == '\0') ;
+    	return (ch == '=') || (ch == eos) ;
 } /* end subroutine */
 
 local int cmpstrkx(toxc_f tox,cchar *e1p,cchar *e2p) noex {
 	int		rc = 0 ;
 	if (e1p && e2p) ylikely {
+	    int ch1, ch2 ;
 	    while (*e1p && *e2p) {
-		cint ch1 = mkchar(*e1p) ;
-		cint ch2 = mkchar(*e2p) ;
+		ch1 = mkchar(*e1p) ;
+		ch2 = mkchar(*e2p) ;
 	        if ((ch1 == '=') || (ch2 == '=')) break ;
 	        if (tox(ch1) != tox(ch2)) break ;
 	        e1p += 1 ;
 	        e2p += 1 ;
 	    } /* end while */
 	    if (*e1p != *e2p) {
-		cint ch1 = mkchar(*e1p) ;
-		cint ch2 = mkchar(*e2p) ;
+		ch1 = mkchar(*e1p) ;
+		ch2 = mkchar(*e2p) ;
 	        if (isend(ch1)) {
 		    rc = isend(ch2) ? 0 : (- ch2) ;
 	        } else if (isend(ch2)) {
@@ -120,7 +121,7 @@ local int cmpstrkx(toxc_f tox,cchar *e1p,cchar *e2p) noex {
 	return rc ;
 } /* end subroutine (cmpstrkx) */
 
-local int cmpstrx(strcmp_f fun,cchar *s1,cchar *s2,co fo) noex {
+local int cmpstrx(cmpx_f fun,cchar *s1,cchar *s2,co fo) noex {
     	int		rc = 0 ;
 	if (s1 || s2) ylikely {
 	    rc = +1 ;
