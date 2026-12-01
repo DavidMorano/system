@@ -49,7 +49,7 @@ typedef QUERYSTR	querystr ;
 typedef QUERYSTR_FL	querystr_fl ;
 typedef QUERYSTR_CUR	querystr_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int querystr_start(querystr *,cchar *,int) noex ;
 extern int querystr_count(querystr *) noex ;
