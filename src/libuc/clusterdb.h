@@ -45,7 +45,7 @@ struct clusterdb_head {
 typedef CLUSTERDB	clusterdb ;
 typedef CLUSTERDB_CUR	clusterdb_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int clusterdb_open(clusterdb *,cchar *) noex ;
 extern int clusterdb_fileadd(clusterdb *,cchar *) noex ;
