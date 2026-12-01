@@ -57,7 +57,7 @@ struct msgdata_head {
 
 typedef MSGDATA		msgdata ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	msgdata_init(msgdata *,int) noex ;
 extern int	msgdata_setaddr(msgdata *,cvoid *,int) noex ;
