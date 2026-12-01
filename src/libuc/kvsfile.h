@@ -53,7 +53,7 @@ struct kvsfile_head {
 typedef KVSFILE		kvsfile ;
 typedef KVSFILE_CUR	kvsfile_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int kvsfile_open(kvsfile *,int,cchar *) noex ;
 extern int kvsfile_fileadd(kvsfile *,cchar *) noex ;
