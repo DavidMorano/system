@@ -71,7 +71,7 @@ typedef	LOADAVE_FL		loadave_fl ;
 typedef	LOADAVE_MID		loadave_mid ;
 typedef	LOADAVE_VAL		loadave_val ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int loadave_start	(loadave *) noex ;
 extern int loadave_readmid	(loadave *,loadave_mid *) noex ;
