@@ -72,7 +72,7 @@ typedef	NODESEARCH_FL	nodesearch_fl ;
 typedef	NODESEARCH_FI	nodesearch_fi ;
 typedef NODESEARCH_CUR	nodesearch_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int nodesearch_open(nodesearch *,cchar *,int) noex ;
 extern int nodesearch_search(nodesearch *,cchar *,int) noex ;
