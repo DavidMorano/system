@@ -44,7 +44,7 @@ struct offindex_head {
 typedef	OFFINDEX	offindex ;
 typedef	OFFINDEX_FL	offindex_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	offindex_start	(offindex *,int) noex ;
 extern int	offindex_add	(offindex *,off_t,int) noex ;
