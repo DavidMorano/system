@@ -46,7 +46,7 @@ struct clientinfo_head {
 
 typedef	CLIENTINFO	clientinfo ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int clientinfo_start	(clientinfo *) noex ;
 extern int clientinfo_finish	(clientinfo *) noex ;
