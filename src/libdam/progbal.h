@@ -40,7 +40,7 @@ struct progbal_head {
 
 typedef	PROGBAL		progbal ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int progbal_start	(progbal *) noex ;
 extern int progbal_load		(progbal *,cchar *,int) noex ;
