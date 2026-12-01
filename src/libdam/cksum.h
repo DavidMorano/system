@@ -49,7 +49,7 @@ typedef	CKSUM		cksum ;
 typedef	CKSUM_FL	cksum_fl ;
 typedef	CKSUM_ST	cksum_st ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int cksum_start		(cksum *) noex ;
 extern int cksum_begin		(cksum *) noex ;
