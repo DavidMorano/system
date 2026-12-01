@@ -59,7 +59,7 @@ struct percache_head {
 typedef PERCACHE	percache ;
 typedef	PERCACHE_ITEM	percache_item ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int percache_init	(percache *) noex ;
 extern int percache_finireg	(percache *) noex ;
 extern int percache_invalidate	(percache *) noex ;
