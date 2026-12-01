@@ -50,7 +50,7 @@ typedef	CMDMAP		cmdmap ;
 typedef	CMDMAP_FL	cmdmap_fl ;
 typedef	CMDMAP_ENT	cmdmap_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int cmdmap_start		(cmdmap *,const cmdmap_ent *) noex ;
 extern int cmdmap_finish	(cmdmap *) noex ;
