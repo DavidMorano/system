@@ -26,7 +26,7 @@
 #include	<usysdefs.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern cchar	*delenv(cchar *) noex ;
 
