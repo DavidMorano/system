@@ -36,7 +36,7 @@ struct librandom_head {
 
 typedef LIBRANDOM	librandom ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	librandom_start		(librandom *,int,uint)	noex ;
 extern int	librandom_finish	(librandom *)		noex ;
