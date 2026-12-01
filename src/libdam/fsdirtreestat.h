@@ -35,7 +35,7 @@ enum typestats {
     	typestat_overlast
 } ; /* end enum (typestats) */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	fsdirtreestat(cchar *,int,ustat *) noex ;
 
