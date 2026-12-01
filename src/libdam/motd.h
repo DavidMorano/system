@@ -72,7 +72,7 @@ typedef	MOTD_FL		motd_fl ;
 typedef	MOTD_ID		motd_id ;
 typedef	MOTD_MR		motd_mr ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	motd_open(motd *,cchar *) noex ;
 extern int	motd_check(motd *,time_t) noex ;
