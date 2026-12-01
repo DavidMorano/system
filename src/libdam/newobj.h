@@ -31,7 +31,7 @@
 /* object defines */
 #define	newobj(otype,n)		(otype*) newobjsub((n),szof(otype))
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern void	*newobjsub(int,int) noex ;
 
