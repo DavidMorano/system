@@ -50,7 +50,7 @@ typedef	KEYSYMER_FL	keysymer_fl ;
 typedef	KEYSYMER_KE	keysymer_ke ;
 typedef	KEYSYMER_CUR	keysymer_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int keysymer_open(keysymer *,cchar *) noex ;
 extern int keysymer_count(keysymer *) noex ;
