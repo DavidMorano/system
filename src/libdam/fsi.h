@@ -46,7 +46,7 @@ struct fsi_head {
 
 typedef FSI		fsi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	fsi_start	(fsi *) noex ;
 extern int	fsi_add		(fsi *,cchar *,int) noex ;
