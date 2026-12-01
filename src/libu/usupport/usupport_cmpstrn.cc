@@ -54,6 +54,7 @@
 #include	<usysdefs.h>		/* LIBU */
 #include	<usys.h>		/* LIBU |cmpstr(3u)| + |cmpstrn(3u)| */
 #include	<localmisc.h>		/* LIBU */
+#include	<mkchar.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
 #include	"usupport_toxc.hh"
@@ -75,7 +76,8 @@ using libu::tofc ;			/* subroutine */
 typedef cmporders	co ;
 
 extern "C" {
-    typedef int (*cmpstrn_f)(cchar *,cchar *,int) noex ;
+    typedef int (*toxc_f)(int) noex ;
+    typedef int (*cmpn_f)(cchar *,cchar *,int) noex ;
 } /* end extern (C) */
 
 
@@ -90,7 +92,21 @@ extern "C" {
 
 /* forward references */
 
-local int cmpstrnø(cmpstrn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
+local int cmpstrnxc(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
+	int		rc = 0 ;
+	if (e1p && e2p) ylikely {
+	    int ch1, ch2 ;
+	    for (int i = 0 ; (i < n) ; i += 1) {
+	        ch1 = mkchar(*e1p++) ;
+	        ch2 = mkchar(*e2p++) ;
+	        rc = tox(ch1) - tox(ch2) ;
+	        if (rc || !ch1 || !ch2) break ;
+	    } /* end for */
+	} /* end if (non-null) */
+	return rc ;
+} /* end subroutine cmpstrnxc) */
+
+local int cmpstrnø(cmpn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
     	int		rc = 0 ;
 	if (s1 || s2) ylikely {
 	    rc = +1 ;
@@ -131,35 +147,11 @@ namespace libu {
 	} /* end if (non-null) */
 	return rc ;
     } /* end subroutine (strnnasecmp) */
-} /* end namespace (libu) */
-
-namespace libu {
     int cmpstrnic(cchar *e1p,cchar *e2p,int n) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    for (int i = 0 ; (i < n) ; i += 1) {
-	        cint ch1 = touc(*e1p++) ;
-	        cint ch2 = touc(*e2p++) ;
-	        rc = ch1 - ch2 ;
-	        if (rc || !ch1 || !ch2) break ;
-	    } /* end for */
-	} /* end if (non-null) */
-	return rc ;
+	return cmpstrnxc(touc,e1p,e2p,n) ;
     } /* end subroutine */
-} /* end namespace (libu) */
-
-namespace libu {
     int cmpstrnfc(cchar *e1p,cchar *e2p,int n) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    for (int i = 0 ; (i < n) ; i += 1) {
-	        cint ch1 = tofc(*e1p++) ;
-	        cint ch2 = tofc(*e2p++) ;
-	        rc = ch1 - ch2 ;
-	        if (rc || !ch1 || !ch2) break ;
-	    } /* end for */
-	} /* end if (non-null) */
-	return rc ;
+	return cmpstrnxc(tofc,e1p,e2p,n) ;
     } /* end subroutine (cmpstrnfc) */
 } /* end namespace (libu) */
 
