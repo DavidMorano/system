@@ -55,7 +55,7 @@ struct dw_flags {
 	uint		subdirs:1 ;
 } ; /* end struct */
 
-EXTERNC_begin
+EXTERNC_beg
 struct dw_head {
 	vecobj		*elp ;			/* directory entries */
 	cchar		*dirname ;		/* directory path */
@@ -82,7 +82,7 @@ typedef	DIRWATCH_FL		dirwatch_fl ;
 typedef	DIRWATCH_ENT		dirwatch_ent ;
 typedef	DIRWATCH_CUR		dirwatch_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int dirwatch_start	(dirwatch *,cchar *,int) noex ;
 extern int dirwatch_finish	(dirwatch *) noex ;
