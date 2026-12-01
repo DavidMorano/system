@@ -45,7 +45,7 @@ struct progsig_noter {
 
 typedef	PROGSIG_NOTE	progsig_note ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	progsig_init(void) noex ;
 extern int	progsig_fini(void) noex ;
