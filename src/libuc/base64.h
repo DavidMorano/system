@@ -23,7 +23,7 @@
 
 extern cuchar	base64_et[] ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	base64_e(cchar *,int,char *) noex ;
 extern int	base64_d(cchar *,int,char *) noex ;
