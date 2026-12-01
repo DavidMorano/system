@@ -27,7 +27,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern cchar	*maxvecaddr(mainv) noex ;
 
