@@ -39,7 +39,7 @@ struct msgbuf_head {
 
 typedef	MSGBUF		msgbuf ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	msgbuf_start	(msgbuf *,int,int,int) noex ;
 extern int	msgbuf_read	(msgbuf *,cchar **) noex ;
