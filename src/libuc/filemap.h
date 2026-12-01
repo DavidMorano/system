@@ -103,7 +103,7 @@ struct filemap : filemap_head {
 typedef FILEMAP		filemap ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	filemap_open	(filemap *,cchar *,size_t) noex ;
     extern int	filemap_stat	(filemap *,ustat *) noex ;
     extern int	filemap_read	(filemap *,int,void *) noex ;
