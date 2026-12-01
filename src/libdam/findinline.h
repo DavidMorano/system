@@ -35,7 +35,7 @@ struct findinline_head {
 
 typedef FINDINLINE	findinline ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	findinline_esc(findinline *,cchar *,int) noex ;
 
