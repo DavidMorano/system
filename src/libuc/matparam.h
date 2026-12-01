@@ -27,7 +27,7 @@
 #include	<usysrets.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern bool	matparam(cshort *,int,int) noex ;
 
