@@ -121,7 +121,7 @@ typedef	LOGZONE_FL	logzone_fl ;
 typedef	LOGZONE_ENT	logzone_ent ;
 typedef	LOGZONE_CUR	logzone_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int logzone_open(logzone *,cchar *,int,mode_t) noex ;
 extern int logzone_curbegin(logzone *,logzone_cur *) noex ;
 extern int logzone_curend(logzone *,logzone_cur *) noex ;
