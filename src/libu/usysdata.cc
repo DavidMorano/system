@@ -49,7 +49,7 @@
 	<0		error (system-return)
 
 	Notes:
-	Yes, a good bit (most of) the stuff below is the caching
+	1. Yes, a good bit (most of) the stuff below is the caching
 	mechanism for four of the possible requests.  Those four
 	requests are for information that will not (cannot) change
 	during the entire time that the operating system is running.
@@ -71,6 +71,11 @@
 	    usysauxinforeq_hwprovider
 	Enjoy!
 
+	2. On the |u_gethostname(3u)| subroutine, the standard buffer
+	size of the bufer passed is expected to be +1 more than the
+	buffer length passed to the subroutine.  This is (pretty much)
+	a universal standard.
+
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be ordered first to configure */
@@ -80,9 +85,8 @@
 #include	<climits>		/* CSTD |INT_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strrchr(3c)| */
-#include	<new>			/* C++STD |nothrow(3c++)| */
-#include	<utility>		/* C++STD |unreachable(3c++)| */
+#include	<new>			/* C++STD */
+#include	<utility>		/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
@@ -111,6 +115,7 @@ using libu::snwcpy ;			/* subroutine */
 using libu::strwcpy ;			/* subroutine */
 using libu::rmdot ;			/* subroutine */
 using libu::siochr ;			/* subroutine */
+using libu::ctdec ;			/* subroutine */
 using usysauxinfo::ugetauxinfo ;	/* subroutine */
 
 
@@ -189,7 +194,7 @@ namespace {
 
 /* forward references */
 
-local sysret_t usys_uname	(utsname *) noex ;
+local sysret_t local_uname	(utsname *) noex ;
 local sysret_t uname_machine	(utsname *) noex ;
 local sysret_t uname_nodename	(utsname *) noex ;
 local sysret_t local_getauxinfo	(char *,int,int) noex ;
@@ -212,7 +217,7 @@ constexpr int		reqs[] = {
 	SAI_HWPROVIDER
 } ; /* end array */
 
-constexpr cchar		defmachine[] = "Intel(R) Core(TM) i7" ;
+constexpr cchar		defmachine[]	= "Intel(R) Core(TM) i7" ;
 constexpr cbool		f_sunos		= F_SUNOS ;
 constexpr cbool		f_darwin	= F_DARWIN ;
 constexpr cbool		f_linux		= F_LINUX ;
@@ -227,12 +232,12 @@ int u_uname(utsname *up) noex {
 	int		rs = SR_FAULT ;
 	int		rc = 0 ; /* return-value */
 	if (up) ylikely {
-	    if ((rs = usys_uname(up)) >= 0) ylikely {
+	    if ((rs = local_uname(up)) >= 0) ylikely {
 		rc = rs ;
 		for (cauto &f : usubs) {
 		    if ((rs = f(up)) < 0) break ;
 		} /* end for */
-	    } /* end if (usys_uname) */
+	    } /* end if (local_uname) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? rc : rs ;
 } /* end subroutine (u_uname) */
@@ -240,7 +245,7 @@ int u_uname(utsname *up) noex {
 int u_getnodename(char *rbuf,int rlen) noex {
 	cnothrow	nt{} ;
 	int		rs = SR_FAULT ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
 	if (rbuf) ylikely {
 	    rs = SR_NOMEM ;
 	    if (UTSNAME *utsp = new(nt) UTSNAME) ylikely {
@@ -259,16 +264,20 @@ int u_getnodename(char *rbuf,int rlen) noex {
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (u_getnodename) */
 
+/* note: standard (buffer-length + 1) is expected */
 int u_gethostname(char *hbuf,int hlen) noex {
 	int		rs = SR_FAULT ;
-	if (hbuf) {
+	if (hbuf) ylikely {
+	    cint hsz = (hlen + 1) ;
 	    rs = SR_INVALID ;
 	    hbuf[0] = eos ;
-	    if (hlen > 0) {
-		csize	hsize = size_t(hlen + 1) ;
-	        if ((rs = gethostname(hbuf,hsize)) >= 0) {
-	            hbuf[hlen] = eos ;
-	            rs = lenstr(hbuf) ;
+	    if (hlen > 0) ylikely {
+		csize hsize = size_t(hsz) ;
+	        if ((rs = gethostname(hbuf,hsize)) >= 0) ylikely {
+	            if ((rs = lenstr(hbuf,hsz)) == hsz) {
+			hbuf[hlen] = eos ; /* <- safety */
+	                rs = SR_OVERFLOW ;
+		    } /* end if (check for overflow) */
 	        } else {
 	            rs = (neg errno) ;
 	        } /* end */
@@ -326,11 +335,11 @@ namespace libu {
 
 /* local subroutines */
 
-local sysret_t usys_uname(utsname *utsp) noex {
+local sysret_t local_uname(utsname *utsp) noex {
 	syscaller	sc ;
 	sc.m = &syscaller::std_uname ;
 	return sc(utsp) ;
-} /* end subroutine (usys_uname) */
+} /* end subroutine (local_uname) */
 
 local sysret_t uname_machine(utsname *up) noex {
 	cint		mlen = (szof(up->machine) - 1) ;
