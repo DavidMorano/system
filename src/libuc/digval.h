@@ -46,11 +46,11 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	digval(int) noex ;	/* <- base 64 */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	digvalbin(int) noex ;	/* <- base 2 */
 extern int	digvaloct(int) noex ;	/* <- base 8 */
 extern int	digvaldec(int) noex ;	/* <- base 10 */
