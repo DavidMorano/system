@@ -106,7 +106,7 @@ typedef OUTLINE		outline ;
 
 typedef	OUTLINE_FL	outline_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	outline_start		(outline *,bfile *,int) noex ;
 extern int	outline_finish		(outline *) noex ;
