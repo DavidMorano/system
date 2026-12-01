@@ -60,7 +60,7 @@ typedef	ISSUE		issue ;
 typedef	ISSUE_FL	issue_fl ;
 typedef	ISSUE_MAP	issue_map ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	issue_open(issue *,cchar *) noex ;
 extern int	issue_check(issue *,time_t) noex ;
