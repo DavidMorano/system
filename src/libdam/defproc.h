@@ -26,7 +26,7 @@
 #include	<expcook.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int defproc(vecstr *,con mainv envv,expcook *,cchar *) noex ;
 
