@@ -17,7 +17,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int opensockaddr(int,int,int,SOCKADDR *,int) noex ;
 
