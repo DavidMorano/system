@@ -29,7 +29,7 @@
 #include	<mknpathxw.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkpath1(char *,cc *) noex ;
     extern int mkpath2(char *,cc *,cc *) noex ;
     extern int mkpath3(char *,cc *,cc *,cc *) noex ;
