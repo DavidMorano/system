@@ -89,7 +89,7 @@ struct intiq : intiq_head {
 typedef INTIQ		intiq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	intiq_start	(intiq *) noex ;
 extern int	intiq_ins	(intiq *,int) noex ;
