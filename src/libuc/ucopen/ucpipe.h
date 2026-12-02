@@ -24,7 +24,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_pipe(int *) noex ;
 extern int	uc_pipes(int *,int) noex ;
