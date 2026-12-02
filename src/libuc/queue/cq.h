@@ -93,7 +93,7 @@ struct cq : cq_head {
 typedef CQ		cq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int cq_start	(cq *) noex ;
 extern int cq_finish	(cq *) noex ;
