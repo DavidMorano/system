@@ -23,7 +23,7 @@
   	Names:
 
   	Description:
-	Additional (or supplemental) support for UNIX® limits.
+	Support for UNIX® process functionality.
 
 	Synopsis:
 
