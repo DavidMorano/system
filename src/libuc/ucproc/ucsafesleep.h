@@ -42,7 +42,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int uc_safesleep(int) noex ;
 EXTERNC_end
 
