@@ -18,7 +18,7 @@
 #include	<mkuuid.h>		/* LIBUC |uuid_dat| below */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snuuid(char *,int,uuid_dat *) noex ;
 EXTERNC_end
 
