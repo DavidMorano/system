@@ -24,14 +24,12 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int uc_sigsetempty	(mut sigset_t *) noex ;
-extern int uc_sigsetfill	(mut sigset_t *) noex ;
-extern int uc_sigsetadd		(mut sigset_t *,int) noex ;
-extern int uc_sigsetdel		(mut sigset_t *,int) noex ;
-extern int uc_sigsetismem	(con sigset_t *,int) noex ;
-
+EXTERNC_beg
+    extern int uc_sigsetempty	(mut sigset_t *) noex ;
+    extern int uc_sigsetfill	(mut sigset_t *) noex ;
+    extern int uc_sigsetadd	(mut sigset_t *,int) noex ;
+    extern int uc_sigsetdel	(mut sigset_t *,int) noex ;
+    extern int uc_sigsetismem	(con sigset_t *,int) noex ;
 EXTERNC_end
 
 
