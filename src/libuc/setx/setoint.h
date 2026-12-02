@@ -32,7 +32,7 @@ struct setoint_head {
 typedef SETOINT		setoint ;
 typedef SETOINT_CUR	setoint_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int setoint_start	(setoint *) noex ;
 extern int setoint_finish	(setoint *) noex ;
