@@ -105,7 +105,7 @@ struct plainq : plainq_head {
 typedef PLAINQ		plainq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int plainq_start		(plainq *) noex ;
 extern int plainq_finish	(plainq *) noex ;
