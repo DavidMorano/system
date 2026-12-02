@@ -25,7 +25,7 @@
 #include	<vecstr.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int netgroupcheck(cchar *,vecstr *,vecstr *) noex ;
 
