@@ -32,7 +32,7 @@
 
 #ifndef	TYPEDEF_SIGHANDF
 #define	TYPEDEF_SIGHANDF
-EXTERNC_begin
+EXTERNC_beg
 typedef void (*sighand_f)(int,siginfo_t *,void *) noex ;
 EXTERNC_end
 #endif /* TYPEDEF_SIGHANDF */
@@ -84,7 +84,7 @@ struct sighand : sighand_head {
 typedef	SIGHAND		sighand ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sighand_start(sighand *,cint *,cint *,cint *,sighand_f) noex ;
 extern int sighand_finish(sighand *) noex ;
