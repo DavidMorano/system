@@ -46,12 +46,12 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strcmp(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU |toxc(3u)| */
+#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
@@ -73,7 +73,7 @@ using libu::tofc ;			/* subroutine */
 typedef cmporders	co ;
 
 extern "C" {
-    typedef int (*cmpstr_f)	(cchar *,cchar *) noex ;
+    typedef int (*cmpx_f)	(cchar *,cchar *) noex ;
     typedef int (*toxc_f)	(int) noex ;
 } /* end extern (C) */
 
@@ -92,17 +92,18 @@ extern "C" {
 local int cmpstrxc(toxc_f tox,cchar *s1,cchar *s2) noex {
 	int		rc = 0 ;
 	if (s1 && s2) ylikely {
+	    int ch1, ch2 ;
 	    while (rc == 0) {
-	        cint ch1 = tox(*s1++) ;
-	        cint ch2 = tox(*s2++) ;
-	        rc = ch1 - ch2 ;
+	        ch1 = mkchar(*s1++) ;
+	        ch2 = mkchar(*s2++) ;
+	        rc = tox(ch1) - tox(ch2) ;
 	        if (!ch1 || !ch2) break ;
 	    } /* end while */
 	} /* end if (non-null) */
 	return rc ;
 } /* end subroutine (cmpstrxc) */
 
-local int cmpstrøx(cmpstr_f fun,cchar *s1,cchar *s2,co fo) noex {
+local int cmpstrøx(cmpx_f fun,cchar *s1,cchar *s2,co fo) noex {
     	int		rc = 0 ;
 	if (s1 || s2) ylikely {
 	    rc = +1 ;
@@ -132,7 +133,7 @@ local int cmpstrøx(cmpstr_f fun,cchar *s1,cchar *s2,co fo) noex {
 int cmpstrbc(cchar *s1,cchar *s2) noex {
     	int		rc = 0 ;
 	if (s1 && s2) ylikely {
-	    rc = strcmp(s1,s2) ;
+	    rc = cmpstr(s1,s2) ;
 	}
 	return rc ;
 } /* end subroutine (cmpstrbc) */
