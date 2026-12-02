@@ -73,7 +73,7 @@ struct namestr : namestr_head {
 typedef NAMESTR		namestr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	namestr_start		(namestr *,cchar *,int) noex ;
     extern int	namestr_next		(namestr *,cchar **,int *,int *) noex ;
     extern int	namestr_skipwhite	(namestr *) noex ;
