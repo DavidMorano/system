@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snflagsfs	(char *,int,ulong) noex ;
     extern int snflagsopen	(char *,int,ulong) noex ;
     extern int snflagspoll	(char *,int,ulong) noex ;
