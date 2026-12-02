@@ -26,7 +26,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_strtof(cchar *,cchar **,float *)		noex ;
 extern int	uc_strtod(cchar *,cchar **,double *)		noex ;
