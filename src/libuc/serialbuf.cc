@@ -38,12 +38,14 @@
 #include	<usyscalls.h>		/* LIBU |ulogerror(3u)| */
 #include	<stdintx.h>		/* LIBU |longlong| */
 #include	<stdorder.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"serialbuf.h"
 
+#pragma		GCC dependency		"mod/libutil.ccm"
+
+import libutil ;			/* |lenstr(3u)| */
 
 /* local defines */
 
@@ -73,15 +75,19 @@ typedef longlong *	longlongp ;
 local int serialbuf_wok(serialbuf *op,cvoid *wp,int wl) noex {
 	int		rs = SR_FAULT ;
 	if (op && wp) ylikely {
-	    if (op->sbuf) ylikely {
-		if ((rs = op->i) >= 0) ylikely {
-		    cint	al = (op->slen - op->i) ;
-		    rs = SR_TOOBIG ;
-	            if (al >= wl) {
-		        rs = al ;
+	    rs = SR_INVALID ;
+	    if (wl >= 0) {
+		rs = SR_OK ;
+	        if (op->sbuf) ylikely {
+		    if ((rs = op->i) >= 0) ylikely {
+		        cint al = (op->slen - op->i) ;
+		        rs = SR_TOOBIG ;
+	                if (al >= wl) {
+		            rs = al ;
+		        }
 		    }
-		}
-	    }
+	        } /* end */
+	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (serialbuf_wok) */
@@ -114,23 +120,31 @@ local int serialbuf_rx(serialbuf *op,T *rp) noex {
 	    cchar	*sp = (op->sbuf + op->i) ;
 	    stdorder_r(sp,rp) ;
 	    op->i += sz ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine-template (serialbuf_rx) */
 
 template<typename T>
 local int serialbuf_rxa(serialbuf *op,T *rp,int n) noex {
 	cint		sz = szof(T) ;
-	for (int i = 0 ; (op->i >= 0) && (i < n) ; i += 1) {
-	    if ((op->slen - op->i) >= sz) {
-		cchar	*sp = (op->sbuf + op->i) ;
-	        stdorder_r(sp,(rp + i)) ;
-	        op->i += sz ;
-	    } else {
-	        op->i = SR_TOOBIG ;
-	    }
-	} /* end for */
-	return op->i ;
+	int		rs = SR_FAULT ;
+	if (op && rp) ylikely {
+	    if ((rs = op->i) >= 0) ylikely {
+	        rs = SR_OK ;
+	        for (int i = 0 ; (rs >= 0) && (i < n) ; i += 1) {
+	            if ((op->slen - op->i) >= sz) {
+		        cchar	*sp = (op->sbuf + op->i) ;
+	                stdorder_r(sp,(rp + i)) ;
+	                op->i += sz ;
+	            } else {
+	                rs = SR_TOOBIG ;
+		        op->i = rs ;
+	            } /* end if (error) */
+	        } /* end for */
+		if (rs >= 0) rs = op->i ;
+	    } /* end if (valid) */
+	} /* end if (non-null) */
+	return rs ;
 } /* end subroutine-template (serialbuf_rxa) */
 
 template<typename T>
@@ -141,23 +155,31 @@ local int serialbuf_wx(serialbuf *op,T v) noex {
 	    char	*bp = (op->sbuf + op->i) ;
 	    stdorder_w(bp,v) ;
 	    op->i += sz ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine-template (serialbuf_wx) */
 
 template<typename T>
 local int serialbuf_wxa(serialbuf *op,T *wa,int n) noex {
 	cint		sz = szof(T) ;
-	for (int i = 0 ; (op->i >= 0) && (i < n) ; i += 1) {
-	    if ((op->slen - op->i) >= sz) {
-		char	*bp = (op->sbuf + op->slen) ;
-	        stdorder_w(bp,wa[i]) ;
-	        op->i += sz ;
-	    } else {
-	        op->i = SR_TOOBIG ;
-	    }
-	} /* end for */
-	return op->i ;
+	int		rs = SR_FAULT ;
+	if (op && wa) ylikely {
+	    if ((rs = op->i) >= 0) ylikely {
+	        rs = SR_OK ;
+	        for (int i = 0 ; (rs >= 0) && (i < n) ; i += 1) {
+	            if ((op->slen - op->i) >= sz) {
+		        char	*bp = (op->sbuf + op->slen) ;
+	                stdorder_w(bp,wa[i]) ;
+	                op->i += sz ;
+	            } else {
+	                rs = SR_TOOBIG ;
+		        op->i = rs ;
+	            } /* end if (error) */
+	        } /* end for */
+		if (rs >= 0) rs = op->i ;
+	    } /* end if (valid) */
+	} /* end if (non-null) */
+	return rs ;
 } /* end subroutine-template (serialbuf_wxa) */
 
 
@@ -209,7 +231,7 @@ int serialbuf_adv(serialbuf *op,int sz) noex {
 	int		rs ;
 	if ((rs = serialbuf_szok(op,sz)) >= 0) ylikely {
 	    op->i += sz ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (serialbuf_adv) */
 
@@ -241,9 +263,9 @@ int serialbuf_robj(serialbuf *op,void *rp,int rl) noex {
 	int		rs ;
 	if ((rs = serialbuf_rok(op,rb,rl)) >= 0) ylikely {
 	    cchar	*sp = (op->sbuf + op->i) ;
-	    memcpy(rp,sp,rl) ;
+	    memcopy(rp,sp,rl) ;
 	    op->i += rl ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (serialbuf_robj) */
 
@@ -254,7 +276,7 @@ int serialbuf_rc(serialbuf *op,char *rp) noex {
 	    cchar	*sp = (op->sbuf + op->i) ;
 	    *rp = *sp ;
 	    op->i += sz ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (serialbuf_rc) */
 
@@ -292,7 +314,7 @@ int serialbuf_rstrn(serialbuf *op,char *rbuf,int rlen) noex {
 	int		rl = 0 ;
 	if ((rs = serialbuf_rok(op,rbuf,rlen)) >= 0) ylikely {
 	    cchar	*sp = (op->sbuf + op->i) ;
-	    rl = intconv(strwcpy(rbuf,sp,rlen) - rbuf) ;
+	    rl = intconv(strcpyw(rbuf,sp,rlen) - rbuf) ;
 	    op->i += rl ;
 	} /* end if (valid) */
 	return (rs >= 0) ? rl : rs ;
@@ -317,7 +339,7 @@ int serialbuf_rbuf(serialbuf *op,char *rbuf,int rlen) noex {
 	int		rl = 0 ;
 	if ((rs = serialbuf_rok(op,rbuf,rlen)) >= 0) ylikely {
 	    cchar	*sp = (op->sbuf + op->i) ;
-	    memcpy(rbuf,sp,rlen) ;
+	    memcopy(rbuf,sp,rlen) ;
 	    rl = rlen ;
 	    op->i += rl ;
 	} /* end if (valid) */
@@ -384,9 +406,9 @@ int serialbuf_wobj(serialbuf *op,cvoid *wp,int wl) noex {
 	int		rs ;
 	if ((rs = serialbuf_wok(op,wb,wl)) >= 0) ylikely {
 	    char	*bp = (op->sbuf + op->i) ;
-	    memcpy(bp,wp,wl) ;
+	    memcopy(bp,wp,wl) ;
 	    op->i += wl ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (serialbuf_wobj) */
 
@@ -397,7 +419,7 @@ int serialbuf_wc(serialbuf *op,char ch) noex {
 	    char	*bp = (op->sbuf + op->slen) ;
 	    *bp = char(ch) ;
 	    op->i += sz ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (serialbuf_wc) */
 
@@ -430,39 +452,45 @@ int serialbuf_wlla(serialbuf *op,const longlong *llwa,int n) noex {
 } /* end subroutine (serialbuf_wlla) */
 
 /* write a fixed length string (possibly not NUL-terminated) */
-int serialbuf_wstrn(serialbuf *op,cchar *wbuf,int wlen) noex {
+int serialbuf_wstrn(serialbuf *op,cchar *sp,int 탎l) noex {
 	int		rs ;
 	int		wl = 0 ;
-	if ((rs = serialbuf_wok(op,wbuf,wlen)) >= 0) ylikely {
-	    char	*bp = (op->sbuf + op->i) ;
-	    strncpy(bp,wbuf,wlen) ;
-	    wl = wlen ;
-	    op->i += wl ;
-	}
+	if (int sl ; (sl = getlenstr(sp,탎l)) >= 0) {
+	    if ((rs = serialbuf_wok(op,sp,sl)) >= 0) ylikely {
+	        charp bp = (op->sbuf + op->i) ;
+	        strcpyn(bp,sp,sl) ;
+	        wl = sl ;
+	        op->i += wl ;
+	    }
+	} /* end if (non-null) */
 	return (rs >= 0) ? wl : rs ;
 } /* end subroutine (serialbuf_wstrn) */
 
 /* write a NUL-terminated variable length string */
-int serialbuf_wstrw(serialbuf *op,cchar *wbuf,int wlen) noex {
+int serialbuf_wstrw(serialbuf *op,cchar *sp,int 탎l) noex {
 	int		rs ;
 	int		wl = 0 ;
-	if ((rs = serialbuf_wok(op,wbuf,(wlen+1))) >= 0) ylikely {
-	    char	*bp = (op->sbuf + op->i) ;
-	    wl = intconv(strwcpy(bp,wbuf,wlen) - bp) ;
-	    op->i += wl ;
-	}
+	if (int sl ; (sl = getlenstr(sp,탎l)) >= 0) {
+	    if ((rs = serialbuf_wok(op,sp,(sl +1))) >= 0) ylikely {
+	        charp bp = (op->sbuf + op->i) ;
+	        wl = intconv(strcpyw(bp,sp,sl) - bp) ;
+	        op->i += wl ;
+	    }
+	} /* end if (getlenstr) */
 	return (rs >= 0) ? wl : rs ;
 } /* end subroutine (serialbuf_wstrw) */
 
 int serialbuf_wbuf(serialbuf *op,cchar *wbuf,int wlen) noex {
-	int		rs ;
+	int		rs = SR_INVALID ;
 	int		wl = 0 ;
-	if ((rs = serialbuf_wok(op,wbuf,(wlen+1))) >= 0) ylikely {
-	    char	*bp = (op->sbuf + op->i) ;
-	    memcpy(bp,wbuf,wlen) ;
-	    wl = wlen ;
-	    op->i += wl ;
-	}
+	if (wlen >= 0) {
+	    if ((rs = serialbuf_wok(op,wbuf,(wlen+1))) >= 0) ylikely {
+	        charp bp = (op->sbuf + op->i) ;
+	        memcopy(bp,wbuf,wlen) ;
+	        wl = wlen ;
+	        op->i += wl ;
+	    }
+	} /* end if (valid) */
 	return (rs >= 0) ? wl : rs ;
 } /* end subroutine (serialbuf_wbuf) */
 
@@ -719,7 +747,7 @@ int serialbuf::adv(int sz) noex {
 void serialbuf::dtor() noex {
 	if (cint rs = int(finish) ; rs < 0) {
 	    ulogerror("serialbuf",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (serialbuf::dtor) */
 
 serialbuf_co::operator int () noex {
