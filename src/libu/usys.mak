@@ -67,7 +67,7 @@ OBJ18_USYS= usys_strw.o usys_in4in6addr.o
 OBJ19_USYS= usys_execname.o usys_termios.o
 
 OBJ20_USYS= usys_strx.o usys_strxbrk.o usys_strxchr.o
-OBJ21_USYS= usys_stpcpy.o usys_stpncpy.o
+OBJ21_USYS= usys_stpcpy.o usys_stpcpyn.o
 OBJ22_USYS= usys_strbcpy.o usys_strsub.o
 OBJ23_USYS= usys_lenstr.o usys_hasx.o
 
@@ -328,7 +328,7 @@ usys_getexecname.o:	usys_getexecname.cc	usys_getexecname.h	$(INCS)
 usys_stat.o:		usys_stat.cc		usys_stat.h		$(INCS)
 usys_stime.o:		usys_stime.cc		usys_stime.h		$(INCS)
 usys_stpcpy.o:		usys_stpcpy.cc		usys_stpcpy.h		$(INCS)
-usys_stpncpy.o:		usys_stpncpy.cc		usys_stpncpy.h		$(INCS)
+usys_stpcpyn.o:		usys_stpcpyn.cc		usys_stpcpyn.h		$(INCS)
 usys_streams.o:		usys_streams.cc		usys_streams.h		$(INCS)
 usys_strnstr.o:		usys_strnstr.cc		usys_strnstr.h		$(INCS)
 usys_strsub.o:		usys_strsub.cc		usys_strsub.hh		$(INCS)
