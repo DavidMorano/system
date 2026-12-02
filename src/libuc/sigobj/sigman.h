@@ -46,7 +46,7 @@ struct sigman_head {
 
 typedef	SIGMAN_HA	sigman_ha ;
 
-EXTERNC_begin
+EXTERNC_beg
 typedef void (*sigmanhand_f)(int) noex ;
 EXTERNC_end
 
@@ -82,7 +82,7 @@ struct sigman : sigman_head {
 typedef	SIGMAN		sigman ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	sigman_start(sigman *,cint *,cint *,cint *,sigmanhand_f) noex ;
 extern int	sigman_finish(sigman *) noex ;
