@@ -52,7 +52,6 @@
 #include	<comstr.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"cmpstrn.h"
 #include	"cmpstrw.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
@@ -84,15 +83,11 @@ namespace {
    struct cmper {
 	int x(cc *,cc *,int)			const noex ;
 	virtual int tox(int ch) 		const noex = 0 ;
-	virtual int cmpx(cc *,cc *,int) 	const noex = 0 ;
 	virtual int comx(cc *,cc *,int)		const noex = 0 ;
-   } ; /* end struct (cmpx) */
+   } ; /* end struct (cmper) */
    struct cmpxb : cmper {
 	int tox(int ch)				const noex override final {
 	    return (ch & UCHAR_MAX) ;
-	} ; /* end */
-	int cmpx(cc *bs,cc *sp,int sl)		const noex override final {
-	    return cmpstrnbc(bs,sp,sl) ;
 	} ; /* end */
 	int comx(cc *s1,cc *s2,int sl)		const noex override final {
 	    return comstrbc(s1,s2,sl) ;
@@ -102,9 +97,6 @@ namespace {
 	int tox(int ch)				const noex override final {
 	    return touc(ch & UCHAR_MAX) ;
 	} ; /* end */
-	int cmpx(cc *bs,cc *sp,int sl)		const noex override final {
-	    return cmpstrnic(bs,sp,sl) ;
-	} ; /* end */
 	int comx(cc *s1,cc *s2,int sl)		const noex override final {
 	    return comstric(s1,s2,sl) ;
 	} ; /* end */
@@ -112,9 +104,6 @@ namespace {
    struct cmpxf : cmper {
 	int tox(int ch)				const noex override final {
 	    return tofc(ch & UCHAR_MAX) ;
-	} ; /* end */
-	int cmpx(cc *bs,cc *sp,int sl)		const noex override final {
-	    return cmpstrnfc(bs,sp,sl) ;
 	} ; /* end */
 	int comx(cc *s1,cc *s2,int sl)		const noex override final {
 	    return comstrfc(s1,s2,sl) ;
@@ -155,20 +144,14 @@ int cmpstrwfc(cchar *s1,cchar *s2,int s2len) noex {
 int cmper::x(cchar *s1,cchar *s2,int µs2len) const noex {
 	int		rc = 0 ;
 	if (s1 && s2) ylikely {
-	    rc = tox(s1[0]) ;
+	    rc = tox(*s1) ;
 	    if (cint s2len = getlenstr(s2,µs2len) ; s2len > 0) ylikely {
-	        cint	ch1 = tox(*s1) ;
-	        cint	ch2 = tox(*s2) ;
-	        if ((rc = (ch1 - ch2)) == 0) {
-	            if ((rc = cmpx(s1,s2,s2len)) == 0) {
-	                if (cint m = comx(s1,s2,s2len) ; m < s2len) {
-	    	            cint m1 = tox(s1[m]) ;
-	    	            cint m2 = tox(s2[m]) ;
-		            rc = (m1 - m2) ;
-		        } else {
-		            rc = tox(s1[m]) ;
-		        } /* end */
-		    } /* end if (cmpx) */
+	        if ((rc = (tox(*s1) - tox(*s2))) == 0) {
+	             if (cint m = comx(s1,s2,s2len) ; m < s2len) {
+		        rc = tox(s1[m]) - tox(s2[m]) ;
+		    } else {
+		        rc = tox(s1[m]) ;
+		    } /* end */
 	        } /* end if (first characters were equal) */
 	    } /* end if (getlenstr) */
 	} /* end if (non-null) */
