@@ -48,8 +48,8 @@ OBJ1= cmptimeval.o cmptimespec.o
 OBJ2= cmpitimer.o
 OBJ3= cmpstr.o cmpstrw.o
 OBJ4= cmpstrn.o cmpstrx.o
-OBJ5= cmpstrkey.o cmpstrkeyn.o
-OBJ6= cmpstrval.o cmpstrvaln.o
+OBJ5= cmpstrkey.o cmpstrkeyn.o cmpstrkeyw.o
+OBJ6= cmpstrval.o cmpstrvaln.o cmpstrvalw.o
 OBJ7= cmpval.o
 
 OBJ8= cmpvstrx.o
@@ -202,7 +202,10 @@ cmpvstrk.o:		cmpvstrk.cc	cmpvstrk.h	$(DEPSV)	$(INCS)
 
 cmpstrkey.o:		cmpstrkey.cc	cmpstrkey.h		$(DEPS)	$(INCS)
 cmpstrkeyn.o:		cmpstrkeyn.cc	cmpstrkeyn.h		$(DEPS)	$(INCS)
+cmpstrkeyw.o:		cmpstrkeyw.cc	cmpstrkeyw.h		$(DEPS)	$(INCS)
+
 cmpstrval.o:		cmpstrval.cc	cmpstrval.h		$(DEPS)	$(INCS)
 cmpstrvaln.o:		cmpstrvaln.cc	cmpstrvaln.h		$(DEPS)	$(INCS)
+cmpstrvalw.o:		cmpstrvalw.cc	cmpstrvalw.h		$(DEPS)	$(INCS)
 
 
