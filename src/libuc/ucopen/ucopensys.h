@@ -37,7 +37,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uc_opensys(cchar *,int,mode_t,con mainv,int,int) noex ;
 
