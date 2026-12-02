@@ -53,7 +53,7 @@ module ;
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
 #include	<ulogerror.h>		/* LIBU */
-#include	<ucmem.h>		/* LIBUC */
+#include	<uclibmem.h>		/* LIBUC */
 #include	<bufsize.h>		/* LIBUC */
 #include	<sncpy.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnchr(3uc)| */
@@ -83,7 +83,7 @@ import deb ;				/* debugging */
 /* imported namespaces */
 
 using std::destroy_at ;			/* subroutine */
-using libuc::mem ;			/* variable */
+using libuc::libmem ;			/* variable */
 
 
 /* local typedefs */
@@ -133,10 +133,10 @@ int findnode::popen(ccharp fn) noex {
 	    rs = SR_INVALID ;
 	    if (fn[0]) ylikely {
 		if (static cint rsv = var ; (rs = rsv) >= 0) {
-		    if ((rs = mem.ml(&lbuf)) >= 0) {
+		    if ((rs = libmem.ml(&lbuf)) >= 0) {
 			cint ssz = szof(ucstream) ;
 			llen = rs ;
-			if (voidp vp{} ; (rs = mem.mall(ssz,&vp)) >= 0) {
+			if (voidp vp{} ; (rs = libmem.mall(ssz,&vp)) >= 0) {
 			    if ((strp = new(nt) ucstream) != np) {
 				if ((rs = strp->open(fn)) >= 0) {
 				    fl.open = true ;
@@ -145,12 +145,12 @@ int findnode::popen(ccharp fn) noex {
 				DEBPRINTF("ucstream_open() rs=%d\n",rs) ;
 			    } /* end if (new-ucstream) */
 			    if (rs < 0) {
-				mem.free(vp) ;
+				libmem.free(vp) ;
 				strp = nullptr ;
 			    } /* end if (error) */
 			} /* end if (memory-acquire) */
 			if (rs < 0) {
-			    mem.free(lbuf) ;
+			    libmem.free(lbuf) ;
 			    lbuf = nullptr ;
 			} /* end if (error) */
 		    } /* end if (memory-acquire) */
@@ -176,12 +176,12 @@ int findnode::pclose() noex {
 		destroy_at(strp) ;
 	    } /* end */
 	    {
-		rs1 = mem.free(strp) ;
+		rs1 = libmem.free(strp) ;
 		if (rs >= 0) rs = rs1 ;
 		strp = nullptr ;
 	    } /* end */
 	    if (lbuf) ylikely {
-		rs1 = mem.free(lbuf) ;
+		rs1 = libmem.free(lbuf) ;
 		if (rs >= 0) rs = rs1 ;
 		lbuf = nullptr ;
 		llen = 0 ;
@@ -283,7 +283,7 @@ vars::operator int () noex {
 
 void findnode::dtor() noex {
 	if (cint rs = close ; rs < 0) {
-	    ulogerror("findnode",rs,"fini-finish") ;
+	    ulogerror("findnode",rs,"fini-close") ;
 	} /* end */
 } /* end method (findnode::dtor) */
 
