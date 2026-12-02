@@ -93,7 +93,7 @@ typedef PIQ		piq ;
 
 typedef PIQ_ENT		piq_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int piq_start	(piq *) noex ;
 extern int piq_ins	(piq *,void *) noex ;
