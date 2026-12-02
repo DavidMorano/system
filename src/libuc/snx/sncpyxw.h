@@ -24,11 +24,11 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int sncpyxw(char *,int,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int sncpy1w(char *,int,ccp,int) noex ;
     extern int sncpy2w(char *,int,ccp,ccp,int) noex ;
     extern int sncpy3w(char *,int,ccp,ccp,ccp,int) noex ;
