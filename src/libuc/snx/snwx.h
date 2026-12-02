@@ -25,7 +25,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snwvprintf	(char *,int,cchar *,va_list) noex ;
     extern int snwprintf	(char *,int,cchar *,...) noex ;
 EXTERNC_end
