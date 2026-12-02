@@ -46,7 +46,7 @@ module ;
 #include	<sys/stat.h>		/* POSIX |dev_t| + |ino_t| */
 #include	<unistd.h>		/* POSIX */
 #include	<fcntl.h>		/* POSIX */
-#include	<cstddef>		/* CSTD |nullptr_t| */
+#include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
@@ -134,12 +134,12 @@ int ucstream::iclose() noex {
 		rs1 = filer::finish ;
 		if (rs >= 0) rs = rs1 ;
 		DPRINTF("finish() rs=%d\n",rs) ;
-	    }
+	    } /* end */
 	    {
 	        rs1 = uc_close(fd) ;
 	        if (rs >= 0) rs = rs1 ;
 		DPRINTF("uc_close() rs=%d\n",rs) ;
-	    }
+	    } /* end */
 	    fd = -1 ;
 	} /* end if (was open) */
 	DPRINTF("ret rs=%d\n",rs) ;
@@ -149,7 +149,7 @@ int ucstream::iclose() noex {
 void ucstream::dtor() noex {
 	if (cint rs = close ; rs < 0) {
 	    ulogerror("ucstream",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (ucstream::dtor) */
 
 ucstream_co::operator int () noex {
