@@ -30,7 +30,7 @@
 #include	<snwcpyxc.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int snwcpyclean		(char *,int,int,cchar *,int) noex ;
 extern int snwcpycompact	(char *,int,cchar *,int) noex ;
