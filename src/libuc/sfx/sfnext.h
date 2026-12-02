@@ -26,7 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int sfnext		(cchar *,int,cchar **) noex ;
     extern int sfnextchr	(cchar *,int,int,cchar **) noex ;
     extern int sfnextbrk	(cchar *,int,cchar *,cchar **) noex ;
@@ -34,7 +34,7 @@ EXTERNC_begin
     extern int sfnextqtok	(cchar *,int,cchar **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int nextfield(cchar *sp,int sl,cchar **rpp) noex {
 	return sfnext(sp,sl,rpp) ;
     } /* end */
