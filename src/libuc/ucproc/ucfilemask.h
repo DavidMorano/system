@@ -24,12 +24,12 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int ucfilemask_init() noex ;
 extern int ucfilemask_fini() noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int uc_filemaskset(mode_t) noex ;
 extern int uc_filemaskget() noex ;
 EXTERNC_end
