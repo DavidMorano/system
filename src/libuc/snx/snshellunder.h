@@ -25,7 +25,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snshellunder(char *,int,pid_t,cchar *) noex ;
 EXTERNC_end
 
