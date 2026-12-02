@@ -42,14 +42,14 @@ LIBS +=
 
 OBJ0= userattrdb.o
 OBJ1= userports.o
-OBJ2=
+OBJ2= userdom.o
 OBJ3= 
 OBJ4= 
 OBJ5= 
 OBJ6= 
 OBJ7= 
 
-OBJA= obj0.o obj1.o
+OBJA= obj0.o obj1.o obj2.o
 OBJB= obj4.o obj5.o obj6.o obj7.o
 
 OBJ= obja.o
