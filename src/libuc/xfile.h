@@ -25,7 +25,7 @@
 #include	<ids.h>			/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	xfile(ids *,cchar *) noex ;
 

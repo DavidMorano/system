@@ -73,23 +73,22 @@ enum sysconfstrss {
 #endif
 
 
-EXTERNC_begin
+EXTERNC_beg
+    extern int	uc_sysconfval(int,long *) noex ;
+    extern int	uc_sysconfstr(int,char *,int) noex ;
+EXTERNC_end
 
-extern int	uc_sysconfval(int,long *) noex ;
-extern int	uc_sysconfstr(int,char *,int) noex ;
-
-local inline int uc_sysconf(int req,long *rp) noex {
+EXTERNC_beg
+    local inline int uc_sysconf(int req,long *rp) noex {
 	return uc_sysconfval(req,rp) ;
-} /* end subroutine */
-local inline int uc_sysconfmaxline() noex {
+    } /* end subroutine */
+    local inline int uc_sysconfmaxline() noex {
 	cint		req = _SC_LINE_MAX ;
 	return uc_sysconfval(req,nullptr) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace libuc {
     struct ucmaxliner {
 	operator int () noex ;
@@ -105,10 +104,11 @@ namespace libuc {
 	} ;
     } ; /* end struct (ucmaxgrouper) */
 } /* end namespace (libuc) */
+#endif /* __cplusplus */
 
+#ifdef	__cplusplus
 extern libuc::ucmaxliner	ucmaxline ;
 extern libuc::ucmaxgrouper	ucmaxgroups ;
-
 #endif /* __cplusplus */
 
 
