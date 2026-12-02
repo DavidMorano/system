@@ -65,7 +65,7 @@ typedef NODEDB		nodedb ;
 typedef NODEDB_CUR	nodedb_cur ;
 typedef NODEDB_ENT	nodedb_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int nodedb_open(nodedb *,cchar *) noex ;
 extern int nodedb_fileadd(nodedb *,cchar *) noex ;
