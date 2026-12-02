@@ -101,7 +101,7 @@ struct setostr : setostr_head {
 typedef SETOSTR		setostr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int setostr_start	(setostr *,int) noex ;
 extern int setostr_already	(setostr *,cchar *,int) noex ;
