@@ -251,7 +251,7 @@ int uargs::parseln(cchar *lbuf,int llen) noex {
 	    sl = intconv(tp - sp) ;
 	} /* end */
 	if (int cl ; (cl = sfnext(sp,sl,&cp)) > 0) {
-	    if ((cl == ul) && (cmpstrn(un,cp,cl) == 0)) {
+	    if ((cl == ul) && (cmpstrw(un,cp,cl) == 0)) {
 	        sl -= intconv((cp + cl) - sp) ;
 	        sp = (cp + cl) ;
 	        if ((cl = sfnext(sp,sl,&cp)) > 0) {
