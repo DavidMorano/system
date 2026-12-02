@@ -32,7 +32,7 @@ struct setint_head {
 typedef SETINT		setint ;
 typedef SETINT_CUR	setint_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int setint_start		(setint *) noex ;
 extern int setint_finish	(setint *) noex ;
