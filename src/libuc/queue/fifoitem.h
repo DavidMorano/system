@@ -47,7 +47,7 @@ typedef FIFOITEM	fifoitem ;
 typedef FIFOITEM_ENT	fifoitem_ent ;
 typedef FIFOITEM_CUR	fifoitem_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*fifoitem_cmp)(cvoid *,cvoid *) noex ;
 
