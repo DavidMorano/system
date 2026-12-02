@@ -24,11 +24,11 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int uc_prochave(pid_t) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int isproc(pid_t pid) noex {
 	return uc_prochave(pid) ;
 } /* end */
