@@ -24,11 +24,9 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int uc_cfsetispeed(TERMIOS *,speed_t) noex ;
-extern int uc_cfsetospeed(TERMIOS *,speed_t) noex ;
-
+EXTERNC_beg
+    extern int uc_cfsetispeed(TERMIOS *,speed_t) noex ;
+    extern int uc_cfsetospeed(TERMIOS *,speed_t) noex ;
 EXTERNC_end
 
 
