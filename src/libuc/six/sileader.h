@@ -24,8 +24,8 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	sileader(cchar *,int) noex ;
+EXTERNC_beg
+    extern int	sileader(cchar *,int) noex ;
 EXTERNC_end
 
 
