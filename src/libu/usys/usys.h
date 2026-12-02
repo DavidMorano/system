@@ -85,7 +85,7 @@
 #include	<usys_stat.h>
 #include	<usys_stime.h>
 #include	<usys_stpcpy.h>
-#include	<usys_stpncpy.h>
+#include	<usys_stpcpyn.h>
 #include	<usys_streams.h>
 #include	<usys_strnstr.h>
 #include	<usys_strsub.hh>
