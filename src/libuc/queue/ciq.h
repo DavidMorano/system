@@ -86,7 +86,7 @@ struct ciq : ciq_head {
 typedef CIQ		ciq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int ciq_start	(ciq *) noex ;
 extern int ciq_ins	(ciq *,void *) noex ;
