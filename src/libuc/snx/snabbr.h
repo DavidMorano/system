@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snabbrerr	(char *,int,int) noex ;
     extern int snabbrsig	(char *,int,int) noex ;
     extern int snabbrexi	(char *,int,int) noex ;
