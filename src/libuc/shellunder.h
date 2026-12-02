@@ -28,7 +28,7 @@ struct shellunder_data {
 
 typedef	SHELLUNDER	shellunder ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int shellunder_load(shellunder *,cchar *) noex ;
 local inline int shellunder_wr(shellunder *sup,cchar *sp) noex {
 	return shellunder_load(sup,sp) ;
