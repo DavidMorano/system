@@ -109,7 +109,7 @@ struct fifostr : fifostr_head {
 typedef FIFOSTR		fifostr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*fifostr_cmp)(cchar *,cchar *) noex ;
 
