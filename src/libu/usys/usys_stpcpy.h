@@ -54,28 +54,28 @@
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
 
+#include	<usys_stpcpyn.h>
+
 
 EXTERNC_begin
+    extern char *usys_stpcpy(char *,int,...) noex ;
+EXTERNC_end
 
-extern char *usys_stpcpy(char *,int,...) noex ;
-
-extern char *stpcpy1(char *,cc *) noex ;
-extern char *stpcpy2(char *,cc *,cc *) noex ;
-extern char *stpcpy3(char *,cc *,cc *,cc *) noex ;
-extern char *stpcpy4(char *,cc *,cc *,cc *,cc *) noex ;
-extern char *stpcpy5(char *,cc *,cc *,cc *,cc *,cc *) noex ;
-extern char *stpcpy6(char *,cc *,cc *,cc *,cc *,cc *,cc *) noex ;
-
+EXTERNC_begin
+    extern char *stpcpy1(char *,cc *) noex ;
+    extern char *stpcpy2(char *,cc *,cc *) noex ;
+    extern char *stpcpy3(char *,cc *,cc *,cc *) noex ;
+    extern char *stpcpy4(char *,cc *,cc *,cc *,cc *) noex ;
+    extern char *stpcpy5(char *,cc *,cc *,cc *,cc *,cc *) noex ;
+    extern char *stpcpy6(char *,cc *,cc *,cc *,cc *,cc *,cc *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-template<typename ... Args>
-inline char *stpcpy(char *dp,Args ... args) noex {
+    template<typename ... Args>
+    inline char *stpcpy(char *dp,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return usys_stpcpy(dp,na,args ...) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
