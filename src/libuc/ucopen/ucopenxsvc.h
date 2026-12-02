@@ -24,7 +24,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_openusvc(cc *,cc *,cc *,int,mode_t,
 			con mainv,con mainv,int) noex ;
