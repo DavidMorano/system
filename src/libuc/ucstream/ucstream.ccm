@@ -64,11 +64,11 @@ export {
 	void operator () (ucstream *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
-	operator int () noex ;
+	} ; /* end */
+	operator int	() noex ;
 	int operator () () noex {
 	    return operator int () ;
-	} ;
+	} ; /* end */
     } ; /* end struct (ucstream_co) */
     struct ucstream : filer {
 	friend		ucstream_co ;
@@ -76,12 +76,12 @@ export {
 	int		fd ;
 	ucstream() noex {
 	    close	(this,ucstreammem_close) ;
-	    fd = -1 ;
+	    fd		= -1 ;
 	} ; /* end ctor) */
-	int open(cchar *,cchar * = nullptr,mode_t = 0) noex ;
+	int open	(cchar *,cchar * = nullptr,mode_t = 0) noex ;
 	int start	(int = 0,off_t = 0z,int = 0,int = 0) = delete ;
 	int finish	() = delete ;
-	void dtor() noex ;
+	void dtor	() noex ;
 	destruct ucstream() {
 	    if (fd >= 0) dtor() ;
 	} ; /* end dtor */
