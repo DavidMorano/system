@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mksofname(char *rbuf,cchar *dn,cchar *name,cchar *ext) noex ;
 EXTERNC_end
 
