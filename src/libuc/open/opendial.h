@@ -40,7 +40,7 @@ struct opendialoptms {
 /* options */
 #define	OPENDIAL_OLONG		(1 << opendialopt_long)	/* FINGER "long" */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int opendial(int,int,cc *,cc *,cc *,con mainv,con mainv,int,int) noex ;
 
