@@ -28,6 +28,9 @@
 #include	<cmpmem.h>
 #include	<cmptimeval.h>
 #include	<cmptimespec.h>
+#include	<cmpstrkey.h>
+#include	<cmpstrkeyn.h>
+#include	<cmpstrkeyw.h>
 #include	<cmpstrkeyval.h>
 #include	<cmpstrn.h>
 #include	<cmpstrw.h>
