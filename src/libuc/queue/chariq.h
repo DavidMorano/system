@@ -92,7 +92,7 @@ struct chariq : chariq_head {
 typedef CHARIQ		chariq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	chariq_start	(chariq *,int) noex ;
 extern int	chariq_ins	(chariq *,int) noex ;
