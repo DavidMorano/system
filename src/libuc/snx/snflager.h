@@ -88,7 +88,7 @@ struct snflager : snflager_head {
 typedef SNFLAGER		snflager ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snflager_start	(snflager *,char *,int) noex ;
     extern int snflager_addstr	(snflager *,cchar *) noex ;
     extern int snflager_addstrw	(snflager *,cchar *,int) noex ;
