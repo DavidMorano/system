@@ -24,37 +24,37 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	sialpha(cchar *,int) noex ;
-extern int	sialnum(cchar *,int) noex ;
-extern int	sidigit(cchar *,int) noex ;
-extern int	sidigex(cchar *,int) noex ;
-extern int	sioctal(cchar *,int) noex ;
-extern int	siwhite(cchar *,int) noex ;
-extern int	siblank(cchar *,int) noex ;
+EXTERNC_beg
+  extern int	sialpha(cchar *,int) noex ;
+  extern int	sialnum(cchar *,int) noex ;
+  extern int	sidigit(cchar *,int) noex ;
+  extern int	sidigex(cchar *,int) noex ;
+  extern int	sioctal(cchar *,int) noex ;
+  extern int	siwhite(cchar *,int) noex ;
+  extern int	siblank(cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline int sidig(cchar *sp,int sl) noex {
+EXTERNC_beg
+  local inline int sidig(cchar *sp,int sl) noex {
     	return sidigit(sp,sl) ;
-} /* end */
-local inline int sioct(cchar *sp,int sl) noex {
+  } /* end */
+  local inline int sioct(cchar *sp,int sl) noex {
     	return sioctal(sp,sl) ;
-} /* end */
-local inline int sidec(cchar *sp,int sl) noex {
+  } /* end */
+  local inline int sidec(cchar *sp,int sl) noex {
     	return sidigit(sp,sl) ;
-} /* end */
-local inline int sihex(cchar *sp,int sl) noex {
+  } /* end */
+  local inline int sihex(cchar *sp,int sl) noex {
     	return sidigex(sp,sl) ;
-} /* end */
+  } /* end */
 #ifdef	COMMENT
-local inline int siwht(cchar *sp,int sl) noex {
+  local inline int siwht(cchar *sp,int sl) noex {
     	return siwhite(sp,sl) ;
-} /* end */
+  } /* end */
 #endif /* COMMENT */
-local inline int siblk(cchar *sp,int sl) noex {
+  local inline int siblk(cchar *sp,int sl) noex {
 	return siblank(sp,sl) ;
-} /* end */
+  } /* end */
 EXTERNC_end
 
 
