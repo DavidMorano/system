@@ -206,7 +206,7 @@ template<> inline int serialbuf::w(ulonglong v) noex {
 typedef SERIALBUF	serialbuf ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int serialbuf_start	(serialbuf *,char *,int) noex ;
 
