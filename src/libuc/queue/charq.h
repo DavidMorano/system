@@ -98,7 +98,7 @@ struct charq : charq_head {
 typedef CHARQ		charq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	charq_start	(charq *,int) noex ;
 extern int	charq_ins	(charq *,int) noex ;
