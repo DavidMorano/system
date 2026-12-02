@@ -25,7 +25,7 @@
 #include	<mknpathxw.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkpath1w(char *,cc *,int) noex ;
     extern int mkpath2w(char *,cc *,cc *,int) noex ;
     extern int mkpath3w(char *,cc *,cc *,cc *,int) noex ;
