@@ -29,14 +29,14 @@ export module userdom ;
 import ucstream ;
 
 export {
-    struct findnode_fl {
+    struct userdom_fl {
 	uint		open:1 ;
-    } ; /* end struct (findnode_fl) */
-    struct findnode ;
-    struct findnode_st {
-	findnode	*op = nullptr ;
+    } ; /* end struct (userdom_fl) */
+    struct userdom ;
+    struct userdom_st {
+	userdom	*op = nullptr ;
 	int		w = -1 ;
-	void operator () (findnode *p,int m) noex {
+	void operator () (userdom *p,int m) noex {
 	    op = p ;
 	    w = m ;
 	} ; /* end */
@@ -44,11 +44,11 @@ export {
 	operator int	() noex {
 	    return operator () (nullptr) ;
 	} ; /* end */
-    } ; /* end struct (findnode_st) */
-    struct findnode_co {
-	findnode	*op = nullptr ;
+    } ; /* end struct (userdom_st) */
+    struct userdom_co {
+	userdom	*op = nullptr ;
 	int		w = -1 ;
-	void operator () (findnode *p,int m) noex {
+	void operator () (userdom *p,int m) noex {
 	    op = p ;
 	    w = m ;
 	} ; /* end */
@@ -56,20 +56,26 @@ export {
 	operator int	() noex {
 	    return operator () (-1) ;
 	} ; /* end */
-    } ; /* end struct (findnode_co) */
-    struct findnode {
-	friend		findnode_st ;
-	friend		findnode_co ;
-	findnode_st	open ;
-	findnode_co	close ;
-	findnode_fl	fl ;
+    } ; /* end struct (userdom_co) */
+    struct userdom {
+	friend		userdom_st ;
+	friend		userdom_co ;
+	userdom_st	open ;
+	userdom_co	close ;
+	userdom_fl	fl ;
+	ccharp		fname ;
     	int find	(char *,int,ccharp) noex ;
-	findnode() noex {
+	void dtor	() noex ;
+	userdom() noex {
 	    open	(this,0) ;
 	    close	(this,0) ;
 	    magval	= 0 ;
 	    fl		= {} ;
+	    fname	= nullptr ;
 	} ; /* end ctor */
+	destruct userdom() {
+	    if (magval || fl.open || fname) dtor() ;
+	} ; /* end destruct */
     private:
     	ucstream	*strp ;
     	charp		lbuf ;
@@ -77,7 +83,7 @@ export {
 	int popen	(ccharp) noex ;
 	int pclose	() noex ;
 	uint		magval ;
-    } ; /* end struct (findnode) */
+    } ; /* end struct (userdom) */
 } /* end export */
 
 
