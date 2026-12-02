@@ -32,7 +32,7 @@ struct uuid_data {
 
 typedef UUID_DAT	uuid_dat ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkuuid(uuid_dat *,int) noex ;
 EXTERNC_end
 
