@@ -5,6 +5,7 @@
 /* get user domain */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	1		/* debugging */
 
 /* revision history:
 
@@ -74,30 +75,38 @@ module ;
 #include	<ucopen.h>		/* LIBUC */
 #include	<ucdesc.h>		/* LIBUC */
 #include	<estrings.h>		/* LIBUC */
+#include	<bufsize.h>		/* LIBUC */
 #include	<filemap.h>		/* LIBUC */
 #include	<filer.h>		/* LIBUC */
 #include	<snwcpy.h>		/* LIBUC */
+#include	<rmx.h>			/* LIBUC |rmcomment(3uc)| */
+#include	<sfx.h>			/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
+#include	<deb.hh>		/* LIBU |DPRINTF(3u)| */
 
-#include	"userdomain.h"
+#include	"userdom.hh"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
 module userdom ;
 
 import libutil ;			/* |lenstr(3u)| */
+import deb ;				/* debugging */
 
 /* local defines */
 
-#ifndef	UDOMASTDFNIN
-#define	UDOMASTDFNIN	"/etc/userdomain"
-#endif
+#define	MAXMAPSZ	(2 * 1024 * 1024)
 
-#define	MAXFILESIZE	(2 * 1024 * 1024)
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 
 
 /* local namespaces */
+
+using std::destroy_at ;			/* subroutine */
+using libuc::libmem ;			/* variable */
 
 
 /* local typedefs */
@@ -112,19 +121,25 @@ import libutil ;			/* |lenstr(3u)| */
 /* local structures */
 
 namespace {
+    struct vars {
+	int		maxlinelen ;
+	operator int () noex ;
+    } ; /* end struct (vars) */
+} /* end namespace */
+
+namespace {
     struct uargs {
 	ccharp		un ;
 	charp		dbuf ;
 	int		dlen ;
 	int		ul ;
 	int		maxfilesz ;
-	uargs(char *dp,int dl,cchar *u,int mf) noex : dbuf(dp), dlen(dl) {
+	uargs(char *dp,int dl,cchar *u) noex : dbuf(dp), dlen(dl) {
 	    un = u ;
 	    ul = 0 ;
 	    if (un) {
 	        ul = lenstr(un) ;
  	    }
-	    maxfilesz = mf ;
 	} ; /* end ctor */
 	int userdomer	(cchar *) noex ;
 	int userdomerm	(cchar *) noex ;
@@ -139,7 +154,9 @@ namespace {
 
 /* local variables */
 
-cchar		domfname[]		= UDOMASTDFNIN ;
+static vars	var ;
+cint		maxfilesz	= MAXMAPSZ ;
+cbool		f_debug		= CF_DEBUG ;
 
 
 /* exported variables */
@@ -147,28 +164,69 @@ cchar		domfname[]		= UDOMASTDFNIN ;
 
 /* exported subroutines */
 
-int userdxomain(cchar *pr,char *dbuf,int dlen,ccharp un) noex {
+int userdom::popen(ccharp fn) noex {
+    	cnullptr	np{} ;
+    	cnothrow	nt{} ;
 	int		rs = SR_FAULT ;
+	int		rv = 0 ; /* return-value */
+	DEBPRINTF("ent\n") ;
+	if ((fn == np) || (fn[0] == eos)) {
+	    fn = USERDOM_DEFDOMFN ;
+	} /* end if (default-filename) */
+	if (fn) ylikely {
+	    rs = SR_INVALID ;
+	    if (fn[0]) ylikely {
+		if (static cint rsv = var ; (rs = rsv) >= 0) {
+		    if ((rs = libmem.ml(&lbuf)) >= 0) {
+			llen = rs ;
+			if (ccharp cp ; (rs = libmem.strw(fn,-1,&cp)) >= 0) {
+			    fname = cp ;
+			} /* end if (memory-acquire) */
+			if (rs < 0) {
+			    libmem.free(lbuf) ;
+			    lbuf = nullptr ;
+			} /* end if (error) */
+		    } /* end if (memory-acquire) */
+		} /* end if (vars) */
+	    } /* end if (valid) */
+	} /* end if (non-null) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
+	return (rs >= 0) ? rv : rs ;
+} /* end subroutine (userdom::popen) */
+
+int userdom::pclose() noex {
+    	int		rs = SR_NOTOPEN ;
 	int		rs1 ;
+	DEBPRINTF("ent\n") ;
+	if (strp) ylikely {
+	    rs = SR_OK ;
+	    if (fname) {
+		voidp vp = voidp(fname) ;
+		rs1 = libmem.free(vp) ;
+		if (rs >= 0) rs = rs1 ;
+		strp = nullptr ;
+	    } /* end */
+	    if (lbuf) ylikely {
+		rs1 = libmem.free(lbuf) ;
+		if (rs >= 0) rs = rs1 ;
+		lbuf = nullptr ;
+		llen = 0 ;
+	    } /* end if (memory-release) */
+	} /* end if (open) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
+	return rs ;
+} /* end subroutine (userdom::pclose) */
+
+int userdom::find(char *dbuf,int dlen,ccharp un) noex {
+	int		rs = SR_FAULT ;
 	int		len = 0 ;
 	if (dbuf && un) ylikely {
 	    rs = SR_INVALID ;
 	    dbuf[0] = eos ;
 	    if (un[0]) ylikely {
-	        uargs	a(dbuf,dlen,un,MAXFILESIZE) ;
-	        if (pr && (pr[0] != '\0') && (cmpstr(pr,"/") != 0)) {
-		    if (char *fbuf ; (rs = lm_mp(&fbuf)) >= 0) {
-	                if ((rs = mkpath(fbuf,pr,domfname)) >= 0) {
-	             	    rs = a.userdomer(fbuf) ;
-		     	    len = rs ;
-	                } /* end */
-		        rs1 = lm_free(fbuf) ;
-		        if (rs >= 0) rs = rs1 ;
-		    } /* end if (m-a-f) */
-	        } else {
-	            rs = a.userdomer(domfname) ;
-		    len = rs ;
-	        } /* end */
+	        uargs	a(dbuf,dlen,un) ;
+		rs = a.userdomer(fname) ;
+		len = rs ;
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? len : rs ;
@@ -180,7 +238,7 @@ int userdxomain(cchar *pr,char *dbuf,int dlen,ccharp un) noex {
 int uargs::userdomer(cchar *fname) noex {
 	int		rs ;
 	int		len = 0 ;
-	if (USTAT sb ; (rs = u_stat(fname,&sb)) >= 0) ylikely {
+	if (ustat sb ; (rs = u_stat(fname,&sb)) >= 0) ylikely {
 	    if (S_ISREG(sb.st_mode) && (sb.st_size < maxfilesz)) {
 		rs = userdomerm(fname) ;
 		len = rs ;
@@ -198,16 +256,13 @@ int uargs::userdomerm(cchar *fname) noex {
 	int		rs1 ;
 	int		len = 0 ; /* return-value */
 	if (filemap udf ; (rs = udf.open(fname,mfsize)) >= 0) ylikely {
-	    cchar	*lp ;
-            while ((rs = udf.getln(&lp)) > 0) {
-                cint	ll = rs ;
-                {
+	    for (ccharp lp ; (rs = udf.getln(&lp)) > 0 ; ) {
+	        if (int ll ; (ll = rmcomment(lp,rs)) > 0) {
                     rs = parseln(lp,ll) ;
                     len = rs ;
-                }
-                if (len > 0) break ;
-                if (rs < 0) break ;
-            } /* end while (reading lines) */
+                } /* end if (rmcomment) */
+                if ((rs < 0) || (len > 0)) break ;
+            } /* end for (reading lines) */
             rs1 = udf.close ;
             if (rs >= 0) rs = rs1 ;
         } /* end if (opened file) */
@@ -226,12 +281,11 @@ int uargs::userdomerf(cchar *fname) noex {
 	        cint	fd = rs ;
 	        if (filer b ; (rs = b.start(fd,0z,0,0)) >= 0) {
 	            while ((rs = b.readln(lbuf,llen,-1)) > 0) {
-			{
-	                    rs = parseln(lbuf,rs) ;
+			if (int ll ; (ll = rmcomment(lbuf,rs)) > 0) {
+	                    rs = parseln(lbuf,ll) ;
 	                    len = rs ;
-			}
-	                if (len > 0) break ;
-	                if (rs < 0) break ;
+			} /* end if (rmcomment) */
+	                if ((rs < 0) || (len > 0)) break ;
 	            } /* end while (reading lines) */
 	            rs1 = b.finish ;
 		    if (rs >= 0) rs = rs1 ;
@@ -251,23 +305,55 @@ int uargs::parseln(cchar *lbuf,int llen) noex {
 	int		len = 0 ; /* return-value */
 	cchar		*sp = lbuf ;
 	cchar		*cp ;
-	if ((sl > 0) && (sp[sl-1] == '\n')) {
-	    sl -= 1 ;
-	} /* end */
-	if (ccp tp = strnchr(sp,sl,'#')) {
-	    sl = intconv(tp - sp) ;
-	} /* end */
 	if (int cl ; (cl = sfnext(sp,sl,&cp)) > 0) {
-	    if ((cl == ul) && (cmpstrn(un,cp,cl) == 0)) {
+	    if ((cl == ul) && (cmpstrw(un,cp,cl) == 0)) {
 	        sl -= intconv((cp + cl) - sp) ;
 	        sp = (cp + cl) ;
 	        if ((cl = sfnext(sp,sl,&cp)) > 0) {
 	            rs = snwcpy(dbuf,dlen,cp,cl) ;
 		    len = rs ;
-	        }
+	        } /* end if (sfnext) */
 	    } /* end if (username match) */
 	} /* end if (sfnext) */
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (uargs::parseln) */
+
+vars::operator int () noex {
+    	int		rs ;
+	if ((rs = bufsizeget(bufsize_ml)) >= 0) ylikely {
+	    maxlinelen = rs ;
+	} /* end */
+	return rs ;
+} /* end method (vars::operator) */
+
+void userdom::dtor() noex {
+	if (cint rs = close ; rs < 0) {
+	    ulogerror("userdom",rs,"fini-close") ;
+	} /* end */
+} /* end method (userdom::dtor) */
+
+int userdom_st::operator () (ccharp fn) noex {
+    	int		rs = SR_BUGCHECK ;
+	if (op) ylikely {
+	    switch (w) {
+	    case 0:
+	        rs = op->popen(fn) ;
+	        break ;
+	    } /* end switch */
+	} /* end if (non-null) */
+    	return rs ;
+} /* end method (userdom_st::operator) */
+
+int userdom_co::operator () (int) noex {
+    	int		rs = SR_BUGCHECK ;
+	if (op) ylikely {
+	    switch (w) {
+	    case 0:
+	        rs = op->pclose() ;
+	        break ;
+	    } /* end switch */
+	} /* end if (non-null) */
+    	return rs ;
+} /* end method (userdom_st::operator) */
 
 
