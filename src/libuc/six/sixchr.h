@@ -24,21 +24,21 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	siochr(cchar *,int,int) noex ;
-extern int	sirchr(cchar *,int,int) noex ;
+EXTERNC_beg
+    extern int	siochr(cchar *,int,int) noex ;
+    extern int	sirchr(cchar *,int,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline int sichr(cchar *sp,int sl,int sch) noex {
+EXTERNC_beg
+    local inline int sichr(cchar *sp,int sl,int sch) noex {
 	return siochr(sp,sl,sch) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int sichr(cchar *sp,int sch) noex {
+    inline int sichr(cchar *sp,int sch) noex {
 	return siochr(sp,-1,sch) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
