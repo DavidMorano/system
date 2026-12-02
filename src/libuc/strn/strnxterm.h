@@ -26,9 +26,9 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern char *strnoterm(cchar *,int,cchar *) noex ;
-extern char *strnrterm(cchar *,int,cchar *) noex ;
+EXTERNC_beg
+    extern char *strnoterm(cchar *,int,cchar *) noex ;
+    extern char *strnrterm(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
