@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int uc_procpid(cchar *,uid_t) noex ;
 EXTERNC_end
 
