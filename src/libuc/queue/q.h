@@ -94,7 +94,7 @@ struct q : q_head {
 typedef Q		q ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int q_start	(q *,int) noex ;
 extern int q_finish	(q *) noex ;
