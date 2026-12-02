@@ -92,7 +92,7 @@ int matstrk(con mainv a,cchar *sp,int sl) noex {
 	        cint sch = mkchar(sp[0]) ;
 	        for ( ; a[i] ; i += 1) {
 		    if (sch == mkchar(a[i][0])) {
-		        f = cmpstrkeyn(a[i],sp,sl) ;
+		        f = cmpstrkeyw(a[i],sp,sl) ;
 		    } /* end */
 		    if (f) break ;
 	        } /* end for */
