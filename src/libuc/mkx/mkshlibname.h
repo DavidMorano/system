@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mkshlibname(char *,cchar *,cchar *,cchar *) noex ;
 EXTERNC_end
 
