@@ -34,7 +34,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sigevent_load(SIGEVENT *,int,int,int) noex ;
 
