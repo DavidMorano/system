@@ -26,12 +26,12 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int sfosub(cchar *,int,cchar *,cchar **) noex ;
     extern int sfrsub(cchar *,int,cchar *,cchar **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int sfsub(cchar *sp,int sl,cchar *ss,cchar **rpp) noex {
     	return sfosub(sp,sl,ss,rpp) ;
     } /* end */
