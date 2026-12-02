@@ -49,7 +49,7 @@ constexpr bool numsign(T v) noex {
 
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern bool numsigni	(int) noex ;
     extern bool numsignl	(long) noex ;
     extern bool numsignll	(longlong) noex ;
