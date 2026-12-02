@@ -25,21 +25,21 @@
 #include	<usyscalls.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
+    extern int uc_sigdefault(int) noex ;
+    extern int uc_sigignore(int) noex ;
+    extern int uc_sighold(int) noex ;
+    extern int uc_sigrelease(int) noex ;
+    extern int uc_sigpause(int) noex ;
+    extern int uc_sigqueue(pid_t,int,CSIGVAL) noex ;
+    extern int uc_sigtimedwait(con sigset_t *,siginfo_t *,CTIMESPEC *) noex ;
+    extern int uc_sigwaitinfoto(con sigset_t *,siginfo_t *,CTIMESPEC *) noex ;
+    extern int uc_sigwaitinfo(con sigset_t *,siginfo_t *) noex ;
+EXTERNC_end
 
-extern int uc_sigdefault(int) noex ;
-extern int uc_sigignore(int) noex ;
-extern int uc_sighold(int) noex ;
-extern int uc_sigrelease(int) noex ;
-extern int uc_sigpause(int) noex ;
-extern int uc_sigqueue(pid_t,int,CSIGVAL) noex ;
-extern int uc_sigtimedwait(const sigset_t *,siginfo_t *,CTIMESPEC *) noex ;
-extern int uc_sigwaitinfoto(const sigset_t *,siginfo_t *,CTIMESPEC *) noex ;
-extern int uc_sigwaitinfo(const sigset_t *,siginfo_t *) noex ;
-
-extern int uc_raise(int) noex ;
-extern int uc_pause() noex ;
-
+EXTERNC_beg
+    extern int uc_raise(int) noex ;
+    extern int uc_pause() noex ;
 EXTERNC_end
 
 
