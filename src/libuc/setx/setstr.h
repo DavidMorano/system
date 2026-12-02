@@ -83,7 +83,7 @@ struct setstr : setstr_head {
 typedef SETSTR		setstr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int setstr_start		(setstr *,int) noex ;
 extern int setstr_already	(setstr *,cchar *,int) noex ;
