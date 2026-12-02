@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkpr		(char *,int,cchar *,cchar *) noex ;
     extern int getrootdname	(char *,int,cchar *,cchar *) noex ;
 EXTERNC_end
