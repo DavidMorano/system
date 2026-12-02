@@ -87,7 +87,7 @@ struct slq : slq_head {
 typedef SLIST		slq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int slq_start	(slq *) noex ;
 extern int slq_ins	(slq *,slq_ent *) noex ;
