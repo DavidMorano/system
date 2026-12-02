@@ -27,11 +27,11 @@
 #include	<mknpathxw.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mknpathx(char *,int,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mknpath1(char *,int,cc *) noex ;
     extern int mknpath2(char *,int,cc *,cc *) noex ;
     extern int mknpath3(char *,int,cc *,cc *,cc *) noex ;
