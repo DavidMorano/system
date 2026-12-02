@@ -47,7 +47,7 @@
 #include	<usysbase.h>		/* LIBU |void_f(3u)| */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int uc_atexit(void_f func) noex ;
 EXTERNC_end
 
