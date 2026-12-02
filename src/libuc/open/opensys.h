@@ -25,7 +25,7 @@
 #include	<opensysfs.hh>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	opensys_banner(cchar *,int,mode_t) noex ;
 
