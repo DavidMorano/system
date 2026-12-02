@@ -28,12 +28,12 @@
 #include	<sncpyxw.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int sncpy (char *,int,cchar *) noex ;
     extern int sncpyx(char *,int,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int sncpy1(char *,int,cc *) noex ;
     extern int sncpy2(char *,int,cc *,cc *) noex ;
     extern int sncpy3(char *,int,cc *,cc *,cc *) noex ;
