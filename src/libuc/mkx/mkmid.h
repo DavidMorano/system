@@ -49,7 +49,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mkmid(char *,int,cchar *,cchar *,pid_t,int) noex ;
 EXTERNC_end
 
