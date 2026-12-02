@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int mkhexstr	(char *,int,cvoid *,int) noex ;
 EXTERNC_end
 
