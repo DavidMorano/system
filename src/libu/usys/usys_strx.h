@@ -46,6 +46,11 @@ EXTERNC_beg
 extern charp strbrk	(cchar *,cchar *)	noex ;
 EXTERNC_end
 
+EXTERNC_beg
+extern charp strcpyn	(charp,ccharp,int)	noex ;
+extern charp strcpyw	(charp,ccharp,int)	noex ;
+EXTERNC_end
+
 
 #endif /* USYSSTRX_INCLUDE */
 
