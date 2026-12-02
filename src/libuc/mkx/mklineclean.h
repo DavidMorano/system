@@ -60,7 +60,7 @@
 #include	<linecleanopt.h>	/* line-cleaning options */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mklineclean(char *,int,int,cchar *,int) noex ;
 EXTERNC_end
 
