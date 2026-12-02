@@ -37,12 +37,12 @@
 
 #ifndef	TYPEDEF_SIGINFOHAND
 #define	TYPEDEF_SIGINFOHAND
-EXTERNC_begin
+EXTERNC_beg
     typedef void (*siginfohand_f)(int,siginfo_t *,void *) noex ;
 EXTERNC_end
 #endif
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sigaction_load(SIGACTION *,sigset_t *,int,siginfohand_f) noex ;
 
