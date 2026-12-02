@@ -35,7 +35,7 @@ enum nonpaths {
 } ; /* end enum (nonpaths) */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	nonpath(cchar *,int) noex ;
 
