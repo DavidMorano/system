@@ -24,15 +24,15 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	sioterm(cchar *,int,cchar *) noex ;
-extern int	sirterm(cchar *,int,cchar *) noex ;
+EXTERNC_beg
+    extern int	sioterm(cchar *,int,cchar *) noex ;
+    extern int	sirterm(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-local inline int siterm(cchar *sp,int sl,cchar *ss) noex {
+EXTERNC_beg
+    local inline int siterm(cchar *sp,int sl,cchar *ss) noex {
     	return sioterm(sp,sl,ss) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
