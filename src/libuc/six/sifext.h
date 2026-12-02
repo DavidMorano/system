@@ -24,8 +24,8 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	sifext(cchar *,int,con mainv) noex ;
+EXTERNC_beg
+    extern int	sifext(cchar *,int,con mainv) noex ;
 EXTERNC_end
 
 
