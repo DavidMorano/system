@@ -39,7 +39,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snaddw(char *,int,int,cchar *,int) noex ;
 EXTERNC_end
 
