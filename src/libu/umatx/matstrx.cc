@@ -117,25 +117,36 @@ namespace {
 	toxc_f		toxc ;
 	comx_f		comx ;
 	matstrx(toxc_f f1,comx_f f2) noex : toxc(f1), comx(f2) { } ;
+	int matpos(con mainv a,cchar *sp,int sl) noex {
+	    cint	lch = toxc(sp[0]) ;
+	    int		i, m ;
+	    for (i = 0 ; a[i] ; i += 1) {
+	        if ((m = ((sl > 0) && (lch == toxc(a[i][0])))) > 0) {
+	           m = comx(a[i],sp,sl) ;
+	        } /* end */
+	        if ((m == sl) && (a[i][m] == eos)) break ;
+	    } /* end for */
+	    return i ;
+	} /* end method (matpos) */
+	int matneg(con mainv a,cchar *sp,int) noex {
+	    cint	lch = toxc(sp[0]) ;
+	    int		i, m ;
+	    for (i = 0 ; a[i] ; i += 1) {
+	        if ((m = (lch == toxc(a[i][0]))) > 0) {
+	            m = comx(a[i],sp,-1) ;
+	        } /* end */
+	        if ((a[i][m] == eos) && (sp[m] == eos)) break ;
+	    } /* end for */
+	    return i ;
+	} /* end method (matneg) */
 	int operator () (con mainv a,cchar *sp,int sl) noex {
     	    int		rc = -1 ;
 	    if (a && sp) {
-	        cint	lch = toxc(sp[0]) ;
 	        int	i{} ; /* used-afterwards */
-	        if (int m ; sl >= 0) {
-	            for (i = 0 ; a[i] ; i += 1) {
-		        if ((m = ((sl > 0) && (lch == toxc(a[i][0])))) > 0) {
-			    m = comx(a[i],sp,sl) ;
-		        } /* end */
-		        if ((m == sl) && (a[i][m] == '\0')) break ;
-	            } /* end for */
+	        if (sl >= 0) {
+		    i = matpos(a,sp,sl) ;
 	        } else {
-	            for (i = 0 ; a[i] ; i += 1) {
-		        if ((m = (lch == toxc(a[i][0]))) > 0) {
-			    m = comx(a[i],sp,-1) ;
-		        } /* end */
-		        if ((a[i][m] == '\0') && (sp[m] == '\0')) break ;
-	            } /* end for */
+		    i = matneg(a,sp,sl) ;
 	        } /* end if */
 	        rc = (a[i]) ? i : -1 ;
 	    } /* end if (non-null) */
