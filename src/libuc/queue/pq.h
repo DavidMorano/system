@@ -102,7 +102,7 @@ struct pq : pq_head {
 typedef PQ		pq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int pq_start	(pq *) noex ;
 extern int pq_ins	(pq *,pq_ent *) noex ;
