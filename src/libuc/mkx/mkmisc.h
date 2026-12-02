@@ -31,7 +31,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mkrealname	(char *,int,cchar *,int) noex ;
     extern int	mkintfname	(char *,cchar *,cchar *,cchar *) noex ;
     extern int	mktagfname	(char *,cchar *,cchar *,int) noex ;
