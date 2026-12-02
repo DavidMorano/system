@@ -24,10 +24,10 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	siwht		(cchar *,int) noex ;
-extern int	siwhtchr	(cchar *,int,int) noex ;
-extern int	siwhtbrk	(cchar *,int,cchar *) noex ;
+EXTERNC_beg
+    extern int	siwht		(cchar *,int) noex ;
+    extern int	siwhtchr	(cchar *,int,int) noex ;
+    extern int	siwhtbrk	(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
