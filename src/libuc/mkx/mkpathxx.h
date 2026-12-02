@@ -33,7 +33,7 @@
 #include	<mkpathmulti.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mkpathexp	(char *,cchar *,int) noex ;
     extern int	mkpathuser	(char *,cchar *,cchar *,int) noex ;
     extern int	mkpathvar	(char *,cchar *,int) noex ;
