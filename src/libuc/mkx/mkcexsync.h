@@ -22,7 +22,7 @@
 #define	MKCEXSYNC_FINLEN	2	/* number of finishing bytes */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mkcexsync(char *,int) noex ;
 EXTERNC_end
 
