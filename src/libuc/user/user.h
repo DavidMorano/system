@@ -24,6 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 #include	<userattrdb.h>
+#include	<userdom.hh>
 #include	<userports.h>
 
 
