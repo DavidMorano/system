@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snsds	(char *,int,cchar *,cchar *) noex ;
     extern int snscs	(char *,int,cchar *,cchar *) noex ;
     extern int snses	(char *,int,cchar *,cchar *) noex ;
@@ -34,7 +34,7 @@ EXTERNC_begin
     extern int snchrs	(char *,int,int,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int snchr(char *dp,int dl,int ch) noex {
         return snchrs(dp,dl,ch,1) ;
     } /* end */
