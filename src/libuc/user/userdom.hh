@@ -29,6 +29,7 @@
 
 
 #define	USERDOM_MAGIC		0x86013495
+#define	USERDOM_DEFDOMFN	"/usr/extra/etc/userdomain"
 
 
 #endif /* __cplusplus */
