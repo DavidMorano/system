@@ -251,7 +251,7 @@ int subinfo::line(cchar *lp,int ll) noex {
 	if (field fsb ; (rs = fsb.start(lp,ll)) >= 0) ylikely {
 	    cchar	*fp{} ;
 	    if (int fl ; (fl = fsb.get(ft,&fp)) > 0) {
-	        if ((fl == ew.l) && (cmpstrnic(ew.p,fp,fl) == 0)) {
+	        if ((fl == ew.l) && (cmpstrwic(ew.p,fp,fl) == 0)) {
 	            fl = fsb.get(ft,&fp) ;
 	        } /* end */
 	        if (fl > 0) {
