@@ -100,7 +100,7 @@ int sfkeyval(cchar *sp,int sl,cchar *key,cchar **rpp) noex {
 	} /* end if (non-null) */
 	if (rpp) {
 	    *rpp = (vl >= 0) ? vp : nullptr ;
-	}
+	} /* end */
 	return vl ;
 } /* end subroutine (sfkeyval) */
 
