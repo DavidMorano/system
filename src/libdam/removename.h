@@ -37,7 +37,7 @@ struct removenameoms {
 #define	REMOVENAME_MFOLLOW	(1 << removenameo_follow)
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	removename(cchar *,int,randomvar *,int) noex ;
 
