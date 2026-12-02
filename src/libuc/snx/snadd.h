@@ -44,11 +44,11 @@
 #include	<snaddpath.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int snaddx(char *,int,int,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int snadd(char *dbuf,int dlen,int dl,cchar *sp) noex {
 	return snaddw(dbuf,dlen,dl,sp,-1) ;
     } /* end subroutine */
