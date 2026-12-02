@@ -92,7 +92,7 @@ struct aiq : aiq_head {
 typedef AIQ		aiq ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int aiq_start	(aiq *,int) noex ;
 extern int aiq_finish	(aiq *) noex ;
