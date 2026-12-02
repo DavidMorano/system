@@ -49,7 +49,7 @@ enum openportmsgtypes {
 typedef	OPENPORTMSG_REQ		openportmsg_req ;
 typedef	OPENPORTMSG_RES		openportmsg_res ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int openportmsg_msgrequest(openportmsg_req *,int,char *,int) noex ;
 extern int openportmsg_msgresponse(openportmsg_res *,int,char *,int) noex ;
