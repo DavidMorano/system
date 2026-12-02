@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int openshmtmpx	(mode_t) noex ;
 extern int openshmtmp	(char *,int,mode_t) noex ;
