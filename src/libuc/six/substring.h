@@ -26,8 +26,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	substring(cchar *,int,cchar *) noex ;
+EXTERNC_beg
+    extern int	substring(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
