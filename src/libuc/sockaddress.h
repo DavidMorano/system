@@ -121,7 +121,7 @@ struct sockaddress : sockaddress_head {
 typedef SOCKADDRESS	sockaddress ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sockaddress_start	(sockaddress *,int,cvoid *,int,uint) noex ;
 extern int sockaddress_getlen	(sockaddress *) noex ;
