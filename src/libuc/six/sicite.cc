@@ -88,9 +88,9 @@ int sicite(cchar *sp,int sl,cchar *ep,int el) noex {
 	int		si = -1 ; /* return-value */
 	if (sp && ep) {
 	    int		cl = sl ;
-	    cchar	*cp = sp ;
+	    ccharp	cp = sp ;
 	    for (cchar *tp ; (tp = strnchr(cp,cl,'\\')) != np ; ) {
-	        if (cmpstrn((tp + 1),ep,el) == 0) {
+	        if (cmpstrw((tp + 1),ep,el) == 0) {
 	            si = intconv(tp - sp) ;
 	            break ;
 	        } /* end */
