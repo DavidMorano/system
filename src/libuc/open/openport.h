@@ -22,7 +22,7 @@
 #define	OPERPORT_PROGNAME	"openport"
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	openport(int,int,int,sockaddress *) noex ;
 
