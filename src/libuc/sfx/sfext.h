@@ -26,7 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	sfext(cchar *,int,cchar **) noex ;
 EXTERNC_end
 
