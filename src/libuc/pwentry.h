@@ -106,7 +106,7 @@ struct pwentry : pwentry_head {
 typedef PWENTRY		pwentry ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	pwentry_start	(pwentry *) noex ;
 extern int	pwentry_finish	(pwentry *) noex ;
