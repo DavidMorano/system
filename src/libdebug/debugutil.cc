@@ -32,7 +32,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
-#include	<usupport.h>		/* |strwcpy(3u)| */
+#include	<usupport.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<snflagsx.h>		/* LINUC */
 #include	<localmisc.h>		/* LIBU |COLUMNS| */
@@ -51,8 +51,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 
 /* local typedefs */
-
-using libu::strwcpy ;			/* subroutine */
 
 
 /* external subroutines */
