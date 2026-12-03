@@ -34,7 +34,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
-#include	<usupport.h>		/* LIBU |strwcpy(3u)| */
+#include	<usupport.h>		/* LIBU |strcpyw(3u)| */
 #include	<ulogerror.h>		/* LIBU */
 #include	<shellunder.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
@@ -53,7 +53,6 @@ import ureserve ;			/* |sfbasename(3u)| */
 /* imported namespaces */
 
 using libu::sirchr ;			/* subroutine */
-using libu::strwcpy ;			/* subroutine */
 
 
 /* local typedefs */
@@ -140,7 +139,7 @@ prognamevar::operator ccharp () noex {
 	    if ((sl >= 0) && (sp[sl] != '\0')) {
 	        if (sl > STRNUL_SHORTLEN) {
 		    if ((as = new(nt) char[sl + 1]) != np) {
-			strwcpy(as,sp,sl) ;
+			strcpyw(as,sp,sl) ;
 			rp = as ;
 		    } else { /* (memory-acquire) */
 			cint rsnomem = SR_NOMEM ;
@@ -148,7 +147,7 @@ prognamevar::operator ccharp () noex {
 			rp = "«mem-alloc-failure»" ;
 		    } /* end */
 	        } else {
-		    strwcpy(buf,sp,sl) ;
+		    strcpyw(buf,sp,sl) ;
 		    rp = buf ;
 	        } /* end */
 	    } /* end if (possibly required) */
