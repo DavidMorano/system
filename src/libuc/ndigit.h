@@ -27,7 +27,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int ndigiti	(int,int)		noex ;
 extern int ndigitl	(long,int)		noex ;
