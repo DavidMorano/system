@@ -139,7 +139,7 @@ typedef	VOTDC_Q			votdc_q ;
 typedef	VOTDC_TC		votdc_tc ;
 typedef	VOTDC_VCUR		votdc_vcur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int votdc_open(votdc *,cchar *,cchar *,int) noex ;
 extern int votdc_titlelang(votdc *,cchar *) noex ;
