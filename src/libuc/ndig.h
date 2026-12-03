@@ -27,7 +27,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int ndig		(double *,int)		noex ;
 extern int ndigmax	(double *,int,int)	noex ;
