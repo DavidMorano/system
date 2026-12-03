@@ -77,7 +77,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usysflag.h>		/* LIBU */
-#include	<usys.h>		/* LIBU |kloadavg(3u)| */
 #include	<utimeout.h>		/* LIBU */
 #include	<errtimer.hh>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
