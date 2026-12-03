@@ -48,7 +48,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
-#include	<usys.h>		/* LIBU |lenstr(3usys)| */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"ulogerror.h"		/* <- redundant */
@@ -65,7 +64,6 @@
 /* imported namespaces */
 
 using usys::lenstr ;			/* subroutine */
-using usys::strwcpy ;			/* subroutine */
 
 
 /* local typedefs */
@@ -138,7 +136,7 @@ local charp strdcpyu(char *dp,int dl,cchar *sp) noex {
     	if (dp && sp) ylikely {
 	    *dp = eos ;
 	    if (dl >= 0) ylikely {
-	        dp = strwcpy(dp,sp,dl) ;
+	        dp = strcpyw(dp,sp,dl) ;
 	    } /* end if (non-zero positive) */
 	} else {
 	    dp = nullptr ;
