@@ -39,12 +39,10 @@
 
 
 #include	<envstandards.h>	/* MUST be first to configure */
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<utimeout.h>		/* |utimeout(3u)| */
-#include	<errtimer.hh>
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<utimeout.h>		/* LIBU |utimeout(3u)| */
+#include	<errtimer.hh>		/* LIBU */
 
 
 namespace ucget {
