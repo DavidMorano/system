@@ -91,7 +91,7 @@
 #include	<cstdckdint>		/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usupport.h>		/* LIBU |strwcpy(3u)| */
+#include	<usupport.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<ucfork.h>		/* LIBUC */
 #include	<ucforkat.h>		/* LIBUC */
@@ -117,7 +117,6 @@ import addrset ;
 /* imported namespaces */
 
 using libuc::libmems ;			/* type */
-using libu::strwcpy ;			/* subroutine */
 using libuc::libmem ;			/* variable */
 
 
@@ -349,7 +348,7 @@ namespace libuc {
 	    if (int sl ; (sl = getlenstr(sp,µsl)) >= 0) ylikely {
 		if (char *bp ; (rs = mall((sl + 1),&bp)) >= 0) ylikely {
 		    cchar **rpp = ccharpp(vpp) ;
-		    ml = intconv(strwcpy(bp,sp,sl) - bp) ;
+		    ml = intconv(strcpyw(bp,sp,sl) - bp) ;
 		    *rpp = bp ;
 		} /* end if (memory-acquire) */
 	    } /* end if (getlenstr) */
@@ -366,7 +365,7 @@ namespace libuc {
 	} else {
 	    rs1 = libmem.mall(sz,vpp) ;
 	    if (rs >= 0) rs = rs1 ;
-	}
+	} /* end */
 	return (rs >= 0) ? sz : rs ;
     } /* end method (mems::mall) */
     int mems::vall(int sz,void *vpp) noex {
@@ -376,7 +375,7 @@ namespace libuc {
 	    rs = uip->trackvall(sz,vpp) ;
 	} else {
 	    rs = libmem.vall(sz,vpp) ;
-	}
+	} /* end */
 	return (rs >= 0) ? sz : rs ;
     } /* end method (mems::vall) */
     int mems::call(int ne,int esz,void *vpp) noex {
@@ -400,7 +399,7 @@ namespace libuc {
 	    rs = uip->tracrall(cp,sz,vpp) ;
 	} else {
 	    rs = libmem.rall(cp,sz,vpp) ;
-	}
+	} /* end */
 	return (rs >= 0) ? sz : rs ;
     } /* end method (mems::rall) */
     int mems::free(void *vp) noex {
@@ -640,17 +639,17 @@ int submgr::ifini() noex {
 	    if (ftrack) {
 	        rs1 = trackfinish() ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 	        void_f	b = submgr_forkatbefore ;
 	        void_f	a = submgr_forkatafter ;
 	        rs1 = uc_forkatexp(b,a,a) ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 	        rs1 = mx.destroy() ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    finit = false ;
 	    finitdone = false ;
 	} /* end if (initialization done) */
@@ -661,7 +660,7 @@ int submgr::mallcount(ulong *rp) noex {
 	const ulong	out = (st.num_allocs = st.num_frees) ;
 	if (rp) ylikely {
 	    *rp = out ;
-	}
+	} /* end */
 	return intsat(out) ;
 } /* end subroutine (submgr::mallcount) */
 
@@ -851,7 +850,7 @@ int submgr::callpresent(void *cp,int,void *) noex {
 	if (ftrack) {
 	    rs = mt.present(cp) ;
 	    sz = rs ;
-	}
+	} /* end */
 	return (rs >= 0) ? sz : rs ;
 } /* end method (submgr::callpresent) */
 
@@ -891,7 +890,7 @@ int submgr::trackrel(cvoid *a) noex {
 int submgr::trackout(ulong *rp) noex {
 	if (rp) {
 	    *rp = st.out_size ;
-	}
+	} /* end */
 	return intsat(st.out_size) ;
 } /* end method (submgr::trackout) */
 
