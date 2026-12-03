@@ -24,7 +24,7 @@
 #define	NETORDER	char *
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int netorder_rc		(char *,char *) noex ;
 extern int netorder_rs		(char *,short *) noex ;
