@@ -31,16 +31,13 @@
 #include	<sys/stat.h>
 #include	<unistd.h>
 #include	<fcntl.h>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<cstdarg>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usyscalls.h>
-#include	<usupport.h>		/* |strwcpy(3u)| */
-#include	<uclibmem.h>
-#include	<snflagsx.h>
-#include	<localmisc.h>		/* |COLUMNS| */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstdarg>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU |COLUMNS| */
 
 #include	"debugline.h"
 #include	"libdebug.h"
@@ -56,8 +53,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 
 /* local typedefs */
-
-using libu::strwcpy ;			/* subroutine */
 
 
 /* external subroutines */
