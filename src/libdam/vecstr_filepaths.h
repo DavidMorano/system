@@ -24,7 +24,7 @@
 #include	<vecstr.h>		/* LIBUC */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int vecstr_filepaths(vecstr *,cchar *,cchar *) noex ;
 EXTERNC_end
 
