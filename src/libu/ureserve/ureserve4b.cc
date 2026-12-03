@@ -49,7 +49,6 @@ module ;
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
-#include	<usys.h>		/* LIBU */
 #include	<ascii.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
