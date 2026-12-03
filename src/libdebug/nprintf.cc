@@ -63,17 +63,17 @@
 #include	<sys/types.h>
 #include	<unistd.h>
 #include	<fcntl.h>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<cstdarg>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usupport.h>	
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstdarg>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usupport.h>		/* LIBU */
 #include	<ucopen.h>
 #include	<ucdesc.h>
 #include	<rmx.h>
 #include	<fmtstr.h>
-#include	<localmisc.h>
+#include	<localmisc.h>		/* LIBU */
 #include	<libdebug.h>		/* LIBEBUG */
 
 #include	"nprintf.h"
@@ -95,16 +95,8 @@ import libutil ;			/* |memclear(3u)| */
 
 /* local typedefs */
 
-using libu::strwcpy ;			/* subroutine */
-
 
 /* external subroutines */
-
-extern "C" {
-    extern int uc_open(cchar *,int,mode_t) noex ;
-    extern int uc_lockfile(int,int,off_t,off_t,int) noex ;
-    extern int uc_writen(int,cvoid *,int) noex ;
-} /* end extern */
 
 
 /* local structures */
@@ -123,11 +115,11 @@ struct subinfo {
 
 /* forward references */
 
-local int subinfo_start(SI *,char *,cchar *,cchar *,int) noex ;
-local int subinfo_finish(SI *) noex ;
-local int subinfo_wrline(SI *,cchar *,int) noex ;
-local int subinfo_flushover(SI *,int) noex ;
-local int subinfo_write(SI *,cchar *,int) noex ;
+local int subinfo_start		(SI *,char *,cchar *,cchar *,int) noex ;
+local int subinfo_finish	(SI *) noex ;
+local int subinfo_wrline	(SI *,cchar *,int) noex ;
+local int subinfo_flushover	(SI *,int) noex ;
+local int subinfo_write		(SI *,cchar *,int) noex ;
 
 
 /* local variables */
@@ -285,11 +277,11 @@ local int subinfo_write(SI *sip,cchar *sp,int sl) noex {
 	int		rs = SR_OK ;
 	if (sl < (sip->blen-sip->bl)) {
 	    char	*bp = (sip->bp + sip->bl) ;
-	    rs = intconv(strwcpy(bp,sp,sl) - sip->bp) ;
+	    rs = intconv(strcpyw(bp,sp,sl) - sip->bp) ;
 	    sip->bl += rs ;
 	} else {
 	    rs = SR_OVERFLOW ;
-	}
+	} /* end if (error) */
 	return rs ;
 } /* end subroutine (subinfo_write) */
 
