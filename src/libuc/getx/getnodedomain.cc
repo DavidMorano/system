@@ -5,7 +5,7 @@
 /* get the local node-name and INET domain-name */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUG	1		/* debugging */
+#define	CF_DEBUG	0		/* debugging */
 #define	CF_GUESS	0		/* try to guess domain names? */
 
 /* revision history:
@@ -353,7 +353,7 @@ int getinetdomain(char *drbuf,int drlen) noex {
 	int		len = 0 ; /* return-value */
 	if (char *tbuf ; (rs = libmem.hostname(&tbuf)) >= 0) {
 	    if ((rs = getnodedomain(np,tbuf)) >= 0) {
-		rs = sncpy(drbuf,drlen,tbuf,rs) ;
+		rs = sncpy(drbuf,drlen,tbuf) ;
 		len = rs ;
 	    } /* end if (getnodedomain) */
 	    rs1 = libmem.free(tbuf) ;
