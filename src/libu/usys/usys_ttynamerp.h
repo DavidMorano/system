@@ -39,7 +39,7 @@
 #ifndef	DECLARATION_TTYNAMERP
 #define	DECLARATION_TTYNAMERP
 EXTERNC_begin
-extern errno_t ttyname_rp(int,char *,int) noex ;
+    extern errno_t ttyname_rp(int,char *,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_TTYNAMERP */
 
