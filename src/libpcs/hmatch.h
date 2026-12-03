@@ -26,7 +26,7 @@
 
 
 EXTERNC_begin
-extern int	hmatch(cchar *,cchar *) noex ;
+    extern int	hmatch(cchar *,cchar *) noex ;
 EXTERNC_end
 
 
