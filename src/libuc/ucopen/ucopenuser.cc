@@ -47,7 +47,6 @@
 #include	<snwcpy.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strdcpy.h>		/* LIBUC */
 #include	<isch.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
