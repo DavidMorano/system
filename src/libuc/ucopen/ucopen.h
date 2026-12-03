@@ -49,10 +49,11 @@
 #include	<ucclose.h>
 
 
-EXTERNC_begin
-
+EXTERNC_beg
 extern int uc_accepte		(int,SOCKADDR *,int *,int) noex ;
+EXTERNC_end
 
+EXTERNC_beg
 extern int uc_create		(cchar *,mode_t) noex ;
 extern int uc_createfile	(cchar *,mode_t) noex ;
 extern int uc_openex		(cchar *,int,mode_t,int,int) noex ;
@@ -68,7 +69,6 @@ extern int uc_opendev		(cchar *,int,mode_t,con mainv,int,int) noex ;
 extern int uc_openpt		(int) noex ;
 extern int uc_openshm		(cchar *,int,mode_t) noex ;
 extern int uc_openshmto		(cchar *,int,mode_t,int) noex ;
-
 EXTERNC_end
 
 
