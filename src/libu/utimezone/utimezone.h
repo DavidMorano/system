@@ -26,14 +26,15 @@
 
 
 EXTERNC_begin
-extern int u_timezone	(TIMEZONE *) noex ;
-extern int u_tzname	(char *,int) noex ;
+    extern int u_timezone	(TIMEZONE *) noex ;
+    extern int u_tzname		(char *,int) noex ;
+    extern int u_tzabbr		(char *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
 namespace libu {
-    extern int uftime(timeb *) noex ;
-    extern int ugettimeofday(timeval *,TIMEZONE *) noex ;
+    extern int uftime		(timeb *) noex ;
+    extern int ugettimeofday	(timeval *,TIMEZONE *) noex ;
 } /* end namespace (libu) */
 #endif /* __cplusplus */
 
