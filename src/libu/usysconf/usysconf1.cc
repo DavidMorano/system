@@ -79,7 +79,6 @@ module ;
 #include	<usysbase.h>		/* LIBU */
 #include	<utimeout.h>		/* LIBU */
 #include	<ustd.h>		/* LIBU converted system calls */
-#include	<usys.h>		/* LIBU |umaxmsglen(3u)| */
 #include	<usysflag.h>		/* LIBU */
 #include	<intsat.h>		/* LIBU */
 #include	<errtimer.hh>		/* LIBU */
