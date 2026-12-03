@@ -42,7 +42,6 @@
 #include	<opensysfs.hh>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnchr(3c)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<matstr.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -69,17 +68,17 @@ using libuc::libmem ;			/* variable */
 /* external subroutines */
 
 extern "C" {
-    extern int	dialtcp(cc *,cchar *,int,int,int) noex ;
-    extern int	dialtcpnls(cc *,cchar *,int,cchar *,int,int) noex ;
-    extern int	dialtcpmux(cc *,cchar *,int,cchar *,cchar **,int,int) noex ;
-    extern int	dialudp(cc *,cchar *,int,int,int) noex ;
+    extern int	dialtcp		(cc *,cchar *,int,int,int) noex ;
+    extern int	dialtcpnls	(cc *,cchar *,int,cchar *,int,int) noex ;
+    extern int	dialtcpmux	(cc *,ccp,int,ccp,ccpp,int,int) noex ;
+    extern int	dialudp		(cc *,cchar *,int,int,int) noex ;
 } /* end extern (C) */
 
 
 /* local structures */
 
 struct argitem {
-	cchar		*p ;
+	ccharp		p ;
 	int		l ;
 } ; /* end struct */
 
@@ -99,11 +98,11 @@ struct inetargs {
 
 /* forward references */
 
-local int opendev_default(cchar *,int,mode_t) noex ;
-local int opendev_inet(int,cchar *,int,int,int) noex ;
+local int opendev_default	(cchar *,int,mode_t) noex ;
+local int opendev_inet		(int,cchar *,int,int,int) noex ;
 
-local int inetargs_start(inetargs *,cchar *,int) noex ;
-local int inetargs_finish(inetargs *) noex ;
+local int inetargs_start	(inetargs *,cchar *,int) noex ;
+local int inetargs_finish	(inetargs *) noex ;
 
 
 /* local variables */
@@ -186,7 +185,7 @@ int uc_opendev(cchar *fname,int of,mode_t om,mainv envv,int to,int opts) noex {
 	        } else {
 	            rs = opendev_default(fname,of,om) ;
 		    fd = rs ;
-	        }
+	        } /* end */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? fd : rs ;;
@@ -243,14 +242,12 @@ local int opendev_inet(int fi,cchar *fname,int of,int to,int ne) noex {
 	    }
 	    inetargs_finish(&ia) ;
 	} /* end if (inetargs) */
-
 	if ((rs >= 0) && (of & O_CLOEXEC)) {
 	    rs = uc_closeonexec(fd,true) ;
 	    if (rs < 0) {
 		u_close(fd) ;
 	    }
-	}
-
+	} /* end */
 	return (rs >= 0) ? fd : rs ;
 } /* end subroutine (opendev_inet) */
 
@@ -290,8 +287,7 @@ local int inetargs_start(inetargs *iap,cchar *sp,int sl) noex {
 	            iap->ia[da_svc].p = (tp + 1) ;
 		}
 	    }
-	}
-
+	} /* end */
 	{
 	    int		sz = 0 ;
 	    for (int i = 0 ; i < da_overlast ; i += 1) {
@@ -308,10 +304,10 @@ local int inetargs_start(inetargs *iap,cchar *sp,int sl) noex {
 	        for (int i = 0 ; i < da_overlast ; i += 1) {
 		    asp = bp ;
 		    if (iap->ia[i].p != nullptr) {
-			bp = (strwcpy(bp,iap->ia[i].p,iap->ia[i].l) + 1) ;
+			bp = (strcpyw(bp,iap->ia[i].p,iap->ia[i].l) + 1) ;
 		    } else {
-			*bp++ = '\0' ;
-		    }
+			*bp++ = eos ;
+		    } /* end */
 		    iap->ia[i].p = asp ;
 		} /* end for */
 	    } /* end if (memory-acquire) */
