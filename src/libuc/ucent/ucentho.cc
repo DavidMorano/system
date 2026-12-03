@@ -5,7 +5,7 @@
 /* UCENTHO object management */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUG	1		/* debugging */
+#define	CF_DEBUG	0		/* debugging */
 #define	CF_LOADER	1		/* user loader code */
 
 /* revision history:
@@ -111,6 +111,7 @@ local int ucentho_formataddr	(HOE *,sbuf *) noex ;
 local int ucentho_formatname	(HOE *,sbuf *) noex ;
 
 local inline int getaflen(int) noex ;
+local inline int lenptrarr(cvoidpp)  noex ;
 
 
 /* local variables */
@@ -167,9 +168,10 @@ namespace {
 	con ucentho	*oep ;
 	loader(ucentho *lp,con ucentho *op) noex : lep(lp), oep(op) { } ;
 	int operator ()	(charp,int) noex ;
-	int ldmisc	(storeitem *sip) noex ;
-	int ldname	(storeitem *sip) noex ;
-	int ldaliases	(storeitem *sip) noex ;
+	int ldmisc	(storeitem *) noex ;
+	int ldname	(storeitem *) noex ;
+	int ldaliases	(storeitem *) noex ;
+	int ldaddresses	(storeitem *) noex ;
     } ; /* end struct (loader) */
     typedef int (loader::*loader_m)(storeitem *) noex ;
 } /* end namespace */
@@ -178,7 +180,8 @@ namespace {
 constexpr loader_m	loads[] = {
     	&loader::ldmisc,
     	&loader::ldname,
-    	&loader::ldaliases
+    	&loader::ldaliases,
+    	&loader::ldaddresses,
 } ; /* end array (loads) */
 int ucentho::load(char *rbuf,int rlen,con ucentho *chop) noex {
     	int		rs = SR_FAULT ;
@@ -223,13 +226,37 @@ int loader::ldname(storeitem *sip) noex {
 	return (rs >= 0) ? len : rs ;
 } /* end method (loader::ldname) */
 int loader::ldaliases(storeitem *sip) noex {
-    	int		rs{} ;
-	int		len = 0 ; /* return-value */
-	(void) sip ;
-	{
-	}
-	return (rs >= 0) ? len : rs ;
+    	int		rs = SR_OK ;
+	int		inc = 0 ; /* return-value */
+	if (con mainv aa = oep->h_aliases) {
+	    if (ccharpp p ; (rs = sip->strtab(&p,aa)) >= 0) {
+		inc = rs ;
+		lep->h_aliases = cast_const<charpp>(p) ;
+	    } /* end if (storeitem_strtab) */
+	} else {
+	    lep->h_aliases = nullptr ;
+	} /* end if (had aliases) */
+	return (rs >= 0) ? inc : rs ;
 } /* end method (loader::ldaliases) */
+int loader::ldaddresses(storeitem *sip) noex {
+    	int		rs = SR_OK ;
+	int		inc = 0 ; /* return-value */
+	if (charpp addrs = oep->h_addr_list) {
+	    cint n = lenstrarr(addrs) ;
+	    if (void **vpp{} ; (rs = sip->ptab(n,&vpp)) >= 0) {
+		ccharpp ra = ccharpp(vpp) ;
+		cint esz = szof(uint) ;
+		inc += rs ;
+		for (int i = 0 ; (rs >= 0) && (i < n) ; i += 1) {
+	            rs = sip->buf(addrs[i],esz,(ra + i)) ;
+		    inc += rs ;
+		} /* end for */
+		vpp[n] = nullptr ;
+		lep->h_addr_list = cast_const<charpp>(ra) ;
+	    } /* end if (storeitem_ptab) */
+	} /* end if (had addresses) */
+	return (rs >= 0) ? inc : rs ;
+} /* end method (loader::ldaddresses) */
 #else /* CF_LOADER */
 int ucentho::load(char *rbuf,int rlen,con ucentho *chop) noex {
 	int		rs = SR_FAULT ;
@@ -429,5 +456,14 @@ local inline int getaflen(int af) noex {
 	} /* end switch */
 	return aflen ;
 } /* end subroutine (getaflen) */
+
+[[maybe_unused]]
+local inline int lenptrarr(cvoidp *a) noex {
+    	int	n = -1 ;
+	if (a) {
+	    for (n = 0 ; a[n] ; n += 1) ;
+	} /* end if (non-null) */
+	return n ;
+} /* end subroutine (lenptrarr) */
 
 
