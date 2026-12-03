@@ -25,6 +25,7 @@
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
 #include	<cmpstrkeyn.h>		/* LIBU */
+#include	<cmpstrkeyw.h>		/* LIBU */
 
 
 EXTERNC_begin
