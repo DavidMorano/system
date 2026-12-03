@@ -43,7 +43,7 @@ LIBS +=
 DEPS=
 DEPSV=
 
-OBJ0=
+OBJ0= strcpyw.o
 OBJ1=
 OBJ2=
 OBJ3=
@@ -52,7 +52,7 @@ OBJ5=
 OBJ6=
 OBJ7=
 
-OBJA= obj0.o obj1.o obj2.o
+OBJA= obj0.o
 OBJB= obj4.o obj5.o obj6.o obj7.o
 
 OBJ= obja.o
@@ -157,11 +157,6 @@ obj.o:			$(OBJ)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
-strcpy.o:		strcpy.cc	strcpy.h			$(INCS)
-
-strcpyk.o:		strcpyk.cc	strcpyk.h		$(DEPS)	$(INCS)
-strcpym.o:		strcpym.cc	strcpym.h		$(DEPS)	$(INCS)
-strcpyo.o:		strcpyo.cc	strcpyo.h		$(DEPS)	$(INCS)
-strcpyx.o:		strcpyx.cc	strcpyx.h		$(DEPS)	$(INCS)
+strcpyw.o:		strcpyw.cc	strcpyw.h		$(DEPS)	$(INCS)
 
 
