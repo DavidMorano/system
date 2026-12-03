@@ -42,11 +42,11 @@ module ;
 export module utimezones ;
 
 export {
-    struct utimezonestdflags {
+    struct utimezonestd_fl {
 	uint		fintr:1 ;	/* request interrupts to return */
     } ; /* end struct (utimezonestdflags) */
     struct utimezonestd {
-	utimezonestdflags	fl ;
+	utimezonestd_fl	fl ;
 	utimezonestd() noex { 
 	    fl = {} ;
 	} ; /* end ctor */
