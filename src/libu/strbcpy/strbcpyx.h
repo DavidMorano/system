@@ -28,27 +28,25 @@
 
 
 EXTERNC_begin
-extern char *strbcpy (char,int,cc *) noex ;
-extern char *strbcpyx(char *,int,int,...) noex ;
+    extern char *strbcpy (char,int,cc *) noex ;
+    extern char *strbcpyx(char *,int,int,...) noex ;
 EXTERNC_end
 
 EXTERNC_begin
-extern char *strbcpy1(char *,int,cc *) noex ;
-extern char *strbcpy2(char *,int,cc *,cc *) noex ;
-extern char *strbcpy3(char *,int,cc *,cc *,cc *) noex ;
-extern char *strbcpy4(char *,int,cc *,cc *,cc *,cc *) noex ;
-extern char *strbcpy5(char *,int,cc *,cc *,cc *,cc *,cc *) noex ;
-extern char *strbcpy6(char *,int,cc *,cc *,cc *,cc *,cc *,cc *) noex ;
+    extern char *strbcpy1(char *,int,cc *) noex ;
+    extern char *strbcpy2(char *,int,cc *,cc *) noex ;
+    extern char *strbcpy3(char *,int,cc *,cc *,cc *) noex ;
+    extern char *strbcpy4(char *,int,cc *,cc *,cc *,cc *) noex ;
+    extern char *strbcpy5(char *,int,cc *,cc *,cc *,cc *,cc *) noex ;
+    extern char *strbcpy6(char *,int,cc *,cc *,cc *,cc *,cc *,cc *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-template<typename ... Args>
-inline char *strbcpy(char *dp,int dl,Args ... args) noex {
+    template<typename ... Args>
+    inline char *strbcpy(char *dp,int dl,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strbcpyx(dp,dl,na,args ...) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
