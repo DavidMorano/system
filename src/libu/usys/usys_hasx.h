@@ -44,12 +44,12 @@
 #ifndef	SUBROUTINE_HASXX
 #define	SUBROUTINE_HASXX
 EXTERNC_begin
-local inline bool hasmore(cchar *sp,int sl) noex {
+    local inline bool hasmore(cchar *sp,int sl) noex {
     	return (sl && *sp) ;
-} /* end */
-local inline bool hasnone(cchar *sp,int sl) noex {
+    } /* end */
+    local inline bool hasnone(cchar *sp,int sl) noex {
     	return ((sl == 0) || (*sp == '\0')) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 #endif /* SUBROUTINE_HASXX */
 
