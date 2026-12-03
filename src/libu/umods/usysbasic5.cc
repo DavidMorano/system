@@ -64,7 +64,7 @@ module usysbasic ;
 
 /* exported subroutines */
 
-    char *strwcpy(char *dp,cchar *sp,int sl) noex {
+char *strwcpy(char *dp,cchar *sp,int sl) noex {
     	if (dp && sp) ylikely {
 	    if (sl >= 0) {
 	        while (sl-- && *sp) *dp++ = *sp++ ;
@@ -76,7 +76,7 @@ module usysbasic ;
 	    dp = nullptr ;
 	} /* end if (non-null) */
 	return dp ;
-    } /* end subroutine (strwcpy) */
+} /* end subroutine (strwcpy) */
 
 
 /* local subroutines */
