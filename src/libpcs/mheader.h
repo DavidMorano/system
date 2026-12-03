@@ -16,7 +16,7 @@
 
 
 EXTERNC_begin
-extern int	mheader(cchar *,cchar *) noex ;
+    extern int	mheader(cchar *,cchar *) noex ;
 EXTERNC_end
 
 
