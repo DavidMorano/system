@@ -40,12 +40,12 @@
 
 
 EXTERNC_beg
-extern int cmpstr	(ccharp,ccharp)		noex ;
-extern int cmpstrn	(ccharp,ccharp,int)	noex ;
+    extern int cmpstr	(ccharp,ccharp)		noex ;
+    extern int cmpstrn	(ccharp,ccharp,int)	noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int cmpmem	(cvoidp,cvoidp,int)	noex ;
+    extern int cmpmem	(cvoidp,cvoidp,int)	noex ;
 EXTERNC_end
 
 
