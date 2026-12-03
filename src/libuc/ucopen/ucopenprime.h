@@ -36,7 +36,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uc_open	(cchar *,int,mode_t)			noex ;
 extern int uc_opene	(cchar *,int,mode_t,int)		noex ;
