@@ -61,9 +61,7 @@ typedef	TERMCMD		termcmd ;
 typedef	TERMCMD_FL	termcmd_fl ;
 
 EXTERNC_beg
-
-extern int termcmd_clear(termcmd *) noex ;
-
+    extern int termcmd_clear(termcmd *) noex ;
 EXTERNC_end
 
 
