@@ -33,14 +33,13 @@
 #include	<fcntl.h>
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstdarg>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usyscalls.h>
-#include	<usupport.h>		/* |strwcpy(3u)| */
+#include	<cstdarg>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>
 #include	<snflagsx.h>
-#include	<localmisc.h>		/* |COLUMNS| */
+#include	<localmisc.h>		/* LIBU |COLUMNS| */
 
 #include	"debugutil.hh"
 #include	"libdebug.h"		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
@@ -59,7 +58,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* local typedefs */
 
-using libu::strwcpy ;			/* subroutine */
 using libdebug::checkbasebounds ;	/* subroutine */
 
 
@@ -74,7 +72,7 @@ using libdebug::checkbasebounds ;	/* subroutine */
 struct debug_oflags {
 	int		m ;
 	char		*s ;
-} ;
+} ; /* end struct */
 
 
 /* forward subroutines */
