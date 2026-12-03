@@ -55,7 +55,6 @@ import libutil ;			/* |lenstr(3u)| */
 /* imported namespaces */
 
 using strview = std::string_view ;	/* type */
-using libu::strwcpy ;			/* subroutine */
 
 
 /* local typedefs */
@@ -112,7 +111,7 @@ int strnul::alloc(cchar *sp,int sl) noex {
     	cnothrow	nt{} ;
     	int		al = -1 ;
 	if ((as = new(nt) char[sl + 1]) != np) {
-	    al = intconv(strwcpy(as,sp,sl) - as) ;
+	    al = intconv(strcpyw(as,sp,sl) - as) ;
 	    rp = as ;
 	} else {
 	    cint rs = SR_NOMEM ;
@@ -132,7 +131,7 @@ ccharp strnul::proc(cchar *sp,int sl) noex {
 		    if (rl > blen) {
 		        alloc(sp,rl) ;
 	            } else {
-		        strwcpy(buf,sp,rl) ;
+		        strcpyw(buf,sp,rl) ;
 		        rp = buf ;
 		    } /* end if (storage required) */
 		} /* end if (need nul-termination) */
