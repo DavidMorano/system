@@ -36,7 +36,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
 #include	<errtimer.hh>		/* LIBU */
-#include	<usys.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"uexecname.h"
