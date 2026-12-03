@@ -66,6 +66,7 @@
 #include	<getuserterm.h>
 #include	<getuserterms.h>
 #include	<getxid.h>
+#include	<getzone.h>
 
 
 #endif /* GETX_INCLUDE */
