@@ -119,7 +119,6 @@
 #include	<snwcpy.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strdcpy.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<matstr.h>		/* LIBUC */
@@ -341,7 +340,7 @@ constexpr cpcchar	protonames[] = {
 /* exported subroutines */
 
 int uc_openproto(cchar *fname,int of,int to,int opts) noex {
-	SI		si ;
+	SI		si{} ;
 	int		rs = SR_OK ;
 	int		pni ;
 	int		pnl, pal ;
@@ -382,17 +381,13 @@ int uc_openproto(cchar *fname,int of,int to,int opts) noex {
 	        pnl = intconv(tp - pnp) ;
 	    }
 
-	    memclear(&si) ;
 	    si.fpath = fpath ;
 	    si.pnp = pnp ;
 	    si.pnl = pnl ;
 	    si.pap = pap ;
 	    si.pal = pal ;
-
-/* lookup the protocol name */
-
-	    pni = matcasestr(protonames,pnp,pnl) ;
-
+	    /* lookup the protocol name */
+	    pni = matstric(protonames,pnp,pnl) ;
 	    switch (pni) {
 	    case protoname_ticotsord:
 	    case protoname_ticotsordnls:
@@ -829,28 +824,28 @@ local int inetargs_alloc(inetargs *iap) noex {
 #ifdef	COMMENT
 	    if (iap->protop != nullptr) {
 	        cp = bp ;
-	        bp = (strwcpy(bp,iap->protop,iap->protol) + 1) ;
+	        bp = (strcpyw(bp,iap->protop,iap->protol) + 1) ;
 	        iap->protop = cp ;
 	    }
 #endif /* COMMENT */
 	    if (iap->afp != nullptr) {
 	        cp = bp ;
-	        bp = (strwcpy(bp,iap->afp,iap->afl) + 1) ;
+	        bp = (strcpyw(bp,iap->afp,iap->afl) + 1) ;
 	        iap->afp = cp ;
 	    }
 	    if (iap->hostp != nullptr) {
 	        cp = bp ;
-	        bp = (strwcpy(bp,iap->hostp,iap->hostl) + 1) ;
+	        bp = (strcpyw(bp,iap->hostp,iap->hostl) + 1) ;
 	        iap->hostp = cp ;
 	    }
 	    if (iap->portp != nullptr) {
 	        cp = bp ;
-	        bp = (strwcpy(bp,iap->portp,iap->portl) + 1) ;
+	        bp = (strcpyw(bp,iap->portp,iap->portl) + 1) ;
 	        iap->portp = cp ;
 	    }
 	    if (iap->svcp != nullptr) {
 	        cp = bp ;
-	        bp = (strwcpy(bp,iap->svcp,iap->svcl) + 1) ;
+	        bp = (strcpyw(bp,iap->svcp,iap->svcl) + 1) ;
 	        iap->svcp = cp ;
 	    }
 	} /* end if (memory-acquire) */
@@ -1119,7 +1114,7 @@ local int fingerworker_liner(FINGERARGS *fap,filer *ofp,int cols,
 
 #if	CF_EXPANDTAB
 	        if ((tp = strnchr(lp,ll,'\t')) != nullptr) {
-	            char	*bp = strwcpy(cbuf,lp,(tp-lp)) ;
+	            char	*bp = strcpyw(cbuf,lp,(tp-lp)) ;
 	            int	bl ;
 	            bl = (bp-cbuf) ;
 	            rs = mkexpandtab(bp,(clen-bl),bl,tp,((lp+ll)-tp)) ;
