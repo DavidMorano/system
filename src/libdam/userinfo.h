@@ -112,7 +112,7 @@ struct userinfo : userinfo_head {
 typedef USERINFO	userinfo ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int userinfo_start	(userinfo *,cchar *) noex ;
     extern int userinfo_finish	(userinfo *) noex ;
     extern int userinfo_data	(userinfo *,char *,int,cchar *) noex ;
