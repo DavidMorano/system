@@ -29,11 +29,12 @@
 	is constant over the lifetime of the process.
 
 	Synopsis:
-	u_timezone(TIMEZONE *tzp) noex
-	u_tzname(char *rbuf,int rlen) noex
+	int u_timezone	(TIMEZONE *tzp) noex
+	int u_tzname	(char *rbuf,int rlen) noex
+	int u_tzabbr	(char *rbuf,int rlen) noex
 
 	Arguments:
-	tzp		timezone object pointer
+	tzp		TIMEZONE object pointer
 	rbuf		result buffer pointer
 	rlen		result buffer length
 
@@ -54,7 +55,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU |sncpy(3u)| */
-#include	<usys.h>		/* LIBU */
 #include	<umem.hh>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
@@ -73,7 +73,6 @@ import utimezones ;
 
 using std::string ;			/* type */
 using libu::sncpy ;			/* subroutine */
-using libu::snwcpy ;			/* subroutine */
 using libu::uftime ;			/* subroutine */
 using libu::ugettimeofday ;		/* subroutine */
 using libu::umem ;			/* variable */
@@ -91,21 +90,28 @@ using libu::umem ;			/* variable */
 /* local structures */
 
 namespace {
+    struct retriever_fl {
+	uint		tzname:1 ;
+	uint		tzabbr:1 ;
+    } ; /* end struct */
     struct retriever {
 	TIMEZONE	tz ;
-	charp		tznp ;
-	int		tznl ;
+	string		tzname ;
+	string		tzabbr ;
+	retriever_fl	fl ;
 	operator int 	() noex ;
 	int divine	() noex ;
-	int tzload	(cchar *,int = -1) noex ;
 	void dtor	() noex ;
+	retriever() noex {
+	    fl = {} ;
+	} ; /* end ctor */
 	destruct retriever() {
-	    if (tznp) dtor() ;
+	    if (fl.tzname || fl.tzabbr) dtor() ;
 	} ; /* end destruct */
     } ; /* end struct (retriever) */
     struct initer {
-	bool finit ;
-	operator int () noex ;
+	bool		finit ;
+	operator int	() noex ;
     } ; /* emd struct (initer) */
 } /* end namespace */
 
@@ -115,7 +121,7 @@ namespace {
 
 /* local variables */
 
-local initer		init ;
+static initer		init ;
 static retriever	tzdata ;
 cbool			f_optimize	= CF_OPTMIZE ;
 
@@ -142,8 +148,26 @@ int u_tzname(char *rbuf,int rlen) noex {
 	    if (rlen > 0) {
 	       if (cint rsi = init ; (rs = rsi) >= 0) {
 		   rs = SR_BUGCHECK ;
-		   if (tzdata.tznp) {
-		       rs = sncpy(rbuf,rlen,tzdata.tznp) ;
+		   if (tzdata.fl.tzname) {
+		       ccp cp = tzdata.tzname.c_str() ;
+		       rs = sncpy(rbuf,rlen,cp) ;
+		   }
+	       } /* end if (initer) */
+	    } /* end if (valid) */
+	} /* end if (non-null) */
+	return rs ;
+} /* end subroutine (u_tzname) */
+
+int u_tzabbr(char *rbuf,int rlen) noex {
+    	int		rs = SR_FAULT ;
+	if (rbuf) ylikely {
+	    rs = SR_INVALID ;
+	    if (rlen > 0) {
+	       if (cint rsi = init ; (rs = rsi) >= 0) {
+		   rs = SR_BUGCHECK ;
+		   if (tzdata.fl.tzabbr) {
+		       ccp cp = tzdata.tzabbr.c_str() ;
+		       rs = sncpy(rbuf,rlen,cp) ;
 		   }
 	       } /* end if (initer) */
 	    } /* end if (valid) */
@@ -173,32 +197,31 @@ retriever::operator int () noex {
 int retriever::divine() noex {
     	int		rs = SR_OK ;
         try {
-	    cauto tzp = std::chrono::current_zone() ; // may throw
+	    cauto tzp = std::chrono::current_zone() ;
             cauto now = std::chrono::system_clock::now() ;
 	    {
 	        using namespace std::chrono ;
+		tzname = tzp->name() ;
 	        cauto info = tzp->get_info(now) ;
+		fl.tzname = true ;
 	        {
-		    con string  &abbr  = info.abbrev ;
+		    tzabbr = info.abbrev ;
 		    seconds s_off = seconds(info.offset) ;
 		    seconds s_sav = seconds(info.save) ;
+		    fl.tzabbr = true ;
 		    {
-			ccharp ap = abbr.c_str() ;
-			cauto abbrlen = abbr.length() ;
 		        cauto roff = s_off.count() ;
 		        cauto rsav = s_sav.count() ;
 			{
-			    cint   al = conv<int>(abbrlen) ;
 			    cint woff = (neg conv<int>(roff / 60)) ;
 			    cint wsav = (conv<int>(rsav) / 60) ;
 			    tz.tz_minuteswest	= (woff + wsav) ;
 			    tz.tz_dsttime	= (rsav != 0)  ;
-			    rs = tzload(ap,al) ;
 			} /* end if (block) */
 		    } /* end block */
 		} /* end block */
 	    } /* end block */
-        } catch (const std::runtime_error&) {
+        } catch (const std::runtime_error &) {
 	    rs = SR_IO ;
 	    tz.tz_dsttime = -1 ;
 	} catch (...) {
@@ -208,28 +231,7 @@ int retriever::divine() noex {
         return rs ;
 } /* end merhod (retriever::divine) */
 
-int retriever::tzload(cchar *ap,int al) noex {
-    	cnothrow	nt{} ;
-	int		rs = SR_FAULT ;
-	if (ap) {
-	    rs = SR_INVALID ;
-	    if (al > 0) {
-	        rs = SR_NOMEM ;
-	        if (tznp = new(nt) char [al + 1] ; tznp) {
-	            tznl = al ;
-	            rs = snwcpy(tznp,tznl,ap,al) ;
-	        } /* end if (new-char) */
-	    } /* end if (valid) */
-	} /* end if (non-null) */
-	return rs ;
-} /* end merhod (retriever::tzname) */
-
 void retriever::dtor() noex {
-	if (tznp) {
-	    delete [] tznp ;
-	    tznp = nullptr ;
-	    tznl = 0 ;
-	} /* end if (delete-char) */
 } /* end merhod (retriever::dtor) */
 
 initer::operator int () noex {
