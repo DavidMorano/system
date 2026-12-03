@@ -27,42 +27,40 @@
 
 
 EXTERNC_begin
-extern char	* strbcpybcx(char *,int,int,...) noex ;
-extern char	* strbcpylcx(char *,int,int,...) noex ;
-extern char	* strbcpyucx(char *,int,int,...) noex ;
-extern char	* strbcpyfcx(char *,int,int,...) noex ;
+    extern char	* strbcpybcx(char *,int,int,...) noex ;
+    extern char	* strbcpylcx(char *,int,int,...) noex ;
+    extern char	* strbcpyucx(char *,int,int,...) noex ;
+    extern char	* strbcpyfcx(char *,int,int,...) noex ;
 EXTERNC_end
 
 EXTERNC_begin
-extern char	* strbcpybc (char *,int,cchar *) noex ;
-extern char	* strbcpylc (char *,int,cchar *) noex ;
-extern char	* strbcpyuc (char *,int,cchar *) noex ;
-extern char	* strbcpyfc (char *,int,cchar *) noex ;
+    extern char	* strbcpybc (char *,int,cchar *) noex ;
+    extern char	* strbcpylc (char *,int,cchar *) noex ;
+    extern char	* strbcpyuc (char *,int,cchar *) noex ;
+    extern char	* strbcpyfc (char *,int,cchar *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-template<typename ... Args>
-inline char *strbcpybc(char *dp,int dl,Args ... args) noex {
+    template<typename ... Args>
+    inline char *strbcpybc(char *dp,int dl,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strbcpybcx(dp,dl,na,args ...) ;
-} /* end subroutine */
-template<typename ... Args>
-inline char *strbcpylc(char *dp,int dl,Args ... args) noex {
+    } /* end subroutine */
+    template<typename ... Args>
+    inline char *strbcpylc(char *dp,int dl,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strbcpylcx(dp,dl,na,args ...) ;
-} /* end subroutine */
-template<typename ... Args>
-inline char *strbcpyuc(char *dp,int dl,Args ... args) noex {
+    } /* end subroutine */
+    template<typename ... Args>
+    inline char *strbcpyuc(char *dp,int dl,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strbcpyucx(dp,dl,na,args ...) ;
-} /* end subroutine */
-template<typename ... Args>
-inline char *strbcpyfc(char *dp,int dl,Args ... args) noex {
+    } /* end subroutine */
+    template<typename ... Args>
+    inline char *strbcpyfc(char *dp,int dl,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strbcpyfcx(dp,dl,na,args ...) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
