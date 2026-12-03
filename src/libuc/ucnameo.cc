@@ -42,7 +42,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<bufsizevar.hh>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"ucnameo.h"
@@ -123,15 +122,15 @@ int ucnameo_start(ucnameo *op) noex {
 	                if (char *bp ; (rs = lm_mall(sz,&bp)) >= 0) ylikely {
 	                    op->a = bp ;
 	                    op->sysname = bp ;
-	                    bp = (strwcpy(bp,unp->sysname,nlen) + 1) ;
+	                    bp = (strcpyw(bp,unp->sysname,nlen) + 1) ;
 	                    op->nodename = bp ;
-	                    bp = (strwcpy(bp,unp->nodename,nlen) + 1) ;
+	                    bp = (strcpyw(bp,unp->nodename,nlen) + 1) ;
 	                    op->release = bp ;
-	                    bp = (strwcpy(bp,unp->release,nlen) + 1) ;
+	                    bp = (strcpyw(bp,unp->release,nlen) + 1) ;
 	                    op->version = bp ;
-	                    bp = (strwcpy(bp,unp->version,nlen) + 1) ;
+	                    bp = (strcpyw(bp,unp->version,nlen) + 1) ;
 	                    op->machine = bp ;
-	                    bp = (strwcpy(bp,unp->machine,nlen) + 1) ;
+	                    bp = (strcpyw(bp,unp->machine,nlen) + 1) ;
 	                } /* end if (memory-acquire) */
 	            } /* end if (uname) */
 	            rs1 = lm_free(unp) ;
