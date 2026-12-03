@@ -65,14 +65,14 @@ typedef uintptr_t	mqd_t ;
 #ifndef	DECLARATION_PMQ
 #define	DECLARATION_PMQ
 EXTERNC_begin
-extern mqd_t mq_open(cchar *,int,mode_t,const MQATTR *) noex ;
-extern unixret_t mq_close(mqd_t) noex ;
-extern unixret_t mq_send(mqd_t,cchar *,int,int) noex ;
-extern unixret_t mq_receive(mqd_t,char *,int,uint *) noex ;
-extern unixret_t mq_setattr(mqd_t,const MQATTR *,MQATTR *) noex ;
-extern unixret_t mq_getattr(mqd_t,MQATTR *) noex ;
-extern unixret_t mq_notify(mqd_t,SIGEVENT *) noex ;
-extern unixret_t mq_unlink(cchar *) noex ;
+    extern mqd_t mq_open(cchar *,int,mode_t,const MQATTR *) noex ;
+    extern unixret_t mq_close(mqd_t) noex ;
+    extern unixret_t mq_send(mqd_t,cchar *,int,int) noex ;
+    extern unixret_t mq_receive(mqd_t,char *,int,uint *) noex ;
+    extern unixret_t mq_setattr(mqd_t,const MQATTR *,MQATTR *) noex ;
+    extern unixret_t mq_getattr(mqd_t,MQATTR *) noex ;
+    extern unixret_t mq_notify(mqd_t,SIGEVENT *) noex ;
+    extern unixret_t mq_unlink(cchar *) noex ;
 EXTERNC_end
 #endif /* DECLARATION_PMQ */
 
