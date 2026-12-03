@@ -68,6 +68,7 @@
 #include	<ucmpx.h>
 #include	<ucomx.h>
 #include	<umatx.h>
+#include	<ustrx.h>
 
 #include	<baops.h>
 #include	<funcodes.h>
