@@ -39,7 +39,7 @@ struct pmq_head {
 typedef PMQ		pmq ;
 typedef PMQ_ATTR	pmq_attr ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int pmq_open	(pmq *,cchar *,int,mode_t,const pmq_attr *) noex ;
 extern int pmq_close	(pmq *) noex ;
