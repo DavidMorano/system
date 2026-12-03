@@ -102,7 +102,7 @@ struct slist : slist_head {
 typedef SLIST		slist ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int slist_start		(slist *) noex ;
 extern int slist_ins		(slist *,slist_ent *) noex ;
