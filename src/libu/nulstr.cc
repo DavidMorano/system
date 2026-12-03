@@ -48,7 +48,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* imported namespaces */
 
-using libu::strwcpy ;			/* subroutine */
 using libu::umem ;			/* variable */
 
 
@@ -92,7 +91,7 @@ int nulstr_start(nulstr *ssp,cchar *sp,int sl,cchar **rpp) noex {
 	                } /* end if (memory-acquire) */
 	            } else {
 	                *rpp = ssp->buf ;
-	                cl = intconv(strwcpy(ssp->buf,sp,sl) - ssp->buf) ;
+	                cl = intconv(strcpyw(ssp->buf,sp,sl) - ssp->buf) ;
 	            } /* end if */
 	        } else {
 	            cl = sl ;
