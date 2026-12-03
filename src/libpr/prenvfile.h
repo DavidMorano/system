@@ -26,7 +26,7 @@
 
 
 EXTERNC_begin
-extern int	prenvfile(cchar *,vecstr *,cchar *) noex ;
+    extern int	prenvfile(cchar *,vecstr *,cchar *) noex ;
 EXTERNC_end
 
 
