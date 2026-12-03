@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
-/* LIBU matching operations */
+/* LIBU c-string operations */
 /* version %I% last-modified %G% */
 
 
@@ -21,7 +21,11 @@
 
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<clanguage.h>		/* LIBU */
-#include	<usysbase.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+
+#include	<strcpyw.h>		/* LIBU */
 
 
 #endif /* USTRX_INCLUDE */
