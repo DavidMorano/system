@@ -40,7 +40,7 @@
 
 
 EXTERNC_begin
-extern char *strochr(cchar *,int) noex ;
+    extern char *strochr(cchar *,int) noex ;
 EXTERNC_end
 
 
