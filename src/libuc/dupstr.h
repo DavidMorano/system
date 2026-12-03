@@ -69,7 +69,7 @@ struct dupstr : dupstr_head {
 typedef DUPSTR		dupstr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	dupstr_start(dupstr *,cchar *,int,char **) noex ;
 extern int	dupstr_finish(dupstr *) noex ;
