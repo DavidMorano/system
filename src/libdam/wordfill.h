@@ -38,7 +38,7 @@ struct wordfill_head {
 
 typedef	WORDFILL	wordfill ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	wordfill_start		(wordfill *,cchar *,int) noex ;
 extern int	wordfill_addword	(wordfill *,cchar *,int) noex ;
