@@ -48,9 +48,9 @@ typedef uid_t		au_id_t ;
 
 #ifndef	DECLARATION_GETAUID
 #define	DECLARATION_GETAUID
-EXTERNC_begin
 /* 0=not-found, 1=found */
-extern int	getauid(au_id_t *) noex ;
+EXTERNC_begin
+    extern int	getauid(au_id_t *) noex ;
 EXTERNC_end
 #endif /* DECLARATION_GETAUID */
 
