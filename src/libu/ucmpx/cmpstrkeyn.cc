@@ -81,7 +81,7 @@ typedef cmporders	co ;
 
 extern "C" {
     typedef int (*toxc_f)	(int) noex ;
-    typedef int (*strncmp_f)	(cchar *,cchar *,int) noex ;
+    typedef int (*cmpn_f)	(cchar *,cchar *,int) noex ;
 } /* end extern (C) */
 
 
@@ -137,7 +137,7 @@ local int cmpstrkeynx(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
 	return rc ;
 } /* end subroutine (cmpstrkeynx) */
 
-local int cmpstrnø(strncmp_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
+local int cmpstrnø(cmpn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
     	int		rc = 0 ;
 	if (s1 || s2) ylikely {
 	    rc = +1 ;
