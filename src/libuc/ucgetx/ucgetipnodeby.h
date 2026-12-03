@@ -39,7 +39,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int uc_getipnodebyname	(HOSTENT **,cchar *,int,int) noex ;
     extern int uc_getipnodebyaddr	(HOSTENT **,cvoid *,int,int) noex ;
     extern int uc_hostentfree		(HOSTENT *) noex ;
