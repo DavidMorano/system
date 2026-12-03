@@ -65,7 +65,7 @@ struct outbuf : outbuf_head {
 typedef OUTBUF		outbuf ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	outbuf_start	(outbuf *,char *,int) noex ;
 extern int	outbuf_get	(outbuf *,cchar **) noex ;
