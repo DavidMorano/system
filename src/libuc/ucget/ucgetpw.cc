@@ -185,7 +185,7 @@ int uc_getpwuid(ucentpw *pwp,char *pwbuf,int pwlen,uid_t uid) noex {
     	int		rs = SR_INVALID ;
 	if (bit(uid,31)) {
 	    uid = getuid() ;
-	}
+	} /* end */
 	if (uid != uidend) ylikely {
 	    ucgetpw	pwo(nullptr,uid) ;
 	    pwo.m = &ucgetpw::getpw_uid ;
@@ -220,18 +220,18 @@ int ucgetpw::getpw_ent(ucentpw *pwp,char *pwbuf,int pwlen) noex {
 	        rs = pwp->size() ;
 	    } else {
 		rs = (neg errno) ;
-	    }
+	    } /* end */
 	} else {
 	    SYSDBPW	*ep = getpwent() ;
 	    if (ucentpw *rp = cast_static<ucentpw *>(ep) ; rp != np) {
 	        rs = pwp->load(pwbuf,pwlen,rp) ;
 	    } else {
 	        rs = (neg errno) ;
-	    }
+	    } /* end */
 	} /* end if_constexpr (selection) */
 	if_constexpr (f_sunos) {
 	    if (rs == SR_BADF) rs = SR_NOENT ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (ucgetpw::getpw_ent) */
 
@@ -243,18 +243,18 @@ int ucgetpw::getpw_nam(ucentpw *pwp,char *pwbuf,int pwlen) noex {
                 rs = pwp->size() ;
             } else {
                 rs = (neg errno) ;
-            }
+            } /* end */
         } else {
             SYSDBPW         *ep = getpwnam(name) ;
             if (ucentpw *rp = cast_static<ucentpw *>(ep) ; rp != np) {
                 rs = pwp->load(pwbuf,pwlen,rp) ;
             } else {
                 rs = (neg errno) ;
-            }
+            } /* end */
         } /* end if_constexpr (selection) */
         if_constexpr (f_sunos) {
             if (rs == SR_BADF) rs = SR_NOENT ;
-        }
+        } /* end */
 	return rs ;
 } /* end subroutine (ucgetpw::getpw_nam) */
 
@@ -266,18 +266,18 @@ int ucgetpw::getpw_uid(ucentpw *pwp,char *pwbuf,int pwlen) noex {
                 rs = pwp->size() ;
 	    } else {
                 rs = (neg errno) ;
-            }
+            } /* end */
         } else {
             SYSDBPW         *ep = getpwuid(uid) ;
             if (ucentpw *rp = cast_static<ucentpw *>(ep) ; rp != np) {
                 rs = pwp->load(pwbuf,pwlen,rp) ;
             } else {
                 rs = (neg errno) ;
-            }
+            } /* end */
         } /* end if_constexpr (selection) */
         if_constexpr (f_sunos) {
             if (rs == SR_BADF) rs = SR_NOENT ;
-        }
+        } /* end */
 	return rs ;
 } /* end subroutine (ucgetpw::getpw_uid) */
 
