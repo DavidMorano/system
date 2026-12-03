@@ -38,7 +38,7 @@
 #define	WDT_RBADWRITE	SR_DQUOT
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef	int	(*wdt_f)(cchar *,USTAT *,void *) noex ;
 extern int	wdt(cchar *,int,wdt_f,void *) noex ;
