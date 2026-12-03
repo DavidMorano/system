@@ -61,18 +61,18 @@
 #include	<envstandards.h>	/* must be ordered first to configure */
 #include	<unistd.h>
 #include	<fcntl.h>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<cstdarg>
-#include	<cstdio>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usyscalls.h>
-#include	<usupport.h>		/* |strwcpy(3u)| */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstdarg>		/* CSTD */
+#include	<cstdio>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<usupport.h>		/* LIBU */
 #include	<mkx.h>
 #include	<rmx.h>
 #include	<format.h>
-#include	<localmisc.h>		/* |COLUMNS| */
+#include	<localmisc.h>		/* LIBU |COLUMNS| */
 
 #include	"zprintf.h"
 #include	"debugmkhex.h"
@@ -92,8 +92,6 @@ import libutil ;			/* |memclear(3u)| */
 
 
 /* local typedefs */
-
-using libu::strwcpy ;			/* subroutine */
 
 
 /* external subroutines */
@@ -281,11 +279,11 @@ local int subinfo_write(SI *sip,cchar *sp,int sl) noex {
 	int		rs = SR_OK ;
 	if (sl < (sip->blen - sip->bl)) {
 	    char	*bp = (sip->bp + sip->bl) ;
-	    rs = intconv(strwcpy(bp,sp,sl) - sip->bp) ;
+	    rs = intconv(strcpyw(bp,sp,sl) - sip->bp) ;
 	    sip->bl += rs ;
 	} else {
 	    rs = SR_OVERFLOW ;
-	}
+	} /* end if (error) */
 	return rs ;
 } /* end subroutine (subfino_write) */
 
