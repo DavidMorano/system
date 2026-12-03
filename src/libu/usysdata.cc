@@ -112,7 +112,6 @@ using libu::usyscallbase ;		/* type */
 using libu::ugethostid ;		/* subroutine */
 using libu::sncpy ;			/* subroutine */
 using libu::snwcpy ;			/* subroutine */
-using libu::strwcpy ;			/* subroutine */
 using libu::rmdot ;			/* subroutine */
 using libu::siochr ;			/* subroutine */
 using libu::ctdec ;			/* subroutine */
@@ -431,7 +430,7 @@ int umachiner::setup(int dl) noex {
 			default:
 			    std::unreachable() ; /* <- stupid compiler */
 			} /* end switch */
-			bp = (strwcpy(bp,sp) + 1) ;
+			bp = (strcpyw(bp,sp) + 1) ;
 		    } /* end for */
 		} /* end if (memory-acquire) */
 	        rs1 = dob.finish() ;
