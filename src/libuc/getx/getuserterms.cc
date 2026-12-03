@@ -47,7 +47,6 @@
 #include	<ctime>			/* CSTD */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
@@ -56,7 +55,6 @@
 #include	<vecstr.h>		/* LIBUC */
 #include	<vecobj.h>		/* LIBUC */
 #include	<tmpx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -170,7 +168,7 @@ int userterms::start() noex {
 	if ((rs = vecobj_start(&el,osz,vn,vo)) >= 0) {
 	    if ((rs = lm_mp(&tbuf)) >= 0) {
 		tlen = rs ;
-		tl = intconv(strwcpy(tbuf,DEVDNAME) - tbuf) ;
+		tl = intconv(strcpyw(tbuf,DEVDNAME) - tbuf) ;
 	    } /* end if (memory-acquire) */
 	    if (rs < 0) {
 		vecobj_finish(&el) ;
@@ -241,16 +239,16 @@ int userterms::proc() noex {
 	            f = f || (ue.ut_type != TMPX_TPROCUSER) ;
 	            f = f || (ue.ut_line[0] == '\0') ;
 		    if (f) continue ;
-	            rl = intconv(strwcpy(bp,ue.ut_line,lline) - tbuf) ;
+	            rl = intconv(strcpyw(bp,ue.ut_line,lline) - tbuf) ;
 		    if (time_t tia{} ; (rs = getatime(tbuf,&tia)) >= 0) {
 	                TE	te ;
 	                if ((rs = terment_start(&te,tbuf,rl,tia)) >= 0) {
 	                    rs = vecobj_add(&el,&te) ;
 			    c += 1 ;
-	                }
+	                } /* end */
 			if (rs < 0) {
 	                    terment_finish(&te) ;
-			}
+			} /* end if (error) */
 	            } /* end if (we had a better one) */
 		    if (rs < 0) break ;
 	        } /* end while (looping through entries) */
