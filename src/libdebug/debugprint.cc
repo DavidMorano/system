@@ -130,7 +130,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
-#include	<usupport.h>		/* LIBU |strwcpy(3u)| */
+#include	<usupport.h>		/* LIBU */
 #include	<umem.hh>		/* LIBU */
 #include	<usysutility.hh>	/* LIBU */
 #include	<ptm.h>			/* LIBU */
@@ -187,7 +187,6 @@ import ureserve ;			/* |is{x}(3u)| */
 
 using libu::snprintf ;			/* subroutine */
 using libu::snvprintf ;			/* subroutine */
-using libu::strwcpy ;			/* subroutine */
 using libu::umem ;			/* variable */
 
 
@@ -509,7 +508,7 @@ int debugprinthexb(cchar *ids,int maxcols,cvoid *vp,int vl) noex {
 	        int	cols = maxcols ;
 	        if (ids) {
 	            if ((idlen+2) < pbl) {
-		        int	i = intconv(strwcpy(pbp,ids,idlen) - pbp) ;
+		        int	i = intconv(strcpy(pbp,ids,idlen) - pbp) ;
 	                pbp[i++] = ':' ;
 	                pbp[i++] = ' ' ;
 	                pbp += i ;
