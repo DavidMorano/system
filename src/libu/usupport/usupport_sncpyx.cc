@@ -60,7 +60,6 @@
 #include	<cstring>		/* CSTD |stpcpy(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usys.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"usupport_sncpyx.hh"
