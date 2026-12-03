@@ -42,7 +42,7 @@ LIBS +=
 
 OBJ00= systypenames.o getsystypenum.o
 OBJ01= getdefzdata.o getuserdomain.o getuserval.o
-OBJ02= getaddr.o getaf.o getarch.o 
+OBJ02= getaddr.o getaf.o getarch.o getzone.o
 OBJ03= gethz.o getlogx.o getmailgid.o getmjd.o
 OBJ04= getnfile.o getngroups.o getnodedomain.o
 OBJ05= getnodeinfo.o getnprocessors.o getostype.o
@@ -240,5 +240,6 @@ getuserterm.o:		getuserterm.cc		getuserterm.h		$(INCS)
 getuserterms.o:		getuserterms.cc		getuserterms.h		$(INCS)
 getuserval.o:		getuserval.cc		getuserval.h		$(INCS)
 getxid.o:		getxid.cc		getxid.h		$(INCS)
+getzone.o:		getzone.cc		getzone.h		$(INCS)
 
 
