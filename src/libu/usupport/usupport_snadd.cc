@@ -49,7 +49,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"usupport_strwcpy.hh"
 #include	"usupport_snadd.hh"
 
 
@@ -129,7 +128,7 @@ namespace libu {
 	            } /* end if */
 	            *bp = eos ;
 		} else {
-		    bp = strwcpy(bp,sp,sl) ;
+		    bp = strcpyw(bp,sp,sl) ;
 	        } /* end if */
 		len = intconv(bp - (rbuf + i)) ;
 	    } /* end if (valid) */
