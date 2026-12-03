@@ -54,7 +54,7 @@
 #ifndef	GETEXECNAME_DECLARATION
 #define	GETEXECNAME_DECLARATION
 EXTERNC_begin
-extern cchar	*getexecname() noex ;
+    extern cchar	*getexecname() noex ;
 EXTERNC_end
 #endif /* GETEXECNAME_DECLARATION */
 
