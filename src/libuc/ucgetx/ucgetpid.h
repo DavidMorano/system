@@ -24,13 +24,12 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	uc_getpid() noex ;
     extern int	uc_setpid(pid_t) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace libuc {
     struct ucpider {
     	operator int () noex ;
@@ -45,10 +44,11 @@ namespace libuc {
 	} ; /* end */
     } ; /* end struct (ucsider) */
 } /* end namespace (libuc) */
+#endif /* __cplusplus */
 
-extern libuc::ucpider		ucpid ;
-extern libuc::ucsider		ucsid ;
-
+#ifdef	__cplusplus
+    extern libuc::ucpider	ucpid ;
+    extern libuc::ucsider	ucsid ;
 #endif /* __cplusplus */
 
 
