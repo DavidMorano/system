@@ -36,7 +36,7 @@
 #include	<usysrets.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"usys_strw.hh"		/* |strwcpy(3usys)| */
+#include	"usys_strx.h"		/* |strcpyw(3usys)| */
 #include	"usys_snx.hh"		/* |snwcpy(3usys)| */
 #include	"usys_snwcpy.hh"
 
@@ -50,13 +50,13 @@ namespace usys {
 	            if (sl > dl) {
 	                rs = sncpy1(dp,dl,sp) ;
 	            } else {
-	                rs = intconv(strwcpy(dp,sp,sl) - dp) ;
+	                rs = intconv(strcpyw(dp,sp,sl) - dp) ;
 		    } /* end */
 	        } else {
 	            rs = sncpy1(dp,dl,sp) ;
 	        } /* end */
 	    } else {
-	        rs = intconv(strwcpy(dp,sp,sl) - dp) ;
+	        rs = intconv(strcpyw(dp,sp,sl) - dp) ;
 	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
