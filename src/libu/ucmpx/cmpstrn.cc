@@ -54,6 +54,7 @@
 #include	<usysdefs.h>		/* LIBU */
 #include	<usys.h>		/* LIBU |cmpstr(3u)| + |cmpstrn(3u)| */
 #include	<usupport.h>		/* LIBU |toxc(3u)| */
+#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
@@ -75,7 +76,7 @@ using libu::tofc ;			/* subroutine */
 typedef cmporders	co ;
 
 extern "C" {
-    typedef int (*cmpstrn_f)(cchar *,cchar *,int) noex ;
+    typedef int (*cmpn_f)(cchar *,cchar *,int) noex ;
 } /* end extern (C) */
 
 
@@ -90,7 +91,7 @@ extern "C" {
 
 /* forward references */
 
-local int cmpstrnø(cmpstrn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
+local int cmpstrnø(cmpn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
     	int		rc = 0 ;
 	if (s1 || s2) ylikely {
 	    rc = +1 ;
@@ -135,9 +136,9 @@ int cmpstrnic(cchar *e1p,cchar *e2p,int n) noex {
 	int		rc = 0 ;
 	if (e1p && e2p) ylikely {
 	    for (int i = 0 ; (i < n) ; i += 1) {
-	        cint ch1 = touc(*e1p++) ;
-	        cint ch2 = touc(*e2p++) ;
-	        rc = ch1 - ch2 ;
+	        cint ch1 = mkchar(*e1p++) ;
+	        cint ch2 = mkchar(*e2p++) ;
+	        rc = touc(ch1) - touc(ch2) ;
 	        if (rc || !ch1 || !ch2) break ;
 	    } /* end for */
 	} /* end if (non-null) */
@@ -148,9 +149,9 @@ int cmpstrnfc(cchar *e1p,cchar *e2p,int n) noex {
 	int		rc = 0 ;
 	if (e1p && e2p) ylikely {
 	    for (int i = 0 ; (i < n) ; i += 1) {
-	        cint ch1 = tofc(*e1p++) ;
-	        cint ch2 = tofc(*e2p++) ;
-	        rc = ch1 - ch2 ;
+	        cint ch1 = mkchar(*e1p++) ;
+	        cint ch2 = mkchar(*e2p++) ;
+	        rc = tofc(ch1) - tofc(ch2) ;
 	        if (rc || !ch1 || !ch2) break ;
 	    } /* end for */
 	} /* end if (non-null) */
