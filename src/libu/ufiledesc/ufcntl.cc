@@ -61,7 +61,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<endian.h>		/* LIBU used below (for something) */
 #include	<localmisc.h>		/* LIBU */
-#include	<usys.h>		/* LIBU */
 
 #include	"ufiledescbase.hh"
 #include	"ufcntl.h"
