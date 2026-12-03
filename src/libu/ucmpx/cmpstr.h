@@ -25,6 +25,7 @@
 
 #include	<cmpstrk.h>
 #include	<cmpstrkn.h>
+#include	<cmpstrkw.h>
 #include	<cmpstrn.h>
 #include	<cmpstrw.h>
 #include	<cmpstrx.h>
