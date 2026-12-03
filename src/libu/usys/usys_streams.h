@@ -165,16 +165,16 @@ struct strioctl {
 } ; /* end struct */
 
 EXTERNC_begin
-
 extern unixret_t isastream(int) noex ;
 extern unixret_t fattach(int,cchar *) noex ;
 extern unixret_t fdetach(cchar *) noex ;
+EXTERNC_end
 
+EXTERNC_begin
 extern unixret_t getmsg(int,STRBUF *,STRBUF *,int *) noex ;
 extern unixret_t getpmsg(int,STRBUF *,STRBUF *,int *,int *) noex ;
 extern unixret_t putmsg(int,STRBUF *,STRBUF *,int) noex ;
 extern unixret_t putpmsg(int,STRBUF *,STRBUF *,int,int) noex ;
-
 EXTERNC_end
 
 #endif /* defined(SYSHAS_STREAMS) && (SYSHAS_STREAMS > 0) */
