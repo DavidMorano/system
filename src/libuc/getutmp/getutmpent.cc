@@ -53,7 +53,6 @@
 #include	<uclibmem.h>		/* LIBUC */
 #include	<ucgetpid.h>		/* LIBUC */
 #include	<utmpacc.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -70,7 +69,6 @@ import uconstants ;
 
 using std::min ;			/* subroutine-template */
 using std::max ;			/* subroutine-template */
-using std::nothrow ;			/* constant */
 
 
 /* local typedefs */
@@ -265,10 +263,10 @@ local int utmpent_load(utmpentx *ep,utmpacc_ent *aep) noex {
 	int		rs = SR_FAULT ;
 	if (ep && aep) ylikely {
 	    rs = SR_OK ;
-	    strwcpy(ep->id,aep->id,min(GETUTMPENT_LID,lid)) ;
-	    strwcpy(ep->user,aep->user,min(GETUTMPENT_LUSER,luser)) ;
-	    strwcpy(ep->line,aep->line,min(GETUTMPENT_LLINE,lline)) ;
-	    strwcpy(ep->host,aep->host,min(GETUTMPENT_LHOST,lhost)) ;
+	    strcpyw(ep->id,aep->id,	min(GETUTMPENT_LID,lid)) ;
+	    strcpyw(ep->user,aep->user,	min(GETUTMPENT_LUSER,luser)) ;
+	    strcpyw(ep->line,aep->line,	min(GETUTMPENT_LLINE,lline)) ;
+	    strcpyw(ep->host,aep->host,	min(GETUTMPENT_LHOST,lhost)) ;
 	    ep->session = aep->session ;
 	    ep->date = aep->ctime ;
 	    ep->sid = aep->sid ;
