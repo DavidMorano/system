@@ -51,7 +51,6 @@
 #include	<inetaddr.h>		/* LIBUC */
 #include	<opentmp.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<vardefs.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
@@ -109,7 +108,7 @@ int uc_opensocket(cchar *fname,int oflags,int to) noex {
 
 	sap = (SOCKADDR *) buf ;
 	sap->sa_family = AF_UNIX ;
-	cl = intconv(strwcpy(sap->sa_data,fname,MAXPATHLEN) - sap->sa_data) ;
+	cl = intconv(strcpyw(sap->sa_data,fname,MAXPATHLEN) - sap->sa_data) ;
 
 #ifdef	OPTIONAL
 	sap->sa_data[MAXPATHLEN] = '\0' ;
