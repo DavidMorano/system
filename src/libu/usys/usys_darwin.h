@@ -106,11 +106,9 @@ typedef struct procset		procset_t ;
 #endif
 
 EXTERNC_begin
-
-extern unixret_t sigsend(idtype_t,id_t,int) noex ;
-extern unixret_t sigsendset(procset_t *,int) noex ;
-extern unixret_t sigqueue(pid_t,int,const union sigval) noex ;
-
+    extern unixret_t sigsend(idtype_t,id_t,int) noex ;
+    extern unixret_t sigsendset(procset_t *,int) noex ;
+    extern unixret_t sigqueue(pid_t,int,const union sigval) noex ;
 EXTERNC_end
 
 #endif /* (!defined(SYSHAS_SIGSEND)) || (SYSHAS_SIGSEND == 0) */
@@ -122,11 +120,11 @@ EXTERNC_end
 #if	(!defined(SYSHAS_SIGWAITINFO)) || (SYSHAS_SIGWAITINFO == 0)
 
 EXTERNC_begin
-
-extern unixret_t sigwaitinfo(const sigset_t *,siginfo_t *) noex ;
-extern unixret_t sigtimedwait(const sigset_t *,siginfo_t *,CTIMESPEC *) noex ;
-extern unixret_t sigwaitinfoto(const sigset_t *,siginfo_t *,CTIMESPEC *) noex ;
-
+    extern unixret_t sigwaitinfo(const sigset_t *,siginfo_t *) noex ;
+    extern unixret_t sigtimedwait(const sigset_t *,siginfo_t *,
+	    		CTIMESPEC *) noex ;
+    extern unixret_t sigwaitinfoto(const sigset_t *,siginfo_t *,
+	    		CTIMESPEC *) noex ;
 EXTERNC_end
 
 #endif /* (!defined(SYSHAS_SIGWAITINFO)) || (SYSHAS_SIGWAITINFO == 0) */
@@ -163,13 +161,11 @@ typedef int	timer_t ;
 #endif
 
 EXTERNC_begin
-
-extern errno_t timer_create(clockid_t,SIGEVENT *,timer_t *) noex ;
-extern errno_t timer_delete(timer_t) noex ;
-extern errno_t timer_settime(timer_t,int,CITIMERSPEC *,ITIMERSPEC *) noex ;
-extern errno_t timer_gettime(timer_t,ITIMERSPEC *) noex ;
-extern errno_t timer_getoverrun(timer_t) noex ;
-
+    extern errno_t timer_create(clockid_t,SIGEVENT *,timer_t *) noex ;
+    extern errno_t timer_delete(timer_t) noex ;
+    extern errno_t timer_settime(timer_t,int,CITIMERSPEC *,ITIMERSPEC *) noex ;
+    extern errno_t timer_gettime(timer_t,ITIMERSPEC *) noex ;
+    extern errno_t timer_getoverrun(timer_t) noex ;
 EXTERNC_end
 
 #endif /* (!defined(SYSHAS_TIMER)) || (SYSHAS_TIMER == 0) */
@@ -191,9 +187,7 @@ EXTERNC_end
 #endif
 
 EXTERNC_begin
-
-extern errno_t pthread_cond_reltimedwait_np(PTC *,PTM *,CTIMESPEC *) noex ;
-
+    extern errno_t pthread_cond_reltimedwait_np(PTC *,PTM *,CTIMESPEC *) noex ;
 EXTERNC_end
 
 #endif /* (!defined(SYSHAS_RELTIMEDWAIT)) || (SYSHAS_RELTIMEDWAIT == 0) */
@@ -213,10 +207,8 @@ EXTERNC_end
 #ifndef	DECLARATION_PTHREADMUTEXATTR
 #define	DECLARATION_PTHREADMUTEXATTR
 EXTERNC_begin
-
-extern errno_t pthread_mutexattr_setrobust_np(PTMA *,int) noex ;
-extern errno_t pthread_mutexattr_getrobust_np(PTMA *,int *) noex ;
-
+    extern errno_t pthread_mutexattr_setrobust_np(PTMA *,int) noex ;
+    extern errno_t pthread_mutexattr_getrobust_np(PTMA *,int *) noex ;
 EXTERNC_end
 #endif /* DECLARATION_PTHREADMUTEXATTR */
 
@@ -241,9 +233,7 @@ EXTERNC_end
 #ifndef	DECLARATION_MEMCNTL
 #define	DECLARATION_MEMCNTL
 EXTERNC_begin
-
-extern unixret_t memcntl(void *,size_t,int,void *,int,int) noex ;
-
+    extern unixret_t memcntl(void *,size_t,int,void *,int,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_MEMCNTL */
 
@@ -259,10 +249,8 @@ EXTERNC_end
 #ifndef	DECLARATION_SEMINIT
 #define	DECLARATION_SEMINIT
 EXTERNC_begin
-
-extern unixret_t darwinsem_init(sem_t *,int,unsigned int) noex ;
-extern unixret_t darwinsem_destroy(sem_t *) noex ;
-
+    extern unixret_t darwinsem_init(sem_t *,int,unsigned int) noex ;
+    extern unixret_t darwinsem_destroy(sem_t *) noex ;
 EXTERNC_end
 #endif /* DECLARATION_SEMINIT */
 
@@ -298,7 +286,7 @@ EXTERNC_end
 #ifndef	DECLARATION_RENAME
 #define	DECLARATION_RENAME
 EXTERNC_begin
-extern unixret_t rename(cchar *,cchar *) noex ;
+    extern unixret_t rename(cchar *,cchar *) noex ;
 EXTERNC_end
 #endif
 #endif /* COMMENT */
