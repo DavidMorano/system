@@ -93,12 +93,14 @@ typedef struct userattr_s {
 #ifndef	DECLARATION_USERATTR
 #define	DECLARATION_USERATTR
 EXTERNC_beg
-extern void setuserattr() noex ;
-extern void enduserattr() noex ;
-extern void free_userattr(userattr *) noex ;
-extern userattr *getuserattr() noex ;
-extern userattr *getusernam(cchar *) noex ;
-extern userattr *getuseruid(uid_t) noex ;
+    extern void setuserattr() noex ;
+    extern void enduserattr() noex ;
+    extern void free_userattr(userattr *) noex ;
+EXTERNC_end
+EXTERNC_beg
+    extern userattr *getuserattr() noex ;
+    extern userattr *getusernam(cchar *) noex ;
+    extern userattr *getuseruid(uid_t) noex ;
 EXTERNC_end
 #endif /* DECLARATION_USERATTR */
 
@@ -149,7 +151,7 @@ typedef long		sysvmsgtype ;
 #ifndef	DECLARATION_MEMCNTL
 #define	DECLARATION_MEMCNTL
 EXTERNC_beg
-extern unixret_t memcntl(void *,size_t,int,void *,int,int) noex ;
+    extern unixret_t memcntl(void *,size_t,int,void *,int,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_MEMCNTL */
 
@@ -164,7 +166,7 @@ EXTERNC_end
 #ifndef	DECLARATION_MEMINHERIT
 #define	DECLARATION_MEMINHERIT
 EXTERNC_beg
-extern unixret_t minherit(void *,size_t,int) noex ;
+    extern unixret_t minherit(void *,size_t,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_MEMINHERIT */
 
@@ -203,7 +205,7 @@ enum syshasmemplock {
 #ifndef	DECLARATION_MEMPLOCK
 #define	DECLARATION_MEMPLOCK
 EXTERNC_beg
-extern unixret_t plock(int) noex ;
+    extern unixret_t plock(int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_MEMPLOCK */
 
@@ -232,30 +234,30 @@ namespace usys {
 #ifndef	SUBROUTINE_STATFILE
 #define	SUBROUTINE_STATFILE
 EXTERNC_beg
-local inline unixret_t statfile(cchar *fn,USTAT *sbp) noex {
+    local inline unixret_t statfile(cchar *fn,USTAT *sbp) noex {
     	return stat(fn,sbp) ;
-} /* end */
-local inline unixret_t statfilefs(cchar *fn,USTATFS *sbp) noex {
+    } /* end */
+    local inline unixret_t statfilefs(cchar *fn,USTATFS *sbp) noex {
     	return statfs(fn,sbp) ;
-} /* end */
-local inline unixret_t statfilevfs(cchar *fn,USTATVFS *sbp) noex {
+    } /* end */
+    local inline unixret_t statfilevfs(cchar *fn,USTATVFS *sbp) noex {
     	return statvfs(fn,sbp) ;
-} /* end */
-local inline unixret_t fstatfile(int fd,USTAT *sbp) noex {
+    } /* end */
+    local inline unixret_t fstatfile(int fd,USTAT *sbp) noex {
     	return fstat(fd,sbp) ;
-} /* end */
-local inline unixret_t fstatfilevfs(int fd,USTATVFS *sbp) noex {
+    } /* end */
+    local inline unixret_t fstatfilevfs(int fd,USTATVFS *sbp) noex {
     	return fstatvfs(fd,sbp) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 #endif /* SUBROUTINE_STATFILE */
 
 #ifndef	SUBROUTINE_DUPOVER
 #define	SUBROUTINE_DUPOVER
 EXTERNC_beg
-local inline unixret_t dupover(int sfd,int dfd) noex {
+    local inline unixret_t dupover(int sfd,int dfd) noex {
     	return dup2(sfd,dfd) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 #endif /* SUBROUTINE_DUPOVER */
 
