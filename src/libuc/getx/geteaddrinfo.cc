@@ -66,6 +66,7 @@
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<getnodedomain.h>	/* LIBUC */
 #include	<bufsizevar.hh>		/* LIBUC */
@@ -226,7 +227,7 @@ local int subinfo_finish(SI *mip) noex {
 	    rs1 = libmem.free(vp) ;
 	    if (rs >= 0) rs = rs1 ;
 	    mip->domainname = nullptr ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (subinfo_finish) */
 
@@ -247,7 +248,7 @@ local int subinfo_domain(SI *mip) noex {
 	    } /* end if (m-a-f) */
 	} else {
 	    len = lenstr(mip->domainname) ;
-	}
+	} /* end */
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (subinfo_domain) */
 
@@ -279,7 +280,7 @@ local int try_straight(SI *mip) noex {
 	} else if (isNotPresent(rs)) {
 	    mip->rs_last = rs ;
 	    rs = SR_OK ;
-	}
+	} /* end if (error) */
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (try_straight) */
 
@@ -289,7 +290,7 @@ local int try_add(SI *mip) noex {
 	int		rs1 ;
 	int		c = 0 ;
 	if (aip->hostname != nullptr) {
-	    if (strchr(aip->hostname,'.') == nullptr) {
+	    if (strochr(aip->hostname,'.') == nullptr) {
 	        if (! isinetaddr(aip->hostname)) {
 	            if ((rs = subinfo_domain(mip)) >= 0) {
 			cchar	*dn = mip->domainname ;
@@ -318,7 +319,7 @@ local int try_add(SI *mip) noex {
 	            } /* end if (subinfo_domain) */
 	        } /* end if (isinetaddr) */
 	    }
-	}
+	} /* end if (non-null) */
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (try_add) */
 
@@ -330,7 +331,7 @@ local int try_rem(SI *mip) noex {
 	if (aip->hostname != nullptr) {
 	    if (! isinetaddr(aip->hostname)) {
 		cnullptr	np{} ;
-	        if (cchar *tp ; (tp = strchr(aip->hostname,'.')) != np) {
+	        if (cchar *tp ; (tp = strochr(aip->hostname,'.')) != np) {
 	            if ((rs = subinfo_domain(mip)) >= 0) {
 	                rs = SR_NOTFOUND ;
 	                if (isindomain(aip->hostname,mip->domainname)) {
@@ -373,7 +374,7 @@ local int try_remlocal(SI *mip) noex {
 	int		c = 0 ;
 	if (aip->hostname != nullptr) {
 	    if (! isinetaddr(aip->hostname)) {
-	        if (cchar *tp ; (tp = strchr(aip->hostname,'.')) != np) {
+	        if (cchar *tp ; (tp = strochr(aip->hostname,'.')) != np) {
 	            if (isindomain(aip->hostname,LOCALDOMAINNAME)) {
 	                int	hl = intconv(tp - aip->hostname) ;
 			cchar	*hn = aip->hostname ;
@@ -399,9 +400,9 @@ local int try_remlocal(SI *mip) noex {
 			    if (rs >= 0) rs = rs1 ;
 			} /* end if (m-a-f) */
 	            } /* end if (isindomain) */
-	        } /* end if (strchr) */
+	        } /* end if (strochr) */
 	    }
-	}
+	} /* end if (non-null) */
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (try_remlocal) */
 
