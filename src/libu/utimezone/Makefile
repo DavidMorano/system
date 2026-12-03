@@ -43,7 +43,7 @@ LIBS +=
 DEPS= utimezones.o
 
 OBJ0= utimezone_prime.o
-OBJ1= utimezone_support.o
+OBJ1= utimezone_sup.o
 OBJ2= $(DEPS)
 OBJ3=
 OBJ4=
@@ -160,7 +160,7 @@ obj.o:			$(OBJ)
 
 
 utimezone_prime.o:	utimezone_prime.cc		$(DEPS)	$(INCS)
-utimezone_support.o:	utimezone_support.cc		$(DEPS)	$(INCS)
+utimezone_sup.o:	utimezone_sup.cc		$(DEPS)	$(INCS)
 
 utimezones.o:		utimezones0.o utimezones1.o
 	$(LD) -r $(LDFLAGS) -o $@ $^
