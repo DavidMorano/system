@@ -49,7 +49,6 @@ module ;
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<utimeout.h>		/* LIBU */
-#include	<usys.h>		/* LIBU |umaxmsglen(3u)| */
 #include	<usysflag.h>		/* LIBU */
 #include	<intsat.h>		/* LIBU */
 #include	<errtimer.hh>		/* LIBU */
