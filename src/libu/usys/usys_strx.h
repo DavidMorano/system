@@ -43,13 +43,19 @@
 
 
 EXTERNC_beg
-extern charp strbrk	(cchar *,cchar *)	noex ;
+    extern charp strbrk	(cchar *,cchar *)	noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern charp strcpyn	(charp,ccharp,int)	noex ;
-extern charp strcpyw	(charp,ccharp,int)	noex ;
+    extern charp strcpyn(charp,ccharp,int)	noex ;
+    extern charp strcpyw(charp,ccharp,int)	noex ;
 EXTERNC_end
+
+#ifdef	__cplusplus
+    inline charp strcpyw(charp db,ccharp sp)	noex {
+	return strcpyw(db,sp,-1) ;
+    } /* end */
+#endif /* __cplusplus */
 
 
 #endif /* USYSSTRX_INCLUDE */
