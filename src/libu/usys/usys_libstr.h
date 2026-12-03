@@ -48,7 +48,7 @@
 #ifndef	DECLARATION_STRNLEN
 #define	DECLARATION_STRNLEN
 EXTERNC_begin
-extern int	strnlen(cchar *,size_t) noex ;
+    extern int	strnlen(cchar *,size_t) noex ;
 EXTERNC_end
 #endif /* DECLARATION_STRNLEN */
 
@@ -64,7 +64,7 @@ EXTERNC_end
 #ifndef	DECLARATION_STRLCPY
 #define	DECLARATION_STRLCPY
 EXTERNC_begin
-extern int	strlcpy(char *,cchar *,size_t) noex ;
+    extern int	strlcpy(char *,cchar *,size_t) noex ;
 EXTERNC_end
 #endif /* DECLARATION_STRLCPY */
 
