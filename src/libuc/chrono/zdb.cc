@@ -35,7 +35,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<nulstr.h>		/* LIBU */
 #include	<estrings.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<toxc.h>		/* LIBUC */
 #include	<hasx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
@@ -220,7 +219,7 @@ int zdb_nameoff(zdb *op,cchar *sp,int µsl,int zoff) noex {
     	        /* lookup by name and offset (if we have an offset) */
 	        if (zoff != TZO_EMPTY) ylikely {
 	            for (i = 0 ; zones[i].name ; i += 1) {
-	                f = (strwcasecmp(zones[i].name,sp,sl) == 0) ;
+	                f = (cmpstrwic(zones[i].name,sp,sl) == 0) ;
 		        if (f && (zi < 0)) zi = i ;
 	                f = f && (zones[i].woff == zoff) ;
 		        if (f) break ;
@@ -336,7 +335,7 @@ local int findname(cchar *sp,int sl) noex {
 	    i = first + ((last - first) >> 1) ;
 	    znp = zones[i].name ;
 	    if ((rc = (sp[0] - znp[0])) == 0) {
-	        rc = - strwcasecmp(znp,sp,sl) ;
+	        rc = - cmpstrwic(znp,sp,sl) ;
 	        if (rc == 0) break ;
 	    } /* end if (equality comparison) */
 	    if (rc < 0) {
