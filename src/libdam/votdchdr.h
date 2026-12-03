@@ -72,7 +72,7 @@ struct votdchdr_head {
 
 typedef	VOTDCHDR	votdchdr ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int votdchdr_rd(votdchdr *,char *,int) noex ;
 extern int votdchdr_wr(votdchdr *,cchar *,int) noex ;
