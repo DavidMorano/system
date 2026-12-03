@@ -80,7 +80,7 @@ struct posname : posname_head {
 typedef POSNAME		posname ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	posname_start(posname *,cchar *,int,cchar **) noex ;
 extern int	posname_finish(posname *) noex ;
