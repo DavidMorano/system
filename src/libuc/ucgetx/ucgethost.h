@@ -18,7 +18,7 @@
 /*******************************************************************************
 
   	Group:
-	uc_gethostbegin
+	uc_gethostbeg
 	uc_gethostent
 	uc_gethostend
 	uc_gethostbyname
@@ -39,8 +39,8 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-    extern int uc_gethostbegin	(int)					noex ;
+EXTERNC_beg
+    extern int uc_gethostbeg	(int)					noex ;
     extern int uc_gethostent	(HOSTENT *,char *,int)			noex ;
     extern int uc_gethostend	()					noex ;
     extern int uc_gethostbyname	(HOSTENT *,char *,int,cc *)		noex ;
