@@ -28,13 +28,13 @@
 
 
 EXTERNC_begin
-extern int ulogerror(cchar *,int,cchar *) noex ;
+    extern int ulogerror(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int ulogerror(cchar *fac,int r) noex {
+    inline int ulogerror(cchar *fac,int r) noex {
     	return ulogerror(fac,r,nullptr) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
