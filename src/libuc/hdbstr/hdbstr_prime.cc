@@ -39,7 +39,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<hdb.h>			/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strdcpyx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -185,24 +184,26 @@ int hdbstr_add(hdbstr *op,cchar *kstr,int klen,cchar *vstr,int vlen) noex {
 	    if (vstr) {
 	        if (vlen < 0) {
 	            vlen = lenstr(vstr) ;
-	        }
+	        } /* end */
 	    } else {
 	        vlen = 0 ;
-	    }
+	    } /* end */
 	    sz = (klen + vlen + 2) ;
 	    if (char *bp ; (rs = libmem.mall(sz,&bp)) >= 0) ylikely {
 	        hdb_dat		key ;
 	        hdb_dat		val ;
 	        key.buf = bp ;
 	        key.len = klen ;
-	        bp = strwcpy(bp,kstr,klen) + 1 ;
+	        bp = strcpyw(bp,kstr,klen) + 1 ;
 	        val.buf = bp ;
 	        val.len = vlen ;
-	        if (vstr) strwcpy(bp,vstr,vlen) ;
+	        if (vstr) {
+		    strcpyw(bp,vstr,vlen) ;
+		} /* end */
 	        rs = hdb_store(op,key,val) ;
 	        if (rs < 0) {
 	            libmem.free(bp) ;
-	        }
+	        } /* end if (error) */
 	    } /* end if (memory-acquire) */
 	} /* end if (magic) */
 	return rs ;
@@ -220,13 +221,13 @@ int hdbstr_curenum(hdbstr *op,hc *curp,cc **kpp,cc **vpp,int *vlp) noex {
 	        kl = key.len ;
 	        if (kpp) {
 	            *kpp = charp(key.buf) ;
-	        }
+	        } /* end */
 	        if (vpp) {
 	            *vpp = charp(val.buf) ;
-	        }
+	        } /* end */
 	        if (vlp) {
 	            *vlp = val.len ;
-	        }
+	        } /* end */
 	    } /* end if (had entry) */
 	} /* end if (magic) */
 	return (rs >= 0) ? kl : rs ;
@@ -247,7 +248,7 @@ int hdbstr_fetch(hdbstr *op,cc *kstr,int klen,hc *curp,cc **rpp) noex {
 	        if (rpp) {
 	            *rpp = charp(val.buf) ;
 		}
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return (rs >= 0) ? vl : rs ;
 } /* end subroutine (hdbstr_fetch) */
@@ -267,13 +268,13 @@ int hdbstr_fetchrec(hdbstr *op,cc *kstr,int klen,hc *curp,cc **kpp,cc **vpp,
 	    if ((rs = hdb_fetchrec(op,key,curp,&rkey,&val)) >= 0) ylikely {
 	        if (kpp) {
 	            *kpp = charp(rkey.buf) ;
-	        }
+	        } /* end */
 	        if (vpp) {
 	            *vpp = charp(val.buf) ;
-	        }
+	        } /* end */
 	        if (vlp) {
 	            *vlp = val.len ;
-	        }
+	        } /* end */
 	        len = key.len ;
 	    } /* end if (had entry) */
 	} /* end if (non-null) */
@@ -291,13 +292,13 @@ int hdbstr_curget(hdbstr *op,hc *curp,cc **kpp,cc **vpp,int *vlp) noex {
 	    if ((rs = hdb_curget(op,curp,&key,&val)) >= 0) ylikely {
 	        if (kpp) {
 	            *kpp = charp(key.buf) ;
-	        }
+	        } /* end */
 	        if (vpp) {
 	            *vpp = charp(val.buf) ;
-	        }
+	        } /* end */
 	        if (vlp) {
 	            *vlp = val.len ;
-	        }
+	        } /* end */
 	        len = val.len ;
 	    } /* end if (had entry) */
 	} /* end if (non-null) */
@@ -358,7 +359,7 @@ int hdbstr_delkey(hdbstr *op,cchar *kstr,int klen) noex {
 			s1 = charp(skey.buf) ;
 			s2 = charp(key.buf) ;
 	                f = f || (skey.len != key.len) ;
-			f = f || (strncmp(s1,s2,skey.len) != 0) ;
+			f = f || (cmpstrn(s1,s2,skey.len) != 0) ;
 			if (f) break ;
 	                if (hdb_curdel(op,&cur,0) >= 0) {
 	                    if (key.buf) {
@@ -390,7 +391,7 @@ int hdbstr_curdel(hdbstr *op,hc *curp,int f_adv) noex {
 			void *vp = voidp(kp) ;
 			libmem.free(vp) ;
 		    }
-	        }
+	        } /* end */
 	    } /* end if */
 	} /* end if (magic) */
 	return rs ;
@@ -460,7 +461,7 @@ hdbstr_iter hdbstr::begin() noex {
 	} /* end if (memory-acquire) */
 	if (rs < 0) {
 	    ulogerror(objname,rs,"begin") ;
-	}
+	} /* end if (error) */
 	return it ;
 } /* end method (hdbstr_iter::begin) */
 
@@ -480,7 +481,7 @@ hdbstr_iter hdbstr::end() noex {
 	} /* end if (memory-acquire) */
 	if (rs < 0) {
 	    ulogerror(objname,rs,"begin") ;
-	}
+	} /* end if (error) */
 	return it ;
 } /* end method (hdbstr_iter::end) */
 
