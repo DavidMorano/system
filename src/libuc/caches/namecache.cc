@@ -40,7 +40,6 @@
 #include	<getpwx.h>		/* LIBUC */
 #include	<realname.h>		/* LIBUC */
 #include	<mkgecosname.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strdcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU |REALNAMELEN| */
 
@@ -459,14 +458,14 @@ local int entry_loadnames(NC_ENT *ep,cchar *up,cchar *rp,int rl) noex {
 	    lm_free(ep->a) ;
 	    ep->a = nullptr ;
 	} /* end if (memory-release) */
-	sz += (lenstr(up)+1) ;
-	sz += (lenstr(rp,rl)+1) ;
+	sz += (lenstr(up) + 1) ;
+	sz += (lenstr(rp,rl) + 1) ;
 	if (char *bp ; (rs = lm_mall(sz,&bp)) >= 0) ylikely {
 	    ep->a = bp ;
 	    ep->username = bp ;
-	    bp = (strwcpy(bp,up,-1)+1) ;
+	    bp = (strcpyw(bp,up,-1)+1) ;
 	    ep->realname = bp ;
-	    bp = (strwcpy(bp,rp,rl)+1) ;
+	    bp = (strcpyw(bp,rp,rl)+1) ;
 	} /* end if (memory-acquire) */
 	return rs ;
 } /* end subroutine (entry_loadnames) */
