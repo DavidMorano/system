@@ -35,7 +35,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<hdb.h>			/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"mapstrint.h"
@@ -139,7 +138,7 @@ int mapstrint_add(MSI *dbp,cchar *kstr,int µklen,int ival) noex {
 	            char	*bp ;
 	            *ip = ival ;
 	            bp = charp(ip) + szof(int) ;
-	            strwcpy(bp,kstr,klen) ;
+	            strcpyw(bp,kstr,klen) ;
 	            key.buf = bp ;
 	            key.len = klen ;
 	            val.buf = ip ;
@@ -179,11 +178,11 @@ int mapstrint_curenum(MSI *dbp,cur *curp,cchar **kpp,int *vp) noex {
 	        klen = key.len ;
 	        if (kpp) {
 	            *kpp = charp(key.buf) ;
-	        }
+	        } /* end */
 	        if (vp) {
 	            int *ip = intp(val.buf) ;
 	            *vp = *ip ;
-	        }
+	        } /* end */
 	    } /* end if (hdb_curenum) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? klen : rs ;
@@ -228,11 +227,11 @@ int mapstrint_fetchrec(MSI *dbp,cc *kstr,int µklen,cur *curp,
 	            if (kpp) {
 	                *kpp = charp(rkey.buf) ;
 			rl = klen ;
-	            }
+	            } /* end */
 	            if (vp) {
 	                int *ip = intp(val.buf) ;
 	                *vp = *ip ;
-	            }
+	            } /* end */
 	        } /* end if (hdb_fetchrec) */
 	    } /* end if (getlenstr) */
 	} /* end if (non-null) */
@@ -250,11 +249,11 @@ int mapstrint_curget(MSI *dbp,cur *curp,cchar **kpp,int *vp) noex {
 	        klen = key.len ;
 	        if (kpp) {
 	            *kpp = charp(key.buf) ;
-	        }
+	        } /* end */
 	        if (vp) {
 	            int	*ip = intp(val.buf) ;
 	            *vp = *ip ;
-	        }
+	        } /* end */
 	    } /* end if (hdb_curget) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? klen : rs ;
@@ -264,7 +263,7 @@ int mapstrint_curnext(MSI *dbp,mapstrint_cur *curp) noex {
 	int		rs = SR_FAULT ;
 	if (dbp && curp) ylikely {
 	    rs = hdb_curnext(dbp,curp) ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (mapstrint_curnext) */
 
@@ -343,7 +342,7 @@ int mapstrint_curdel(MSI *dbp,mapstrint_cur *curp,int f_adv) noex {
 	        rs = hdb_curdel(dbp,curp,f_adv) ;
 	        if ((rs >= 0) && ep) {
 	            libmem.free(ep) ;
-	        }
+	        } /* end if (memory-release) */
 	    } /* end if */
 	} /* end if (non-null) */
 	return rs ;
