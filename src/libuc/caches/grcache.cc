@@ -43,7 +43,6 @@
 #include	<getax.h>		/* LIBUC */
 #include	<vechand.h>		/* LIBUC */
 #include	<cq.h>			/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"grcache.h"
