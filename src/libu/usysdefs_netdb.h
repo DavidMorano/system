@@ -70,7 +70,6 @@
 #endif
 
 #ifdef	__cplusplus
-
 struct netdberrs {
     static constexpr int	internal	= NETDB_INTERNAL ;
     static constexpr int	success		= NETDB_SUCCESS ;
@@ -79,9 +78,10 @@ struct netdberrs {
     static constexpr int	noaddress	= NETDB_NOADDRESS ;
     static constexpr int	norecovery	= NETDB_NORECOVERY ;
 } ; /* end struct (netdberrs) */
+#endif /* __cplusplus */
 
-extern const netdberrs		netdberr ;
-
+#ifdef	__cplusplus
+    extern const netdberrs	netdberr ;
 #endif /* __cplusplus */
 
 
