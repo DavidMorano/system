@@ -48,7 +48,6 @@
 #include        <errtimer.hh>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"pmq.h"
