@@ -176,9 +176,7 @@ typedef const ulonglong *	culonglongpp ;
 #endif
 
 #ifdef	__cplusplus
-
-extern longlong		llabs	(longlong) noex attrconst ;
-
+    extern longlong		llabs	(longlong) noex attrconst ;
 #endif /* __cplusplus */
 
 #ifndef	TYPEDEF_SINTX
