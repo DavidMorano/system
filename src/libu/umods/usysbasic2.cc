@@ -115,7 +115,7 @@ int ugetpwds(char *pwbuf,int pwlen,ustat *sbp) noex {
 	int		rs = SR_FAULT ;
 	if (pwbuf) {
 	    rs = SR_INVALID ;
-	    pwbuf[0] = '\0' ;
+	    pwbuf[0] = eos ;
 	    if (pwlen > 0) {
 	        getter go(sbp,pwbuf,pwlen) ;
 	        rs = go ;
