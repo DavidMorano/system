@@ -40,7 +40,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<ulogerror.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<ctbin.h>		/* LIBUC */
 #include	<ctoct.h>		/* LIBUC */
 #include	<ctdec.h>		/* LIBUC */
@@ -164,7 +163,7 @@ int bufstr_strw(bufstr *op,cchar *sp,int sl) noex {
 	if (op) ylikely {
 	    if (sl < 0) sl = lenstr(sp) ;
 	    if (char *bp ; (rs = bufstr_extend(op,sl,&bp)) >= 0) ylikely {
-	        strwcpy(bp,sp,sl) ;
+	        strcpyw(bp,sp,sl) ;
 	        op->len += sl ;
 	        len = op->len ;
 	    }
@@ -307,11 +306,11 @@ local int bufstr_extend(bufstr *op,int nlen,char **rpp) noex {
 		if ((rs = lm_mall((dlen+1),&dp)) >= 0) {
 		    op->dlen = dlen ;
 		    op->dbuf = dp ;
-		    dp = strwcpy(dp,op->sbuf,op->len) ;
-		}
+		    dp = strcpyw(dp,op->sbuf,op->len) ;
+		} /* end */
 	    } else {
 		dp = (op->sbuf + op->len) ;
-	    }
+	    } /* end */
 	} else {
 	    cint	rlen = (op->dlen - op->len) ;
 	    if (nlen > rlen) {
@@ -319,14 +318,14 @@ local int bufstr_extend(bufstr *op,int nlen,char **rpp) noex {
 		if ((rs = lm_rall(op->dbuf,(dlen+1),&dp)) >= 0) ylikely {
 		    op->dbuf = dp ;
 		    op->dlen = dlen ;
-		}
+		} /* end */
 	    } else {
 		dp = (op->dbuf + op->len) ;
-	    }
+	    } /* end */
 	} /* end if (extension needed) */
 	if (rpp) {
 	    *rpp = (rs >= 0) ? dp : nullptr ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (bufstr_extend) */
 
@@ -345,7 +344,7 @@ int bufstr::get(cchar **rpp) noex {
 void bufstr::dtor() noex {
 	if (cint rs = bufstr_finish(this) ; rs < 0) {
 	    ulogerror("bufstr",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (bufstr::dtor) */
 
 bufstr_co::operator int () noex {
