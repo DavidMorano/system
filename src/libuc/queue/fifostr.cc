@@ -36,7 +36,6 @@
 #include	<ulogerror.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU |libu::snwcpy(3u)| */
 #include	<uclibmem.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"fifostr.h"
@@ -129,7 +128,7 @@ int fifostr_add(fifostr *op,cchar *sp,int µsl) noex {
 	            {
 	                char	*bp = cast_reinterpret<charp>(ep) ;
 	                bp += szof(fifostr_ent) ;
-	                strwcpy(bp,sp,sl) ;	/* <- ok: see 'sz' above */
+	                strcpyw(bp,sp,sl) ;	/* <- ok: see 'sz' above */
 	            }
 	            ep->next = nullptr ;
 	            ep->prev = nullptr ;
