@@ -78,7 +78,6 @@
 
 /* imported namespaces */
 
-using usys::strwcpy ;			/* subroutine */
 using usys::strbcpy ;			/* subroutine */
 
 
@@ -133,7 +132,7 @@ int snaddw(char *rbuf,int rlen,int i,cchar *sp,int sl) noex {
 	            } /* end if */
 	            *bp = eos ;
 		} else {
-		    bp = strwcpy(bp,sp,sl) ;
+		    bp = strcpyw(bp,sp,sl) ;
 	        } /* end if */
 		len = intconv(bp - (rbuf + i)) ;
 	    } /* end if (valid) */
