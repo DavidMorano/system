@@ -28,25 +28,21 @@
 
 
 EXTERNC_beg
-
-extern uint		bitrotateui(uint,int) noex ;
-extern ulong		bitrotateul(ulong,int) noex ;
-extern ulonglong	bitrotateull(ulonglong,int) noex ;
-
+    extern uint		bitrotateui(uint,int) noex ;
+    extern ulong	bitrotateul(ulong,int) noex ;
+    extern ulonglong	bitrotateull(ulonglong,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline uint		bitrotate(uint v,int n) noex {
+    inline uint		bitrotate(uint v,int n) noex {
     	return bitrotateui(v,n) ;
-}
-inline ulong		bitrotate(ulong v,int n) noex {
+    } /* end */
+    inline ulong		bitrotate(ulong v,int n) noex {
     	return bitrotateul(v,n) ;
-}
-inline ulonglong	bitrotate(ulonglong v,int n) noex {
+    } /* end */
+    inline ulonglong	bitrotate(ulonglong v,int n) noex {
     	return bitrotateull(v,n) ;
-}
-
+    } /* end */
 #endif /* __cplusplus */
 
 
