@@ -53,12 +53,8 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
-#include	<usysrets.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
 #include	<sncpyx.h>		/* LIBUC |sncpy1(3uc)| */
-#include	<strwcpy.h>		/* LIBUC |strwcpy(3uc)| */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"mnwcpy.h"
@@ -106,17 +102,17 @@ int mnwcpy(char *dp,int dl,cchar *sp,int sl) noex {
 		        rs = sl ;
 	            } else {
 	                rs = SR_OVERFLOW ;
-		    }
+		    } /* end */
 	        } else {
 	            rs = sncpy1(dp,dl,sp) ;
-	        }
+	        } /* end */
 	    } else {
 	        if (sl >= 0) {
 		    memcopy(dp,sp,sl) ;
 		    rs = sl ;
 	        } else {
-	            rs = intconv(strwcpy(dp,sp,-1) - dp) ;
-	        }
+	            rs = intconv(strcpyw(dp,sp,-1) - dp) ;
+	        } /* end */
 	    } /* end if */
 	} /* end if (non-null) */
 	return rs ;
