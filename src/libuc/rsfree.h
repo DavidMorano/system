@@ -27,7 +27,7 @@
 #include	<usysrets.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	rsfree(int,cvoid *) noex ;
 
