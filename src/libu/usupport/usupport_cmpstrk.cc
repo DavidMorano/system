@@ -51,7 +51,6 @@
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
-#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
@@ -90,33 +89,24 @@ extern "C" {
 
 /* forward references */
 
-local inline bool isend(int ch) noex {
-    	return (ch == '=') || (ch == eos) ;
-} /* end subroutine */
+local inline int mkch(int ch) noex {
+    	ch &= UCHAR_MAX ;
+    	if (ch == '=') {
+	    ch = eos ;
+	} /* end */
+    	return ch ;
+} /* end subroutine (mkch) */
 
 local int cmpstrkx(toxc_f tox,cchar *e1p,cchar *e2p) noex {
 	int		rc = 0 ;
 	if (e1p && e2p) ylikely {
 	    int ch1, ch2 ;
-	    while (*e1p && *e2p) {
-		ch1 = mkchar(*e1p) ;
-		ch2 = mkchar(*e2p) ;
-	        if ((ch1 == '=') || (ch2 == '=')) break ;
-	        if (tox(ch1) != tox(ch2)) break ;
-	        e1p += 1 ;
-	        e2p += 1 ;
-	    } /* end while */
-	    if (*e1p != *e2p) {
-		ch1 = mkchar(*e1p) ;
-		ch2 = mkchar(*e2p) ;
-	        if (isend(ch1)) {
-		    rc = isend(ch2) ? 0 : (- ch2) ;
-	        } else if (isend(ch2)) {
-		    rc = (+ ch1) ;
-	        } else {
-		    rc = tox(ch1) - tox(ch2) ;
-		} /* end */
-	    } /* end if (resolution) */
+	    forever {
+		ch1 = mkch(*e1p++) ;
+                ch2 = mkch(*e2p++) ;
+                rc = tox(ch1) - tox(ch2) ;
+		if (rc || !ch1 || !ch2) break ;
+            } /* end forever */
 	} /* end if (non-null) */
 	return rc ;
 } /* end subroutine (cmpstrkx) */
