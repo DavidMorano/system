@@ -57,7 +57,6 @@
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<isch.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -163,12 +162,12 @@ int suber::tryone() noex {
     	int		rs = SR_OK ;
 	if (disp[0] == ':') {
 	    char	*bp = rbuf ;
-	    bp = strwcpy(bp,node,lenr(bp)) ;
+	    bp = strcpyw(bp,node,lenr(bp)) ;
 	    if (havevar(dom)) {
 	        if (lenr(bp) > 0) *bp++ = '.' ;
-	        bp = strwcpy(bp,dom,lenr(bp)) ;
+	        bp = strcpyw(bp,dom,lenr(bp)) ;
 	    } /* end if */
-	    bp = strwcpy(bp,disp,lenr(bp)) ;
+	    bp = strcpyw(bp,disp,lenr(bp)) ;
 	    rs = intconv(bp - rbuf) ;
 	} /* end if */
     	return rs ;
@@ -183,7 +182,7 @@ int suber::trytwo() noex {
 	if (cp && ((! f_remote) || (tp && (cp > tp)))) {
 	    cint	len = lenstr(disp) ;
 	    char	*bp = rbuf ;
-	    bp = strwcpy(bp,disp,min(lenr(bp),len)) ;
+	    bp = strcpyw(bp,disp,min(lenr(bp),len)) ;
 	    rs = intconv(bp - rbuf) ;
 	} /* end if */
     	return rs ;
@@ -195,10 +194,10 @@ int suber::trythree() noex {
 	    cchar	*cp = strochr(disp,':') ;
 	    char	*bp = rbuf ;
 	    cint ol = intconv(cp - disp) ;
-	    bp = strwcpy(bp,disp,min(ol,lenr(bp))) ;
+	    bp = strcpyw(bp,disp,min(ol,lenr(bp))) ;
 	    if (lenr(bp) > 0) *bp++ = '.' ;
-	    bp = strwcpy(bp,dom,lenr(bp)) ;
-	    bp = strwcpy(bp,cp,lenr(bp)) ;
+	    bp = strcpyw(bp,dom,lenr(bp)) ;
+	    bp = strcpyw(bp,cp,lenr(bp)) ;
 	    rs = intconv(bp - rbuf) ;
 	} /* end if */
     	return rs ;
