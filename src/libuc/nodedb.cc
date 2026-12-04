@@ -55,7 +55,6 @@
 #include	<vecobj.h>		/* LIBUC */
 #include	<hdb.h>			/* LIBUC */
 #include	<mkchar.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<sfx.h>			/* LIBUC |sfcontent(3uc)| */
 #include	<mkpathrooted.h>	/* LIBUC */
@@ -800,12 +799,12 @@ local int ientry_start(ND_IE *iep,int fi,SE *sep) noex {
 			        kep = (SE_KEY *) vp ;
 	                        if (kep->kname) {
 	                            keys[j][0] = bp ;
-	                            bp = strwcpy(bp,kep->kname,kep->kl) ;
+	                            bp = strcpyw(bp,kep->kname,kep->kl) ;
 	                            keys[j][1] = bp++ ;
 	                            if (kep->args) {
 					cchar	*ap = kep->args ;
 	                                keys[j][1] = bp ;
-	                                bp = (strwcpy(bp,ap,kep->al) + 1) ;
+	                                bp = (strcpyw(bp,ap,kep->al) + 1) ;
 	                            }
 	                            j += 1 ;
 				}
@@ -830,7 +829,7 @@ local int ientry_start(ND_IE *iep,int fi,SE *sep) noex {
 	                        cp = sep->sys ;
 	                        break ;
 	                    } /* end switch */
-	                    bp = (strwcpy(bp,cp,-1) + 1) ;
+	                    bp = (strcpyw(bp,cp,-1) + 1) ;
 	                } /* end for */
 	            } else {
 	                iep->svc = nullptr ;
@@ -882,7 +881,7 @@ local int svcentry_start(SE *sep,lineinfo *lip) noex {
 	                sep->sys = bp ;
 	                break ;
 	            } /* end switch */
-	            bp = (strwcpy(bp,lip->f[i].fp,lip->f[i].fl) + 1) ;
+	            bp = (strcpyw(bp,lip->f[i].fp,lip->f[i].fl) + 1) ;
 	        } /* end for */
 		/* prepare for arguments */
 		cint	vn = 5 ;
@@ -918,13 +917,13 @@ local int svcentry_addkey(SE *sep,cc *kp,int kl,cc *ap,int al) noex {
 	            SE_KEY	key{} ;
 		    /* copy over (load) the key-name */
 	            key.kname = bp ;
-	            bp = (strwcpy(bp,kp,kl) + 1) ;
+	            bp = (strcpyw(bp,kp,kl) + 1) ;
 	            key.kl = kl ;
 		    /* copy over (load) the arguments (if any) */
 	            key.args = bp ;
 	            key.al = 0 ;
 	            if (ap) {
-	                bp = (strwcpy(bp,ap,al) + 1) ;
+	                bp = (strcpyw(bp,ap,al) + 1) ;
 	                key.al = al ;
 	            } else {
 	                *bp++ = '\0' ;
@@ -989,34 +988,34 @@ local int entry_load(ND_E *ep,char *ebuf,int elen,ND_IE *iep) noex {
 	    bp = charp(ebuf + bo + kal) ;
 	    /* copy in the nodename */
 	    ep->svc = bp ;
-	    bp = (strwcpy(bp,iep->svc,-1) + 1) ;
+	    bp = (strcpyw(bp,iep->svc,-1) + 1) ;
 	    svclen = intconv(bp - ep->svc - 1) ;
 	    /* copy in the clustername */
 	    ep->clu = bp ;
 	    if (iep->clu) {
-	        bp = (strwcpy(bp,iep->clu,-1) + 1) ;
+	        bp = (strcpyw(bp,iep->clu,-1) + 1) ;
 	    } else {
-	        *bp++ = '\0' ;
-	    }
+	        *bp++ = eos ;
+	    } /* end */
 	    /* copy in the systemname */
 	    ep->sys = bp ;
 	    if (iep->sys) {
-	        bp = (strwcpy(bp,iep->sys,-1) + 1) ;
+	        bp = (strcpyw(bp,iep->sys,-1) + 1) ;
 	    } else {
-	        *bp++ = '\0' ;
-	    }
+	        *bp++ = eos ;
+	    } /* end */
 	    /* copy in the key=values */
 	    {
 		int	i{} ; /* used-afterwards */
 	        for (i = 0 ; i < iep->nkeys ; i += 1) {
 	            keys[i][0] = bp ;
-	            bp = (strwcpy(bp,iep->keys[i][0],-1) + 1) ;
+	            bp = (strcpyw(bp,iep->keys[i][0],-1) + 1) ;
 	            if (iep->keys[i][1] != nullptr) {
 	                keys[i][1] = bp ;
-	                bp = (strwcpy(bp,iep->keys[i][1],-1) + 1) ;
+	                bp = (strcpyw(bp,iep->keys[i][1],-1) + 1) ;
 	            } else {
 	                keys[i][1] = nullptr ;
-	            }
+	            } /* end */
 	        } /* end for */
 	        keys[i][0] = nullptr ;
 	        keys[i][1] = nullptr ;
@@ -1027,7 +1026,7 @@ local int entry_load(ND_E *ep,char *ebuf,int elen,ND_IE *iep) noex {
 	    ep->esize = iep->tsize ;
 	} else {
 	    rs = SR_OVERFLOW ;
-	}
+	} /* end if (error) */
 	return (rs >= 0) ? svclen : rs ;
 } /* end subroutine (entry_load) */
 
@@ -1037,7 +1036,7 @@ local int mkterms() noex {
 	    if ((rs = fieldterms(fterms,true,'#',',',':','=')) >= 0) {
 		rs = fieldterms(saterms,false,'#') ;
 	    }
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (mkterms) */
 
@@ -1051,7 +1050,7 @@ vars::operator int () noex {
 		    entbuflen = (rs * NODEDB_ENTLENMULT) ;
 		}
 	    }
-	}
+	} /* end */
 	return rs ;
 } /* end method (vars::operator) */
 
@@ -1059,7 +1058,7 @@ local int mkinit() noex {
     	int		rs ;
 	if ((rs = var) >= 0) {
 	    rs = mkterms() ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (mkinit) */
 
@@ -1073,7 +1072,7 @@ local int cmpfne(ND_F *e1p,ND_F *e2p) noex {
 	    if ((rc = (ch1 - ch2)) == 0) {
 		rc = cmpstr(s1,s2) ;
 	    }
-	}
+	} /* end */
 	return rc ;
 } /* end subroutine (cmpfne) */
 
@@ -1089,7 +1088,7 @@ local int vcmpfn(cvoid **v1pp,cvoid **v2pp) noex {
 		    rc = cmpfne(e1p,e2p) ;
 	        }
 	    }
-	}
+	} /* end */
 	return rc ;
 } /* end subroutine (vcmpfn) */
 
