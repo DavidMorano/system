@@ -37,7 +37,6 @@
 #include	<uclibmem.h>		/* LIBUC */
 #include	<strpack.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnchr(3uc)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strnul.hh>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<dprint.hh>		/* LIBU |DPRINTF(3u)| */
@@ -152,21 +151,21 @@ int envlist_finish(envlist *op) noex {
 	            strpack	*spp = cast_static<strpackp>(op->store) ;
 	            rs1 = strpack_finish(spp) ;
 	            if (rs >= 0) rs = rs1 ;
-		}
+		} /* end */
 		{
 	            rs1 = lm_free(op->store) ;
 	            if (rs >= 0) rs = rs1 ;
-		}
+		} /* end */
 	        op->store = nullptr ;
 	    } /* end if (store) */
 	    if (op->elp) ylikely {
 	        rs1 = EL_DBFINISH(op->elp) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 		rs1 = envlist_dtor(op) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	DPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
@@ -183,13 +182,13 @@ int envlist_addkeyval(envlist *op,cchar *kp,cchar *vp,int vl) noex {
 	    if (vp) {
 	        if (vl < 0) vl = lenstr(vp) ;
 	        sz += vl ;
-	    }
+	    } /* end */
 	    if (char *ep ; (rs = lm_mall(sz,&ep)) >= 0) ylikely {
 		{
 	            char	*bp = ep ;
-	            bp = strwcpy(bp,kp,kl) ;
+	            bp = strcpyw(bp,kp,kl) ;
 	            *bp++ = '=' ;
-	            bp = strwcpy(bp,vp,vl) ;
+	            bp = strcpyw(bp,vp,vl) ;
 		    cint el = intconv(bp - ep) ;
 	            rs = envlist_store(op,ep,el) ;
 		    ridx = rs ;
@@ -210,7 +209,7 @@ int envlist_add(envlist *op,cchar *sp,int sl) noex {
 	    int		kl ;
 	    if (sl < 0) sl = lenstr(sp) ;
 	    kl = sl ;
-	    if (cchar *tp ; (tp = strnchr(sp,sl,'=')) != nullptr) {
+	    if (cchar *tp = strnchr(sp,sl,'=')) {
 		kl = intconv(tp - sp) ; /* overwrite previous value */
 	    }
 	    key.buf = sp ;
