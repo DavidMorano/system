@@ -15,8 +15,8 @@
 
 /* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
-#ifndef	STRCMPYW_INCLUDE
-#define	STRCMPYW_INCLUDE
+#ifndef	STRCPYW_INCLUDE
+#define	STRCPYW_INCLUDE
 
 
 #include	<envstandards.h>	/* MUST be first to configure */
@@ -25,6 +25,7 @@
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
 
+#include	<strcpywc.h>
 
 EXTERNC_beg
 extern char *strcpywx(char *,int,...) noex ;
@@ -69,6 +70,6 @@ inline char *strcpyw(char *dp,
 #endif /* __cplusplus */
 
 
-#endif /* STRCMPYW_INCLUDE */
+#endif /* STRCPYW_INCLUDE */
 
 
