@@ -56,7 +56,6 @@
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"mkmagic.h"
@@ -96,12 +95,12 @@ int mkmagic(char *rbuf,int rsz,cchar *ms,int ml) noex {
 	    if ((rsz >= 2) && ms[0]) ylikely {
 		rs = SR_OVERFLOW ;
 	        if (cint mslen = lenstr(ms,ml) ; (mslen + 1) <= rsz) ylikely {
-	            char	*bp = strwcpy(rbuf,ms,ml) ;
+	            char *bp = strcpyw(rbuf,ms,ml) ;
 	            rs = SR_OK ;
 	            *bp++ = '\n' ;
 	            if (cint zl = intconv((rbuf + rsz) - bp) ; zl > 0) {
 	                memclear(bp,zl) ;
-		    }
+		    } /* end */
 	        } /* end if */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
