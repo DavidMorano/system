@@ -5,7 +5,7 @@
 /* get user information from various databases */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUG	1		/* debugging */
+#define	CF_DEBUG	0		/* debugging */
 #define	CF_OLDUSERINFO	0		/* compile-in old |userinfo(3dam)| */
 
 /* revision history:
@@ -18,7 +18,7 @@
 	in this module.  Yes, yes, it would have been grabbed from
 	the |getnodedomain()| subroutine, but the order was not
 	what I wanted.  I want LOCALDOMAIN to have precedence over
-	the USERATTR domian (if there is one).  Users already could
+	the USERATTR domain (if there is one).  Users already could
 	have changed their local domain using the DOMAIN environment
 	variable, but many older applications (very old now) might
 	have still used the LOCALDOMAIN environment variable only
@@ -26,7 +26,7 @@
 
 	= 2008-08-12, David A­D­ Morano
 	I replaced calls to |getusernam(3secdb)| and |userdomain(3dam)|
-	by calls to the single object |userattr(3uc)|.  Since the
+	with calls to the single object |userattr(3uc)|.  Since the
 	old UDOMAIN database is now (quietly) queried by the
 	|userattr(3dam)| object if a lookup on the system user-attribute
 	database fails for the 'id' keyword, any code here that
@@ -70,6 +70,8 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
+#include	<chrono>		/* C++STD */
+#include	<stringview>		/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
@@ -77,13 +79,10 @@
 #include	<ucgetpid.h>		/* LIBUC */
 #include	<ucinfo.h>		/* LIBUC */
 #include	<ucent.h>		/* LIBUC */
-#include	<getnodedomain.h>	/* LIBUC */
-#include	<getnodename.h>		/* LIBUC */
-#include	<getusername.h>		/* LIBUC */
-#include	<getprojname.h>		/* LIBUC |getprojname(3uc)| */
 #include	<getostype.h>		/* LIBUC */
-#include	<getax.h>		/* LIBUC */
-#include	<getpwx.h>		/* LIBUC */
+#include	<getx.h>		/* LIBUC */
+#include	<getxname.h>		/* LIBUC */
+#include	<getnodedomain.h>	/* LIBUC */
 #include	<bufsizeget.h>		/* LIBUC */
 #include	<userattrdb.h>		/* LIBUC */
 #include	<user.h>		/* LIBUC */
@@ -132,10 +131,6 @@ import deb ;				/* debugging */
 
 #define	PRNAME		"LOCAL"		/* program-root for USERATTR */
 
-#ifndef	USERINFO_LEN
-#define	USERINFO_LEN	((3 * 2048) + MAXHOSTNAMELEN)
-#endif
-
 #ifndef	LOGIDLEN
 #define	LOGIDLEN	15		/* log ID length */
 #endif
@@ -168,8 +163,8 @@ import deb ;				/* debugging */
 #ifndef	UA_DN
 #define	UA_DN		"dn"		/* INET domain-name */
 #endif
-#ifndef	UA_PROJECT
-#define	UA_PROJECT	"project"	/* UNIX® project */
+#ifndef	UA_PJ
+#define	UA_PJ		"project"	/* UNIX® project */
 #endif
 #ifndef	UA_TZ
 #define	UA_TZ		"tz"		/* time-zone specification */
@@ -189,6 +184,9 @@ using std::max ;			/* subroutine-template */
 
 
 /* local typedefs */
+
+using libuc::libmem ;			/* variable */
+using strview = std::string_view ;
 
 
 /* external subroutines */
@@ -251,21 +249,19 @@ struct submgr {
 	ucinfo_names	unixinfo ;
 	userinfo	*uip ;		/* supplied argument */
 	strstore	*stp ;		/* supplied argument */
+	userattrdb	*uap ;
 	int		*sis ;		/* supplied argument */
 	cchar		*username ;	/* supplied argument */
 	cchar		*userhome ;	/* calculated user home directory */
 	char		*a ;		/* the memory allocation */
-	userattrdb	*uap ;
 	char		*pwbuf ;	/* specially allocated */
-	char		*nodename ;	/* allocated */
-	char		*domainname ;	/* allocated */
-	char		*pr ;		/* allocated */
-	char		*tbuf ;
+	char		*tbuf ;		/* allocated */
 	SMGR_FL		fl ;
 	int		pwlen ;
 	int		tlen ;
 	int getpwu	(ucentpw *pwp,ccp un) noex ;
 	int rdhomefile	(charp,int,ccharp) noex ;
+	int store	(int,ccp,int,ccpp) noex  ;
 } ; /* end struct */
 
 namespace {
@@ -392,28 +388,30 @@ cbool			f_debug		= CF_DEBUG ;
 /* exported subroutines */
 
 int userinfo_start(UI *uip,cchar *un) noex {
-	cint		startsz = (USERINFO_LEN/4) ;
 	int		rs = SR_FAULT ;
 	int		rs1 ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
 	DEBPRINTF("ent\n") ;
 	if ((rs = userinfo_ctor(uip)) >= 0) ylikely {
 	    if (static cint rsv = var ; (rs = rsv) >= 0) ylikely {
-		static cchar	*v_node = getenver(varname.node) ;
+		static ccharp v_node = getenver(varname.node) ;
 	        uip->nodename = v_node ;
 	        if ((rs = userinfo_id(uip)) >= 0) ylikely {
 	            cint	sz = (uit_overlast * szof(cchar *)) ;
 	            if (void *vp ; (rs = lm_call(1,sz,&vp)) >= 0) ylikely {
+			cint	ssz = (1 * var.maxpathlen) ;
 			cint	sn = 10 ;
 	                int	*sis = cast_static<int *>(vp) ;
 	                strstore st ;
-	                if ((rs = strstore_start(&st,sn,startsz)) >= 0) {
+	                if ((rs = strstore_start(&st,sn,ssz)) >= 0) {
 	                    if ((rs = userinfo_proc(uip,&st,sis,un)) >= 0) {
 	                        rs = userinfo_load(uip,&st,sis) ;
 	                        len = rs ;
+				DEBPRINTF("ui_load() rs=%d\n",rs) ;
 	                    } /* end if */
 	                    rs1 = strstore_finish(&st) ;
 	                    if (rs >= 0) rs = rs1 ;
+			    DEBPRINTF("ss_finish() rs=%d\n",rs) ;
 	                } /* end if (strstore) */
 	                rs1 = lm_free(vp) ;
 	                if (rs >= 0) rs = rs1 ;
@@ -495,9 +493,6 @@ local int userinfo_load(UI *uip,strstore *stp,int *sis) noex {
 		    for (int i = 0 ; i < uit_overlast ; i += 1) {
 	                cchar	**vpp = nullptr ;
 	                switch (i) {
-	                case uit_machine:
-	                    vpp = &uip->machine ;
-	                    break ;
 	                case uit_sysname:
 	                    vpp = &uip->sysname ;
 	                    break ;
@@ -506,6 +501,9 @@ local int userinfo_load(UI *uip,strstore *stp,int *sis) noex {
 	                    break ;
 	                case uit_version:
 	                    vpp = &uip->version ;
+	                    break ;
+	                case uit_machine:
+	                    vpp = &uip->machine ;
 	                    break ;
 	                case uit_nodename:
 	                    vpp = &uip->nodename ;
@@ -601,43 +599,35 @@ local int userinfo_load(UI *uip,strstore *stp,int *sis) noex {
 	return (rs >= 0) ? sz : rs ;
 } /* end subroutine (userinfo_load) */
 
-local int submgr_start(SMGR *pip,UI *uip,strstore *stp,int *sis) noex {
+local int submgr_start(SMGR *sip,UI *uip,strstore *stp,int *sis) noex {
 	cint		pwlen = var.pwlen ;
 	int		rs ;
 	int		sz = 0 ;
 	{
-	    memclear(pip) ;		/* <- noted */
-	    pip->uip = uip ;
-	    pip->stp = stp ;
-	    pip->sis = sis ;
-	    pip->tlen = max(pwlen,var.maxpathlen) ;
+	    memclear(sip) ;		/* <- noted */
+	    sip->uip = uip ;
+	    sip->stp = stp ;
+	    sip->sis = sis ;
+	    sip->tlen = max(pwlen,var.maxpathlen) ;
 	} /* end block */
 	sz += szof(userattrdb) ;
 	sz += var.nodenamelen ;
 	sz += var.hostnamelen ;
 	sz += var.maxpathlen ;
-	sz += pip->tlen ;
+	sz += sip->tlen ;
 	if (char *bp ; (rs = lm_mall(sz,&bp)) >= 0) ylikely {
 	    int		bl = 0 ;
-	    pip->a = bp ;
-	    pip->uap = (userattrdb *) (bp + bl) ;
+	    sip->a = bp ;
+	    sip->uap = (userattrdb *) (bp + bl) ;
 	    bl += szof(userattrdb) ;
-	    pip->nodename = (bp + bl) ;
-	    bl += var.nodenamelen ;
-	    pip->domainname = (bp + bl) ;
-	    bl += var.hostnamelen ;
-	    pip->pr = (bp + bl) ;
 	    bl += var.maxpathlen ;
-	    pip->tbuf = (bp + bl) ;
-	    bl += pip->tlen ;
-	    if ((rs = bits_start(&pip->have,uit_overlast)) >= 0) ylikely {
-	        pip->nodename[0]	= eos ;
-	        pip->domainname[0]	= eos ;
-	        pip->pr[0]		= eos ;
-	        pip->tbuf[0]		= eos ;
+	    sip->tbuf = (bp + bl) ;
+	    bl += sip->tlen ;
+	    if ((rs = bits_start(&sip->have,uit_overlast)) >= 0) ylikely {
+	        sip->tbuf[0] = eos ;
 	    } else {
 	        lm_free(bp) ;
-	        pip->a = nullptr ;
+	        sip->a = nullptr ;
 	    } /* end */
 	} /* end if */
 	return rs ;
@@ -649,7 +639,7 @@ local int submgr_finish(SMGR *pip) noex {
 	{
 	    rs1 = submgr_uaend(pip) ;
 	    if (rs >= 0) rs = rs1 ;
-	}
+	} /* end */
 	if (pip->pwbuf) ylikely {
 	    rs1 = lm_free(pip->pwbuf) ;
 	    if (rs >= 0) rs = rs1 ;
@@ -659,7 +649,7 @@ local int submgr_finish(SMGR *pip) noex {
 	{
 	    rs1 = bits_finish(&pip->have) ;
 	    if (rs >= 0) rs = rs1 ;
-	}
+	} /* end */
 	if (pip->a) {
 	    rs1 = lm_free(pip->a) ;
 	    if (rs >= 0) rs = rs1 ;
@@ -668,21 +658,20 @@ local int submgr_finish(SMGR *pip) noex {
 	return rs ;
 } /* end subroutine (submgr_finish) */
 
-local int submgr_store(SMGR *pip,int uit,cc *vap,int val,cc **rpp) noex {
-	int		rs = SR_OK ;
+local int submgr_store(SMGR *sip,int uit,cc *vap,int val,cc **rpp) noex {
+	int		rs = SR_BUGCHECK ;
 	int		len = 0 ; /* return-value */
-	if (uit >= 0) {
-	    if (pip->sis[uit] == 0) {
-	        strstore *stp = pip->stp ;
+	if (uit >= 0) ylikely {
+	    rs = SR_OK ;
+	    if (sip->sis[uit] == 0) {
+	        strstore *stp = sip->stp ;
 	        if ((rs = strstore_store(stp,vap,val,rpp)) >= 0) {
-		    len = rs ;
-	            pip->sis[uit] = rs ;
-	            rs = bits_set(&pip->have,uit) ;
+	            sip->sis[uit] = rs ; /* <- string-index where stored */
+		    len = getlenstr(vap,val) ;
+	            rs = bits_set(&sip->have,uit) ;
 		} /* end if (strstr_store) */
 	    } /* end if (needed) */
-	} else {
-	    rs = SR_BUGCHECK ;
-	} /* end if (error) */
+	} /* end if (valid) */
 	if (rpp && (rs < 0)) {
 	    *rpp = nullptr ;
 	} /* end if (error) */
@@ -865,8 +854,8 @@ local int submgr_pwentry(SMGR *pip,cchar *un) noex {
 
 local int submgr_homedname(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cint		uit = uit_homedname ;
 	int		rs = SR_OK ;
-	int		uit = uit_homedname ;
 	DEBPRINTF("ent\n") ;
 	if ((pip->sis[uit] == 0) && (uip->homedname == nullptr)) {
 	    cchar	*vap = nullptr ;
@@ -889,54 +878,55 @@ local int submgr_homedname(SMGR *pip) noex {
 	return rs ;
 } /* end subroutine (submgr_homedname) */
 
-local int submgr_shell(SMGR *pip) noex {
-	userinfo	*uip = pip->uip ;
+local int submgr_shell(SMGR *sip) noex {
+	userinfo	*uip = sip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_shell ;
 	int		rs = SR_OK ;
-	int		uit = uit_shell ;
-	if ((pip->sis[uit] == 0) && (uip->shell == np)) {
+	if ((sip->sis[uit] == 0) && (uip->shell == np)) {
 	    cchar	*vap = nullptr ;
-	    if ((vap == nullptr) || (vap[0] == '\0')) {
-	        if (! pip->fl.altuser) {
+	    if ((vap == np) || (vap[0] == eos)) {
+	        if (! sip->fl.altuser) {
 		    static ccp v_shell = getenver(varname.shell) ;
 	            vap = v_shell ;
 	        } /* end if */
 	    } /* end */
-	    if (vap && (vap[0] != '\0')) {
+	    if (vap && vap[0]) {
 	        uip->shell = vap ;
 	    } /* end */
 	} /* end if */
 	return rs ;
 } /* end subroutine (submgr_shell) */
 
-local int submgr_org(SMGR *pip) noex {
-	userinfo	*uip = pip->uip ;
+local int submgr_org(SMGR *sip) noex {
+	userinfo	*uip = sip->uip ;
+	cnullptr	np{} ;
+	cint		uit = uit_organization ;
 	cint		orglen = var.maxnamelen ;
 	int		rs = SR_OK ;
 	int		rs1 ;
-	int		uit = uit_organization ;
-	if ((pip->sis[uit] == 0) && (uip->organization == nullptr)) {
+	if ((sip->sis[uit] == 0) && (uip->organization == np)) {
 	    cint	rlen = orglen ;
 	    int		val = -1 ;
 	    cchar	*orgcname = ORGCNAME ;
 	    cchar	*vap = nullptr ;
-	    char	rbuf[orglen+1] ;
+	    char	rbuf[orglen + 1] ;
 	    if (char *orgfname ; (rs = lm_mp(&orgfname)) >= 0) ylikely {
-	        if ((vap == nullptr) || (vap[0] == '\0')) {
-	            if (! pip->fl.altuser) {
+	        if ((vap == np) || (vap[0] == eos)) {
+	            if (! sip->fl.altuser) {
 	                static ccp v_org = getenver(varname.organization) ;
 	                vap = v_org ;
 	            } /* end if */
 	        } /* end */
-	        if ((vap == nullptr) || (vap[0] == '\0')) {
-	            char	cname[orglen+1] ;
+	        if ((vap == np) || (vap[0] == eos)) {
+	            char	cname[orglen + 1] ;
 	            rs = sncpy2(cname,orglen,".",orgcname) ;
 	            if (rs >= 0) ylikely {
 	                cchar	*hd = uip->homedname ;
-	                if ((hd == nullptr) && pip->fl.pw) {
-	                    hd = pip->pw.pw_dir ;
+	                if ((hd == np) && sip->fl.pw) {
+	                    hd = sip->pw.pw_dir ;
 		        }
-	                if (hd == nullptr) hd = DEFHOMEDNAME ;
+	                if (hd == np) hd = DEFHOMEDNAME ;
 	                rs = mkpath2(orgfname,hd,cname) ;
 	            } /* end if (ok) */
 	            if (rs >= 0) ylikely {
@@ -949,9 +939,9 @@ local int submgr_org(SMGR *pip) noex {
 	            } /* end if (ok) */
 	        } /* end if */
 	        if (rs >= 0) ylikely {
-	            if ((vap != nullptr) && (vap[0] != '\0')) {
-	                rs = submgr_store(pip,uit,vap,val) ;
-		    }
+	            if (vap && vap[0]) {
+	                rs = submgr_store(sip,uit,vap,val) ;
+		    } /* end */
 	        } /* end if (ok) */
 		rs1 = lm_free(orgfname) ;
 		if (rs >= 0) rs = rs1 ;
@@ -962,8 +952,8 @@ local int submgr_org(SMGR *pip) noex {
 
 local int submgr_prbin(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cint		uit = uit_prbin ;
 	int		rs = SR_OK ;
-	int		uit = uit_prbin ;
 	if ((pip->sis[uit] == 0) && (uip->prbin == nullptr)) {
 	    cchar	*vap = nullptr ;
 	    if ((vap == nullptr) || (vap[0] == '\0')) {
@@ -981,8 +971,8 @@ local int submgr_prbin(SMGR *pip) noex {
 
 local int submgr_office(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cint		uit = uit_office ;
 	int		rs = SR_OK ;
-	int		uit = uit_office ;
 	if ((pip->sis[uit] == 0) && (uip->office == nullptr)) {
 	    cchar	*vap = nullptr ;
 	    if ((vap == nullptr) || (vap[0] == '\0')) {
@@ -999,8 +989,8 @@ local int submgr_office(SMGR *pip) noex {
 
 local int submgr_printer(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cint		uit = uit_printer ;
 	int		rs = SR_OK ;
-	int		uit = uit_printer ;
 	if ((pip->sis[uit] == 0) && (uip->printer == nullptr)) {
 	    cchar	*vap = nullptr ;
 	    if ((vap == nullptr) || (vap[0] == '\0')) {
@@ -1127,8 +1117,8 @@ local int submgr_gecos(SMGR *pip) noex {
 
 local int submgr_gecosname(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cint		uit = uit_gecosname ;
 	int		rs = SR_OK ;
-	int		uit = uit_gecosname ;
 	if ((pip->sis[uit] == 0) && (uip->gecosname == nullptr)) {
 	    cchar	*gstr = pip->pw.pw_gecos ;
 	    if ((gstr != nullptr) && (gstr[0] != '\0')) {
@@ -1146,10 +1136,11 @@ local int submgr_gecosname(SMGR *pip) noex {
 
 local int submgr_realname(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cnullptr	np{} ;
+	cint		uit = uit_realname ;
 	int		rs = SR_OK ;
-	int		uit = uit_realname ;
 	DEBPRINTF("ent\n") ;
-	if ((pip->sis[uit] == 0) && (uip->realname == nullptr)) {
+	if ((pip->sis[uit] == 0) && (uip->realname == np)) {
 	    cint	nlen = REALNAMELEN ;
 	    cchar	*sp = pip->tstrs.gecosname ;
 	    char	nbuf[REALNAMELEN+1] ;
@@ -1177,8 +1168,8 @@ local int submgr_realname(SMGR *pip) noex {
 
 local int submgr_mailname(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cint		uit = uit_mailname ;
 	int		rs = SR_OK ;
-	int		uit = uit_mailname ;
 	DEBPRINTF("ent\n") ;
 	if ((pip->sis[uit] == 0) && (uip->mailname == nullptr)) {
 	    cint	nlen = REALNAMELEN ;
@@ -1234,8 +1225,8 @@ local int submgr_mailname(SMGR *pip) noex {
 
 local int submgr_name(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
+	cint		uit = uit_name ;
 	int		rs = SR_OK ;
-	int		uit = uit_name ;
 	DEBPRINTF("ent\n") ;
 	if ((pip->sis[uit] == 0) && (uip->name == nullptr)) {
 	    cint	glen = REALNAMELEN ;
@@ -1292,8 +1283,8 @@ local int submgr_name(SMGR *pip) noex {
 local int submgr_fullname(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_fullname ;
 	int		rs = SR_OK ;
-	int		uit = uit_fullname ;
 	DEBPRINTF("ent\n") ;
 	if ((pip->sis[uit] == 0) && (uip->fullname == nullptr)) {
 	    ccp vap = nullptr ;
@@ -1316,126 +1307,158 @@ local int submgr_fullname(SMGR *pip) noex {
 	return rs ;
 } /* end subroutine (submgr_fullname) */
 
-local int submgr_nodename(SMGR *pip) noex {
-	userinfo	*uip = pip->uip ;
+local int submgr_nodename(SMGR *sip) noex {
+	userinfo	*uip = sip->uip ;
+	cnullptr	np{} ;
+	cint		uit = uit_nodename ;
 	int		rs = SR_OK ;
-	int		uit = uit_nodename ;
-	if ((pip->sis[uit] == 0) && (uip->nodename == nullptr)) {
-	    cint	nlen = var.nodenamelen ;
-	    int		nl = -1 ;
-	    char	*nbuf = pip->nodename ;
-	    if (nbuf[0] == '\0') {
-	        rs = getnodename(nbuf,nlen) ;
-	        nl = rs ;
-	    } /* end */
-	    if (rs >= 0) {
-	        rs = submgr_store(pip,uit,nbuf,nl) ;
-	    } /* end */
-	} /* end */
-	return rs ;
+	int		rs1 ;
+	int		nodel = 0 ; /* return-value */
+	DEBPRINTF("ent uit=%d\n",uit) ;
+	if ((sip->sis[uit] == 0) && (uip->nodename == np)) {
+	    DEBPRINTF("needed\n") ;
+	        if (charp nbuf ; (rs = libmem.nn(&nbuf)) >= 0) {
+	            if ((rs = getnodename(nbuf,rs)) >= 0) {
+	        	rs = submgr_store(sip,uit,nbuf,rs) ;
+	        	DEBPRINTF("store() rs=%d\n",rs) ;
+		    } /* end if (getnodename) */
+		    rs1 = libmem.free(nbuf) ;
+		    if (rs >= 0) rs = rs1 ;
+		} /* end if (m-a-f) */
+	} else if (sip->sis[uit] && uip->nodename) {
+	    DEBPRINTF("have\n") ;
+	    nodel = lenstr(uip->nodename) ;
+	} else {
+	    DEBPRINTF("sis=%u uipnn=%s\n",sip->sis[uit],uip->nodename) ;
+	} /* end (needed) */
+	DEBPRINTF("ret rs=%d nodel=%d\n",rs,nodel) ;
+	return (rs >= 0) ? nodel : rs ;
 } /* end subroutine (submgr_nodename) */
 
-local int submgr_domain(SMGR *pip) noex {
-	userinfo	*uip = pip->uip ;
+local int submgr_domain(SMGR *sip) noex {
+	userinfo	*uip = sip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_domainname ;
 	int		rs = SR_OK ;
-	int		uit = uit_domainname ;
+	int		rs1 ;
+	int		len = 0 ; /* return-value */
 	DEBPRINTF("ent\n") ;
-	if ((pip->sis[uit] == 0) && (uip->domainname == np)) {
-	    uip->domainname = nullptr ;
-	    if (uip->domainname == nullptr) {
-	        if (! pip->fl.altuser) {
-		    cchar	*valp ; 
-		    if ((valp = getenver(varname.localdomain)) != np) {
-			valp = getenver(varname.domain) ;
+	if ((sip->sis[uit] == 0) && (uip->domainname == np)) {
+	    DEBPRINTF("needed\n") ;
+	    if ((rs >= 0) && (uip->domainname == np)) {
+	        if (! sip->fl.altuser) {
+		    ccharp vardomloc = varname.localdomain ;
+		    ccharp vardomreg = varname.domain ;
+		    ccharp valp ; 
+		    if ((valp = getenver(vardomloc)) == np) {
+			valp = getenver(vardomreg) ;
 		    } /* end */
 	            uip->domainname = valp ;
 	        } /* end if (getting env-domain) */
+		if (ccp domp = uip->domainname) {
+	            len = lenstr(domp) ;
+		} /* end */
 	    } /* end */
-	DEBPRINTF("mid1 rs=%d\n",rs) ;
-	    if (uip->domainname == nullptr) {
-	        cint	dlen = var.hostnamelen ;
-	        int	dl = -1 ;
-	        char	*dbuf = pip->domainname ;
-	        if ((rs >= 0) && (dbuf[0] == '\0')) {
-	DEBPRINTF("pw1 rs=%d\n",rs) ;
-	            if (pip->fl.pw) {
+	DEBPRINTF("mid1 rs=%d len=%d\n",rs,len) ;
+	    if ((rs >= 0) && (uip->domainname == np)) {
+	    	if (charp dbuf ; (rs = libmem.hostname(&dbuf)) >= 0) {
+	            cint	dlen = rs ;
+		    int		dl = -1 ;
+		    dbuf[0] = eos ;
+	            if (sip->fl.pw) {
 	                cchar	*kn = UA_DN ;
-	DEBPRINTF("pw2 rs=%d\n",rs) ;
-	                rs = submgr_ualookup(pip,dbuf,dlen,kn) ;
-	DEBPRINTF("pw5 rs=%d\n",rs) ;
+	                rs = submgr_ualookup(sip,dbuf,dlen,kn) ;
+			DEBPRINTF("uslook() rs=%d dbuf=%s\n",rs,dbuf) ;
 	            } /* end if (has-pw) */
-	        } /* end */
-	DEBPRINTF("mid2 rs=%d\n",rs) ;
-	        if ((rs >= 0) && (dbuf[0] == '\0')) {
-	            if ((rs = getinetdomain(dbuf,dlen)) >= 0) {
+	DEBPRINTF("mid2 rs=%d dbuf=%s\n",rs,dbuf) ;
+	            if ((rs >= 0) && (dbuf[0] == eos)) {
+	                if ((rs = getinetdomain(dbuf,dlen)) >= 0) {
 	DEBPRINTF("getinetdm() dbuf=%s\n",dbuf) ;
-	                dl = rs ;
-		    } else if (isNotPresent(rs)) {
+	                    dl = rs ;
+		        } else if (isNotPresent(rs)) {
 	DEBPRINTF("getinetdm() failed rs=%d\n",rs) ;
-	                dbuf[0] = eos ;
-	                rs = SR_OK ;
+	                    dbuf[0] = eos ;
+	                    rs = SR_OK ;
+	                } /* end */
 	            } /* end */
-	        } /* end */
-	DEBPRINTF("mid3 rs=%d\n",rs) ;
-	        if ((rs >= 0) && (dbuf[0] != '\0')) {
-	            rs = submgr_store(pip,uit,dbuf,dl) ;
-	        } /* end */
+	DEBPRINTF("mid3 rs=%d len=%d\n",rs,len) ;
+	            if ((rs >= 0) && dbuf[0]) {
+	                if ((rs = submgr_store(sip,uit,dbuf,dl)) >= 0) {
+			    len = getlenstr(dbuf,dl) ;
+			}
+	            } /* end */
+		    rs1 = libmem.free(dbuf) ;
+		    if (rs >= 0) rs = rs1 ;
+		} /* end if (m-a-f) */
 	    } /* end */
 	} /* end if (needed) */
-	DEBPRINTF("ret rs=%d\n",rs) ;
-	return rs ;
-} /* end subroutine (submgr_domainename) */
+	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
+	return (rs >= 0) ? len : rs ;
+} /* end subroutine (submgr_domain) */
 
 local int submgr_tz(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_tz ;
 	int		rs = SR_OK ;
-	int		uit = uit_tz ;
+	int		len = 0 ; /* return-value */
 	if ((pip->sis[uit] == 0) && (uip->tz == np)) {
+	    bool	fhave = false ;
 	    uip->tz = nullptr ;
-	    if (uip->tz == nullptr) {
+	    if ((rs >= 0) && (uip->tz == np) && (! fhave)) {
 	        if (! pip->fl.altuser) {
 	            static ccp v_tz = getenver(varname.tz) ;
-	            uip->tz = v_tz ;
+		    if (v_tz && v_tz[0]) {
+	                uip->tz = v_tz ;
+			len = lenstr(v_tz) ;
+		        fhave = true ;
+		    } /* end */
 	        } /* end if */
-	    } /* end if */
-	    if ((rs >= 0) && (uip->tz == np)) {
-	        cint	dlen = var.tznamelen ;
-	        int	dl = -1 ;
-	        char	dbuf[var.tznamelen +1] ;
+	    } /* end if (try) */
+	    if ((rs >= 0) && (uip->tz == np) && (! fhave)) {
+	        cint	zlen = var.tznamelen ;
+	        char	zbuf[var.tznamelen +1] ;
 	        if (pip->fl.pw) {
 	            cchar	*kn = UA_TZ ;
-	            if ((rs = submgr_ualookup(pip,dbuf,dlen,kn)) >= 0) {
-	                dl = rs ;
+		    zbuf[0] = eos ;
+	            if ((rs = submgr_ualookup(pip,zbuf,zlen,kn)) >= 0) {
+	                if (zbuf[0]) {
+	                    len = rs ;
+	                    rs = submgr_store(pip,uit,zbuf,len) ;
+		            fhave = true ;
+			} /* end if (non-empty) */
 		    } else if (isNotPresent(rs)) {
-	                dbuf[0] = eos ;
 	                rs = SR_OK ;
 	            } /* end */
 	        } /* end if (has-pw) */
-	        if ((rs >= 0) && (dbuf[0] != '\0')) {
-	            rs = submgr_store(pip,uit,dbuf,dl) ;
-	        } /* end if */
-	    } /* end if */
+	    } /* end if (try) */
+	    if ((rs >= 0) && (uip->tz == np) && (! fhave)) {
+	        cint	zlen = var.tznamelen ;
+	        char	zbuf[var.tznamelen +1] ;
+		if ((rs = getzonename(zbuf,zlen)) >= 0) {
+		    len = rs ;
+	            rs = submgr_store(pip,uit,zbuf,len) ;
+		} /* end if */
+	    } /* end if (try) */
 	} /* end if (tz) */
-	return rs ;
+	return (rs >= 0) ? len : rs ;
 } /* end subroutine (submgr_tz) */
 
 local int submgr_md(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_md ;
 	int		rs = SR_OK ;
 	int		rs1 ;
-	int		uit = uit_md ;
 	if ((pip->sis[uit] == 0) && (uip->md == np)) {
 	    uip->md = nullptr ;
-	    if (uip->md == nullptr) {
+	    if (uip->md == np) {
 	        if (! pip->fl.altuser) {
 	            static ccp v_maildir = getenver(varname.maildir) ;
 	            uip->md = v_maildir ;
 	        } /* end if */
 	    } /* end */
-	    if (uip->md == nullptr) {
+	    if (uip->md == np) {
 	        int	dl = -1 ;
 	        if (char *dbuf ; (rs = lm_hostname(&dbuf)) >= 0) {
 		    cint	dlen = rs ;
@@ -1450,7 +1473,7 @@ local int submgr_md(SMGR *pip) noex {
 	                    } /* end */
 	                } /* end if (has-pw) */
 	            } /* end if */
-	            if ((rs >= 0) && (dbuf[0] != '\0')) {
+	            if ((rs >= 0) && dbuf[0]) {
 	                rs = submgr_store(pip,uit,dbuf,dl) ;
 	            } /* end */
 		    rs1 = lm_free(dbuf) ;
@@ -1464,21 +1487,21 @@ local int submgr_md(SMGR *pip) noex {
 local int submgr_wstation(SMGR *pip) noex {
 	userinfo	*uip = pip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_wstation ;
 	int		rs = SR_OK ;
-	int		uit = uit_wstation ;
 	if ((pip->sis[uit] == 0) && (uip->wstation == np)) {
 	    uip->wstation = nullptr ;
-	    if (uip->wstation == nullptr) {
+	    if (uip->wstation == np) {
 	        if (! pip->fl.altuser) {
 	            static ccp v_wstation = getenver(VARWSTATION) ;
 	            uip->wstation = v_wstation ;
 	        } /* end if */
 	    } /* end */
-	    if (uip->wstation == nullptr) {
+	    if (uip->wstation == np) {
 	        cint	dlen = WSLEN ;
 	        int	dl = -1 ;
 	        char	dbuf[WSLEN+1] = { 0 } ;
-	        if ((rs >= 0) && (dbuf[0] == '\0')) {
+	        if ((rs >= 0) && (dbuf[0] == eos)) {
 	            if (pip->fl.pw) {
 	                cchar	*kn = UA_WS ;
 	                if ((rs = submgr_ualookup(pip,dbuf,dlen,kn)) >= 0) {
@@ -1489,7 +1512,7 @@ local int submgr_wstation(SMGR *pip) noex {
 	                } /* end */
 	            } /* end if (has-pw) */
 	        } /* end */
-	        if ((rs >= 0) && (dbuf[0] != '\0')) {
+	        if ((rs >= 0) && dbuf[0]) {
 	            rs = submgr_store(pip,uit,dbuf,dl) ;
 	        } /* end */
 	    } /* end */
@@ -1497,24 +1520,20 @@ local int submgr_wstation(SMGR *pip) noex {
 	return rs ;
 } /* end subroutine (submgr_wstation) */
 
-local int submgr_logid(SMGR *pip) noex {
-	userinfo	*uip = pip->uip ;
+local int submgr_logid(SMGR *sip) noex {
+	userinfo	*uip = sip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_logid ;
 	int		rs = SR_OK ;
-	int		uit = uit_logid ;
-	if ((pip->sis[uit] == 0) && (uip->logid == np)) {
-	    int		v = uip->pid ;
-	    cchar	*nn = uip->nodename ;
-	    if ((nn == nullptr) || (nn[0] == '\0')) {
-		nn = pip->nodename ;
-	    }
-	    if ((nn != nullptr) && (nn[0] != '\0')) {
+	if ((sip->sis[uit] == 0) && (uip->logid == np)) {
+	    if (ccharp nn = uip->nodename ; nn && nn[0]) {
+	        cint	v = uip->pid ;
 	        cint	llen = LOGIDLEN ;
 	        char	lbuf[LOGIDLEN+1] ;
 	        if ((rs = mklogid(lbuf,llen,nn,-1,v)) >= 0) {
-	            rs = submgr_store(pip,uit,lbuf,rs) ;
-	        }
-	    }
+	            rs = submgr_store(sip,uit,lbuf,rs) ;
+	        } /* end if (mklogid) */
+	    } /* end if (non-null && non-empty) */
 	} /* end if (needed) */
 	return rs ;
 } /* end subroutine (submgr_logid) */
@@ -1522,9 +1541,9 @@ local int submgr_logid(SMGR *pip) noex {
 local int submgr_groupname(SMGR *pip) noex {
     	userinfo	*uip = pip->uip ;
 	cnullptr	np{} ;
+	cint		uit = uit_groupname ;
     	int		rs ;
 	int		rs1 ;
-	int		uit = uit_groupname ;
 	if ((pip->sis[uit] == 0) && (uip->groupname == np)) {
 	    if (charp grbuf ; (rs = lm_gr(&grbuf)) >= 0) {
 	        cint grlen = rs ;
@@ -1547,14 +1566,14 @@ local int submgr_projname(SMGR *pip) noex {
 	DEBPRINTF("ent\n") ;
 	if (syshas.project) {
 	    userinfo	*uip = pip->uip ;
+	    cint	uit = uit_projname ;
 	    cint	dlen = var.projnamelen ;
-	    int		uit = uit_projname ;
 	    if ((pip->sis[uit] == 0) && (uip->projname == np)) {
 	        int	dl = 0 ;
 	        char	dbuf[dlen+1] = { 0 } ;
 	        if ((rs >= 0) && (dbuf[0] == '\0')) {
 	            if (pip->fl.pw) {
-	                cchar	*kn = UA_PROJECT ;
+	                cchar	*kn = UA_PJ ;
 	                rs = submgr_ualookup(pip,dbuf,dlen,kn) ;
 	                dl = rs ;
 	            } /* end if (fl.pw) */
@@ -1579,26 +1598,33 @@ local int submgr_projname(SMGR *pip) noex {
 	return rs ;
 } /* end subroutine (submgr_projname) */
 
-local int submgr_unixname(SMGR *pip) noex {
+local int submgr_unixname(SMGR *sip) noex {
+    	[[maybe_unused]]
+    	cnullptr	np{} ;
+    	[[maybe_unused]]
+	cint		uit = uit_nodename ;
 	int		rs ;
-	if ((rs = ucinfo_name(&pip->unixinfo)) >= 0) {
-	    ucinfo_names	*xip = &pip->unixinfo ;
-	    userinfo		*uip = pip->uip ;
-	    cint		uit = uit_nodename ;
+	DEBPRINTF("ent\n") ;
+	if ((rs = ucinfo_name(&sip->unixinfo)) >= 0) {
+	    ucinfo_names	*xip = &sip->unixinfo ;
+	    userinfo		*uip = sip->uip ;
 	    uip->sysname = xip->sysname ;
 	    uip->release = xip->release ;
 	    uip->version = xip->version ;
 	    uip->machine = xip->machine ;
-	    if ((pip->sis[uit] == 0) && (uip->nodename == nullptr)) {
-	        uip->nodename = xip->nodename ;
+	    if ((sip->sis[uit] == 0) && (uip->nodename == np)) {
+	        uip->nodename = xip->nodename ; /* <- ok */
+		sip->sis[uit] = lenstr(xip->nodename) ;
+		DEBPRINTF("nodename=%s\n",uip->nodename) ;
 	    } /* end if */
 	} /* end subroutine */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (submgr_unixname) */
 
 int submgr::getpwu(ucentpw *pwp,ccp un) noex {
 	int		rs ;
-	if ((un != nullptr) && (un[0] != '-') && (un[0] != '\0')) {
+	if (un && (un[0] != '-') && (un[0] != eos)) {
 	    rs = getpwx_name(pwp,tbuf,tlen,un) ;
 	} else {
 	    rs = getpwusername(pwp,tbuf,tlen,uip->ruid) ;
@@ -1631,6 +1657,10 @@ int submgr::rdhomefile(charp rbuf,int rlen,ccp fn) noex {
 	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
 } /* end method (submgr::rdhomefile) */
+
+int submgr::store(int uit,ccp vap,int val,ccpp rpp) noex {
+	return submgr_store(this,uit,vap,val,rpp) ;
+} /* end method (submgr::store) */
 
 void userinfo::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
@@ -1681,7 +1711,7 @@ int userinfo_data(UI *oup,char *ubuf,int ulen,cchar *un) noex {
 	            if (storeitem si ; (rs = si.start(ubuf,ulen)) >= 0) {
 	                cchar	*sp ;
 	                cchar	**rpp = nullptr ;
-	                oup->ostype = u.ostype ;
+	                oup->ostype	= u.ostype ;
 	                oup->pid	= u.pid ;
 	                oup->ruid	= u.ruid ;
 	                oup->euid	= u.euid ;
