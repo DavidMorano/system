@@ -51,7 +51,6 @@
 #include	<sbuf.h>		/* LIBUC */
 #include	<buffer.h>		/* LIBUC */
 #include	<snwcpy.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
