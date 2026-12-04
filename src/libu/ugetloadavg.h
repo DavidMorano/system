@@ -45,8 +45,8 @@
 #endif
 
 EXTERNC_begin
-extern int	u_getloadavg	(uint *,int) noex ;
-extern int	u_loadavgd	(double *,int) noex ;
+    extern int	u_getloadavg	(uint *,int) noex ;
+    extern int	u_loadavgd	(double *,int) noex ;
 EXTERNC_end
 
 
