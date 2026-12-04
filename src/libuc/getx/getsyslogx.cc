@@ -47,7 +47,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<nleadstr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<cfdec.h>		/* LIBUC */
 #include	<isch.h>		/* LIBUC */
 #include	<mkchar.h>		/* LIBU */
@@ -131,8 +130,8 @@ int getsyslogfac(cchar *sp,int sl) noex {
 	char		nbuf[FACNAMELEN + 1] ;
 	if ((sl < 0) || (sl > FACNAMELEN)) {
 	    sl = FACNAMELEN ;
-	}
-	if (int nlen ; (nlen = intconv(strwcpylc(nbuf,sp,sl) - nbuf)) > 0) {
+	} /* end */
+	if (int nlen ; (nlen = intconv(strcpywlc(nbuf,sp,sl) - nbuf)) > 0) {
 	    int		i ; /* used-afterwards */
 	    int		m ;
 	    bool	f = false ;
@@ -146,10 +145,10 @@ int getsyslogfac(cchar *sp,int sl) noex {
 	    if (f) {
 	        val = lfs[i].val ;
 		rs = SR_OK ;
-	    }
+	    } /* end */
 	} else {
 	    rs = SR_INVALID ;
-	}
+	} /* end */
 	return (rs >= 0) ? val : rs ;
 } /* end subroutine (getsyslogfac) */
 
@@ -161,13 +160,13 @@ int getsyslogpri(cchar *sp,int sl) noex {
 	char		nbuf[PRINAMELEN + 1] ;
 	if ((sl < 0) || (sl > PRINAMELEN)) {
 	    sl = PRINAMELEN ;
-	}
-	if (int nlen ; (nlen = intconv(strwcpylc(nbuf,sp,sl) - nbuf)) > 0) {
+	} /* end */
+	if (int nlen ; (nlen = intconv(strcpywlc(nbuf,sp,sl) - nbuf)) > 0) {
 	    cint	ch = mkchar(nbuf[0]) ;
 	    if (ischdigit(ch)) {
 	        if ((rs = cfdeci(nbuf,nlen,&val)) >= 0) {
 		    if ((val < 0) || (val > 7)) rs = SR_DOM ;
-	        }
+	        } /* end */
 	    } else if (ischalpha(ch)) {
 	        int		i ; /* used-afterwards */
 	        int		m ;
@@ -179,13 +178,15 @@ int getsyslogpri(cchar *sp,int sl) noex {
 	            if (f) break ;
 	        } /* end for */
 	        val = lfs[i].val ;
-	        if (! f) rs = SR_NOTFOUND ;
+	        if (! f) {
+		    rs = SR_NOTFOUND ;
+		} /* end if (error) */
 	    } else {
 	        rs = SR_INVALID ;
-	    }
+	    } /* end if (error) */
 	} else {
 	    rs = SR_INVALID ;
-	}
+	} /* end if (error) */
 	return (rs >= 0) ? val : rs ;
 } /* end subroutine (getlogpri) */
 
