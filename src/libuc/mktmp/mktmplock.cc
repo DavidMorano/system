@@ -53,7 +53,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
 #include	<ucdesc.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<dirseen.h>		/* LIBUC */
 #include	<isoneof.h>		/* LIBUC */
