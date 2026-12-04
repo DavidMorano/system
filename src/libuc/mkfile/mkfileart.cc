@@ -70,7 +70,6 @@
 #include	<snx.h>			/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<pathadd.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<base64.h>		/* LIBUC |base64_enc(3uc)| */
 #include	<localmisc.h>		/* LIBU */
 
@@ -203,18 +202,18 @@ local int mkoutname(char *obuf,int olen,cc *pre,uint ts,int ss,int es) noex {
 	    char	*bp = obuf ;
 	    rs = SR_OK ;
 	    {
-	        bp = strwcpy(bp,pre,7) ;
+	        bp = strcpyw(bp,pre,7) ;
 	    }
 	    {
 	        cint	n = 7 ; /* number of chars (7x6=42 bits) */
 	        for (int ch, i = (n - 1) ; i >= 0 ; i -= 1) {
-	            cint	bi = int(bits & 63) ; /* grab six bits */
+	            cint bi = int(bits & 63) ; /* grab six bits */
 	            ch = base64_enc(bi) ;
 	            if (ch == '+') {
 		        ch = 'Þ' ;
 		    } else if (ch == '/') {
 		        ch = 'þ' ;
-		    }
+		    } /* end */
 	            bp[i] = charconv(ch) ;
 	            bits >>= 6 ;
 	        } /* end for */
