@@ -28,8 +28,8 @@
 	is constant over the lifetime of the process.
 
 	Synopsis:
-	int libu::uftime(timezone *tzp) noex
-	int libu::ugettimeofday(timeval *tvp,TIMEZONE *tzp) noex
+	int libu::uftime	(timeb *tzp) noex
+	int libu::ugettimeofday	(timeval *tvp,TIMEZONE *tzp) noex
 
 	Arguments:
 	tzp		|timezone| object pointer
