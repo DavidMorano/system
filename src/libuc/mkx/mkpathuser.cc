@@ -55,7 +55,6 @@
 #include	<getpwx.h>		/* LIBUC */
 #include	<getusername.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
 #include	<ascii.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -192,7 +191,7 @@ local int mkpathusername(char *rbuf,cchar *up,int ul,cchar *sp,int sl) noex {
 	    char	ubuf[ulen+1] ;		/* <- VLA */
 	    if (ul >= 0) {
 		cint mul = min(ul,ulen) ;
-	        rs = intconv(strwcpy(ubuf,up,mul) - ubuf) ;
+	        rs = intconv(strcpyw(ubuf,up,mul) - ubuf) ;
 	        un = ubuf ;
 	    } /* end if */
 	    if (rs >= 0) ylikely {
