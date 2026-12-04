@@ -75,7 +75,6 @@
 #include	<strn.h>		/* LIBUC |strnchr(3uc)| */
 #include	<sfx.h>			/* LIBUC */
 #include	<pathadd.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -206,7 +205,7 @@ int mksub::getplist() noex {
 	if (vl > 0) {
 	    rs = SR_NOMEM ;
 	    if (char *vn = new(nt) char [vl+1] ; vn) {
-		strwcpyuc(vn,vp,vl) ;
+		strcpywuc(vn,vp,vl) ;
 		plist = getenver(vn,vl) ;
 		rs = SR_OK ;
 		delete [] vn ;
@@ -214,7 +213,7 @@ int mksub::getplist() noex {
 	} else {
 	    static cchar *vvp = getenver(varname.cdpath) ;
 	    plist = vvp ;
-	}
+	} /* end if */
 	return rs ;
 } /* end method (mksub::getplist) */
 
@@ -228,7 +227,7 @@ int mksub::getbasename() noex {
 int mksub::testpaths() noex {
     	cnullptr	np{} ;
 	int		rs = SR_OK ;
-	if (plist != nullptr) ylikely {
+	if (plist) ylikely {
 	    int		pl = lenstr(plist) ;
 	    cchar	*pp = plist ;
 	    for (cchar *tp ; (tp = strnchr(pp,pl,':')) != np ; ) {
@@ -244,7 +243,7 @@ int mksub::testpaths() noex {
 	    if ((rs == 0) && (pl > 0)) {
 	        rs = testpath(pp,pl) ;
 		el = rs ;
-	    }
+	    } /* end if */
 	} /* end if (plist) */
 	return (rs >= 0) ? el : rs ;
 } /* end subroutine (mksub::testpaths) */
@@ -258,10 +257,10 @@ int mksub::testpath(cchar *cp,int cl) noex {
 		    rs = jl ;
 		} else {
 		    rs = SR_OK ;
-		}
+		} /* end */
 	    } else if (isNotPresent(rs)) {
 		rs = SR_OK ;
-	    }
+	    } /* end */
 	} /* end if (mkjoin) */
 	return rs ;
 } /* end subroutine (mksub::testpath) */
@@ -272,11 +271,11 @@ int mksub::mkjoin(cchar *cp,int cl) noex {
 	if (storebuf sb(rbuf,rlen) ; (rs = sb.strw(cp,cl)) >= 0) ylikely {
 	    if ((rs > 0) && (rbuf[rs - 1] != '/')) {
 	        rs = sb.chr('/') ;
-	    }
+	    } /* end */
 	    if (rs >= 0) ylikely {
 	        rs = sb.strw(sp,sl) ;
 		len = sb.idx ;
-	    }
+	    } /* end */
 	} /* end if (storebuf) */
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (mksub::mkjoin) */
