@@ -52,7 +52,6 @@
 #include	<ucdesc.h>		/* LIBUC */
 #include	<filer.h>		/* LIBUC */
 #include	<sfx.h>			/* |sfcontent(3uc)| + |sfnext(3uc)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"filereadstrs.h"
@@ -124,7 +123,7 @@ local int reader(cchar *fname,char *rbuf,int rlen) noex {
                                     if (c++ > 0) {
                                         rbuf[rl++] = ' ' ;
                                     }
-                                    strwcpy((rbuf+rl),cp,cl) ;
+                                    strcpyw((rbuf + rl),cp,cl) ;
                                     rl += cl ;
                                 } /* end if (have space) */
 				sl -= intconv((cp + cl) - sp) ;
