@@ -93,7 +93,6 @@ import ureserve ;
 
 using std::min ;			/* subroutine-template */
 using std::max ;			/* subroutine-template */
-using libu::strwcpy ;			/* subtourine */
 using libu::ctdecui ;			/* subroutine (LIBU) */
 using libu::cfinet ;			/* subroutine (LIBU) */
 
@@ -185,7 +184,7 @@ local int inetaddr_startstr(inetaddr *ip,cchar *addrp,int addrl) noex {
 	    } /* end while */
 	    if (addrl > 0) {
 	        if (ap != addrp) {
-	            strwcpy(abuf,ap,addrl) ;
+	            strcpyw(abuf,ap,addrl) ;
 	            ap = abuf ;
 	        } /* end */
 		if (in4_addr_t a ; (a = inet_addr(ap)) != inaddrbad) {
@@ -215,7 +214,7 @@ local int inetaddr_startdot(inetaddr *ip,cchar *addrp,int addrl) noex {
 	    } /* end while */
 	    if (addrl > 0) {
 	        if (ap != addrp) {
-	            strwcpy(abuf,ap,addrl) ;
+	            strcpyw(abuf,ap,addrl) ;
 	            ap = abuf ;
 	        } /* end */
 		if (in4_addr_t a ; (a = inet_addr(ap)) != inaddrbad) {
