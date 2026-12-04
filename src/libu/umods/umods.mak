@@ -38,7 +38,6 @@ INCS += umods.hh
 MODS += valuelims.o digbufsizes.o
 MODS += bitop.o
 MODS += digtab.o
-MODS +=
 MODS += sysdbfnames.o constdiv.o builtin.o
 MODS += usysbasic.o
 
