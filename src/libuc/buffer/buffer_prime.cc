@@ -61,7 +61,6 @@
 #include	<stdintx.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<fmtstr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<ctbin.h>		/* LIBUC */
 #include	<ctoct.h>		/* LIBUC */
 #include	<ctdec.h>		/* LIBUC */
@@ -198,7 +197,7 @@ int buffer_strw(buffer *op,cchar *sp,int µsl) noex {
 		if (int sl ; (sl = getlenstr(sp,µsl)) >= 0) ylikely {
 	            if ((rs = buffer_ext(op,sl)) >= 0) ylikely {
 	                char	*bp = (op->dbuf + op->clen) ;
-	                len = intconv(strwcpy(bp,sp,sl) - bp) ;
+	                len = intconv(strcpyw(bp,sp,sl) - bp) ;
 	                op->clen += len ;
 	            } /* end if (buffer_ext) */
 		} /* end if (getlenstr) */
