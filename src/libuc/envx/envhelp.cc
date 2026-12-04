@@ -50,7 +50,6 @@
 #include	<usyscalls.h>		/* LIBU |ulogerror(3u)| */
 #include	<nulstr.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<matkeystr.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
@@ -165,15 +164,15 @@ int envhelp_finish(envhelp *op) noex {
 	    if (op->spp) ylikely {
 	        rs1 = strpack_finish(op->spp) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    if (op->elp) ylikely {
 	        rs1 = vechand_finish(op->elp) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 	        rs1 = envhelp_dtor(op) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (envhelp_finish) */
@@ -189,15 +188,15 @@ int envhelp_envset(envhelp *op,cchar *kp,cchar *vp,int vl) noex {
 	    if (vp) {
 	        if (vl < 0) vl = lenstr(vp) ;
 	        elen += lenstr(vp,vl) ;
-	    }
+	    } /* end */
 	    if (char *ebuf ; (rs = lm_mall((elen+1),&ebuf)) >= 0) ylikely {
 	        cchar		*ep{} ;
 	        char		*bp = ebuf ;
-	        bp = strwcpy(bp,kp,-1) ;
+	        bp = strcpyw(bp,kp,-1) ;
 	        *bp++ = '=' ;
 	        if (vp) {
-		    bp = strwcpy(bp,vp,vl) ;
-		}
+		    bp = strcpyw(bp,vp,vl) ;
+		} /* end */
 		cint el = intconv(bp - ebuf) ;
 	        if ((rs = strpack_store(op->spp,ebuf,el,&ep)) >= 0) ylikely {
 		    rs = vechand_addover(elp,ep) ;
@@ -277,7 +276,7 @@ local int envhelp_envv(envhelp *op,mainv ev) noex {
 	    if ((rs = u_getenviron(&ev)) >= 0) {
 		op->envv = ev ;
 	    }
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (envhelp_envv) */
 
@@ -315,10 +314,10 @@ local int vechand_addover(vechand *elp,cchar *ep) noex {
 	    rs = vechand_del(elp,rs) ;
 	} else if (rs == rsn) {
 	    rs = SR_OK ;
-	}
+	} /* end */
 	if (rs >= 0) ylikely {
 	    rs = vechand_add(elp,ep) ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (vechand_addover) */
 
@@ -341,7 +340,7 @@ int envhelp::getvec(mainv *rp) noex {
 void envhelp::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("envhelp",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (envhelp::dtor) */
 
 envhelp_co::operator int () noex {
