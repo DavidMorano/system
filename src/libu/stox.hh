@@ -41,13 +41,13 @@
 #include	<localmisc.h>		/* LIBU */
 
 
-sint		stosi	(con std::string&,std::size_t * = nullptr,int = 10) ;
-slong		stosl	(con std::string&,std::size_t * = nullptr,int = 10) ;
-slonglong	stosll	(con std::string&,std::size_t * = nullptr,int = 10) ;
+sint		stosi	(con std::string &,std::size_t * = nullptr,int = 10) ;
+slong		stosl	(con std::string &,std::size_t * = nullptr,int = 10) ;
+slonglong	stosll	(con std::string &,std::size_t * = nullptr,int = 10) ;
 
-uint		stoui	(con std::string&,std::size_t * = nullptr,int = 10) ;
-ulong		stoul	(con std::string&,std::size_t * = nullptr,int = 10) ;
-ulonglong	stoull	(con std::string&,std::size_t * = nullptr,int = 10) ;
+uint		stoui	(con std::string &,std::size_t * = nullptr,int = 10) ;
+ulong		stoul	(con std::string &,std::size_t * = nullptr,int = 10) ;
+ulonglong	stoull	(con std::string &,std::size_t * = nullptr,int = 10) ;
 
 
 #endif /* __cplusplus */
