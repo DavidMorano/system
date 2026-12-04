@@ -54,7 +54,6 @@
 #include	<netdb.h>		/* POSIX® */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<string>		/* CSTD |strchr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
@@ -242,14 +241,14 @@ int hostent_getcanonical(HE *hep,cchar **rpp) noex {
 	int		nlen = 0 ;
 	if (hep && rpp) ylikely {
 	    rs = SR_NOTFOUND ;
-	    if (hep->h_name && (strchr(hep->h_name,'.') != np)) {
+	    if (hep->h_name && (strochr(hep->h_name,'.') != np)) {
 	        rs = SR_OK ;
 	        nlen = int(lenstr(hep->h_name)) ;
 	        *rpp = hep->h_name ;
 	    } /* end if */
 	    if ((rs == SR_NOTFOUND) && (hep->h_aliases != np)) {
 	        for (int i = 0 ; hep->h_aliases[i] ; i += 1) {
-	            if (strchr(hep->h_aliases[i],'.') != np) {
+	            if (strochr(hep->h_aliases[i],'.') != np) {
 		        rs = SR_OK ;
 	    	        nlen = int(lenstr(hep->h_aliases[i])) ;
 	                *rpp = hep->h_aliases[i] ;
