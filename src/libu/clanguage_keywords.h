@@ -99,6 +99,19 @@
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
+#ifndef	if_conex
+#define	if_conex		if constexpr
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	if_conev
+#define	if_conev		if consteval
+#endif
+#endif /* __cplusplus */
+
+
+#ifdef	__cplusplus
 #ifndef	cauto
 #define	cauto			const auto
 #endif
@@ -110,17 +123,21 @@
 #endif
 #endif /* __cplusplus */
 
+#ifndef	èxt
+#define	èxt			extern
+#endif
+
 #ifndef	mut
 #define	mut			/* mutable */
-#endif /* __cplusplus */
+#endif
 
 #ifndef	con
 #define	con			const
-#endif /* __cplusplus */
+#endif
 
 #ifndef	vol
 #define	vol			volatile
-#endif /* __cplusplus */
+#endif
 
 #ifndef	conv
 #define	conv			static_cast
