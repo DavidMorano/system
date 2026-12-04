@@ -77,7 +77,7 @@
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usyscalls.h>		/* LIBU |strwcpy(3u)| */
+#include	<usyscalls.h>		/* LIBU */
 #include	<ucinet.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnchr(3uc)| */
 #include	<uinet.h>		/* LIBU */
@@ -99,7 +99,6 @@ import ureserve ;			/* |sfshrink(3u)| */
 
 using std::min ;			/* subroutine-template */
 using std::max ;			/* subroutine-template */
-using libu::strwcpy ;			/* subroutine */
 
 
 /* local typedefs */
@@ -140,7 +139,7 @@ int inetnetpton(void *dbuf,int dlen,int af,cchar *srcbuf,int srclen) noex {
 		rs = SR_DOM ;
 	        if (int sl ; (sl = sfshrink(srcbuf,srclen,&sp)) > 0) {
 	            char	astr[astrlen + 1] ;
-	            strwcpy(astr,sp,min(sl,astrlen)) ;
+	            strcpyw(astr,sp,min(sl,astrlen)) ;
 	            if (af == AF_UNSPEC) {
 	                af = getaf(sp,sl) ;
 	            } /* end */
@@ -161,7 +160,7 @@ int inetpton(void *addrbuf,int addrlen,int af,cchar *srcbuf,int srclen) noex {
 	        if (int sl ; (sl = sfshrink(srcbuf,srclen,&sp)) > 0) {
 	            char	astr[astrlen + 1] ;
 		    rs = SR_OVERFLOW ;
-	            strwcpy(astr,sp,min(sl,astrlen)) ;
+	            strcpyw(astr,sp,min(sl,astrlen)) ;
 	            if (af == AF_UNSPEC) {
 	                af = getaf(sp,sl) ;
 	            } /* end */
