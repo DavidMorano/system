@@ -60,7 +60,6 @@
 #include	<stdintx.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<fmtstr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<ctbin.h>		/* LIBUC */
 #include	<ctoct.h>		/* LIBUC */
 #include	<ctdec.h>		/* LIBUC */
