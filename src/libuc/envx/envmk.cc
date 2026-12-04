@@ -86,7 +86,6 @@
 #include	<vecstr.h>		/* LIBUC */
 #include	<envlist.h>		/* LIBUC */
 #include	<snwcpy.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strdcpy.h>		/* LIBUC */
 #include	<ctdec.h>		/* LIBUC */
 #include	<matxstr.h>		/* LIBUC */
@@ -354,14 +353,14 @@ int envmk_envset(envmk *op,cchar *kp,cchar *valp,int vall) noex {
 	    sz += 1 ;			/* for the equals sign character */
 	    if (valp) {
 	        sz += lenstr(valp,vall) ;
-	    }
+	    } /* end */
 	    if (char *ebuf ; (rs = lm_mall(sz,&ebuf)) >= 0) ylikely {
 	        char	*bp = ebuf ;
-	        bp = strwcpy(bp,kp,-1) ;
+	        bp = strcpyw(bp,kp,-1) ;
 	        *bp++ = '=' ;
 	        if (valp) {
-	       	    bp = strwcpy(bp,valp,vall) ;
-	        }
+	       	    bp = strcpyw(bp,valp,vall) ;
+	        } /* end */
 		cint	el = intconv(bp - ebuf) ;
 	        if (cchar *ep{} ; (rs = spp->store(ebuf,el,&ep)) >= 0) ylikely {
 	    	    vechand	*elp = op->envp ;
@@ -371,11 +370,11 @@ int envmk_envset(envmk *op,cchar *kp,cchar *valp,int vall) noex {
 	                    rs = elp->del(rs) ;
 			} else if (rs == rsn) {
 	                    rs = SR_OK ;
-			}
+			} /* end */
 		    } /* end block */
 		    if (rs >= 0) {
 	                rs = vechand_add(elp,ep) ;
-		    }
+		    } /* end */
 	        } /* end if (strpack_store) */
 	        rs1 = lm_free(ebuf) ;
 		if (rs >= 0) rs = rs1 ;
@@ -392,7 +391,7 @@ int envmk_getvec(envmk *op,mainv *evp) noex {
 	        rs = elp->getvec(evp) ;
 	    } else {
 	        rs = elp->count ;
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (envmk_getvec) */
@@ -405,7 +404,7 @@ local int envmk_envv(envmk *op,mainv ev) noex {
 	if ((op->envv = ev) == nullptr) {
 	    if ((rs = u_getenviron(&ev)) >= 0) ylikely {
 		op->envv = ev ;
-	    }
+	    } /* end */
 	} /* end if (needed) */
 	return rs ;
 } /* end subroutine (envmk_envv) */
@@ -501,7 +500,7 @@ local int envmk_mkenvdef(envmk *op,EL *etp,mainv envs) noex {
 	DPRINTF("ent\n") ;
 	for (int i = 0 ; (rs >= 0) && envs[i] ; i += 1) {
 	    cchar	*kp = envs[i] ;
-	if (kp) DPRINTF("kp=%s\n",kp) ;
+	    if (kp) DPRINTF("kp=%s\n",kp) ;
 	    if ((rs = etp->present(kp)) == rsn) {
 	        rs = SR_OK ;
 	        if (cchar *cp = getourenv(op->envv,kp) ; cp) {
