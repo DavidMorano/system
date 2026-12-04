@@ -49,10 +49,10 @@
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
-#include	<comstr.h>		/* LIBU */
+#include	<ucomx.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"cmpstrw.h"
+#include	"cmpstrw.h"		/* µCMP */
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
