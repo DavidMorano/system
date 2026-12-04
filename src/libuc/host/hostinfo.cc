@@ -63,7 +63,6 @@
 #include	<bufsizevar.hh>		/* LIBUC */
 #include	<hostent.h>		/* LIBUC */
 #include	<vecobj.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
 #include	<snxxx.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
@@ -1187,7 +1186,7 @@ local int getinet_knowner(hostinfo *op,int af) noex {
                 cint	cl = intconv((sp + sl) - (tp + 1)) ;
                 cchar	*cp = (tp+1) ;
                 bool	f = false ;
-                strwcpy(hbuf,sp,min(sl,mhlen)) ;
+                strcpyw(hbuf,sp,min(sl,mhlen)) ;
                 f = f || isindomain(hbuf,op->domainname) ;
                 f = f || (strncmp(locdom,cp,cl) == 0) ;
                 if (f) {
@@ -1198,10 +1197,10 @@ local int getinet_knowner(hostinfo *op,int af) noex {
                         if (op->ehostname[0] == '\0') {
                             c = 1 ;
                             rs = snwcpy(ehn,hlen,sp,sl) ;
-                        }
+                        } /* end */
                         if ((rs >= 0) && (chn[0] == '\0')) {
                             rs = sncpy1(chn,hlen,hbuf) ;
-                        }
+                        } /* end */
                     } /* end if */
                 } /* end if (hit) */
             } else {
@@ -1209,11 +1208,11 @@ local int getinet_knowner(hostinfo *op,int af) noex {
                     if (op->ehostname[0] == '\0') {
                         c = 1 ;
                         rs = sncpy1(op->ehostname,hlen,sp) ;
-                    }
+                    } /* end */
                     if ((rs >= 0) && (op->chostname[0] == '\0')) {
                         cchar       *dn = op->domainname ;
                         rs = snsds(op->chostname,hlen,sp,dn) ;
-                    }
+                    } /* end */
                 } /* end if */
             } /* end if */
             rs1 = lm_free(hbuf) ;
@@ -1265,10 +1264,9 @@ local int debprintaliases(cchar *s,HOSTENT *hep) noex {
 	debprintf("%s: aliases>\n",s) ;
 	if (hep->h_aliases != nullptr) {
 	    for (i = 0 ; hep->h_aliases[i] != nullptr ; i += 1) {
-	        DEBPRINTF("%s: alias[%u]=>%s<\n",
-	            s,i,hep->h_aliases[i]) ;
+	        DEBPRINTF("%s: alias[%u]=>%s<\n",s,i,hep->h_aliases[i]) ;
 	    } /* end for */
-	}
+	} /* end */
 	return i ;
 } /* end subroutine */
 local int debprintinetaddr(cchar *s,int af,cvoid *binaddr) noex {
