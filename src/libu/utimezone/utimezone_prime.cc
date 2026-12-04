@@ -224,9 +224,12 @@ int retriever::divine() noex {
         } catch (const std::runtime_error &) {
 	    rs = SR_IO ;
 	    tz.tz_dsttime = -1 ;
-	} catch (...) {
+        } catch (const std::bad_alloc &) {
+	    rs = SR_NOMEM ;
 	    tz.tz_dsttime = -1 ;
+	} catch (...) {
 	    rs = SR_BUGCHECK ;
+	    tz.tz_dsttime = -1 ;
         } /* end if (catch) */
         return rs ;
 } /* end merhod (retriever::divine) */
