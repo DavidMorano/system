@@ -39,7 +39,6 @@
 #include	<vechand.h>		/* LIBUC */
 #include	<cq.h>			/* LIBUC */
 #include	<snx.h>			/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"filegrp.h"
@@ -469,7 +468,7 @@ local int record_start(FG_REC *rp,time_t dt,gid_t gid,cc *gn) noex {
 	            rp->gid = gid ;
 	            rp->ti_create = dt ;
 	            rp->ti_access = dt ;
-	            gl = intconv(strwcpy(rp->gn,gn,gnl) - rp->gn) ;
+	            gl = intconv(strcpyw(rp->gn,gn,gnl) - rp->gn) ;
 		} /* end if (m-a) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -519,7 +518,7 @@ local int record_update(FG_REC *rp,time_t dt,cc *gn) noex {
 	    rp->ti_access = dt ;
 	    f_changed = (cmpstr(rp->gn,gn) != 0) ;
 	    if (f_changed) {
-	        strwcpy(rp->gn,gn,gnl) ;
+	        strcpyw(rp->gn,gn,gnl) ;
 	    }
 	} /* end if (non-null) */
 	return (rs >= 0) ? f_changed : rs ;
