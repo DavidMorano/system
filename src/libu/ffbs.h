@@ -28,39 +28,39 @@
 
 
 EXTERNC_begin
-extern int	ffbsi	(int)		noex ;
-extern int	ffbsl	(long)		noex ;
-extern int	ffbsll	(longlong)	noex ;
+    extern int	ffbsi	(int)		noex ;
+    extern int	ffbsl	(long)		noex ;
+    extern int	ffbsll	(longlong)	noex ;
 EXTERNC_end
 
 EXTERNC_begin
-extern int	ffbsui	(uint)		noex ;
-extern int	ffbsul	(ulong)		noex ;
-extern int	ffbsull	(ulonglong)	noex ;
+    extern int	ffbsui	(uint)		noex ;
+    extern int	ffbsul	(ulong)		noex ;
+    extern int	ffbsull	(ulonglong)	noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int ffbs(int v)			noex {
+    inline int ffbs(int v)		noex {
 	return ffbsi(v) ;
-} /* end */
-inline int ffbs(long v)			noex {
+    } /* end */
+    inline int ffbs(long v)		noex {
 	return ffbsl(v) ;
-} /* end */
-inline int ffbs(longlong v)		noex {
+    } /* end */
+    inline int ffbs(longlong v)		noex {
 	return ffbsll(v) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
-inline int ffbs(uint uv)		noex {
+    inline int ffbs(uint uv)		noex {
 	return ffbsui(uv) ;
-} /* end */
-inline int ffbs(ulong uv)		noex {
+    } /* end */
+    inline int ffbs(ulong uv)		noex {
 	return ffbsul(uv) ;
-} /* end */
-inline int ffbs(ulonglong uv)		noex {
+    } /* end */
+    inline int ffbs(ulonglong uv)	noex {
 	return ffbsull(uv) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
