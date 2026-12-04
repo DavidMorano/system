@@ -45,7 +45,6 @@
 #include	<sys/msg.h>		/* POSIX® */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usys.h>		/* LIBU */
 
 
 #ifndef	TYPEDEF_SYSVMSGTYPE
@@ -54,10 +53,10 @@ typedef long		sysvmsgtype ;
 #endif
 
 EXTERNC_begin
-extern int u_msgget(key_t,int) noex ;
-extern int u_msgctl(int,int,MSQIDDS *) noex ;
-extern int u_msgrcv(int,void *,int,sysvmsgtype,int) noex ;
-extern int u_msgsnd(int,void *,int,int) noex ;
+    extern int u_msgget(key_t,int) noex ;
+    extern int u_msgctl(int,int,MSQIDDS *) noex ;
+    extern int u_msgrcv(int,void *,int,sysvmsgtype,int) noex ;
+    extern int u_msgsnd(int,void *,int,int) noex ;
 EXTERNC_end
 
 
