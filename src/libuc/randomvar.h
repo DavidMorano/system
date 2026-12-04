@@ -125,7 +125,7 @@ typedef RANDOMVAR	randomvar ;
 
 typedef RANDOMVAR_FL	randomvar_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int randomvar_start	(randomvar *,int,uint) noex ;
 extern int randomvar_stateload	(randomvar *,cchar *,int) noex ;
