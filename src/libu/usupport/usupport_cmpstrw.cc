@@ -51,7 +51,6 @@
 #include	<localmisc.h>		/* LIBU */
 
 #include	"usupport_toxc.hh"
-#include	"usupport_cmpstrn.hh"
 #include	"usupport_comstrx.hh"
 #include	"usupport_cmpstrw.hh"
 
@@ -139,7 +138,7 @@ namespace libu {
     int cmpstrwfc(cchar *s1,cchar *s2,int s2len) noex {
 	cmperfc co ;
 	return co.x(s1,s2,s2len) ;
-    } /* end subroutine (cmpstrfc) */
+    } /* end subroutine (cmpstrwfc) */
 } /* end namespace (libu) */
 
 
