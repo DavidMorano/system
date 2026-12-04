@@ -68,7 +68,6 @@
 #include	<bufsizeget.h>		/* LIBUC */
 #include	<fsdir.h>		/* LIBUC */
 #include	<fifostr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<filetypes.h>		/* LIBUC */
 #include	<hasx.h>		/* LIBUC */
 #include	<isch.h>		/* LIBUC */
@@ -418,7 +417,7 @@ reader::operator int () noex {
 		    }
 	            fnp = op->bnbuf + op->cdnlen ;
 	            mlen = var.maxpathlen - op->cdnlen ;
-	            flen = intconv(strwcpy(fnp,enp,mlen) - fnp) ;
+	            flen = intconv(strcpyw(fnp,enp,mlen) - fnp) ;
 	            if ((rs = u_lstat(op->bnbuf,sbp)) >= 0) {
 	                if (S_ISLNK(sbp->st_mode)) {
 	                    if (op->opts & FSDIRTREE_MFOLLOW) {
@@ -433,7 +432,7 @@ reader::operator int () noex {
 	                                    rs = SR_OK ;
 	                                }
 				    } /* end if (not-dots) */
-	                        }
+	                        } /* end */
 	                    } /* end if (follow-option specified) */
 	                } /* end if (is-link) */
 	            } /* end if (u_lstat) */
