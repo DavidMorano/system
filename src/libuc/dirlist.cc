@@ -51,7 +51,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<pathclean.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
@@ -424,21 +423,21 @@ int dirlist_joinmk(dirlist *op,char *jbuf,int jlen) noex {
 			    bool	f = (dl > 0) ;
 			    f = f && (! ((dp[0] == '.') && (dl == 1))) ;
 	                    if (f) {
-	                        bp = strwcpy(bp,dp,dl) ;
-	                    }
+	                        bp = strcpyw(bp,dp,dl) ;
+	                    } /* end */
 		        } else {
 	                    if (dl > 0) {
-	                        bp = strwcpy(bp,dp,dl) ;
-	                    }
+	                        bp = strcpyw(bp,dp,dl) ;
+	                    } /* end */
 		        } /* end if_constexpr (f_nulpath) */
 	            } else {
 	                f_semi = true ;
-		    }
+		    } /* end */
 	        } /* end for */
 	        rs = intconv(bp - jbuf) ;
 	    } else {
 	        rs = SR_OVERFLOW ;
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (dirlist_joinmk) */
@@ -477,7 +476,7 @@ int dirlist::joinmk(char *jbuf,int jlen) noex {
 void dirlist::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("dirlist",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (dirlist::dtor) */
 
 dirlist::operator int () noex {
