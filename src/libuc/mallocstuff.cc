@@ -34,7 +34,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU |ulogeerror(3u)| */
 #include	<ucmem.h>		/* LIBUC |mem(3uc)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"mallocstuff.h"
@@ -97,11 +96,11 @@ char *mallocstrw(char *sp,int µsl) noex {
 	    int		rs ;
 	    if (int sl ; (sl = getlenstr(sp,µsl)) >= 0) {
 	        if ((rs = mem.mall((sl + 1),&rp)) >= 0) {
-	            strwcpy(rp,sp,sl) ;
+	            strcpyw(rp,sp,sl) ;
 	        } /* end if (memory-acquire) */
 	        if (rs < 0) {
 		    ulogerror("mallocstrw",rs,"uc_malloc") ;
-	        }
+	        } /* end if (error) */
 	    } /* end if (getlenstr) */
 	} /* end if (non-null) */
 	return rp ;
@@ -122,7 +121,7 @@ char *mallocint(int v) noex {
 	} /* end if (memory-acquir) */
 	if (rs < 0) {
 	    ulogerror("mallocint",rs,"uc_malloc") ;
-	}
+	} /* end if (error) */
 	return rp ;
 } /* end subroutine (mallocint) */
 
