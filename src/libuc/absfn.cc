@@ -49,7 +49,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<getpwd.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<pathadd.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -152,7 +151,7 @@ local int absfn_loadpwd(absfn *op,cchar *sp,int sl,cchar **rpp) noex {
 	                } /* end if (memory-acquire) */
 	            } else {
 	                *rpp = op->buf ;
-	                strwcpy(op->buf,pbuf,nl) ;
+	                strcpyw(op->buf,pbuf,nl) ;
 	            } /* end if */
 	        } /* end if (pathadd) */
 	    } /* end if (getpwd) */
@@ -174,7 +173,7 @@ local int absfn_loadnul(absfn *op,cchar *sp,int sl,cchar **rpp) noex {
 	} else {
 	    nl = sl ;
 	    *rpp = op->buf ;
-	    strwcpy(op->buf,sp,sl) ;
+	    strcpyw(op->buf,sp,sl) ;
 	} /* end if */
 	return (rs >= 0) ? nl : rs ;
 } /* end subroutine (absfn_loadnul) */
