@@ -43,7 +43,7 @@ LIBS +=
 DEPS=
 DEPSV=
 
-OBJ0= strcpyw.o
+OBJ0= strcpyw.o strcpywc.o
 OBJ1=
 OBJ2=
 OBJ3=
@@ -158,5 +158,6 @@ obj.o:			$(OBJ)
 
 
 strcpyw.o:		strcpyw.cc	strcpyw.h		$(DEPS)	$(INCS)
+strcpywc.o:		strcpywc.cc	strcpywc.h		$(DEPS)	$(INCS)
 
 
