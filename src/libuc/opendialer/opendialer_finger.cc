@@ -80,7 +80,6 @@
 #include	<sbuf.h>		/* LIBUC */
 #include	<logfile.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strx.h>		/* LIBUC */
 #include	<exitcodes.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -442,40 +441,40 @@ local int argparse_start(struct argparse *app,cchar *args)
 		if (rs < 0) break ;
 	        ch = (sp[0] & 0xff) ;
 	    } /* end while */
-	    if ((rs >= 0) && 
-		((s1p != nullptr) || (s2p != nullptr) || (s3p != nullptr))) {
+	    if ((rs >= 0) && (s1p || s2p || s3p)) {
 	        int	size = 0 ;
 	        char	*bp ;
-	        if (s1p != nullptr) {
+	        if (s1p) {
 	            if (s1l < 0) s1l = lenstr(s1p) ;
 	            size += (s1l + 1) ;
-	        }
-	        if (s2p != nullptr) {
+	        } /* end */
+	        if (s2p) {
 	            if (s2l < 0) s2l = lenstr(s2p) ;
 	            size += (s2l + 1) ;
-	        }
-	        if (s3p != nullptr) {
+	        } /* end */
+	        if (s3p) {
 	            if (s3l < 0) s3l = lenstr(s3p) ;
 	            size += (s3l + 1) ;
-	        }
+	        } /* end */
 	        if ((rs = uc_malloc(size,&bp)) >= 0) {
 	            app->a = bp ;
-	            if (s1p != nullptr) {
+	            if (s1p) {
 	                app->s1 = bp ;
-	                bp = strwcpy(bp,s1p,s1l) + 1 ;
-	            }
-	            if (s2p != nullptr) {
+	                bp = strcpyw(bp,s1p,s1l) + 1 ;
+	            } /* end */
+	            if (s2p) {
 	                app->s2 = bp ;
-	                bp = strwcpy(bp,s2p,s2l) + 1 ;
-	            }
-	            if (s3p != nullptr) {
+	                bp = strcpyw(bp,s2p,s2l) + 1 ;
+	            } /* end */
+	            if (s3p) {
 	                app->s3 = bp ;
-	                bp = strwcpy(bp,s3p,s3l) + 1 ;
-	            }
-	        }
+	                bp = strcpyw(bp,s3p,s3l) + 1 ;
+	            } /* end */
+	        } /* end */
 	    } /* end if */
-	} else
+	} else {
 	    app->s1 = args ;
+	} /* end */
 
 ret0:
 	return rs ;
