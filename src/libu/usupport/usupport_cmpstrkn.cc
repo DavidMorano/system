@@ -45,6 +45,7 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
@@ -105,34 +106,25 @@ local inline int getn(cchar *s1,cchar *s2,int n) noex {
 	return n ;
 } /* end subroutine (getn) */
 
-local inline bool isend(int ch) noex {
-    	return (ch == '=') || (ch == eos) ;
-} /* end subroutine */
+local inline int mkch(int ch) noex {
+    	ch &= UCHAR_MAX ;
+    	if (ch == '=') {
+	    ch = eos ;
+	} /* end */
+    	return ch ;
+} /* end subroutine (mkch) */
 
-local int cmpstrknx(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
+local int cmpstrknx(toxc_f tox,cchar *e1p,cchar *e2p,int µn) noex {
 	int		rc = 0 ;
 	if (e1p && e2p) ylikely {
-	    if ((n = getn(e1p,e2p,n)) > 0) {
+	    if (int n ; (n = getn(e1p,e2p,µn)) > 0) ylikely {
 	        int ch1, ch2 ;
-	        for (int i = 0 ; (i < n) && *e1p && *e2p ; i += 1) {
-		    ch1 = mkchar(*e1p) ;
-                    ch2 = mkchar(*e2p) ;
-                    if ((ch1 == '=') || (ch2 == '=')) break ;
-                    if (tox(ch1) != tox(ch2)) break ;
-                    e1p += 1 ;
-                    e2p += 1 ;
-                } /* end while */
-                if (*e1p != *e2p) {
-                    ch1 = mkchar(*e1p) ;
-                    ch2 = mkchar(*e2p) ;
-                    if (isend(ch1)) {
-                        rc = isend(ch2) ? 0 : (- ch2) ;
-                    } else if (isend(ch2)) {
-                        rc = (+ ch1) ;
-                    } else {
-                        rc = tox(ch1) - tox(ch2) ;
-                    } /* end if */
-                } /* end if (resolution) */
+	        for (int i = 0 ; i < n ; i += 1) {
+		    ch1 = mkch(*e1p++) ;
+                    ch2 = mkch(*e2p++) ;
+                    rc = tox(ch1) - tox(ch2) ;
+		    if (rc || !ch1 || !ch2) break ;
+                } /* end for */
 	    } /* end block */
 	} /* end if (non-null) */
 	return rc ;
