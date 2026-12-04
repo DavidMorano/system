@@ -54,13 +54,13 @@ EXTERNC_begin
     } /* end */
     local inline int cmpvstricr(cchar **s1pp,cchar **s2pp) noex {
 	return cmpvstricx(s1pp,s2pp,cmporder_reverse) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 EXTERNC_begin
     local inline int cmpvstrfco(cchar **s1pp,cchar **s2pp) noex {
 	return cmpvstrfcx(s1pp,s2pp,cmporder_obverse) ;
-} /* end */
+    } /* end */
     local inline int cmpvstrfcr(cchar **s1pp,cchar **s2pp) noex {
 	return cmpvstrfcx(s1pp,s2pp,cmporder_reverse) ;
     } /* end */
