@@ -35,7 +35,6 @@
 #include	<usyscalls.h>		/* LIBU |getustime(3u)| */
 #include	<uclibmem.h>		/* LIBUC */
 #include        <ucgetpw.h>		/* LIBUC */
-#include        <strwcpy.h>		/* LIBUC */
 #include        <localmisc.h>		/* LIBU */
 
 #include        "pwcache.h"
