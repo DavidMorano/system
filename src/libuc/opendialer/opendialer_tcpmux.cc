@@ -72,7 +72,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 #include	<deb.hh>		/* LIBU |DPRINTF(3u)| */
@@ -386,40 +385,40 @@ local int argparse_start(struct argparse *app,cchar *args) noex {
 		if (rs < 0) break ;
 	        ch = (sp[0] & 0xff) ;
 	    } /* end while */
-	    if ((rs >= 0) && 
-		((hostp != nullptr) || (portp != nullptr) || (svcp != nullptr))) {
+	    if ((rs >= 0) && (hostp || portp || svcp)) {
 	        int	size = 0 ;
 	        char	*bp ;
-	        if (hostp != nullptr) {
+	        if (hostp) {
 	            if (hostl < 0) hostl = lenstr(hostp) ;
 	            size += (hostl + 1) ;
 	        }
-	        if (portp != nullptr) {
+	        if (portp) {
 	            if (portl < 0) portl = lenstr(portp) ;
 	            size += (portl + 1) ;
 	        }
-	        if (svcp != nullptr) {
+	        if (svcp) {
 	            if (svcl < 0) svcl = lenstr(svcp) ;
 	            size += (svcl + 1) ;
 	        }
 	        if ((rs = uc_malloc(size,&bp)) >= 0) {
 	            app->a = bp ;
-	            if (hostp != nullptr) {
+	            if (hostp) {
 	                app->hostname = bp ;
-	                bp = strwcpy(bp,hostp,hostl) + 1 ;
-	            }
-	            if (portp != nullptr) {
+	                bp = strcpyw(bp,hostp,hostl) + 1 ;
+	            } /* end */
+	            if (portp) {
 	                app->portspec = bp ;
-	                bp = strwcpy(bp,portp,portl) + 1 ;
-	            }
-	            if (svcp != nullptr) {
+	                bp = strcpyw(bp,portp,portl) + 1 ;
+	            } /* end */
+	            if (svcp) {
 	                app->svcspec = bp ;
-	                bp = strwcpy(bp,svcp,svcl) + 1 ;
-	            }
-	        }
+	                bp = strcpyw(bp,svcp,svcl) + 1 ;
+	            } /* end */
+	        } /* end */
 	    } /* end if */
-	} else
+	} else {
 	    app->svcspec = args ;
+	} /* end */
 
 ret0:
 	return rs ;
