@@ -60,13 +60,13 @@ class bits_co {
 	void operator () (bits *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
     public:
 	int operator () (int = 0) noex ;
 	int operator [] (int = 0) noex ;
 	operator int () noex {
 	    return operator () (0) ;
-	} ;
+	} ; /* end */
 } ; /* end struct (bits_co) */
 struct bits : bits_head {
 	bits_co		start ;
@@ -92,7 +92,7 @@ struct bits : bits_head {
 	} ; /* end ctor */
 	operator int () noex {
 	    return count ;
-	} ;
+	} ; /* end */
 	void dtor() noex ;
 	destruct bits() {
 	    if (a) dtor() ;
@@ -106,17 +106,15 @@ typedef	BITS		bits ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	bits_start	(bits *,int) noex ;
-extern int	bits_set	(bits *,int) noex ;
-extern int	bits_clear	(bits *,int) noex ;
-extern int	bits_test	(bits *,int) noex ;
-extern int	bits_anyset	(bits *) noex ;
-extern int	bits_ffbs	(bits *) noex ;
-extern int	bits_extent	(bits *) noex ;
-extern int	bits_count	(bits *) noex ;
-extern int	bits_finish	(bits *) noex ;
-
+    extern int	bits_start	(bits *,int) noex ;
+    extern int	bits_set	(bits *,int) noex ;
+    extern int	bits_clear	(bits *,int) noex ;
+    extern int	bits_test	(bits *,int) noex ;
+    extern int	bits_anyset	(bits *) noex ;
+    extern int	bits_ffbs	(bits *) noex ;
+    extern int	bits_extent	(bits *) noex ;
+    extern int	bits_count	(bits *) noex ;
+    extern int	bits_finish	(bits *) noex ;
 EXTERNC_end
 
 
