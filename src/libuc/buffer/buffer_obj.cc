@@ -57,7 +57,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<stdintx.h>		/* LIBU */
 #include	<fmtstr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<ctbin.h>		/* LIBUC */
 #include	<ctoct.h>		/* LIBUC */
 #include	<ctdec.h>		/* LIBUC */
