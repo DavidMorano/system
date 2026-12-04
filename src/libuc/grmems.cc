@@ -69,7 +69,6 @@
 #include	<vecobj.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strdcpy.h>		/* LIBUC */
 #include	<cfdec.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
@@ -932,7 +931,7 @@ local int record_start(grmems_rec *ep,time_t dt,int wc,
 		cint	gnlen = rs ;
 		ep->gn = gnbuf ;
 		{
-	            strwcpy(ep->gn,grp->gr_name,gnlen) ;
+	            strcpyw(ep->gn,grp->gr_name,gnlen) ;
 	            rs = record_mems(ep,dt,wc,ulp,grp) ;
 	            n = rs ;
 		}
@@ -1020,7 +1019,7 @@ local int record_mems(grmems_rec *ep,time_t dt,int wc,
 	                if (vp) {
 	        	    grmems_u	*up = (grmems_u *) vp ;
 	                    entspp[c++] = bp ;
-	                    bp = (strwcpy(bp,up->up,up->ul) + 1) ;
+	                    bp = (strcpyw(bp,up->up,up->ul) + 1) ;
 			}
 	            } /* end for */
 	            entspp[c] = nullptr ;
