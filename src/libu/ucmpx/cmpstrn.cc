@@ -58,7 +58,7 @@
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
-#include	"cmpstrn.h"
+#include	"cmpstrn.h"		/* µCMP */
 
 
 /* local defines */
@@ -76,6 +76,7 @@ using libu::tofc ;			/* subroutine */
 typedef cmporders	co ;
 
 extern "C" {
+    typedef int (*toxc_f)(int) noex ;
     typedef int (*cmpn_f)(cchar *,cchar *,int) noex ;
 } /* end extern (C) */
 
@@ -90,6 +91,20 @@ extern "C" {
 
 
 /* forward references */
+
+local int cmpstrnxc(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
+        int             rc = 0 ;
+        if (e1p && e2p) ylikely {
+            int ch1, ch2 ;
+            for (int i = 0 ; (i < n) ; i += 1) {
+                ch1 = mkchar(*e1p++) ;
+                ch2 = mkchar(*e2p++) ;
+                rc = tox(ch1) - tox(ch2) ;
+                if (rc || !ch1 || !ch2) break ;
+            } /* end for */
+        } /* end if (non-null) */
+        return rc ;
+} /* end subroutine cmpstrnxc) */
 
 local int cmpstrnø(cmpn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
     	int		rc = 0 ;
@@ -124,39 +139,19 @@ local int cmpstrnø(cmpn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
 
 /* exported subroutines */
 
-int cmpstrnbc(cchar *s1,cchar *s2,int n) noex {
-    	int		rc = 0 ;
-	if (s1 && s2) ylikely {
-	    rc = cmpstrn(s1,s2,n) ;
-	} /* end if (non-null) */
-	return rc ;
-} /* end subroutine (strnnasecmp) */
-
-int cmpstrnic(cchar *e1p,cchar *e2p,int n) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    for (int i = 0 ; (i < n) ; i += 1) {
-	        cint ch1 = mkchar(*e1p++) ;
-	        cint ch2 = mkchar(*e2p++) ;
-	        rc = touc(ch1) - touc(ch2) ;
-	        if (rc || !ch1 || !ch2) break ;
-	    } /* end for */
-	} /* end if (non-null) */
-	return rc ;
-} /* end subroutine */
-
-int cmpstrnfc(cchar *e1p,cchar *e2p,int n) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    for (int i = 0 ; (i < n) ; i += 1) {
-	        cint ch1 = mkchar(*e1p++) ;
-	        cint ch2 = mkchar(*e2p++) ;
-	        rc = tofc(ch1) - tofc(ch2) ;
-	        if (rc || !ch1 || !ch2) break ;
-	    } /* end for */
-	} /* end if (non-null) */
-	return rc ;
-} /* end subroutine (cmpstrnfc) */
+    int cmpstrnbc(cchar *s1,cchar *s2,int n) noex {
+        int             rc = 0 ;
+        if (s1 && s2) ylikely {
+            rc = cmpstrn(s1,s2,n) ;
+        } /* end if (non-null) */
+        return rc ;
+    } /* end subroutine (strnnasecmp) */
+    int cmpstrnic(cchar *e1p,cchar *e2p,int n) noex {
+        return cmpstrnxc(touc,e1p,e2p,n) ;
+    } /* end subroutine */
+    int cmpstrnfc(cchar *e1p,cchar *e2p,int n) noex {
+        return cmpstrnxc(tofc,e1p,e2p,n) ;
+    } /* end subroutine (cmpstrnfc) */
 
 int cmpstrnbco(cchar *e1p,cchar *e2p,int n) noex {
     	return (+ cmpstrnbc(e1p,e2p,n)) ;
