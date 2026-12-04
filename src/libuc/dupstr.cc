@@ -48,7 +48,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"dupstr.h"
@@ -95,13 +94,13 @@ int dupstr_start(dupstr *op,cchar *sp,int µsl,char **rpp) noex {
 	        op->as = nullptr ;
 	        if (sl > DUPSTR_SHORTLEN) {
 	            if (char *bp ; (rs = lm_mall((sl + 1),&bp)) >= 0) ylikely {
-	                cl = intconv(strwcpy(bp,sp,sl) - bp) ;
+	                cl = intconv(strcpyw(bp,sp,sl) - bp) ;
 	                *rpp = bp ;
 	                op->as = bp ;
 	            } /* end if (memory-acquire) */
 	        } else {
 	            *rpp = op->buf ;
-	            cl = intconv(strwcpy(op->buf,sp,sl) - op->buf) ;
+	            cl = intconv(strcpyw(op->buf,sp,sl) - op->buf) ;
 	        } /* end if */
 	    } /* end if (getlenstr) */
 	} /* end if (non-null) */
@@ -118,7 +117,7 @@ int dupstr_finish(dupstr *op) noex {
 	        if (rs >= 0) rs = rs1 ;
 	        op->as = nullptr ;
 	    } /* end if (memory-release) */
-	    op->buf[0] = '\0' ;
+	    op->buf[0] = eos ;
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (dupstr_finish) */
@@ -133,7 +132,7 @@ int dupstr::start(cchar *sp,int sl,char **rpp) noex {
 void dupstr::dtor() noex {
 	if (cint rs = int(finish) ; rs < 0) {
 	    ulogerror("dupstr",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (dupstr::dtor) */
 
 dupstr_co::operator int () noex {
