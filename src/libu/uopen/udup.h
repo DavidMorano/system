@@ -39,13 +39,12 @@
 #include	<unistd.h>		/* POSIX® */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usys.h>		/* LIBU */
 
 
 EXTERNC_begin
-extern int u_dup(int) noex ;
-extern int u_dups(int,int) noex ;
-extern int u_dup2(int,int) noex ;
+    extern int u_dup(int) noex ;
+    extern int u_dups(int,int) noex ;
+    extern int u_dup2(int,int) noex ;
 EXTERNC_end
 
 
