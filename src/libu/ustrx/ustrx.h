@@ -26,6 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 #include	<strcpyw.h>		/* LIBU */
+#include	<strcpywc.h>		/* LIBU */
 
 
 #endif /* USTRX_INCLUDE */
