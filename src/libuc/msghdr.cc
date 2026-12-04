@@ -30,7 +30,6 @@
 #include	<sys/socket.h>		/* POSIX® |MSHGDR| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"msghdr.h"
