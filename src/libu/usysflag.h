@@ -56,16 +56,16 @@
 
 
 #ifdef	__cplusplus
-
 struct usysflags {
     	static const bool	sunos ;
     	static const bool	darwin ;
     	static const bool	linux ;
     	static const bool	irix ;
 } ; /* end struct (usysflags) */
+#endif /* __cplusplus */
 
-extern const usysflags		usysflag ;
-
+#ifdef	__cplusplus
+    extern const usysflags	usysflag ;
 #endif /* __cplusplus */
 
 
