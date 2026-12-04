@@ -62,7 +62,6 @@
 #include	<sncpyx.h>		/* LIBUC */
 #include	<snwcpy.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<sfx.h>			/* LIBUC */
 #include	<intsat.h>		/* LIBUC */
 #include	<char.h>		/* LIBUC */
@@ -647,7 +646,7 @@ local int kvsfile_fparsel(kvsfile *op,int fi,cc *lp,int ll) noex {
 	    while ((fl = field_get(&fsb,ta.terms,&fp)) >= 0) {
                 if ((c_field++ == 0) && (fsb.term == ':')) {
                     c = 0 ;
-                    strwcpy(keybuf,fp,min(fl,KEYBUFLEN)) ;
+                    strcpyw(keybuf,fp,min(fl,KEYBUFLEN)) ;
                 } else if ((fl > 0) && (keybuf[0] != '\0')) {
                     /* enter key into string table (if first time) */
                     if (c++ == 0) {
