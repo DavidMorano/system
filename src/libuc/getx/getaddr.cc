@@ -50,7 +50,6 @@
 #include	<uinet.h>		/* LIBU |AF_{x}(3u)| */
 #include	<bufsizevar.hh>		/* LIBUC */
 #include	<nleadstr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"getaddr.h"
@@ -112,7 +111,7 @@ int getaddrfamily(cchar *name) noex {
 	int		si = -1 ;
 	int		cnamelen ;
 	char		cname[afnamelen + 1] ;
-	cnamelen = intconv(strwcpylc(cname,name,afnamelen) - cname) ;
+	cnamelen = intconv(strcpywlc(cname,name,afnamelen) - cname) ;
 	for (int i = 0 ; afs[i].name ; i += 1) {
 	    cchar	*anp = afs[i].name ;
 	    if (int m ; (m = nleadstr(anp,cname,cnamelen)) >= 2) {
