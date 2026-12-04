@@ -76,7 +76,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -274,29 +273,29 @@ local int argparse_start(struct argparse *app,cchar *argz) noex {
 	    if ((rs >= 0) && ((hostp != nullptr) || (portp != nullptr))) {
 	        int	sz = 0 ;
 	        char	*bp ;
-	        if (hostp != nullptr) {
+	        if (hostp) {
 	            if (hostl < 0) hostl = lenstr(hostp) ;
 	            sz += (hostl + 1) ;
 	        }
-	        if (portp != nullptr) {
+	        if (portp) {
 	            if (portl < 0) portl = lenstr(portp) ;
 	            sz += (portl + 1) ;
 	        }
 	        if ((rs = uc_malloc(sz,&bp)) >= 0) {
 	            app->a = bp ;
-	            if (hostp != nullptr) {
+	            if (hostp) {
 	                app->hostname = bp ;
-	                bp = strwcpy(bp,hostp,hostl) + 1 ;
-	            }
-	            if (portp != nullptr) {
+	                bp = strcpyw(bp,hostp,hostl) + 1 ;
+	            } /* end */
+	            if (portp) {
 	                app->portspec = bp ;
-	                bp = strwcpy(bp,portp,portl) + 1 ;
-	            }
-	        }
+	                bp = strcpyw(bp,portp,portl) + 1 ;
+	            } /* end */
+	        } /* end */
 	    } /* end if */
 	} else {
 	    app->portspec = argz ;
-	}
+	} /* end */
 
 ret0:
 	return rs ;
@@ -305,13 +304,11 @@ ret0:
 local int argparse_finish(struct argparse *app) noex {
 	int		rs = SR_OK ;
 	int		rs1 ;
-
-	if (app->a != nullptr) {
+	if (app->a) {
 	    rs1 = uc_free(app->a) ;
 	    if (rs >= 0) rs = rs1 ;
 	    app->a = nullptr ;
 	}
-
 	app->hostname = nullptr ;
 	app->portspec = nullptr ;
 	return rs ;
