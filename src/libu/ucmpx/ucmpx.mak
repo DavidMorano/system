@@ -43,25 +43,31 @@ LIBS +=
 DEPS= cmporders.h
 DEPSV= cmpstr.o
 
-OBJ0= cmporders.o
-OBJ1= cmptimeval.o cmptimespec.o 
-OBJ2= cmpitimer.o
-OBJ3= cmpstr.o cmpstrw.o
-OBJ4= cmpstrn.o cmpstrx.o
-OBJ5= cmpstrkey.o cmpstrkeyn.o cmpstrkeyw.o
-OBJ6= cmpstrval.o cmpstrvaln.o cmpstrvalw.o
-OBJ7= cmpval.o
+OBJ00= cmporders.o
+OBJ01= cmptimeval.o cmptimespec.o 
+OBJ02= cmpitimer.o
+OBJ03= cmpstr.o 
+OBJ04= cmpstrx.o cmpstrn.o cmpstrw.o 
+OBJ05= cmpstrk.o cmpstrkn.o cmpstrkw.o
+OBJ06= cmpstrv.o cmpstrvn.o cmpstrvw.o
+OBJ07= 
 
-OBJ8= cmpvstrx.o
-OBJ9= cmpvstr.o cmpvstrk.o
-OBJ10= cmpmem.o
+OBJ08= cmpstrkey.o cmpstrkeyn.o cmpstrkeyw.o
+OBJ09= cmpstrval.o cmpstrvaln.o cmpstrvalw.o
+OBJ10=
 OBJ11=
 
-OBJA= obj0.o obj1.o obj2.o obj3.o
-OBJB= obj4.o obj5.o obj6.o obj7.o
-OBJC= obj8.o obj9.o obj10.o
+OBJ12= cmpvstrx.o
+OBJ13= cmpvstr.o cmpvstrk.o
+OBJ14= cmpmem.o
+OBJ15= cmpval.o
 
-OBJ= obja.o objb.o objc.o
+OBJA= obj00.o obj01.o obj02.o obj03.o
+OBJB= obj04.o obj05.o obj06.o
+OBJC= obj08.o obj09.o
+OBJD= obj12.o obj13.o obj14.o obj15.o
+
+OBJ= obja.o objb.o objc.o objd.o
 
 
 INCDIRS +=
@@ -127,41 +133,54 @@ control:
 	(uname -n ; date) > Control
 
 
-obj0.o:			$(OBJ0)
+obj00.o:		$(OBJ00)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj1.o:			$(OBJ1)
+obj01.o:		$(OBJ01)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj2.o:			$(OBJ2)
+obj02.o:		$(OBJ02)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj3.o:			$(OBJ3)
+obj03.o:		$(OBJ03)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj4.o:			$(OBJ4)
+obj04.o:		$(OBJ04)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj5.o:			$(OBJ5)
+obj05.o:		$(OBJ05)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj6.o:			$(OBJ6)
+obj06.o:		$(OBJ06)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj7.o:			$(OBJ7)
+obj07.o:		$(OBJ07)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
-obj8.o:			$(OBJ8)
+obj08.o:		$(OBJ08)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
-obj9.o:			$(OBJ9)
+obj09.o:		$(OBJ09)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 obj10.o:		$(OBJ10)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 obj11.o:		$(OBJ11)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+
+obj12.o:		$(OBJ12)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj13.o:		$(OBJ13)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj14.o:		$(OBJ14)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj15.o:		$(OBJ15)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
@@ -172,6 +191,9 @@ objb.o:			$(OBJB)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 objc.o:			$(OBJC)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+objd.o:			$(OBJD)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
@@ -196,9 +218,13 @@ cmpstrn.o:		cmpstrn.cc	cmpstrn.h		$(DEPS)	$(INCS)
 cmpstrw.o:		cmpstrw.cc	cmpstrw.h		$(DEPS)	$(INCS)
 cmpstrx.o:		cmpstrx.cc	cmpstrx.h		$(DEPS)	$(INCS)
 
-cmpvstrx.o:		cmpvstrx.cc	cmpvstrx.h	$(DEPSV)	$(INCS)
-cmpvstr.o:		cmpvstr.cc	cmpvstr.h	$(DEPSV)	$(INCS)
-cmpvstrk.o:		cmpvstrk.cc	cmpvstrk.h	$(DEPSV)	$(INCS)
+cmpstrk.o:		cmpstrk.cc	cmpstrk.h		$(DEPS)	$(INCS)
+cmpstrkn.o:		cmpstrkn.cc	cmpstrkn.h		$(DEPS)	$(INCS)
+cmpstrkw.o:		cmpstrkw.cc	cmpstrkw.h		$(DEPS)	$(INCS)
+
+cmpstrv.o:		cmpstrv.cc	cmpstrv.h		$(DEPS)	$(INCS)
+cmpstrvn.o:		cmpstrvn.cc	cmpstrvn.h		$(DEPS)	$(INCS)
+cmpstrvw.o:		cmpstrvw.cc	cmpstrvw.h		$(DEPS)	$(INCS)
 
 cmpstrkey.o:		cmpstrkey.cc	cmpstrkey.h		$(DEPS)	$(INCS)
 cmpstrkeyn.o:		cmpstrkeyn.cc	cmpstrkeyn.h		$(DEPS)	$(INCS)
@@ -207,5 +233,9 @@ cmpstrkeyw.o:		cmpstrkeyw.cc	cmpstrkeyw.h		$(DEPS)	$(INCS)
 cmpstrval.o:		cmpstrval.cc	cmpstrval.h		$(DEPS)	$(INCS)
 cmpstrvaln.o:		cmpstrvaln.cc	cmpstrvaln.h		$(DEPS)	$(INCS)
 cmpstrvalw.o:		cmpstrvalw.cc	cmpstrvalw.h		$(DEPS)	$(INCS)
+
+cmpvstrx.o:		cmpvstrx.cc	cmpvstrx.h	$(DEPSV)	$(INCS)
+cmpvstr.o:		cmpvstr.cc	cmpvstr.h	$(DEPSV)	$(INCS)
+cmpvstrk.o:		cmpvstrk.cc	cmpvstrk.h	$(DEPSV)	$(INCS)
 
 
