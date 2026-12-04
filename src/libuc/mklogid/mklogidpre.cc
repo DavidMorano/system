@@ -50,7 +50,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<ctdec.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<ndigit.h>		/* LIBUC */
 #include	<pow.h>			/* LIBUC */
 #include	<localmisc.h>		/* LIBU |DIGBUFLEN| */
@@ -135,11 +134,11 @@ int mklogidpre(char *rbuf,int rlen,cchar *nodename,int v) noex {
 	                } /* end for */
 	                if ((rlen < 0) || (tl <= rlen)) {
 	                    char	*rp = rbuf ;
-	                    rp = strwcpy(rp,(nodename + ni),nl) ;
-	                    rp = strwcpy(rp,(dbuf + di),dl) ;
+	                    rp = strcpyw(rp,(nodename + ni),nl) ;
+	                    rp = strcpyw(rp,(dbuf + di),dl) ;
 	                } else {
 	                    rs = SR_OVERFLOW ;
-	               }
+	               } /* end if (error) */
 	            } /* end if (ctdeci) */
 	        } /* end if (ndigit) */
 	    } /* end if (valid) */
