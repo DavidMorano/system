@@ -35,7 +35,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<sncpyxw.h>		/* LIBUC |sncpy2w(3uc)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"posname.h"
@@ -134,7 +133,7 @@ local int posname_loadslash(posname *op,cchar *sp,int sl,cchar **rpp) noex {
 	            } /* end if (memory-acquire) */
 	        } else {
 	            *rpp = op->buf ;
-	            strwcpy(op->buf,nbuf,nl) ;
+	            strcpyw(op->buf,nbuf,nl) ;
 	        } /* end if */
 	    } /* end if (pathadd) */
 	    rs1 = lm_free(nbuf) ;
@@ -154,8 +153,7 @@ local int posname_loadnul(posname *op,cchar *sp,int sl,cchar **rpp) noex {
 	    } /* end if (memory-acquire) */
 	} else {
 	    *rpp = op->buf ;
-	    strwcpy(op->buf,sp,sl) ;
-	    nl = rs ;
+	    nl = intconv(strcpyw(op->buf,sp,sl) - op->buf) ;
 	} /* end if */
 	return (rs >= 0) ? nl : rs ;
 } /* end subroutine (posname_loadnul) */
