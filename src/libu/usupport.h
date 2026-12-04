@@ -20,7 +20,6 @@
 #include	<stdint.h>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usys.h>		/* LIBU <- auxillary OS support */
 #include	<utimeout.h>		/* LIBU */
 #include	<ulogerror.h>		/* LIBU */
 #include	<usysutility.hh>	/* LIBU */
