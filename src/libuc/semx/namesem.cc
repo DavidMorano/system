@@ -57,7 +57,6 @@
 #include	<posname.h>		/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -144,7 +143,7 @@ int namesem_open(namesem *op,cchar *name,int of,mode_t om,uint c) noex {
 			if (char *bp ; (rs = lm_mn(&bp)) >= 0) ylikely {
 			    cint	mnlen = rs ;
 			    op->name = bp ;
-	                    strwcpy(bp,nn,mnlen) ;
+	                    strcpyw(bp,nn,mnlen) ;
 	                    if (of & O_CREAT) {
 				rs = namesemdiradd(nn,om) ;
 			    }
