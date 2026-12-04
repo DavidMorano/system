@@ -39,6 +39,7 @@
 
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<stdint.h>		/* CSTD |uint32_t| */
+#include	<bit.hh>		/* C++STD |endian(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
@@ -54,26 +55,22 @@
 #endif
 
 EXTERNC_begin
-extern uint32_t		 ntohi(uint32_t) noex ;
-extern uint32_t		 htoni(uint32_t) noex ;
+    extern uint32_t	ntohi(uint32_t) noex ;
+    extern uint32_t	htoni(uint32_t) noex ;
 EXTERNC_end
 
 extern int	endianval ;
-
-extern cchar	*endianstr ;
-
+extern ccharp	endianstr ;
 
 #ifdef	__cplusplus
-
-#include	<bit>			/* |endian(3c++)| */
-
 struct machendianinfo {
 	static cbool islittle	= (std::endian::native == std::endian::little) ;
 	static cbool isbig	= (std::endian::native == std::endian::big) ;
-} ;
+} ; /* end struct */
+#endif /* __cplusplus */
 
-constexpr machendianinfo	machendian ;
-
+#ifdef	__cplusplus
+    constexpr machendianinfo	machendian ;
 #endif /* __cplusplus */
 
 
