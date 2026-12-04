@@ -50,7 +50,6 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strchr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
@@ -60,7 +59,6 @@
 #include	<bufsizevar.hh>		/* LIBUC */
 #include	<hasx.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -139,14 +137,14 @@ int mkpathmulti(char *rbuf,cchar *fp,int fl) noex {
                         if (haslc(vp,vl)) {
                             if (char *p ; (rs = lm_mall((vl+1),&p)) >= 0) {
                                 vbuf = p ;
-                                strwcpyuc(vbuf,vp,vl) ;
+                                strcpywuc(vbuf,vp,vl) ;
                                 cp = getenver(vbuf,vl) ;
                             } /* end if (memory-acquire) */
                         } /* end if (haslc) */
                     } /* end if (getenver) */
                     if (rs >= 0) ylikely {
                         if (cp != nullptr) {
-                            if (strchr(cp,':') != nullptr) {
+                            if (strochr(cp,':') != nullptr) {
                                 rs = mkpathmulti_list(rbuf,cp,rp) ;
                                 pl = rs ;
                             } else {
@@ -155,17 +153,17 @@ int mkpathmulti(char *rbuf,cchar *fp,int fl) noex {
                             } /* end if */
                             if (rs == SR_OVERFLOW) {
 				rs = SR_NAMETOOLONG ;
-			    }
+			    } /* end if (error) */
                         } else {
                             rs = (rp != nullptr) ? SR_NOTDIR : SR_NOENT ;
-                        }
+                        } /* end */
                     } /* end if (ok) */
                     if (vbuf) {
                         lm_free(vbuf) ;
-                    }
+                    } /* end */
                 } else {
                     rs = SR_NOTDIR ;
-                }
+                } /* end if (error) */
             } /* end if (go) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? pl : rs ;
@@ -182,7 +180,7 @@ local int mkpathmulti_list(char *rbuf,cchar *pathlist,cchar *rp) noex {
 	    int		sl ;
 	    bool	f_zero = false ;
 	    cchar	*sp = pathlist ;
-	    for (cchar *tp ; (tp = strchr(sp,':')) != nullptr ; ) {
+	    for (cchar *tp ; (tp = strochr(sp,':')) != nullptr ; ) {
 	        sl = intconv(tp - sp) ;
 	        if (sl || (! f_zero)) {
 	            if ((! f_zero) && (sl == 0)) f_zero = true ;
