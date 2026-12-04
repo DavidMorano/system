@@ -93,7 +93,6 @@
 #include	<ascii.h>		/* LIBU */
 #include	<sbuf.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnbrk(3uc)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"gecos.h"
