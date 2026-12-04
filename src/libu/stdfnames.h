@@ -60,13 +60,13 @@
 extern ccharp		stdfname[stdfile_overlast + 1] ;
 
 EXTERNC_begin
-extern int		getstdfname(cchar *,int) noex ;
+    extern int		getstdfname(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-local inline int	getstdfname(cchar *sp) noex {
+    local inline int	getstdfname(cchar *sp) noex {
     	return getstdfname(sp,-1) ;
-} /* end subroutine (getstdfname) */
+    } /* end subroutine (getstdfname) */
 #endif /* __cplusplus */
 
 
