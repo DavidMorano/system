@@ -66,7 +66,6 @@ import deb ;				/* debugging */
 
 /* imported namespaces */
 
-using usys::strwcpy ;			/* subroutine (unused) */
 using usys::strbcpy ;			/* subroutine (unused) */
 
 
