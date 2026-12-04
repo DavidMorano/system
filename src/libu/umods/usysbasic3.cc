@@ -63,7 +63,7 @@ module usysbasic ;
 
 /* exported subroutines */
 
-    int sncpy1(char *dp,int dl,cchar *sp) noex {
+int sncpy1(char *dp,int dl,cchar *sp) noex {
 	int		rs = SR_FAULT ;
 	int		rl = 0 ; /* return-value */
 	if (dp && sp) ylikely {
@@ -79,7 +79,7 @@ module usysbasic ;
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? rl : rs ;
-    } /* end subroutine (sncpy1) */
+} /* end subroutine (sncpy1) */
 
 
 /* local subroutines */
