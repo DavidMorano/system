@@ -28,13 +28,13 @@
 
 
 EXTERNC_begin
-extern slonglong	atosll(cchar *) noex ;
-extern ulonglong	atoull(cchar *) noex ;
+    extern slonglong	atosll(cchar *) noex ;
+    extern ulonglong	atoull(cchar *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern slonglong	atosll(cchar *,int) noex ;
-extern ulonglong	atoull(cchar *,int) noex ;
+    extern slonglong	atosll(cchar *,int) noex ;
+    extern ulonglong	atoull(cchar *,int) noex ;
 #endif /* __cplusplus */
 
 
