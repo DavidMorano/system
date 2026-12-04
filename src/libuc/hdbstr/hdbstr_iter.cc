@@ -33,7 +33,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<hdb.h>			/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strdcpyx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
