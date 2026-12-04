@@ -28,13 +28,23 @@
 #include	<cmpmem.h>
 #include	<cmptimeval.h>
 #include	<cmptimespec.h>
-#include	<cmpstrkey.h>
-#include	<cmpstrkeyn.h>
-#include	<cmpstrkeyw.h>
-#include	<cmpstrkeyval.h>
+
 #include	<cmpstrn.h>
 #include	<cmpstrw.h>
 #include	<cmpstrx.h>
+
+#include	<cmpstrk.h>
+#include	<cmpstrkn.h>
+#include	<cmpstrkw.h>
+
+#include	<cmpstrv.h>
+#include	<cmpstrvn.h>
+#include	<cmpstrvw.h>
+
+#include	<cmpstrkey.h>
+#include	<cmpstrkeyn.h>
+#include	<cmpstrkeyw.h>
+
 #include	<cmpval.hh>
 #include	<cmpvstrx.h>
 
