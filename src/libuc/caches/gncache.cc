@@ -39,7 +39,6 @@
 #include	<vechand.h>		/* LIBU */
 #include	<cq.h>			/* LIBU */
 #include	<sncpy.h>		/* LIBU */
-#include	<strwcpy.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU |GROUPNAMELEN| + |TIME_MAX| */
 
 #include	"gncache.h"
@@ -500,7 +499,7 @@ local int record_start(rec *rp,time_t dt,gid_t gid,cchar *gn) noex {
 	        rp->ti_access = dt ;
 		if (char *cp ; (rs = lm_gn(&cp)) >= 0) ylikely {
 		    rp->gn = cp ;
-	            gl = intconv(strwcpy(rp->gn,gn,gnl) - rp->gn) ;
+	            gl = intconv(strcpyw(rp->gn,gn,gnl) - rp->gn) ;
 		} /* end if (memory-acquire) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -558,8 +557,8 @@ local int record_update(rec *rp,time_t dt,cchar *gn) noex {
 	    f_changed = (cmpstr(rp->gn,gn) != 0) ;
 	    if (f_changed) {
 		cint	gnl = var.groupnamelen ;
-	        strwcpy(rp->gn,gn,gnl) ;
-	    }
+	        strcpyw(rp->gn,gn,gnl) ;
+	    } /* end */
 	} /* end if (non-null) */
 	return (rs >= 0) ? f_changed : rs ;
 } /* end subroutine (record_update) */
@@ -574,7 +573,7 @@ local int mkvars() noex {
 	int		rs ;
 	if ((rs = bufsizeget(bufsize_gn)) >= 0) ylikely {
 	    var.groupnamelen = rs ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (mkvars) */
 
