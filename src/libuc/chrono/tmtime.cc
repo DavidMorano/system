@@ -86,7 +86,6 @@
 #include	<bufsizevar.hh>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnwcpy(3uc)| */
 #include	<strdcpy.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
 #include	<cfdec.h>		/* LIBUC */
 #include	<zos.h>			/* LIBUC (part of |chrono|) */
@@ -227,7 +226,7 @@ int tmtime_timegm(tmtime *op,time_t t) noex {
 	    if (t == 0) t = getustime ;
 	    if (TM tmd ; (rs = uc_timegm(&t,&tmd)) >= 0) ylikely {
 	        if ((rs = tmtime_insert(op,&tmd)) >= 0) ylikely {
-		    cchar *p = strwcpy(op->znbuf,"GMT",znlen) ;
+		    cchar *p = strcpyw(op->znbuf,"GMT",znlen) ;
 	            op->gmtoff = 0 ; /* <- GMT */
 	            rs = intconv(p - op->znbuf) ;
 	        } /* end if (tmtime_insert) */
@@ -373,7 +372,7 @@ local int tmtime_mktimer(tmtime *op,adjustments fadj,mut time_t *timep) noex {
 	    } /* end if (TM) */
 	    if (timep) {
 	        *timep = (rs >= 0) ? t : 0 ;
-	    }
+	    } /* end */
 	} /* end if (tmtime_zinit) */
 	DPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
@@ -385,7 +384,7 @@ local int tmtime_moreuse(tmtime *op,con TM *tmp) noex {
 	ccharp		zp = tmp->tm_zone ;
 	{
 	   op->gmtoff = intconv(tmp->tm_gmtoff) * MinusOne ;
-	   rs = intconv(strwcpy(op->znbuf,zp,op->znlen) - op->znbuf) ;
+	   rs = intconv(strcpyw(op->znbuf,zp,op->znlen) - op->znbuf) ;
 	} /* end */
 	return rs ;
 } /* end subroutine (tmtime_moreuse) */
@@ -477,7 +476,7 @@ local int tm_getoff(con TM *tmp,intp lp) noex {
 	    if (lp) *lp = val ;
 	} else {
     	    rs = gmoff(lp) ;
-	}
+	} /* end */
 	return rs ;
 } /* end */
 #else /* CF_USEMODE */
