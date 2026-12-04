@@ -74,7 +74,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 #include	<deb.hh>		/* LIBU |DPRINTF(3u)| */
@@ -410,17 +409,17 @@ local int argparse_start(struct argparse *app,cchar *argz)
 	    if ((rs >= 0) && (svcp != nullptr)) {
 	        int	size = 0 ;
 	        char	*bp ;
-	        if (svcp != nullptr) {
+	        if (svcp) {
 	            if (svcl < 0) svcl = lenstr(svcp) ;
 	            size += (svcl + 1) ;
-	        }
+	        } /* end */
 	        if ((rs = uc_malloc(size,&bp)) >= 0) {
 	            app->a = bp ;
-	            if (svcp != nullptr) {
+	            if (svcp) {
 	                app->svc = bp ;
-	                bp = strwcpy(bp,svcp,svcl) + 1 ;
+	                bp = strcpyw(bp,svcp,svcl) + 1 ;
 	            }
-	        }
+	        } /* end if (memory-acquire) */
 	    } /* end if */
 	} /* end if */
 
@@ -435,7 +434,7 @@ local int argparse_finish(struct argparse *app) noex {
 	    rs1 = uc_free(app->a) ;
 	    if (rs >= 0) rs = rs1 ;
 	    app->a = nullptr ;
-	}
+	} /* end if (memory-release) */
 	return rs ;
 } /* end subroutine (argparse_finish) */
 
