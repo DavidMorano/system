@@ -64,7 +64,6 @@
 #include	<sockaddress.h>		/* LIBUC */
 #include	<sfx.h>			/* LIBUC */
 #include	<mkpathx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<vecstr.h>		/* LIBUC */
 #include	<spawnproc.h>		/* LIBUC */
 #include	<permx.h>		/* LIBUC */
@@ -356,18 +355,16 @@ local int procexchange(cc *un,int cfd,int pf,int pt,int proto,SA *sap) noex {
 	    m0.ptype = pt ;
 	    m0.proto = proto ;
 	    m0.sa = *sap ; /* <- copy object */
-	    strwcpy(m0.username,un,unlen) ;
+	    strcpyw(m0.username,un,unlen) ;
 	    if ((rs = openportmsg_msgrequest(&m0,1,mbuf,mlen)) >= 0) {
 	        ml = rs ;
 	        if ((rs = uc_writen(cfd,mbuf,ml)) >= 0) {
 	            cint	mt = openportmsgtype_response ;
-    
 	            rs1 = u_read(cfd,mbuf,mlen) ;
 	            ml = rs1 ;
 	            if (rs1 >= 0) {
 	                rs1 = openportmsg_msgresponse(&m1,0,mbuf,ml) ;
 	            }
-    
 	            if ((rs1 > 0) && (m1.msgtype == mt)) {
 	                if (m1.rs >= 0) {
 		            STRRECVFD	fds{} ;
@@ -376,10 +373,10 @@ local int procexchange(cc *un,int cfd,int pf,int pt,int proto,SA *sap) noex {
 	                    fd = fds.fd ;
 	                } else {
 	                    rs = m1.rs ;
-		        }
+		        } /* end */
 	            } else {
 	                rs = SR_PROTO ;
-	            }
+	            } /* end if (error) */
 	        } /* end if (write was successful) */
 	    } /* end if (openportmsg) */
 	    rs1 = lm_free(mbuf) ;
@@ -400,12 +397,12 @@ local int loadenvs(vecstr *elp,cchar *un,cchar *prog,cchar *bn,int bl) noex {
 	if (rs >= 0) {
 	    rs = elp->envadd("_A0",bn,bl) ;
 	    if (rs < INT_MAX) c += 1 ;
-	}
+	} /* end */
 	if (rs >= 0) {
 	    cchar	*key = varname.username ;
 	    rs = elp->envadd(key,un,-1) ;
 	    if (rs < INT_MAX) c += 1 ;
-	}
+	} /* end */
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (loadenvs) */
 
@@ -425,7 +422,7 @@ local int progfind(char *progfname) noex {
 			    len = rl ;
 			} else if (isNotAccess(rs)) {
 			    rs = SR_OK ;
-			}
+			} /* end */
 		    } /* end if (is-reg-file) */
 		} else if (isNotPresent(rs)) {
 		    rs = SR_OK ;
@@ -436,7 +433,7 @@ local int progfind(char *progfname) noex {
 	} /* end for (prs) */
 	if ((rs >= 0) && (len == 0)) {
 	    rs = SR_LIBACC ;
-	}
+	} /* end if (error) */
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (progfind) */
 
