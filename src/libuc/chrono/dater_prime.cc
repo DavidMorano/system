@@ -88,7 +88,6 @@
 #include	<snwcpyx.h>		/* LIBUC */
 #include	<sntmtime.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnwcpyxc(3uc)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<hasx.h>		/* LIBUC |hasalldig(3uc)| */
 #include	<isch.h>		/* LIBUC |ischdigit(3uc)| */
 #include	<mkchar.h>		/* LIBU */
@@ -589,7 +588,7 @@ int dater_mkdatestr(dater *op,datertypes dt,char *dbuf,int dlen) noex {
 		    if ((rs = znlen) >= 0) ylikely {
 			cint	znl = rs ;
 	        	cchar	*fmt = nullptr ;
-	                strwcpyuc(tmt.znbuf,znp,znl) ;
+	                strcpywuc(tmt.znbuf,znp,znl) ;
 	                switch (dt) {
 		        /* UNIX® envelope */
 	                case datertype_env:
@@ -617,7 +616,7 @@ int dater_mkdatestr(dater *op,datertypes dt,char *dbuf,int dlen) noex {
 	                    break ;
 	                default:
 	                    sl = -1 ;
-	                    strwcpy(dbuf,"** invalid type **",dlen) ;
+	                    strcpyw(dbuf,"** invalid type **",dlen) ;
 	                    break ;
 	                } /* end switch */
 			if ((rs >= 0) && fmt) {
@@ -770,7 +769,7 @@ int dater_zi(dater *op,dater_zi *zip,int ei) noex {
 		    cint	znl = rs ;
 	            zip->isdst = zones[ei].isdst ;
 	            zip->zoff = zones[ei].woff ;
-	            zl = strwcpy(zbuf,zones[ei].zname,znl) - zbuf ;
+	            zl = strcpyw(zbuf,zones[ei].zname,znl) - zbuf ;
 		} /* end if (znlen) */
 	    } /* end if (valid) */
 	} /* end if (magic) */
