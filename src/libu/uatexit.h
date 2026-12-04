@@ -23,13 +23,13 @@
 #ifndef	ATEXITF_SUBROUTINE
 #define	ATEXITF_SUBROUTINE
 EXTERNC_begin
-typedef void	(*atexit_f)(void) noex ;
+    typedef void (*atexit_f)(void) noex ;
 EXTERNC_end
 #endif /* ATEXITF_SUBROUTINE */
 
 
 EXTERNC_begin
-extern int u_atexit(atexit_f f) noex ;
+    extern int u_atexit(atexit_f f) noex ;
 EXTERNC_end
 
 
