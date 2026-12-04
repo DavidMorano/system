@@ -26,11 +26,9 @@
 
 
 EXTERNC_begin
-
-extern int	u_sysconfval	(int,long *) noex ;
-extern int	u_sysconfstr	(int,char *,int) noex ;
-extern int	u_nprocessors	(int) noex ;
-
+    extern int	u_sysconfval	(int,long *) noex ;
+    extern int	u_sysconfstr	(int,char *,int) noex ;
+    extern int	u_nprocessors	(int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
