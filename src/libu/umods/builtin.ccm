@@ -45,11 +45,11 @@ export module builtin ;
 #if defined(__has_builtin)
 #  if __has_builtin(__builtin_addc)
 #define	F_ADDC	1
-constexpr inline uint	builtin_addc(uint v0,uint v1,uint ci,
+conex inline uint	builtin_addc(uint v0,uint v1,uint ci,
 		mut uint *cop) noex {
     return __builtin_addc(v0,v1,ci,cop) ;
 } /* end subroutine */
-constexpr inline ulong	builtin_addc(ulong v0,ulong v1,ulong ci,
+conex inline ulong	builtin_addc(ulong v0,ulong v1,ulong ci,
 		mut ulong *cop) noex {
     return __builtin_addcl(v0,v1,ci,cop) ;
 } /* end subroutine */
@@ -62,7 +62,7 @@ constexpr inline ulong	builtin_addc(ulong v0,ulong v1,ulong ci,
 
 #if	(F_ADDC == 0)
 template <integral_unsigned UT>
-constexpr inline UT builtin_addc(UT v0,UT v1,UT ci,mut UT *) noex {
+conex inline UT builtin_addc(UT v0,UT v1,UT ci,mut UT *) noex {
     return v0 + v1 + ci ;
 } /* end subroutine */
 #endif /* ADDC needed */
@@ -70,11 +70,11 @@ constexpr inline UT builtin_addc(UT v0,UT v1,UT ci,mut UT *) noex {
 #if defined(__has_builtin)
 #  if __has_builtin(__builtin_subc)
 #define	F_SUBC	1
-constexpr inline uint	builtin_subc(uint v0,uint v1,uint ci,
+conex inline uint	builtin_subc(uint v0,uint v1,uint ci,
 		mut uint *cop) noex {
     return __builtin_subc(v0,v1,ci,cop) ;
 } /* end subroutine */
-constexpr inline ulong	builtin_subc(ulong v0,ulong v1,ulong ci,
+conex inline ulong	builtin_subc(ulong v0,ulong v1,ulong ci,
 		mut ulong *cop) noex {
     return __builtin_subcl(v0,v1,ci,cop) ;
 } /* end subroutine */
@@ -87,63 +87,63 @@ constexpr inline ulong	builtin_subc(ulong v0,ulong v1,ulong ci,
 
 #if	(F_SUBC == 0)
 template <integral_unsigned UT>
-constexpr inline UT builtin_subc(UT v0,UT v1,UT ci,mut UT *) noex {
+conex inline UT builtin_subc(UT v0,UT v1,UT ci,mut UT *) noex {
     return v0 + v1 + ci ;
 } /* end subroutine */
 #endif /* SUBC needed */
 
-constexpr inline cbool		f_machaddc = F_ADDC ;
-constexpr inline cbool		f_machsubc = F_SUBC ;
+conex bool	f_machaddc	= F_ADDC ;
+conex bool	f_machsubc	= F_SUBC ;
 
-template<typename UT> constexpr inline uint mach_addone(UT &r,UT v) noex {
+template<typename UT> conex inline uint mach_addone(UT &r,UT v) noex {
 	r = v + 1 ;
 	return uint(r < v) ; /* carry-out */
 } /* end subroutine (mach_addone) */
 
-template<typename UT> constexpr inline uint mach_subone(UT &r,UT v) noex {
+template<typename UT> conex inline uint mach_subone(UT &r,UT v) noex {
 	r = v - 1 ;
 	return uint(r > v) ; /* carry-out */
 } /* end subroutine (mach_subone) */
 
-constexpr int	sz_uint		= szof(uint) ;
-constexpr int	sz_ulong	= szof(ulong) ;
+conex int	sz_uint		= szof(uint) ;
+conex int	sz_ulong	= szof(ulong) ;
 
 template<typename UT>
-constexpr bool szok = ((szof(UT) == sz_uint) || (szof(UT) == sz_ulong)) ;
+conex bool szok = ((szof(UT) == sz_uint) || (szof(UT) == sz_ulong)) ;
 
 export {
     template<typename UT> 
-    constexpr inline UT mach_addc(UT v0,UT v1,UT ci,mut UT *cop) noex {
+    conex inline UT mach_addc(UT v0,UT v1,UT ci,mut UT *cop) noex {
     	UT	r ;
-    	if_constexpr (f_machaddc && szok<UT>) {
+    	if_conex (f_machaddc && szok<UT>) {
 	    r = builtin_addc(v0,v1,ci,cop) ;
 	} else {
-    	    uint	co = 0 ;
+    	    uint co = 0 ;
 	    r = v0 + v1 ;
 	    co = (r < v0) || (r < v1) ; /* <- for "adding" */
 	    if (ci) {
 	        UT t = r ;
 	        co += mach_addone(r,t) ;
-	    }
+	    } /* end */
 	    if (cop) *cop = UT(co) ;
-	} /* end if_constexpr (f_machaddc) */
+	} /* end if_conex (f_machaddc) */
 	return r ;
     } /* end subroutine (mach_addc) */
     template<typename UT> 
-    constexpr inline UT mach_subc(UT v0,UT v1,UT ci,mut UT *cop) noex {
+    conex inline UT mach_subc(UT v0,UT v1,UT ci,mut UT *cop) noex {
     	UT	r ;
-    	if_constexpr (f_machsubc && szok<UT>) {
+    	if_conex (f_machsubc && szok<UT>) {
 	    r = builtin_subc(v0,v1,ci,cop) ;
 	} else {
-    	    uint	co = 0 ;
+    	    uint co = 0 ;
 	    r = v0 - v1 ;
 	    co = (r > v0) || (v0 < v1) ; /* <- for "subtracting" */
 	    if (ci) {
 	        UT t = r ;
 	        co += mach_subone(r,t) ;
-	    }
+	    } /* end */
 	    *cop = UT(co) ;
-	} /* end if_constexpr (f_machsubc) */
+	} /* end if_conex (f_machsubc) */
 	return r ;
     } /* end subroutine (mach_subc) */
 } /* end export */
