@@ -48,7 +48,6 @@
 #include	<ascii.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"buffer.h"
@@ -107,15 +106,15 @@ int buffer_strquote(buffer *op,cchar *sp,int µsl) noex {
 		        *bp++ = qch ;
 		        for (cc *tp ; (tp = strnbrk(sp,sl,"\"\\")) != np ; ) {
 			    cint	tl = intconv(tp - sp) ;
-		            bp = strwcpy(bp,sp,tl) ;
+		            bp = strcpyw(bp,sp,tl) ;
 		            *bp++ = CH_BSLASH ;
 		            *bp++ = *tp ;
 		            sl -= intconv((tp + 1) - sp) ;
 		            sp = (tp+1) ;
 		        } /* end while */
 		        if (sl > 0) {
-		            bp = strwcpy(bp,sp,sl) ;
-		        }
+		            bp = strcpyw(bp,sp,sl) ;
+		        } /* end */
 		        *bp++ = qch ;
 		        {
 		            cint	tl = intconv(bp - ap) ;
