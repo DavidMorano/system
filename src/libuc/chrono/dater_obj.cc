@@ -83,7 +83,6 @@
 #include	<snwcpyx.h>		/* LIBUC */
 #include	<sntmtime.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC |strnwcpyxc(3uc)| */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<snwcpy.h>		/* LIBUC */
 #include	<hasx.h>		/* LIBUC |hasalldig(3uc)| */
 #include	<isch.h>		/* LIBUC |ischdigit(3uc)| */
