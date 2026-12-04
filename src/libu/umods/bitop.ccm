@@ -60,15 +60,15 @@ export {
     template<integral T> void bitop_set(T &v,int n) noex {
 	const T one = 1 ;
 	v |= (one << n) ;
-    }
+    } /* end */
     template<integral T> void bitop_clr(T &v,int n) noex {
 	const T one = 1 ;
 	v &= (compl (one << n)) ;
-    }
+    } /* end */
     template<integral T> constexpr bool bitop_tst(const T &v,int n) noex {
 	const T one = 1 ;
 	return bool(v & (one << n)) ;
-    }
+    } /* end */
 } /* end export */
 
 
