@@ -47,7 +47,6 @@
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
-#include	<ucomx.h>		/* LIBU */
 #include	<ucmpx.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -85,28 +84,28 @@
 /* exported subroutines */
 
 int matstrk(con mainv a,cchar *sp,int sl) noex {
-	int		i = 0 ; /* return-value */
+	int		ai = 0 ; /* return-value */
 	bool 		f = false ;
 	if (a && sp) ylikely {
 	    if (sl > 0) {
 	        cint sch = mkchar(sp[0]) ;
-	        for ( ; a[i] ; i += 1) {
-		    if (sch == mkchar(a[i][0])) {
-		        f = cmpstrkeyw(a[i],sp,sl) ;
+	        for ( ; a[ai] ; ai += 1) {
+		    if (sch == mkchar(a[ai][0])) {
+		        f = cmpstrkw(a[ai],sp,sl) ;
 		    } /* end */
 		    if (f) break ;
 	        } /* end for */
 	    } else if (sl < 0) {
 	        cint sch = mkchar(sp[0]) ;
-	        for ( ; a[i] ; i += 1) {
-	            if (sch == mkchar(a[i][0])) {
-		        f = (cmpstrkey(a[i],sp) == 0) ;
+	        for ( ; a[ai] ; ai += 1) {
+	            if (sch == mkchar(a[ai][0])) {
+		        f = (cmpstrk(a[ai],sp) == 0) ;
 		    } /* end */
 		    if (f) break ;
 	        } /* end for */
 	    } /* end if */
 	} /* end if (non-null) */
-	return (f) ? i : -1 ;
+	return (f) ? ai : -1 ;
 } /* end subroutine (matstrk) */
 
 
