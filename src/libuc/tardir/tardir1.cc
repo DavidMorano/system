@@ -36,7 +36,6 @@ module ;
 #include	<strn.h>		/* LIBUC */
 #include	<sfx.h>			/* LIBUC */
 #include	<six.h>			/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 #include	<dprint.hh>		/* LIBU debugging */
 
