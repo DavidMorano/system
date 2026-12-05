@@ -90,19 +90,7 @@ extern "C" {
 
 /* forward references */
 
-local int comstrxc(toxc_f toxc,cchar *bs,cchar *sp,int n) noex {
-	int		i = -1 ; /* return-value */
-	if (bs && sp) ylikely {
-	    int ch1, ch2 ;
-	    if (n < 0) n = INT_MAX ;
-	    for (i = 0 ; (i < n) && bs[i] && sp[i] ; i += 1) {
-		ch1 = mkchar(bs[i]) ;
-		ch2 = mkchar(sp[i]) ;
-	        if (toxc(ch1) != toxc(ch2)) break ;
-	    } /* end for */
-	} /* end if (non-null) */
-	return i ;
-} /* end subroutine (comstrxc) */
+local int comstrxc(toxc_f,ccharp,ccharp,int) noex ;
 
 
 /* local variables */
@@ -124,5 +112,24 @@ int comstric(cchar *bs,cchar *sp,int sl) noex {
 int comstrfc(cchar *bs,cchar *sp,int sl) noex {
 	return comstrxc(tofc,bs,sp,sl) ;
 } /* end subroutine (comstrfc) */
+
+
+/* local subroutines */
+
+local int comstrxc(toxc_f tox,cchar *bs,cchar *sp,int n) noex {
+	int		i = -1 ; /* return-value */
+	if (bs && sp) ylikely {
+	    int rc ;
+	    int ch1, ch2 ;
+	    if (n < 0) n = INT_MAX ;
+	    for (i = 0 ; i < n ; i += 1) {
+		ch1 = mkchar(bs[i]) ;
+		ch2 = mkchar(sp[i]) ;
+	        rc = tox(ch1) - tox(ch2) ;
+		if (rc || !ch1 || !ch2) break ;
+	    } /* end for */
+	} /* end if (non-null) */
+	return i ;
+} /* end subroutine (comstrxc) */
 
 
