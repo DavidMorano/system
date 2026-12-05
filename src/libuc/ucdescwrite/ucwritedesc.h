@@ -43,16 +43,12 @@
 
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<clanguage.h>
-#include	<usysbase.h>
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	uc_writedesc(int,int,int) noex ;
-
+EXTERNC_beg
+    extern int	uc_writedesc(int,int,int) noex ;
 EXTERNC_end
 
 
