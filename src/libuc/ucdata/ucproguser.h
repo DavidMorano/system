@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int ucproguser_init		() noex ;
     extern int ucproguser_nameset	(cchar *,int,uid_t,int) noex ;
     extern int ucproguser_nameget	(char *,int,uid_t) noex ;
