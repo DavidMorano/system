@@ -23,7 +23,7 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_bind(int,cvoid *,int) noex ;
 extern int	uc_getpeername(int,void *,int *) noex ;
