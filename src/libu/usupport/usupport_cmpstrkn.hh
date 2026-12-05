@@ -27,9 +27,9 @@
 
 
 namespace libu {
-    extern int	cmpstrknbc		(cchar *,cchar *,int) noex ;
-    extern int	cmpstrknic		(cchar *,cchar *,int) noex ;
-    extern int	cmpstrknfc		(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknbc	(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknic	(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknfc	(cchar *,cchar *,int) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
@@ -39,18 +39,18 @@ namespace libu {
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int	cmpstrknbco		(cchar *,cchar *,int) noex ;
-    extern int	cmpstrknbcr		(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknbco	(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknbcr	(cchar *,cchar *,int) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int	cmpstrknico		(cchar *,cchar *,int) noex ;
-    extern int	cmpstrknicr		(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknico	(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknicr	(cchar *,cchar *,int) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
-    extern int	cmpstrknfco		(cchar *,cchar *,int) noex ;
-    extern int	cmpstrknfcr		(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknfco	(cchar *,cchar *,int) noex ;
+    extern int	cmpstrknfcr	(cchar *,cchar *,int) noex ;
 } /* end namespace (libu) */
 
 namespace libu {
