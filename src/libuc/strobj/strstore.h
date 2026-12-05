@@ -62,7 +62,7 @@ typedef STRSTORE	strstore ;
 typedef STRSTORE_CH	strstore_ch ;
 typedef STRSTORE_CUR	strstore_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int strstore_start	(strstore *,int,int) noex ;
     extern int strstore_already	(strstore *,cchar *,int) noex ;
     extern int strstore_add	(strstore *,cchar *,int) noex ;
@@ -76,7 +76,7 @@ EXTERNC_begin
     extern int strstore_finish	(strstore *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int strstore_strsize	(strstore *) noex ;
     extern int strstore_strmk	(strstore *,char *,int) noex ;
     extern int strstore_recsize	(strstore *) noex ;
