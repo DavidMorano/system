@@ -35,7 +35,7 @@ struct thrcomm_head {
 
 typedef THRCOMM		thrcomm ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	thrcomm_start(thrcomm *,int) noex ;
 extern int	thrcomm_cmdsend(thrcomm *,int,int) noex ;
