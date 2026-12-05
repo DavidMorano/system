@@ -84,7 +84,6 @@ import libutil ;			/* |memcopy(3u)| */
 
 /* imported names */
 
-using usys::strwcpy ;			/* subroutine */
 using usys::strbcpy ;			/* subroutine */
 
 
@@ -123,7 +122,7 @@ int storebuf_xxxx(char *rp,int rl,int i,int dlen,ctx_f<T> ctx,T v) noex {
 	            if (char dbuf[dlen+1] ; (rs = ctx(dbuf,dlen,v)) >= 0) {
 	                len = rs ;
 	                if ((rl < 0) || ((rl - i) >= len)) {
-	                    strwcpy(bp,dbuf,len) ;
+	                    strcpyw(bp,dbuf,len) ;
 	                } else {
 		            rs = SR_OVERFLOW ;
 		        } /* end if (ok) */
@@ -237,7 +236,7 @@ int storebuf_strw(char *rbuf,int rlen,int i,cchar *sp,int sl) noex {
 	            } /* end if */
 	            *bp = eos ;
 		} else {
-		    bp = strwcpy(bp,sp,sl) ;
+		    bp = strcpyw(bp,sp,sl) ;
 	        } /* end if */
 		len = intconv(bp - (rbuf + i)) ;
 	    } /* end if (valid) */
