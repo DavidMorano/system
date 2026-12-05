@@ -25,10 +25,8 @@
 #include	<stdfnames.h>
 
 
-EXTERNC_begin
-
-extern cchar	*strstdfname(int,cchar *) noex ;
-
+EXTERNC_beg
+    extern cchar	*strstdfname(int,cchar *) noex ;
 EXTERNC_end
 
 
