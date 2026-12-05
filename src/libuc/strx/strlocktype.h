@@ -26,8 +26,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern cchar *strlocktype(int) noex ;
+EXTERNC_beg
+    extern cchar *strlocktype(int) noex ;
 EXTERNC_end
 
 
