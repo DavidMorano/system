@@ -29,7 +29,7 @@
 #ifndef	TYPEDEF_VECENTCMP
 #define	TYPEDEF_VECENTCMP
 EXTERNC_beg
-typedef int (*vecsorthand_cmpf)(cvoid *,cvoid *) noex ;
+    typedef int (*vecsorthand_cmpf)	(cvoid *,cvoid *) noex ;
 EXTERNC_end
 #endif /* TYPEDEF_VECENTCMP */
 
@@ -38,7 +38,7 @@ struct vecsorthand_head {
 	void		**va ;
 	int		cnt ;		/* count of items in list */
 	int		idx ;		/* highest index */
-	int		ext ;		/* extent of array */
+	int		xten ;		/* extent of array */
 } ; /* end struct */
 
 #ifdef	__cplusplus
@@ -134,15 +134,16 @@ typedef VECSORTHAND	vecsorthand ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int vecsorthand_start	(vecsorthand *,vecsorthand_cmpf,int) noex ;
-extern int vecsorthand_finish	(vecsorthand *) noex ;
-extern int vecsorthand_add	(vecsorthand *,cvoid *) noex ;
-extern int vecsorthand_get	(vecsorthand *,int,void *) noex ;
-extern int vecsorthand_del	(vecsorthand *,int) noex ;
-extern int vecsorthand_delent	(vecsorthand *,cvoid *) noex ;
-extern int vecsorthand_count	(vecsorthand *) noex ;
-extern int vecsorthand_present	(vecsorthand *,cvoid *) noex ;
-extern int vecsorthand_search	(vecsorthand *,cvoid *,void *) noex ;
+    extern int vecsorthand_start	(vecsorthand *,
+	    					vecsorthand_cmpf,int) noex ;
+    extern int vecsorthand_finish	(vecsorthand *) noex ;
+    extern int vecsorthand_add		(vecsorthand *,cvoid *) noex ;
+    extern int vecsorthand_get		(vecsorthand *,int,void *) noex ;
+    extern int vecsorthand_del		(vecsorthand *,int) noex ;
+    extern int vecsorthand_delent	(vecsorthand *,cvoid *) noex ;
+    extern int vecsorthand_count	(vecsorthand *) noex ;
+    extern int vecsorthand_present	(vecsorthand *,cvoid *) noex ;
+    extern int vecsorthand_search	(vecsorthand *,cvoid *,void *) noex ;
 EXTERNC_end
 
 
