@@ -89,7 +89,7 @@ extern "C" {
 /* forward references */
 
 local inline bool isend(int ch) noex {
-    	return (ch == '=') || (ch == '\0') ;
+    	return (ch == '=') || (ch == eos) ;
 } /* end subroutine */
 
 local int strkeyxcmp(toxc_f tox,cchar *e1p,cchar *e2p) noex {
