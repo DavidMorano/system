@@ -26,7 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnvalcmp(cchar *,cchar *,int = -1) noex ;
 EXTERNC_end
 
