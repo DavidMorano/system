@@ -38,12 +38,11 @@ module ;
 #include	<cstdlib>		/* CSTD */
 #include	<stdexcept>		/* C++STD |std::out_of_range(3c++)| */
 #include	<string>		/* C++STD */
-#include	<string_view>		/* C++STD */
+#include	<stringview>		/* C++STD */
 #include	<algorithm>		/* C++STD |ranges::sort(3c++)| */
 #include	<vector>		/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usyscalls.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
 #include	<ulogerror.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU |eol| */
@@ -63,7 +62,6 @@ using std::string ;			/* type */
 using std::string_view ;		/* type */
 using std::ranges::sort ;		/* niebloid */
 using std::ranges::binary_search ;	/* niebloid */
-using libu::cmpstrkn ;			/* subroutine */
 
 
 /* local typedefs */
