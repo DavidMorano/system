@@ -274,7 +274,7 @@ local int gettermtype(cchar *sp,int µsl) noex {
     	int		tt = 0 ; /* return-value */
 	if (int sl ; (sl = getlenstr(sp,µsl)) > 0) {
 	    rs = SR_NOTFOUND ;
-	    if (int mi ; (mi = matostr(terms,2,sp,sl)) >= 0) {
+	    if (int mi ; (mi = matstro(terms,2,sp,sl)) >= 0) {
 		rs = SR_OK ;
 	        switch (mi) {
 	        case term_vt100:
@@ -297,7 +297,7 @@ local int gettermtype(cchar *sp,int µsl) noex {
 		    rs = SR_BUGCHECK ;
 		    break ;
 	        } /* end switch */
-	    } /* end if (matostr) */
+	    } /* end if (matstro) */
 	} /* end if (getlenstr) */
 	DEBPRINTF("ret rs=%d tt=%d\n",rs,tt) ;
 	return (rs >= 0) ? tt : rs ;
