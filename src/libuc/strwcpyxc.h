@@ -26,28 +26,26 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern char	* strwcpybc (char *,cchar *,int) noex ;
-extern char	* strwcpylc (char *,cchar *,int) noex ;
-extern char	* strwcpyuc (char *,cchar *,int) noex ;
-extern char	* strwcpyfc (char *,cchar *,int) noex ;
+EXTERNC_beg
+    extern char	* strwcpybc (char *,cchar *,int) noex ;
+    extern char	* strwcpylc (char *,cchar *,int) noex ;
+    extern char	* strwcpyuc (char *,cchar *,int) noex ;
+    extern char	* strwcpyfc (char *,cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline char	* strwcpybc (char *dp,cchar *sp) noex {
+    inline char	* strwcpybc (char *dp,cchar *sp) noex {
 	return strwcpybc(dp,sp,-1) ;
-} /* end */
-inline char	* strwcpylc (char *dp,cchar *sp) noex {
+    } /* end */
+    inline char	* strwcpylc (char *dp,cchar *sp) noex {
 	return strwcpylc(dp,sp,-1) ;
-} /* end */
-inline char	* strwcpyuc (char *dp,cchar *sp) noex {
+    } /* end */
+    inline char	* strwcpyuc (char *dp,cchar *sp) noex {
 	return strwcpyuc(dp,sp,-1) ;
-} /* end */
-inline char	* strwcpyfc (char *dp,cchar *sp) noex {
+    } /* end */
+    inline char	* strwcpyfc (char *dp,cchar *sp) noex {
 	return strwcpyfc(dp,sp,-1) ;
-} /* end */
-
+    } /* end */
 #endif /* __cplusplus */
 
 
