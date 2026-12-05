@@ -98,29 +98,27 @@
 #include	<uctruncate.h>
 
 
-EXTERNC_begin
-
-extern int	uc_access	(cchar *,int) noex ;
-extern int	uc_chmod	(cchar *,mode_t) noex ;
-extern int	uc_chown	(cchar *,uid_t,gid_t) noex ;
-extern int	uc_mkdir	(cchar *,mode_t) noex ;
-extern int	uc_link		(cchar *,cchar *) noex ;
-extern int	uc_lstat	(cchar *,ustat *) noex ;
-extern int	uc_minmod	(cchar *,mode_t) noex ;
-extern int	uc_pathconf	(cchar *,int,long *) noex ;
-extern int	uc_readlink	(cchar *,char *,int) noex ;
-extern int	uc_remove	(cchar *) noex ;
-extern int	uc_resolvepath	(cchar *,char *,int) noex ;
-extern int	uc_realpath	(cchar *,char *) noex ;
-extern int	uc_rmdir	(cchar *) noex ;
-extern int	uc_stat		(cchar *,ustat *) noex ;
-extern int	uc_statfs	(cchar *,ustatfs *) noex ;
-extern int	uc_statvfs	(cchar *,ustatvfs *) noex ;
-extern int	uc_symlink	(cchar *,cchar *) noex ;
-extern int	uc_unlink	(cchar *) noex ;
-extern int	uc_unlinksem	(cchar *) noex ;
-extern int	uc_unlinkshm	(cchar *) noex ;
-
+EXTERNC_beg
+    extern int	uc_access	(cchar *,int) noex ;
+    extern int	uc_chmod	(cchar *,mode_t) noex ;
+    extern int	uc_chown	(cchar *,uid_t,gid_t) noex ;
+    extern int	uc_mkdir	(cchar *,mode_t) noex ;
+    extern int	uc_link		(cchar *,cchar *) noex ;
+    extern int	uc_lstat	(cchar *,ustat *) noex ;
+    extern int	uc_minmod	(cchar *,mode_t) noex ;
+    extern int	uc_pathconf	(cchar *,int,long *) noex ;
+    extern int	uc_readlink	(cchar *,char *,int) noex ;
+    extern int	uc_remove	(cchar *) noex ;
+    extern int	uc_resolvepath	(cchar *,char *,int) noex ;
+    extern int	uc_realpath	(cchar *,char *) noex ;
+    extern int	uc_rmdir	(cchar *) noex ;
+    extern int	uc_stat		(cchar *,ustat *) noex ;
+    extern int	uc_statfs	(cchar *,ustatfs *) noex ;
+    extern int	uc_statvfs	(cchar *,ustatvfs *) noex ;
+    extern int	uc_symlink	(cchar *,cchar *) noex ;
+    extern int	uc_unlink	(cchar *) noex ;
+    extern int	uc_unlinksem	(cchar *) noex ;
+    extern int	uc_unlinkshm	(cchar *) noex ;
 EXTERNC_end
 
 
