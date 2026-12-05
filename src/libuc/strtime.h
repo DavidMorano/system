@@ -43,20 +43,20 @@ enum strtimetypes {
 } ; /* end enum (strtimetypes) */
 
 
-EXTERNC_begin
-extern char *strtime_log	(time_t,char *) noex ;
-extern char *strtime_msg	(time_t,char *) noex ;
-extern char *strtime_std	(time_t,char *) noex ;
-extern char *strtime_logz	(time_t,char *) noex ;
-extern char *strtime_edate	(time_t,char *) noex ;
-extern char *strtime_gmlog	(time_t,char *) noex ;
-extern char *strtime_hdate	(time_t,char *) noex ;
-extern char *strtime_gmlogz	(time_t,char *) noex ;
-extern char *strtime_gmtstd	(time_t,char *) noex ;
-extern char *strtime_date	(time_t,char *,strtimetypes) noex ;
-extern char *strtime_scandate	(time_t,char *) noex ;
-extern char *strtime_elapsed	(time_t,char *) noex ;
-extern char *strtime_nist	(time_t,char *,nistinfo *) noex ;
+EXTERNC_beg
+    extern char *strtime_log		(time_t,char *) noex ;
+    extern char *strtime_msg		(time_t,char *) noex ;
+    extern char *strtime_std		(time_t,char *) noex ;
+    extern char *strtime_logz		(time_t,char *) noex ;
+    extern char *strtime_edate		(time_t,char *) noex ;
+    extern char *strtime_gmlog		(time_t,char *) noex ;
+    extern char *strtime_hdate		(time_t,char *) noex ;
+    extern char *strtime_gmlogz		(time_t,char *) noex ;
+    extern char *strtime_gmtstd		(time_t,char *) noex ;
+    extern char *strtime_date		(time_t,char *,strtimetypes) noex ;
+    extern char *strtime_scandate	(time_t,char *) noex ;
+    extern char *strtime_elapsed	(time_t,char *) noex ;
+    extern char *strtime_nist		(time_t,char *,nistinfo *) noex ;
 EXTERNC_end
 
 
