@@ -35,14 +35,12 @@
 #include	<funcodes.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	uc_read		(int,void *,int) noex ;
-extern int	uc_reade	(int,void *,int,int,int) noex ;
-extern int	uc_readlnto	(int fd,char *lbuf,int llen,int to) noex ;
-extern int	uc_readln	(int fd,char *lbuf,int llen) noex ;
-extern int	uc_readn	(int fd,void *abuf,int alen) noex ;
-
+EXTERNC_beg
+    extern int	uc_read		(int,void *,int) noex ;
+    extern int	uc_reade	(int,void *,int,int,int) noex ;
+    extern int	uc_readlnto	(int fd,char *lbuf,int llen,int to) noex ;
+    extern int	uc_readln	(int fd,char *lbuf,int llen) noex ;
+    extern int	uc_readn	(int fd,void *abuf,int alen) noex ;
 EXTERNC_end
 
 
