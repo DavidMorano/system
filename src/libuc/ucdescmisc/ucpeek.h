@@ -40,7 +40,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_peek(int,void *,int) noex ;
 
