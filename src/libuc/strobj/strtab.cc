@@ -104,10 +104,9 @@
 
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<climits>		/* CSTD */
-#include	<cstddef>		/* CSTD |nullptr_t| */
+#include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD */
-#include	<new>			/* C++STD |nothrow(3c++)| */
+#include	<new>			/* C++STD placement-new */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<ulogerror.h>		/* LIBU */
@@ -118,7 +117,6 @@
 #include	<hash.h>		/* LIBUC */
 #include	<hashindex.h>		/* LIBUC */
 #include	<nextpowtwo.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"strtab.h"
@@ -141,8 +139,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 
 /* imported namespaces */
-
-using std::nothrow ;			/* constant */
 
 
 /* local typedefs */
@@ -172,6 +168,7 @@ struct strentry {
 template<typename ... Args>
 local inline int strtab_ctor(strtab *op,Args ... args) noex {
 	cnullptr	np{} ;
+	cnothrow	nt{} ;
 	int		rs = SR_FAULT ;
 	if (op && (args && ...)) ylikely {
 	    rs = SR_NOMEM ;
@@ -180,9 +177,9 @@ local inline int strtab_ctor(strtab *op,Args ... args) noex {
 	    op->chsz = 0 ;
 	    op->stsz = 0 ;
 	    op->cnt = 0 ;
-	    if ((op->clp = new(nothrow) vechand) != np) ylikely {
-		if ((op->hlp = new(nothrow) hdb) != np) ylikely {
-		    if ((op->lap = new(nothrow) lookaside) != np) ylikely {
+	    if ((op->clp = new(nt) vechand) != np) ylikely {
+		if ((op->hlp = new(nt) hdb) != np) ylikely {
+		    if ((op->lap = new(nt) lookaside) != np) ylikely {
 			rs = SR_OK ;
 		    } /* end if (new-lookaside) */
 		    if (rs < 0) {
@@ -410,14 +407,14 @@ int strtab_strmk(strtab *op,char *tabdata,int tabsize) noex {
 	    		    strtab_ch	*chp = chunkp(vp) ;
 	        	    if (chp) {
 	            		if (chp->cdata) {
-	                	    memcpy(bp,chp->cdata,chp->cl) ;
+	                	    memcopy(bp,chp->cdata,chp->cl) ;
 	                	    bp += chp->cl ;
 	            		}
 	        	    }
 	    		} /* end for */
 	    		while (bp < (tabdata + tabsize)) {
-	        	    *bp++ = '\0' ;
-	    		}
+	        	    *bp++ = eos ;
+	    		} /* end while */
 		    } /* end if (tabsize OK) */
 		} /* end if (valid) */
 	} /* end if (magic) */
@@ -427,7 +424,7 @@ int strtab_strmk(strtab *op,char *tabdata,int tabsize) noex {
 int strtab_recsize(strtab *op) noex {
 	int		rs ;
 	if ((rs = strtab_magic(op)) >= 0) ylikely {
-	    cint	n = (op->cnt + 1) ;
+	    cint n = (op->cnt + 1) ;
 	    rs = (n + 1) * szof(int) ;
 	} /* end if (magic) */
 	return rs ;
@@ -439,9 +436,9 @@ int strtab_recmk(strtab *op,int *rec,int recsize) noex {
 	if ((rs = strtab_magic(op,rec)) >= 0) ylikely {
 	    cint	n = (op->cnt + 1) ;
 	    {
-	        cint	rsize = (n + 1) * szof(int) ;
+	        cint	rsz = (n + 1) * szof(int) ;
 	        rs = SR_OVERFLOW ;
-	        if (recsize >= rsize) {
+	        if (recsize >= rsz) {
 	            hdb_cur	cur{} ;
 	            int		*ip ;
 	            rec[c++] = 0 ;	/* ZERO-entry is NUL-string */
@@ -716,13 +713,13 @@ local int chunk_add(strtab_ch *chp,cc *sp,int sl,cc **spp) noex {
 	if (amount <= (chp->csz - chp->cl)) {
 	    char	*bp = (chp->cdata + chp->cl) ;
 	    *spp = bp ;
-	    strwcpy(bp,sp,sl) ;
+	    strcpyw(bp,sp,sl) ;
 	    chp->cl += amount ;
 	    chp->count += 1 ;
 	} else {
 	    *spp = nullptr ;
 	    rs = SR_NOANODE ;
-	}
+	} /* end if (error) */
 	return rs ;
 } /* end subroutine (chunk_add) */
 
@@ -753,7 +750,7 @@ int strtab::indmk(int (*it)[3],int itsize,int nskip) noex {
 void strtab::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("strtab",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (strtab::dtor) */
 
 strtab::operator int () noex {
