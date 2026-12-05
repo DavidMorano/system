@@ -26,8 +26,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern cchar	*strabbrsig(int) noex ;
+EXTERNC_beg
+    extern cchar	*strabbrsig(int) noex ;
 EXTERNC_end
 
 
