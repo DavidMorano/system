@@ -38,6 +38,11 @@
 	>=0		index of match in array
 	<0		no match found (not further distinguished)
 
+	Notes:
+	1. This version does not use the |comstrkw(3usys)| subroutine
+	because that subroutine is not currently in the LIBU USYS
+	partition.
+
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
@@ -77,8 +82,8 @@ using libu::comstrk ;			/* subroutine */
 
 /* forward references */
 
-constexpr bool keyend(cint ch) noex {
-	return (((ch) == '\0') || ((ch) == '=')) ;
+constexpr bool isend(cint ch) noex {
+	return (((ch) == eos) || ((ch) == '=')) ;
 } /* end subroutine */
 
 
@@ -92,32 +97,31 @@ constexpr bool keyend(cint ch) noex {
 
 namespace libu {
     int matstrk(con mainv a,cchar *sp,int sl) noex {
-    	int		rc = -1 ;
+    	int		ai = 0 ; /* return-value */
+	bool 		f = false ;
 	if (a && sp) ylikely {
-	    cint	sch = sp[0] ; /* ok: everything promotes the same */
-	    int		i = 0 ; /* used-afterwards */
-	    bool 	f = false ;
-	    if (sl >= 0) {
-	        for (int m ; a[i] ; i += 1) {
-		    if ((m = (sch == a[i][0])) > 0) {
-		        m = comstrk(a[i],sp,sl) ;
+	    if (sl > 0) {
+	        cint sch = sp[0] ; /* ok: everything promotes the same */
+	        for (int m ; a[ai] ; ai += 1) {
+		    if ((m = (sch == a[ai][0])) > 0) {
+		        m = comstrk(a[ai],sp,sl) ;
 		    } /* end */
-		    f = (((m == sl) || keyend(sp[m])) && keyend(a[i][m])) ;
+		    f = (((m == sl) || isend(sp[m])) && isend(a[ai][m])) ;
 		    if (f) break ;
 	        } /* end for */
-	    } else {
-	        for ( ; a[i] ; i += 1) {
-	            if (sch == a[i][0]) {
-		        f = (cmpstrk(a[i],sp) == 0) ;
+	    } else if (sl < 0) {
+	        cint sch = sp[0] ; /* ok: everything promotes the same */
+	        for ( ; a[ai] ; ai += 1) {
+	            if (sch == a[ai][0]) {
+		        f = (cmpstrk(a[ai],sp) == 0) ;
 		    } else {
-		        f = (keyend(sp[0]) && keyend(a[i][0])) ;
+		        f = (isend(sp[0]) && isend(a[ai][0])) ;
 		    } /* end */
 		    if (f) break ;
 	        } /* end for */
 	    } /* end if */
-	    rc = (f) ? i : -1 ;
 	} /* end if (non-null) */
-	return rc ;
+	return (f) ? ai : -1 ;
     } /* end subroutine (matstrk) */
 } /* end namespace (libu) */
 
