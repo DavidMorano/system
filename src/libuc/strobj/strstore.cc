@@ -46,17 +46,16 @@
 #include	<climits>		/* CSTD */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD */
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
+#include	<usys.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<vecobj.h>		/* LIBUC */
 #include	<intceil.h>		/* LIBU */
 #include	<hash.h>		/* LIBUC */
 #include	<hashindex.h>		/* LIBUC */
 #include	<nextpowtwo.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"strstore.h"
@@ -144,19 +143,19 @@ local int strstore_dtor(strstore *op) noex {
 	if (op->hlp) {
 	    delete op->hlp ;
 	    op->hlp = nullptr ;
-	}
+	} /* end */
 	if (op->lap) {
 	    delete op->lap ;
 	    op->lap = nullptr ;
-	}
+	} /* end */
 	if (op->nlp) {
 	    delete op->nlp ;
 	    op->nlp = nullptr ;
-	}
+	} /* end */
 	if (op->clp) {
 	    delete op->clp ;
 	    op->clp = nullptr ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (strstore_dtor) */
 
@@ -165,17 +164,17 @@ local inline int strstore_magic(strstore *op,Args ... args) noex {
 	int		rs = SR_FAULT ;
 	if (op && (args && ...)) ylikely {
 	    rs = (op->magval == STRSTORE_MAGIC) ? SR_OK : SR_NOTOPEN ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (strstore_magic) */
 
-local int	strstore_chunknew(strstore *,int) noex ;
-local int	strstore_chunkfins(strstore *) noex ;
-local int	strstore_manage(strstore *,cchar *,int,int) noex ;
+local int	strstore_chunknew	(strstore *,int) noex ;
+local int	strstore_chunkfins	(strstore *) noex ;
+local int	strstore_manage		(strstore *,cchar *,int,int) noex ;
 
-local int	chunk_start(strstore_ch *,int) noex ;
-local int	chunk_adv(strstore_ch *) noex ;
-local int	chunk_finish(strstore_ch *) noex ;
+local int	chunk_start		(strstore_ch *,int) noex ;
+local int	chunk_adv		(strstore_ch *) noex ;
+local int	chunk_finish		(strstore_ch *) noex ;
 
 
 /* local variables */
@@ -189,9 +188,9 @@ local inline int indexlen(int n) noex {
 	return nextpowtwo(n) ;
 } /* end subroutine (indexlen) */
 
-local inline int indexsize(int il) noex {
+local inline int indexsz(int il) noex {
 	return ((il + 1) * 3 * szof(int)) ;
-} /* end subroutine (indexsize) */
+} /* end subroutine (indexsz) */
 
 
 /* exported subroutines */
@@ -243,35 +242,39 @@ int strstore_start(strstore *op,int n,int csz) noex {
 int strstore_finish(strstore *op) noex {
 	int		rs ;
 	int		rs1 ;
+	int		fsz = 0 ; /* return-value */
 	if ((rs = strstore_magic(op)) >= 0) ylikely {
             {
                 rs1 = hdb_finish(op->hlp) ;
                 if (rs >= 0) rs = rs1 ;
-            }
+            } /* end */
             {
                 rs1 = lookaside_finish(op->lap) ;
                 if (rs >= 0) rs = rs1 ;
-            }
+            } /* end */
             {
                 rs1 = vechand_finish(op->nlp) ;
                 if (rs >= 0) rs = rs1 ;
-            }
+            } /* end */
             {
                 rs1 = strstore_chunkfins(op) ;
                 if (rs >= 0) rs = rs1 ;
-            }
+            } /* end */
             {
                 rs1 = vechand_finish(op->clp) ;
                 if (rs >= 0) rs = rs1 ;
-            }
+            } /* end */
             {
                 rs1 = strstore_dtor(op) ;
                 if (rs >= 0) rs = rs1 ;
-            }
+            } /* end */
+	    if (rs >= 0) {
+		fsz = op->totalsz ;
+	    }
             op->csp = nullptr ;
             op->magval = 0 ;
 	} /* end if (magic) */
-	return rs ;
+	return (rs >= 0) ? fsz : rs ;
 } /* end subroutine (strstore_finish) */
 
 int strstore_add(strstore *op,cchar *sp,int sl) noex {
@@ -283,32 +286,36 @@ int strstore_adduniq(strstore *op,cchar *sp,int sl) noex {
 	int		rs ;
 	if ((rs = strstore_already(op,sp,sl)) == nrs) {
 	    rs = strstore_store(op,sp,sl,nullptr) ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (strstore_adduniq) */
 
+/* returns the string-index into the storage area */
 int strstore_store(strstore *op,cchar *sp,int sl,cchar **rpp) noex {
+    	cnullptr	np{} ;
 	int		rs ;
-	int		si = 0 ;
+	int		si = 0 ; /* return-value */
 	if ((rs = strstore_magic(op,sp)) >= 0) ylikely {
 	    if (sl < 0) sl = lenstr(sp) ;
 	    {
 	        strstore_ch	*cckp = op->csp ;
 		cint		amount = (sl + 1) ;
 		char		*ep = nullptr ;
-	        if ((cckp == nullptr) || (amount > (cckp->csz - cckp->i))) {
+	        if ((cckp == np) || (amount > (cckp->csz - cckp->i))) {
 	            rs = strstore_chunknew(op,amount) ;
 	            cckp = op->csp ;
-	        }
+	        } /* end */
 	        if (rs >= 0) ylikely {
 		    ep = (cckp->cdata + cckp->i) ;
-	            si = op->totalsz ;
-	            strwcpy(ep,sp,sl) ;
+	            si = op->totalsz ; /* <- where it will end up */
+	            strcpyw(ep,sp,sl) ;
 	            if ((rs = vechand_add(op->nlp,ep)) >= 0) {
-	                cint	i = rs ;
+	                cint i = rs ;
 	                rs = strstore_manage(op,ep,sl,si) ;
-	                if (rs < 0) vechand_del(op->nlp,i) ;
-	            }
+	                if (rs < 0) {
+			    vechand_del(op->nlp,i) ;
+			} /* end if (error) */
+	            } /* end */
 	        } /* end if */
 	        if (rs >= 0) ylikely {
 	            cckp->i += amount ;
@@ -317,7 +324,7 @@ int strstore_store(strstore *op,cchar *sp,int sl,cchar **rpp) noex {
 	            op->totalsz += amount ;
 	        } /* end if (ok) */
 		if (rpp) {
-		    cchar	*cep = charp(ep) ;
+		    ccharp cep = charp(ep) ;
 		    *rpp = (rs >= 0) ? cep : nullptr ;
 		} /* end */
 	    } /* end block */
@@ -396,7 +403,7 @@ int strstore_size(strstore *op) noex {
 int strstore_strsize(strstore *op) noex {
 	int		rs ;
 	if ((rs = strstore_magic(op)) >= 0) ylikely {
-	    cint	vsz = szof(int) ;
+	    cint vsz = szof(int) ;
 	    rs = iceil(op->totalsz,vsz) ;
 	} /* end if (magic) */
 	return rs ;
@@ -418,7 +425,7 @@ int strstore_strmk(strstore *op,char *tabp,int tabl) noex {
 	    	        if (cckp) {
 	        	    if (cckp->cdata) {
 	            	        c += 1 ;
-	                        memcpy(bp,cckp->cdata,cckp->i) ;
+	                        memcopy(bp,cckp->cdata,cckp->i) ;
 	                        bp += cckp->i ;
 	                    }
 	    	        }
@@ -480,7 +487,7 @@ int strstore_indsize(strstore *op) noex {
 	int		rs ;
 	if ((rs = strstore_magic(op)) >= 0) ylikely {
 	    cint il = indexlen(op->c+1) ;
-	    rs = indexsize(il) ;
+	    rs = indexsz(il) ;
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (strstore_indsize) */
@@ -493,7 +500,7 @@ int strstore_indmk(strstore *op,int (*it)[3],int itsize,int nskip) noex {
 	if ((rs = strstore_magic(op,it)) >= 0) ylikely {
 	    cint	il = indexlen(op->c+1) ;
 	    rs = SR_OVERFLOW ;
-	    if (cint isz = indexsize(il) ; itsize >= isz) ylikely {
+	    if (cint isz = indexsz(il) ; itsize >= isz) ylikely {
                 cint	esz = szof(strentry) ;
 		cint	vn = op->c ;
                 cint	vo = vecobjm.compact ;
