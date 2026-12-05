@@ -25,7 +25,7 @@
 #include	<userattr.h>		/* <- the money shot */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int uc_userattrbeg	() noex ;
     extern int uc_userattrent	(userattr **) noex ;
     extern int uc_userattrnam	(userattr **,cchar *) noex ;
