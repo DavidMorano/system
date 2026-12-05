@@ -31,49 +31,38 @@
 #define	TERMCONSEQ_ARGS		struct termconseq_args
 
 
-EXTERNC_begin
-
-extern int termconseqva	(char *,int,int,cchar *,int,va_list) noex ;
-extern int termconseqa	(char *,int,int,cchar *,int,...) noex ;
-
+EXTERNC_beg
+    extern int termconseqva	(char *,int,int,cchar *,int,va_list) noex ;
+    extern int termconseqa	(char *,int,int,cchar *,int,...) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 #ifdef	COMMENT
-
-local inline int termconseq(char *dp,int dl,int n,
+    local inline int termconseq(char *dp,int dl,int n,
 		int a1 = -1,int a2 = -1,int a3 = -1,int a4 = -1) noex {
 	return termconseqa(dp,dl,n,nullptr,4,a1,a2,a3,a4) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #else /* COMMENT */
-
-template<typename ... Args>
-local inline int termconseq(char *dp,int dl,int nm,Args ... args) noex {
+    template<typename ... Args>
+    local inline int termconseq(char *dp,int dl,int nm,Args ... args) noex {
 	std::nullptr_t	np{} ;
 	cint		na = npack(Args) ;
 	return termconseqa(dp,dl,nm,np,na,args ...) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #endif /* COMMENT */
-
-local inline int termconseqi(char *dp,int dl,int n,cchar *is,
+    local inline int termconseqi(char *dp,int dl,int n,cchar *is,
 		int a1 = -1,int a2 = -1,int a3 = -1,int a4 = -1) noex {
 	return termconseqa(dp,dl,n,is,4,a1,a2,a3,a4) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #else /* __cplusplus */
-
-local inline int termconseq(char *dp,int dl,int n,
+    local inline int termconseq(char *dp,int dl,int n,
 		int a1,int a2,int a3,int a4) noex {
 	return termconseqa(dp,dl,n,nullptr,4,a1,a2,a3,a4) ;
-} /* end subroutine */
-local inline int termconseqi(char *dp,int dl,int n,cchar *is,
+    } /* end subroutine */
+    local inline int termconseqi(char *dp,int dl,int n,cchar *is,
 		int a1,int a2,int a3,int a4) noex {
 	return termconseqa(dp,dl,n,is,4,a1,a2,a3,a4) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
