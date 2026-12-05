@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int ucclustername_init	() noex ;
     extern int ucclustername_set	(cchar *,int,cchar *,int) noex ;
     extern int ucclustername_get	(char *,int,cchar *) noex ;
