@@ -25,17 +25,17 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
+EXTERNC_beg
 extern int uc_clockset	(clockid_t,const TIMESPEC *) noex ;
 extern int uc_clockres	(clockid_t,TIMESPEC *) noex ;
 extern int uc_clockget	(clockid_t,TIMESPEC *) noex ;
+EXTERNC_end
 
+EXTERNC_beg
 local inline int uc_clockreal(TIMESPEC *tsp) noex {
     const clockid_t	cid = CLOCK_REALTIME ;
     return uc_clockget(cid,tsp) ;
 } /* end subroutine (uc_clockreal) */
-
 EXTERNC_end
 
 
