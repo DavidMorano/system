@@ -101,7 +101,7 @@ struct strmgr : strmgr_head {
 typedef STRMGR		strmgr ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int strmgr_start	(strmgr *,char *,int) noex ;
     extern int strmgr_avail	(strmgr *) noex ;
     extern int strmgr_rem	(strmgr *) noex ;
