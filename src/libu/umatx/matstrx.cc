@@ -52,28 +52,10 @@
 	rather than time (without the compiler doing that operation
 	itself).
 
-	Name:
-	matstr
-
-	Description:
-	Match a given counted c-string to an entry in an array
-	of c-strings.
-
-	Synopsis:
-    	int matstr(mainv a,cchar *sp,int sl) noex
-
-	Arguments:
-	a		array of c-strings
-	sp		given counted c-string pointer
-	sl		given counted c-string length
-
-	Returns:
-	>=0		there was a match and this is the matched array index
-	<0		no match
-
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
@@ -113,45 +95,16 @@ extern "C" {
 /* local structures */
 
 namespace {
-    struct matstrx {
+    struct mater {
 	toxc_f		toxc ;
 	comx_f		comx ;
-	matstrx(toxc_f f1,comx_f f2) noex : toxc(f1), comx(f2) { } ;
-	int matpos(con mainv a,cchar *sp,int sl) noex {
-	    cint	lch = toxc(sp[0]) ;
-	    int		i, m ;
-	    for (i = 0 ; a[i] ; i += 1) {
-	        if ((m = ((sl > 0) && (lch == toxc(a[i][0])))) > 0) {
-	           m = comx(a[i],sp,sl) ;
-	        } /* end */
-	        if ((m == sl) && (a[i][m] == eos)) break ;
-	    } /* end for */
-	    return i ;
-	} /* end method (matpos) */
-	int matneg(con mainv a,cchar *sp,int) noex {
-	    cint	lch = toxc(sp[0]) ;
-	    int		i, m ;
-	    for (i = 0 ; a[i] ; i += 1) {
-	        if ((m = (lch == toxc(a[i][0]))) > 0) {
-	            m = comx(a[i],sp,-1) ;
-	        } /* end */
-	        if ((a[i][m] == eos) && (sp[m] == eos)) break ;
-	    } /* end for */
-	    return i ;
-	} /* end method (matneg) */
-	int operator () (con mainv a,cchar *sp,int sl) noex {
-    	    int		rc = -1 ;
-	    if (a && sp) {
-	        int	i{} ; /* used-afterwards */
-	        if (sl >= 0) {
-		    i = matpos(a,sp,sl) ;
-	        } else {
-		    i = matneg(a,sp,sl) ;
-	        } /* end if */
-	        rc = (a[i]) ? i : -1 ;
-	    } /* end if (non-null) */
-	    return rc ;
-        } /* end method (operator) */
+	mater(toxc_f f1,comx_f f2) noex : toxc(f1), comx(f2) { } ;
+	int matpos	(con mainv,ccharp,int) const noex ;
+	int matneg	(con mainv,ccharp,int) const noex ;
+	int operator () (con mainv,ccharp,int) const noex ;
+        int tox(int ch) const noex {
+            return toxc(ch & UCHAR_MAX) ;
+        } ; /* end */
     } ; /* end struct (matstrx) */
 } /* end namespace */
 
@@ -168,16 +121,57 @@ namespace {
 /* exported subroutines */
 
 int matstrbc(con mainv a,cchar *sp,int sl) noex {
-	matstrx mo(tobc,comstrbc) ;
+	mater mo(tobc,comstrbc) ;
 	return mo(a,sp,sl) ;
 } /* end subroutine (matstrbc) */
 int matstric(con mainv a,cchar *sp,int sl) noex {
-	matstrx mo(touc,comstric) ;
+	mater mo(touc,comstric) ;
 	return mo(a,sp,sl) ;
 } /* end subroutine (matstric) */
 int matstrfc(con mainv a,cchar *sp,int sl) noex {
-	matstrx mo(tofc,comstrfc) ;
+	mater mo(tofc,comstrfc) ;
 	return mo(a,sp,sl) ;
 } /* end subroutine (matstrfc) */
+
+
+/* local subroutines */
+
+int mater::matpos(con mainv a,cchar *sp,int sl) const noex {
+         cint		lch = tox(sp[0]) ;
+         int		ai = 0 ;
+         for (int m ; a[ai] ; ai += 1) {
+             if ((m = ((sl > 0) && (lch == tox(a[ai][0])))) > 0) {
+                m = comx(a[ai],sp,sl) ;
+             } /* end */
+             if ((m == sl) && (a[ai][m] == eos)) break ;
+         } /* end for */
+         return ai ;
+} /* end method (matpos) */
+
+int mater::matneg(con mainv a,cchar *sp,int) const noex {
+         cint        lch = tox(sp[0]) ;
+         int         ai = 0 ;
+         for (int m ; a[ai] ; ai += 1) {
+             if ((m = (lch == tox(a[ai][0]))) > 0) {
+                 m = comx(a[ai],sp,-1) ;
+             } /* end */
+             if ((a[ai][m] == eos) && (sp[m] == eos)) break ;
+         } /* end for */
+         return ai ;
+} /* end method (matneg) */
+
+int mater::operator () (con mainv a,cchar *sp,int sl) const noex {
+	cnullptr	np{} ;
+        int		ai = -1 ;
+        if (a && sp) ylikely {
+            if (sl >= 0) {
+                ai = matpos(a,sp,sl) ;
+            } else {
+                ai = matneg(a,sp,sl) ;
+            } /* end if */
+            if (a[ai] == np) ai = -1 ;
+        } /* end if (non-null) */
+	return ai ;
+} /* end method (operator) */
 
 
