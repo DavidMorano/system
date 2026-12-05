@@ -38,10 +38,8 @@ struct termtype_head {
 
 typedef	TERMTYPE	termtype ;
 
-EXTERNC_begin
-
-extern int	termtypemat(const termtype *,cshort *,cshort *) noex ;
-
+EXTERNC_beg
+    extern int	termtypemat(const termtype *,cshort *,cshort *) noex ;
 EXTERNC_end
 
 
