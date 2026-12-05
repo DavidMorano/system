@@ -107,7 +107,7 @@ namespace {
 		    cuchar uch1 = uchar(*s1) ;
 		    cuchar uch2 = uchar(*s2) ;
 		    if ((f = (uch1 < uch2)) == false) {
-			f = ((uch1 == uch2) && (cmpstrkey(s1,s2) < 0)) ;
+			f = ((uch1 == uch2) && (cmpstrk(s1,s2) < 0)) ;
 		    }
 		} /* end block */
 		return f ;
@@ -224,7 +224,7 @@ int namemgr::operator () (cchar *sp,int sl) const noex {
 		cuchar uch_a = uchar(an[0]) ;
 		cuchar uch_s = uchar(sp[0]) ;
 		if ((f = (uch_a < uch_s)) == false) {
-		    f = ((uch_a == uch_s) && (cmpstrkeyn(an,sp,sl) < 0)) ;
+		    f = ((uch_a == uch_s) && (cmpstrkn(an,sp,sl) < 0)) ;
 		}
 	    } /* end block */
             return f ;
@@ -234,7 +234,7 @@ int namemgr::operator () (cchar *sp,int sl) const noex {
         if (cauto it = partition_point(itf,itl,predf) ; it != itl) {
             cauto mat = [this,sp,sl] (int c) noex -> bool {
                 cchar *an = envv[c] ;
-                return (cmpstrkeyn(an,sp,sl) == 0) ;
+                return (cmpstrkn(an,sp,sl) == 0) ;
             } ; /* end lambda (mat) */
             if (cint ii = *it ; mat(ii)) {
                 ei = ii ;
