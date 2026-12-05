@@ -43,7 +43,7 @@ LIBS +=
 OBJ0= ucinproj.o 
 OBJ1= ucclustername.o
 OBJ2= ucprogdata.o ucproguser.o
-OBJ3= ucuserattr.o
+OBJ3= ucuserattr.o ucinfo.o
 
 OBJA= obj0.o obj1.o obj2.o obj3.o
 OBJB=
@@ -139,5 +139,6 @@ ucclustername.o:	ucclustername.cc	ucclustername.h		$(INCS)
 ucprogdata.o:		ucprogdata.cc		ucprogdata.h		$(INCS)
 ucproguser.o:		ucproguser.cc		ucproguser.h		$(INCS)
 ucuserattr.o:		ucuserattr.cc		ucuserattr.h		$(INCS)
+ucinfo.o:		ucinfo.cc		ucinfo.h		$(INCS)
 
 
