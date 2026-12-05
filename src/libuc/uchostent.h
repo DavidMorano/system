@@ -26,10 +26,8 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	uc_hostentfree(HOSTENT *) noex ;
-
+EXTERNC_beg
+    extern int	uc_hostentfree(HOSTENT *) noex ;
 EXTERNC_end
 
 
