@@ -57,7 +57,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
 #include	<strn.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<char.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -213,11 +212,11 @@ local int vecstrx_addwithin(vecstrx *op,cchar *sp,int sl) noex {
 		    f = f || (kp[kl] == '=') ;
 	            if (! f) {
 	                if (kl <= KEYBUFLEN) {
-	                    strwcpy(keybuf,kp,kl) ;
+	                    strcpyw(keybuf,kp,kl) ;
 	                    kp = keybuf ;
 	                } else {
 	                    rs = SR_TOOBIG ;
-			}
+			} /* end if (error) */
 	            } /* end if */
 	            if (rs >= 0) {
 			cauto	vs = cmpvstrk ;
