@@ -83,7 +83,6 @@
 #include	<uclibmem.h>		/* LIBUC */
 #include	<vechand.h>		/* LIBUC */
 #include	<nleadstr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<nextpowtwo.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -221,7 +220,7 @@ int vecpstr_finish(vecpstr *op) noex {
 	    }
 	    op->cnt = 0 ;
 	    op->idx = 0 ;
-	    op->ext = 0 ;
+	    op->xten = 0 ;
 	    op->magval = 0 ;
 	} /* end if (magic) */
 	return rs ;
@@ -297,13 +296,13 @@ int vecpstr_insert(vecpstr *op,int ii,cchar *sp,int µsl) noex {
 	    rs = SR_FAULT ;
 	    if (int sl ; (sl = getlenstr(sp,µsl)) >= 0) {
 		rs = SR_OK ;
-	        if ((op->idx + 1) > op->ext) {
+	        if ((op->idx + 1) > op->xten) {
 	            rs = vecpstr_extvec(op) ;
 	        }
 	        if (rs >= 0) ylikely {
 	            cint	sz = (sl+1) ;
 	            if (char *bp ; (rs = libmem.mall(sz,&bp)) >= 0) {
-	                strwcpy(bp,sp,sl) ;
+	                strcpyw(bp,sp,sl) ;
 	                op->stsz += sz ;
 	                i = vecpstr_insertsp(op,ii,bp) ;
 	            } /* end if (memory-acquire) */
@@ -732,7 +731,7 @@ int vecpstr_recmkstr(vecpstr *op,int *rec,int recs,char *tab,int tabs) noex {
 			    cchar	*ep = op->va[i] ;
 	                    if (ep) {
 	                        rec[c++] = intconv(bp - tab) ;
-	                        bp = (strwcpy(bp,ep,-1) + 1) ;
+	                        bp = (strcpyw(bp,ep,-1) + 1) ;
 		            }
 	                } /* end for */
 	                rec[c] = -1 ;
@@ -760,7 +759,7 @@ int vecpstr_avmkstr(vecpstr *op,cchar **av,int avs,char *tab,int tabs) noex {
 		            cchar	*ep = op->va[i] ;
 	                    if (ep) {
 	                        av[c++] = bp ;
-	                        bp = strwcpy(bp,ep,-1) + 1 ;
+	                        bp = strcpyw(bp,ep,-1) + 1 ;
 		            }
 	                } /* end for */
 	                av[c] = nullptr ;
@@ -824,7 +823,7 @@ local int vecpstr_ctor(vecpstr *op) noex {
 	    op->va = nullptr ;
 	    op->cnt = 0 ;
 	    op->idx = 0 ;
-	    op->ext = 0 ;
+	    op->xten = 0 ;
 	    op->fidx = 0 ;
 	    op->stsz = 0 ;
 	    op->chp = nullptr ;
@@ -957,7 +956,7 @@ local int vecpstr_newchunk(vecpstr *op,int amount) noex {
 
 local int vecpstr_extvec(vecpstr *op,int n) noex {
 	int		rs = SR_OK ;
-	if ((op->idx + 1) > op->ext) {
+	if ((op->idx + 1) > op->xten) {
 	    int		nn ;
 	    int		vasz ;
 	    void	*na{} ;
@@ -968,7 +967,7 @@ local int vecpstr_extvec(vecpstr *op,int n) noex {
 	        vasz = (nn + 1) * szof(char **) ;
 	        rs = libmem.mall(vasz,&na) ;
 	    } else {
-	        nn = (op->ext + 1) * 2 ;
+	        nn = (op->xten + 1) * 2 ;
 	        vasz = (nn + 1) * szof(char **) ;
 	        rs = libmem.rall(op->va,vasz,&na) ;
 	        op->va = nullptr ;
@@ -976,7 +975,7 @@ local int vecpstr_extvec(vecpstr *op,int n) noex {
 	    if (rs >= 0) {
 	        op->va = ccharpp(na) ;
 	        op->va[op->idx] = nullptr ;
-	        op->ext = nn ;
+	        op->xten = nn ;
 	    } /* end if (ok) */
 	} /* end if (needed) */
 	return rs ;
@@ -985,7 +984,7 @@ local int vecpstr_extvec(vecpstr *op,int n) noex {
 local int vecpstr_record(vecpstr *op,cchar *sp) noex {
 	int		rs = SR_OK ;
 	int		i = 0 ;
-	if ((op->idx + 1) > op->ext) {
+	if ((op->idx + 1) > op->xten) {
 	    rs = vecpstr_extvec(op,-1) ;
 	} /* end if */
 	if (rs >= 0) {
@@ -1000,7 +999,7 @@ local int vecpstr_record(vecpstr *op,cchar *sp) noex {
 local int vecpstr_reset(vecpstr *op) noex {
 	op->cnt = 0 ;
 	op->idx = 0 ;
-	op->ext = 0 ;
+	op->xten = 0 ;
 	op->fidx = 0 ;
 	op->stsz = 0 ;
 	return SR_OK ;
@@ -1057,7 +1056,7 @@ local int chunk_add(VPS_CH *chkp,cchar *sp,int sl,cchar **rpp) noex {
 	if (amount <= (chkp->tabsize - chkp->tablen)) {
 	    char	*bp = (chkp->tab + chkp->tablen) ;
 	    {
-	        char *ep = strwcpy(bp,sp,sl) ;
+	        char *ep = strcpyw(bp,sp,sl) ;
 	        chkp->tablen += intconv(ep - bp) ;
 	        chkp->count += 1 ;
 	        *rpp = bp ;
@@ -1075,13 +1074,13 @@ local int chunk_addkeyval(VPS_CH *chkp,cc *kp,int kl,cc *vp,int vl,
 	if (amount <= (chkp->tabsize - chkp->tablen)) {
 	    char	*bp = (chkp->tab + chkp->tablen) ;
 	    {
-		char *ep = strwcpy(bp,kp,kl) ;
+		char *ep = strcpyw(bp,kp,kl) ;
 	        *ep++ = '=' ;
 	        if (vp) {
-	            ep = strwcpy(ep,vp,vl) ;
+	            ep = strcpyw(ep,vp,vl) ;
 	        } else {
-		    *ep++ = '\0' ;
-	        }
+		    *ep++ = eos ;
+	        } /* end */
 	        chkp->tablen += intconv(ep - bp) ;
 	        chkp->count += 1 ;
 	    } /* end block */
