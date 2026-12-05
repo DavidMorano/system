@@ -127,11 +127,14 @@ namespace ucent {
 } /* end namespace (ucent) */
 
 namespace ucent {
-    int si_copystr(SI *sip,cchar **pp,cchar *sp,int sl) noex {
+    int si_copystr(SI *sip,char **pp,cchar *sp,int sl) noex {
 	int		rs = SR_OK ;
-	*pp = nullptr ;
-	if (sp) {
-	    rs = sip->strw(sp,sl,pp) ;
+	if (pp && sp) {
+	    if (ccharp rp{} ; (rs = sip->strw(sp,sl,&rp)) >= 0) {
+		*pp = cast_const<charp>(rp) ;
+	    } else {
+		*pp = nullptr ;
+	    } /* end */
 	} /* end */
 	return rs ;
     } /* end subroutine (si_copystr) */
