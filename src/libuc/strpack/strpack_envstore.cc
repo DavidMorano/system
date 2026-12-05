@@ -48,7 +48,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"strpack.h"
@@ -105,10 +104,10 @@ int strpack_envstorer(SP *op,cc *kp,int kl,cc *vp,int vl,cc **rpp) noex {
 	    }
 	    if (char *ep ; (rs = lm_mall(sz,&ep)) >= 0) ylikely {
 		{
-	            char	*bp = ep ;
-	            bp = strwcpy(bp,kp,kl) ;
+	            char *bp = ep ;
+	            bp = strcpyw(bp,kp,kl) ;
 	            *bp++ = '=' ;
-	            bp = strwcpy(bp,vp,vl) ;
+	            bp = strcpyw(bp,vp,vl) ;
 		    {
 			cint	tl = intconv(bp - ep) ;
 	                rs = strpack_store(op,ep,tl,rpp) ;
