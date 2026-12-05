@@ -41,10 +41,6 @@
 #include	<cmpstrvn.h>
 #include	<cmpstrvw.h>
 
-#include	<cmpstrkey.h>
-#include	<cmpstrkeyn.h>
-#include	<cmpstrkeyw.h>
-
 #include	<cmpval.hh>
 #include	<cmpvstrx.h>
 
