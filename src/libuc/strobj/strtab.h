@@ -107,7 +107,7 @@ typedef STRTAB		strtab ;
 
 typedef STRTAB_CH	strtab_ch ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strtab_start	(strtab *,int) noex ;
     extern int	strtab_finish	(strtab *) noex ;
     extern int	strtab_add	(strtab *,cchar *,int) noex ;
