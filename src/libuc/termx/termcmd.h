@@ -60,10 +60,8 @@ struct termcmd_head {
 typedef	TERMCMD		termcmd ;
 typedef	TERMCMD_FL	termcmd_fl ;
 
-EXTERNC_begin
-
-extern int termcmd_clear(termcmd *) noex ;
-
+EXTERNC_beg
+    extern int termcmd_clear(termcmd *) noex ;
 EXTERNC_end
 
 
