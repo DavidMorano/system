@@ -116,14 +116,14 @@ struct vecpstr_head {
 	int		addnum ;	/* suggested add-number */
 	int		cnt ;		/* total item count */
 	int		idx ;		/* index */
-	int		ext ;		/* extent */
+	int		xten ;		/* extent */
 	int		fidx ;		/* first-index */
 	int		stsz ;		/* string table size */
 } ; /* end struct (vecpstr_head) */
 
 EXTERNC_beg
-typedef int (*vecpstr_vcmp)(cchar **,cchar **) noex ;
-typedef int (*vecpstr_f)(cchar **,cchar **) noex ;
+    typedef int (*vecpstr_vcmp)	(cchar **,cchar **) noex ;
+    typedef int (*vecpstr_f)	(cchar **,cchar **) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
