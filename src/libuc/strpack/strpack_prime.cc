@@ -54,7 +54,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<vechand.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"strpack.h"
@@ -194,12 +193,14 @@ int strpack_store(strpack *op,cchar *sp,int sl,cchar **rpp) noex {
 	        }
 	        if (rs >= 0) ylikely { /* chunk-add */
 	            char	*bp = (chp->cdata + chp->i) ;
-	            strwcpy(bp,sp,sl) ;
+	            strcpyw(bp,sp,sl) ;
 	            chp->i += amount ;
 	            chp->c += 1 ;		/* count in chunk */
 	            op->c += 1 ;		/* count in object */
 	            op->totalsize += amount ;
-	            if (rpp) *rpp = (rs >= 0) ? bp : nullptr ;
+	            if (rpp) {
+			*rpp = (rs >= 0) ? bp : nullptr ;
+		    }
 	        } /* end if (ok) */
 	    } /* end blck */
 	} /* end if (magic) */
