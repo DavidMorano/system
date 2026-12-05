@@ -105,7 +105,7 @@ char *strwcpy(char *dp,cchar *sp,int sl) noex {
     	if (dp && sp) ylikely {
 	    if (sl >= 0) {
 		dp = srscpy(dp,sp,sl) ;
-	        *dp = '\0' ;
+	        *dp = eos ;
 	    } else {
 	        dp = stpcpy(dp,sp) ;
 	    } /* end if */
