@@ -47,7 +47,7 @@
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
-#include	"cmpvstr.h"
+#include	"cmpvstr.h"		/* µCMP */
 
 
 /* local defines */
