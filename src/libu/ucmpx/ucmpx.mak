@@ -52,8 +52,8 @@ OBJ05= cmpstrk.o cmpstrkn.o cmpstrkw.o
 OBJ06= cmpstrv.o cmpstrvn.o cmpstrvw.o
 OBJ07= 
 
-OBJ08= cmpstrkey.o cmpstrkeyn.o cmpstrkeyw.o
-OBJ09= cmpstrval.o cmpstrvaln.o cmpstrvalw.o
+OBJ08=
+OBJ09=
 OBJ10=
 OBJ11=
 
@@ -67,7 +67,7 @@ OBJB= obj04.o obj05.o obj06.o
 OBJC= obj08.o obj09.o
 OBJD= obj12.o obj13.o obj14.o obj15.o
 
-OBJ= obja.o objb.o objc.o objd.o
+OBJ= obja.o objb.o objd.o
 
 
 INCDIRS +=
