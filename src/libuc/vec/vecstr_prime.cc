@@ -101,7 +101,6 @@
 #include	<nulstr.h>		/* LIBU */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<nleadstr.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<intceil.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
@@ -282,10 +281,12 @@ int vecstr_addkeyval(vecstr *op,cchar *kp,int kl,cchar *vp,int vl) noex {
 	        cint	sz = (kl + 1 + vl + 1) ;
 	        if (char *ap ; (rs = libmem.mall(sz,&ap)) >= 0) {
 		    char	*bp = ap ;
-	            bp = strwcpy(bp,kp,kl) ;
+	            bp = strcpyw(bp,kp,kl) ;
 	            *bp++ = '=' ;
-	            if (vp) bp = strwcpy(bp,vp,vl) ;
-	            *bp = '\0' ;
+	            if (vp) {
+			bp = strcpyw(bp,vp,vl) ;
+		    }
+	            *bp = eos ;
 	            op->vstsz += sz ;
 	            i = vecstr_addsp(op,ap) ;
 	        } /* end if (memory-acquire) */
@@ -307,7 +308,7 @@ int vecstr_insert(vecstr *op,int ii,cchar *sp,int µsl) noex {
 	             if (rs >= 0) {
 	                 cint	sz = (sl + 1) ;
 	                 if (char *bp ; (rs = libmem.mall(sz,&bp)) >= 0) {
-	                     strwcpy(bp,sp,sl) ;
+	                     strcpyw(bp,sp,sl) ;
 	                     op->vstsz += sz ;
 	                     i = vecstr_insertsp(op,ii,bp) ;
 	                 } /* end if (memory-acquire) */
@@ -331,7 +332,7 @@ int vecstr_store(vecstr *op,cchar *sp,int µsl,cchar **rpp) noex {
 	        if (rs >= 0) {
 	            cint	sz = (sl + 1) ;
 	            if (char *bp ; (rs = libmem.mall(sz,&bp)) >= 0) {
-	                char *ep = strwcpy(bp,sp,sl) ;
+	                char *ep = strcpyw(bp,sp,sl) ;
 	                op->vstsz += intconv(ep - bp) ;
 	                i = vecstr_addsp(op,bp) ;
 		        if (rpp) *rpp = bp ;
@@ -700,13 +701,13 @@ int vecstr_strmk(vecstr *op,char *tab,int tabs) noex {
 			cchar	*ep = op->va[i] ;
 	                if (ep) {
 	    	            c += 1 ;
-	                    bp = strwcpy(bp,ep,-1) + 1 ;
+	                    bp = strcpyw(bp,ep,-1) + 1 ;
 		        }
 	            } /* end for */
 	        } /* end if (populated) */
 		while (bp < (tab + tabs)) {
-	            *bp++ = '\0' ;
-	        }
+	            *bp++ = eos ;
+	        } /* end while */
 	    } /* end if (supplied table large enough) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? c : rs ;
@@ -785,7 +786,7 @@ int vecstr_recmkstr(vecstr *op,int *rec,int recs,char *tab,int tabs) noex {
 				cchar	*ep = op->va[i] ;
 	                        if (ep) {
 	                            rec[c++] = intconv(bp - tab) ;
-	                            bp = (strwcpy(bp,ep,-1) + 1) ;
+	                            bp = (strcpyw(bp,ep,-1) + 1) ;
 		                }
 	                    } /* end for */
 	                rec[c] = -1 ;		/* <- last record entry */
@@ -814,12 +815,12 @@ int vecstr_avmkstr(vecstr *op,cchar **av,int avs,char *tab,int tabs) noex {
 		            cchar	*ep = op->va[i] ;
 	                    if (ep) {
 	                        av[c++] = bp ;
-	                        bp = strwcpy(bp,ep,-1) + 1 ;
+	                        bp = strcpyw(bp,ep,-1) + 1 ;
 		            }
 	                } /* end for */
 	                av[c] = nullptr ;
-	            }
-	        }
+	            } /* end */
+	        } /* end */
 	    } /* end if (vecstr_cksize) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? c : rs ;
@@ -832,7 +833,7 @@ int vecstr_add(vecstr *op,string *strp) noex {
 	    cchar	*sp = strp->c_str() ;
 	    cint	sl = intconv(strp->size()) ;
 	    rs = vecstr_add(op,sp,sl) ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (vecstr_add) */
 
@@ -857,7 +858,7 @@ local int vecstr_dtor(vecstr *op) noex {
 	int		rs = SR_OK ;
 	if (op->va) {
 	    op->va = nullptr ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (vecstr_dtor) */
 
@@ -922,12 +923,12 @@ local int vecstr_addsp(vecstr *op,cchar *sp) noex {
 	    i = op->vfidx ;
 	    while ((i < op->vidx) && (op->va[i] != nullptr)) {
 	        i += 1 ;
-	    }
+	    } /* end while */
 	    op->vfidx = i + 1 ;
 	    if (i < op->vidx) {
 	        op->va[i] = (char *) sp ;
 	        f_done = true ;
-	    }
+	    } /* end */
 	} /* end if (reuse or conserve) */
 	if (! f_done) {
 	    i = op->vidx ;
@@ -947,14 +948,14 @@ local int vecstr_insertsp(vecstr *op,int ii,cchar *sp) noex {
 	    int		i ;
 	    for (i = (ii + 1) ; i < op->vidx ; i += 1) {
 		if (op->va[i] == nullptr) break ;
-	    }
+	    } /* end for */
 	    if (i == op->vidx) {
 	        op->vidx += 1 ;
 	        op->va[op->vidx] = nullptr ;
-	    }
+	    } /* end if */
 	    for (int j = i ; j > ii ; j -= 1) {
 		op->va[j] = op->va[j-1] ;
-	    }
+	    } /* end for */
 	} /* end if */
 	op->va[ii] = sp ;
 	op->vcnt += 1 ;
