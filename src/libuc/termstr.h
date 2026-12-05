@@ -161,32 +161,30 @@ struct termstr_head {
 
 typedef TERMSTR		termstr ;
 
-EXTERNC_begin
-
-extern int termstr_start	(termstr *,cchar *) noex ;
-extern int termstr_clean	(termstr *) noex ;
-extern int termstr_char		(termstr *,int) noex ;
-extern int termstr_write	(termstr *,cchar *,int) noex ;
-extern int termstr_writegr	(termstr *,int,cchar *,int) noex ;
-extern int termstr_get		(termstr *,cchar **) noex ;
-extern int termstr_ed		(termstr *,int) noex ;
-extern int termstr_el		(termstr *,int) noex ;
-extern int termstr_ec		(termstr *,int) noex ;
-extern int termstr_curu		(termstr *,int) noex ;
-extern int termstr_curd		(termstr *,int) noex ;
-extern int termstr_curl		(termstr *,int) noex ;
-extern int termstr_curr		(termstr *,int) noex ;
-extern int termstr_curh		(termstr *,int,int) noex ;
-extern int termstr_ssr		(termstr *,int,int) noex ;
-extern int termstr_csr		(termstr *,int) noex ;
-extern int termstr_il		(termstr *,int) noex ;
-extern int termstr_ic		(termstr *,int) noex ;
-extern int termstr_dl		(termstr *,int) noex ;
-extern int termstr_dc		(termstr *,int) noex ;
-extern int termstr_irm		(termstr *,int) noex ;
-extern int termstr_cvis		(termstr *,int) noex ;
-extern int termstr_finish	(termstr *) noex ;
-
+EXTERNC_beg
+    extern int termstr_start	(termstr *,cchar *) noex ;
+    extern int termstr_clean	(termstr *) noex ;
+    extern int termstr_char	(termstr *,int) noex ;
+    extern int termstr_write	(termstr *,cchar *,int) noex ;
+    extern int termstr_writegr	(termstr *,int,cchar *,int) noex ;
+    extern int termstr_get	(termstr *,cchar **) noex ;
+    extern int termstr_ed	(termstr *,int) noex ;
+    extern int termstr_el	(termstr *,int) noex ;
+    extern int termstr_ec	(termstr *,int) noex ;
+    extern int termstr_curu	(termstr *,int) noex ;
+    extern int termstr_curd	(termstr *,int) noex ;
+    extern int termstr_curl	(termstr *,int) noex ;
+    extern int termstr_curr	(termstr *,int) noex ;
+    extern int termstr_curh	(termstr *,int,int) noex ;
+    extern int termstr_ssr	(termstr *,int,int) noex ;
+    extern int termstr_csr	(termstr *,int) noex ;
+    extern int termstr_il	(termstr *,int) noex ;
+    extern int termstr_ic	(termstr *,int) noex ;
+    extern int termstr_dl	(termstr *,int) noex ;
+    extern int termstr_dc	(termstr *,int) noex ;
+    extern int termstr_irm	(termstr *,int) noex ;
+    extern int termstr_cvis	(termstr *,int) noex ;
+    extern int termstr_finish	(termstr *) noex ;
 EXTERNC_end
 
 
