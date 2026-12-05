@@ -75,7 +75,7 @@ local int vecsorthand_ctor(vecsorthand *op,Args ... args) noex {
 	    op->va = nullptr ;
 	    op->cnt = 0 ;
 	    op->idx = 0 ;
-	    op->ext = 0 ;
+	    op->xten = 0 ;
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (vecsorthand_ctor) */
@@ -101,7 +101,7 @@ int vecsorthand_start(vecsorthand *op,cmp_f cmpfunc,int vn) noex {
 	    cint	sz = (szof(void **) * (vn + 1)) ;
 	    if (void *vp ; (rs = libmem.mall(sz,&vp)) >= 0) ylikely {
 	        op->va = voidpp(vp) ;
-	        op->ext = vn ;
+	        op->xten = vn ;
 	        {
 	            op->va[0] = nullptr ;
 	            op->cmpf = cmpfunc ;
@@ -123,7 +123,7 @@ int vecsorthand_finish(vecsorthand *op) noex {
 	    } /* end if (memory-release) */
 	    op->cnt = 0 ;
 	    op->idx = 0 ;
-	    op->ext = 0 ;
+	    op->xten = 0 ;
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (vecsorthand_finish) */
@@ -305,23 +305,23 @@ int vecsorthand_search(vecsorthand *op,cvoid *ep,void *vrp) noex {
 
 local int vecsorthand_extend(vecsorthand *op) noex {
 	int		rs = SR_OK ;
-	if ((op->idx + 1) > op->ext) {
+	if ((op->idx + 1) > op->xten) {
 	    cint	ndef = defents ;
 	    int		ne ;
 	    int		sz ;
 	    void	**nva{} ;
-	    if (op->ext == 0) {
+	    if (op->xten == 0) {
 	        ne = ndef ;
 	        sz = (ne * szof(void **)) ;
 	        rs = libmem.mall(sz,&nva) ;
 	    } else {
-	        ne = (op->ext * 2) ;
+	        ne = (op->xten * 2) ;
 	        sz = (ne * szof(void **)) ;
 	        rs = libmem.rall(op->va,sz,&nva) ;
 	    } /* end if */
 	    if (rs >= 0) ylikely {
 	        op->va = nva ;
-	        op->ext = ne ;
+	        op->xten = ne ;
 		op->va[op->idx] = nullptr ;
 	    } /* end if (ok) */
 	} /* end if */
@@ -355,14 +355,14 @@ int vecsorthand::search(cvoid *p,void *rp) noex {
 void vecsorthand::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("vecsorthand",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (vecsorthand::dtor) */
 
 vecsorthand::operator int () noex {
 	int		rs = SR_NOTOPEN ;
 	if (cmpf) {
 	    rs = cnt ;
-	}
+	} /* end */
 	return rs ;
 } /* end method (vecsorthand::operator) */
 
@@ -387,7 +387,7 @@ int vecsorthand_co::operator () (int ai) noex {
 local int topidx(int i) noex {
     	if (i > 0) {
 	    i -= 1 ;
-	}
+	} /* end */
 	return i ;
 } /* end subroutine (topidx) */
 
