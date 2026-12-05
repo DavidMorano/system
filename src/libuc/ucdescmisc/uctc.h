@@ -56,7 +56,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int uc_tcdrain	(int) noex ;
 extern int uc_tcflow	(int,int) noex ;
