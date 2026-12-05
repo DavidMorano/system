@@ -34,12 +34,12 @@ struct varray_head {
 	lookaside	*lap ;
 	int		esz ;		/* element size */
 	int		cnt ;		/* count of items in array */
-	int		ext ;		/* extent of array */
+	int		xten ;		/* extent of array */
 	int		umax ;		/* maximum used */
 } ; /* end struct (varray_head) */
 
 EXTERNC_beg
-typedef int (*varray_vcmp)(cvoid **,cvoid **) noex ;
+    typedef int (*varray_vcmp)	(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
@@ -58,7 +58,7 @@ struct varray_co {
 	    op = p ;
 	    w = m ;
 	} ; /* end */
-	operator int () noex ;
+	operator int	() noex ;
 	int operator () () noex { 
 	    return operator int () ;
 	} ; /* end */
@@ -73,7 +73,7 @@ struct varray : varray_head {
 	    delall	(this,varraymem_delall) ;
 	    audit	(this,varraymem_audit) ;
 	    finish	(this,varraymem_finish) ;
-	    va = nullptr ;
+	    va		= nullptr ;
 	} ; /* end ctor */
 	varray(const varray &) = delete ;
 	varray &operator = (const varray &) = delete ;
@@ -95,17 +95,17 @@ typedef VARRAY		varray ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int varray_start		(varray *,int,int) noex ;
-extern int varray_enumer	(varray *,int,void *) noex ;
-extern int varray_acc		(varray *,int,void *) noex ;
-extern int varray_mk		(varray *,int,void *) noex ;
-extern int varray_del		(varray *,int) noex ;
-extern int varray_delall	(varray *) noex ;
-extern int varray_count		(varray *) noex ;
-extern int varray_find		(varray *,void *) noex ;
-extern int varray_search	(varray *,void *,varray_vcmp,void *) noex ;
-extern int varray_audit		(varray *) noex ;
-extern int varray_finish	(varray *) noex ;
+    extern int varray_start	(varray *,int,int) noex ;
+    extern int varray_enumer	(varray *,int,void *) noex ;
+    extern int varray_acc	(varray *,int,void *) noex ;
+    extern int varray_mk	(varray *,int,void *) noex ;
+    extern int varray_del	(varray *,int) noex ;
+    extern int varray_delall	(varray *) noex ;
+    extern int varray_count	(varray *) noex ;
+    extern int varray_find	(varray *,void *) noex ;
+    extern int varray_search	(varray *,void *,varray_vcmp,void *) noex ;
+    extern int varray_audit	(varray *) noex ;
+    extern int varray_finish	(varray *) noex ;
 EXTERNC_end
 
 
