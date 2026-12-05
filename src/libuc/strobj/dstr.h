@@ -27,7 +27,7 @@ struct dstr_head {
 
 typedef DSTR		dstr ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int dstr_start	(dstr *,cchar *,int) noex ;
     extern int dstr_assign	(dstr *,dstr *) noex ;
     extern int dstr_finish	(dstr *) noex ;
