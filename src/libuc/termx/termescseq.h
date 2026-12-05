@@ -27,10 +27,8 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	termescseq(char *,int,int,int,int,int,int) noex ;
-
+EXTERNC_beg
+    extern int	termescseq(char *,int,int,int,int,int,int) noex ;
 EXTERNC_end
 
 
