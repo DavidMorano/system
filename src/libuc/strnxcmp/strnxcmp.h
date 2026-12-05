@@ -31,8 +31,8 @@
 #include	<strnvalcmp.h>
 
 
-EXTERNC_begin
-extern int strnndictcmp	(cchar *,int,cchar *,int) noex ;
+EXTERNC_beg
+    extern int strnndictcmp	(cchar *,int,cchar *,int) noex ;
 EXTERNC_end
 
 
