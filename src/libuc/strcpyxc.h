@@ -27,42 +27,40 @@
 
 
 EXTERNC_beg
-extern char	* strcpybcx(char *,int,...) noex ;
-extern char	* strcpylcx(char *,int,...) noex ;
-extern char	* strcpyucx(char *,int,...) noex ;
-extern char	* strcpyfcx(char *,int,...) noex ;
+    extern char	* strcpybcx(char *,int,...) noex ;
+    extern char	* strcpylcx(char *,int,...) noex ;
+    extern char	* strcpyucx(char *,int,...) noex ;
+    extern char	* strcpyfcx(char *,int,...) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern char	* strcpybc (char *,cchar *) noex ;
-extern char	* strcpylc (char *,cchar *) noex ;
-extern char	* strcpyuc (char *,cchar *) noex ;
-extern char	* strcpyfc (char *,cchar *) noex ;
+    extern char	* strcpybc (char *,cchar *) noex ;
+    extern char	* strcpylc (char *,cchar *) noex ;
+    extern char	* strcpyuc (char *,cchar *) noex ;
+    extern char	* strcpyfc (char *,cchar *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-template<typename ... Args>
-inline char *strcpybc(char *dp,Args ... args) noex {
+    template<typename ... Args>
+    inline char *strcpybc(char *dp,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strcpybcx(dp,na,args ...) ;
-} /* end subroutine */
-template<typename ... Args>
-inline char *strcpylc(char *dp,Args ... args) noex {
+    } /* end subroutine */
+    template<typename ... Args>
+    inline char *strcpylc(char *dp,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strcpylcx(dp,na,args ...) ;
-} /* end subroutine */
-template<typename ... Args>
-inline char *strcpyuc(char *dp,Args ... args) noex {
+    } /* end subroutine */
+    template<typename ... Args>
+    inline char *strcpyuc(char *dp,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strcpyucx(dp,na,args ...) ;
-} /* end subroutine */
-template<typename ... Args>
-inline char *strcpyfc(char *dp,Args ... args) noex {
+    } /* end subroutine */
+    template<typename ... Args>
+    inline char *strcpyfc(char *dp,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strcpyfcx(dp,na,args ...) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
