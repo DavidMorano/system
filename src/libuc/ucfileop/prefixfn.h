@@ -67,7 +67,7 @@ struct prefixfn : prefixfn_head {
 typedef PREFIXFN	prefixfn ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	prefixfn_start(prefixfn *,cchar *,int,cchar **) noex ;
 extern int	prefixfn_finish(prefixfn *) noex ;
