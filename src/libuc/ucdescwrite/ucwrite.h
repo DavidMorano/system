@@ -52,7 +52,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_writeto	(int,cvoid *,int,int) noex ;
 extern int	uc_write	(int,cvoid *,int) noex ;
