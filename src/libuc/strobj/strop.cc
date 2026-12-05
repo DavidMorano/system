@@ -29,16 +29,15 @@
 
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<climits>		/* CSTD |UCHAR_MAX| */
-#include	<cstddef>		/* CSTD |nullptr_t| */
+#include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strchr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<ulogerror.h>		/* LIBU */
-#include	<six.h>			/* |siwhtbrk(3uc)| */
+#include	<six.h>			/* LIBUC |siwhtbrk(3uc)| */
+#include	<char.h>		/* LIBUC |char_iswhite(3uc)| */
 #include	<baops.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
-#include	<char.h>		/* |char_iswhite(3uc)| */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"strop.h"
@@ -173,7 +172,7 @@ int strop_fieldbrk(strop *sop,cchar *ss,cchar **rpp) noex {
 	            if (int si ; (si = siwhtbrk(sop->sp,sop->sl,ss)) >= 0) {
 			cint tch = mkchar(sop->sp[si]) ; 
 			rl = si ;
-			if (strchr(ss,tch) != np) {
+			if (strochr(ss,tch) != np) {
 			    while ((rl > 0) && ISWHT(sop->sp[rl - 1])) {
 				rl -= 1 ;
 			    } /* end while */
@@ -225,7 +224,7 @@ int strop_span(strop *sop,cchar *ss) noex {
 	if (int si ; (si = sispan(sop->sp,sop->sl,ss)) > 0) {
 	    sop->sp += si ;
 	    sop->sl -= si ;
-	}
+	} /* end */
 	rl = sop->sl ;
 	return rl ;
 } /* end subroutine (strop_span) */
@@ -272,7 +271,7 @@ int strop::span(cchar *ss) noex {
 void strop::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("strop",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (strop::dtor) */
 
 strop_co::operator int () noex {
