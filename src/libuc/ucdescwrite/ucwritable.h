@@ -22,19 +22,16 @@
 
   	Names:
 	uc_writable
-	uc_writablewait
 
   	Description:
 	Additional (or supplemental) support for UNIX® limits.
 
 	Synopsis:
+    	int	uc_writable(int fd,int to) noex
 
 	Arguments:
-	sfd		srouce file-descriptor
-	dfd		destination file-descriptor
-	sfname		source file-name
-	dfname		destination file-name
-	len		number of byte to copy
+	fd		file-descriptor
+	to		time-out
 
 *******************************************************************************/
 
@@ -43,16 +40,12 @@
 
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<clanguage.h>
-#include	<usysbase.h>
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	uc_writedesc(int,int,int) noex ;
-
+EXTERNC_beg
+    extern int	uc_writable(int,int) noex ;
 EXTERNC_end
 
 
