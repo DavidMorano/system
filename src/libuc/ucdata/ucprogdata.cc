@@ -90,7 +90,6 @@
 #include	<ucatexit.h>		/* LIBUC */
 #include	<ucforkat.h>		/* LIBUC */
 #include	<varray.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<sncpyxw.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
@@ -472,7 +471,7 @@ local int entry_start(UCPD_ENT *ep,cchar *vp,int µvl,int ttl) noex {
 	    if (char *bp ; (rs = libmem.mall((vl + 1),&bp)) >= 0) {
 	        ep->vp = bp ;
 	        ep->vl = vl ;
-	        strwcpy(bp,vp,vl) ;
+	        strcpyw(bp,vp,vl) ;
 	        ep->ttl = ttl ;
 	        ep->et = dt ;
 	    } /* end if (m-a) */
