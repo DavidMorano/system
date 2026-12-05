@@ -76,7 +76,7 @@ local inline int varray_ctor(varray *op,Args ... args) noex {
 	    op->va = nullptr ;
 	    op->esz = 0 ;
 	    op->cnt = 0 ;
-	    op->ext = 0 ;
+	    op->xten = 0 ;
 	    op->umax = 0 ;
 	    if ((op->lap = new(nt) lookaside) != np) ylikely {
 		rs = SR_OK ;
@@ -119,7 +119,7 @@ int varray_start(varray *op,int esz,int n) noex {
 	        if (void *vp ; (rs = libmem.mall(sz,&vp)) >= 0) ylikely {
 	            memclear(vp,sz) ;
 	            op->va = (void **) vp ;
-	            op->ext = n ;
+	            op->xten = n ;
 	            rs = lookaside_start(op->lap,esz,n) ;
 	            if (rs < 0) {
 	                libmem.free(vp) ;
@@ -156,7 +156,7 @@ int varray_finish(varray *op) noex {
 	        if (rs >= 0) rs = rs1 ;
 	    } /* end */
 	    op->cnt = 0 ;
-	    op->ext = 0 ;
+	    op->xten = 0 ;
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (varray_finish) */
@@ -191,7 +191,7 @@ int varray_acc(varray *op,int i,void *rp) noex {
 	        if (i >= 0) ylikely {
 		    rs = SR_NOTFOUND ;
 		    void	*ep = nullptr ;
-	            if (i < op->ext) {
+	            if (i < op->xten) {
 	                ep = (op->va)[i] ;
 	                rs = (ep != nullptr) ; /* <- return-status */
 	            } /* end if */
@@ -214,7 +214,7 @@ int varray_mk(varray *op,int i,void *rp) noex {
 		rs = SR_INVALID ;
 	        if (i >= 0) ylikely {
 		    rs = SR_OK ;
-	            if (i >= op->ext) {
+	            if (i >= op->xten) {
 	                rs = varray_extend(op,i) ;
 	            }
 	            if ((rs >= 0) && op->va[i]) {
@@ -243,7 +243,7 @@ int varray_del(varray *op,int i) noex {
 	    rs = SR_NOTOPEN ;
 	    if (op->va) ylikely {
 		rs = SR_INVALID ;
-	        if ((i > 0) && (i < op->ext)) {
+	        if ((i > 0) && (i < op->xten)) {
 		    if (void *ep = op->va[i]) {
 	                if ((rs = lookaside_release(op->lap,ep)) >= 0) {
 	                    op->va[i] = nullptr ;
@@ -264,7 +264,7 @@ int varray_delall(varray *op) noex {
 	    rs = SR_NOTOPEN ;
 	    if (op->va) ylikely {
 		rs = SR_OK ;
-	        for (int i = 0 ; i < op->ext ; i += 1) {
+	        for (int i = 0 ; i < op->xten ; i += 1) {
 		    if (void *ep = op->va[i]) {
 			rs1 = lookaside_release(op->lap,ep) ;
 			if (rs >= 0) rs = rs1 ;
@@ -294,12 +294,12 @@ int varray_find(varray *op,void *oep) noex {
 	    rs = SR_NOTOPEN ;
 	    if (op->va) ylikely {
 		cint	esz = op->esz ;
-		for (i = 0 ; i < op->ext ; i += 1) {
+		for (i = 0 ; i < op->xten ; i += 1) {
 		    if (void *ep = op->va[i]) {
 	                if (cmpmem(oep,ep,esz) == 0) break ;
 		    } /* end */
 	        } /* end for */
-	        rs = (i < op->ext) ? SR_OK : SR_NOTFOUND ;
+	        rs = (i < op->xten) ? SR_OK : SR_NOTFOUND ;
 	    } /* end if (open) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? i : rs ;
@@ -313,13 +313,13 @@ int varray_search(varray *op,void *oep,varray_vcmp fvcmp,void *vrp) noex {
 	    if (op->va) ylikely {
 		void	**rpp = (void **) vrp ;
 		cvoid	*cep = (cvoid *) oep ;
-	        for (i = 0 ; i < op->ext ; i += 1) {
+	        for (i = 0 ; i < op->xten ; i += 1) {
 	            if (op->va[i]) {
 			cvoid	**cva = (cvoid **) (op->va+i) ;
 	                if (fvcmp(&cep,cva) == 0) break ;
 	            }
 	        } /* end for */
-	        rs = (i < op->ext) ? SR_OK : SR_NOTFOUND ;
+	        rs = (i < op->xten) ? SR_OK : SR_NOTFOUND ;
 	        if (rpp) {
 	            *rpp = (rs >= 0) ? op->va[i] : nullptr ;
 	        } /* end */
@@ -334,7 +334,7 @@ int varray_audit(varray *op) noex {
 	if (op) ylikely {
 	    rs = SR_NOTOPEN ;
 	    if (op->va) ylikely {
-	        for (int i = 0 ; i < op->ext ; i += 1) {
+	        for (int i = 0 ; i < op->xten ; i += 1) {
 	            if (op->va[i]) {
 	                cint	*ip = (int *) op->va[i] ;
 	                c += 1 ;
@@ -355,13 +355,13 @@ int varray_audit(varray *op) noex {
 
 local int varray_extend(varray *op,int ni) noex {
 	int		rs = SR_OK ;
-	if (ni >= op->ext) {
+	if (ni >= op->xten) {
 	    cint	ninc = VARRAY_DEFENTS ;
-	    cint	ndif = ((ni + 1) - op->ext) ;
+	    cint	ndif = ((ni + 1) - op->xten) ;
 	    int		nn ;
 	    int		sz ;
 	    void	*vp{} ; /* used-multiple */
-	    nn = (op->ext + MAX(ndif,ninc)) ;
+	    nn = (op->xten + MAX(ndif,ninc)) ;
 	    sz = nn * szof(void **) ;
 	    if (op->va == nullptr) {
 	        if ((rs = libmem.mall(sz,&vp)) >= 0) {
@@ -370,16 +370,16 @@ local int varray_extend(varray *op,int ni) noex {
 	    } else {
 	        if ((rs = libmem.rall(op->va,sz,&vp)) >= 0) {
 	            void	**nva = voidpp(vp) ;
-	            cint	nndif = (nn - op->ext) ;
+	            cint	nndif = (nn - op->xten) ;
 	            int		dsize ;
 	            dsize = (nndif * szof(void **)) ;
-	            memclear((nva+op->ext),dsize) ;
+	            memclear((nva+op->xten),dsize) ;
 	            op->va = nullptr ;
 	        } /* end if (memory-acquire) */
 	    } /* end if */
 	    if (rs >= 0) {
 	        op->va = voidpp(vp) ;
-	        op->ext = nn ;
+	        op->xten = nn ;
 	    } /* end if (ok) */
 	} /* end if (re-allocation needed) */
 	return rs ;
@@ -427,7 +427,7 @@ void varray::dtor() noex {
 
 varray::operator int () noex {
     	int		rs = SR_NOTOPEN ;
-	if (ext >= 0) {
+	if (xten >= 0) {
 	    rs = cnt ;
 	} /* end */
 	return rs ;
