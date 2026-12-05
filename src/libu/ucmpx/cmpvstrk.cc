@@ -18,7 +18,7 @@
 /*******************************************************************************
 
 	Group:
-	vstrkey{x}cmp
+	vstrk{x}cmp
 
 	Description:
 	This subroutine makes a comparison of the key of a string
@@ -54,8 +54,8 @@
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
-#include	"cmpstrkey.h"
-#include	"cmpvstrk.h"
+#include	"cmpstrk.h"		/* µCMP */
+#include	"cmpvstrk.h"		/* µCMP */
 
 
 /* local defines */
@@ -69,7 +69,7 @@
 typedef cmporders	vo ;
 
 extern "C" {
-    typedef int (*cmpstrkeyx_f)(cchar *,cchar *) noex ;
+    typedef int (*cmpstrkx_f)(cchar *,cchar *) noex ;
 } /* end extern */
 
 
@@ -84,7 +84,7 @@ extern "C" {
 
 /* forward references */
 
-local int cmpvstrkx(cmpstrkeyx_f fun,cchar **s1pp,cchar **s2pp) noex {
+local int cmpvstrkx(cmpstrkx_f fun,cchar **s1pp,cchar **s2pp) noex {
 	int		rc = 0 ;
 	if (s1pp && s2pp) {
 	    cchar	*s1 = *s1pp ;
@@ -112,25 +112,25 @@ local int cmpvstrkx(cmpstrkeyx_f fun,cchar **s1pp,cchar **s2pp) noex {
 /* exported subroutines */
 
 int cmpvstrkbc(cchar **s1pp,cchar **s2pp) noex {
-	return cmpvstrkx(cmpstrkeybc,s1pp,s2pp) ;
+	return cmpvstrkx(cmpstrkbc,s1pp,s2pp) ;
 } /* end */
 int cmpvstrkic(cchar **s1pp,cchar **s2pp) noex {
-	return cmpvstrkx(cmpstrkeyic,s1pp,s2pp) ;
+	return cmpvstrkx(cmpstrkic,s1pp,s2pp) ;
 } /* end */
 int cmpvstrkfc(cchar **s1pp,cchar **s2pp) noex {
-	return cmpvstrkx(cmpstrkeyfc,s1pp,s2pp) ;
+	return cmpvstrkx(cmpstrkfc,s1pp,s2pp) ;
 } /* end */
 
 int cmpvstrkbcx(cchar **e1pp,cchar **e2pp,vo fo) noex { /* base */
-	cmpstrkeyx_f cmpfun = (fo) ? cmpstrkeybcr : cmpstrkeybco ;
+	cmpstrkx_f cmpfun = (fo) ? cmpstrkbcr : cmpstrkbco ;
 	return cmpvstrkx(cmpfun,e1pp,e2pp) ;
 } /* end subroutine (cmpvstrkbcx) */
 int cmpvstrkicx(cchar **e1pp,cchar **e2pp,vo fo) noex { /* case */
-	cmpstrkeyx_f cmpfun = (fo) ? cmpstrkeyicr : cmpstrkeyico ;
+	cmpstrkx_f cmpfun = (fo) ? cmpstrkicr : cmpstrkico ;
 	return cmpvstrkx(cmpfun,e1pp,e2pp) ;
 } /* end subroutine (cmpvstrkicx) */
 int cmpvstrkfcx(cchar **e1pp,cchar **e2pp,vo fo) noex { /* fold */
-	cmpstrkeyx_f cmpfun = (fo) ? cmpstrkeyfcr : cmpstrkeyfco ;
+	cmpstrkx_f cmpfun = (fo) ? cmpstrkfcr : cmpstrkfco ;
 	return cmpvstrkx(cmpfun,e1pp,e2pp) ;
 } /* end subroutine (cmpvstrkfcx) */
 
