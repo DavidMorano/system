@@ -32,7 +32,7 @@
 
 
 EXTERNC_beg
-extern int strnndictcmp	(cchar *,int,cchar *,int) noex ;
+    extern int strnndictcmp	(cchar *,int,cchar *,int) noex ;
 EXTERNC_end
 
 
