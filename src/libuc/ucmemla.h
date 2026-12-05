@@ -49,11 +49,9 @@ struct ucmemla_head {
 
 typedef UCMEMLA		ucmemla ;
 
-EXTERNC_begin
-
-extern int	ucmemla_acquire(ucmemla *,size_t,void *) noex ;
-extern int	ucmemla_release(ucmemla *) noex ;
-
+EXTERNC_beg
+    extern int	ucmemla_acquire(ucmemla *,size_t,void *) noex ;
+    extern int	ucmemla_release(ucmemla *) noex ;
 EXTERNC_end
 
 
