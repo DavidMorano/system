@@ -39,12 +39,10 @@
 #include	<usyscalls.h>		/* LIBU |ulogerror(3u)| */
 
 
-EXTERNC_begin
-
-extern int uc_ptsname	(int,char *,int) noex ;
-extern int uc_ptsgrant	(int) noex ;
-extern int uc_ptsunlock	(int) noex ;
-
+EXTERNC_beg
+    extern int uc_ptsname	(int,char *,int) noex ;
+    extern int uc_ptsgrant	(int) noex ;
+    extern int uc_ptsunlock	(int) noex ;
 EXTERNC_end
 
 
