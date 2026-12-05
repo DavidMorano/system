@@ -26,10 +26,8 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern cchar	*strval(char *,int) noex ;
-
+EXTERNC_beg
+    extern cchar	*strval(char *,int) noex ;
 EXTERNC_end
 
 
