@@ -27,7 +27,6 @@
 
 
 #define	UCPWCACHE_ST		struct ucpwcache_stats
-
 #define	UCPWCACHE_MAX		120	/* max cache entries */
 #define	UCPWCACHE_TTL		(20*60)	/* entry time-out in seconds */
 #define	UCPWCACHE_TOLOCK	5
@@ -44,15 +43,13 @@ struct ucpwcache_stats {
 
 typedef UCPWCACHE_ST	ucpwcache_st ;
 
-EXTERNC_begin
-
-extern int ucpwcache_init() noex ;
-extern int ucpwcache_name(ucentpw *,char *,int,cchar *) noex ;
-extern int ucpwcache_uid(ucentpw *,char *,int,uid_t) noex ;
-extern int ucpwcache_getstat(ucpwcache_st *) noex ;
-extern int ucpwcache_setparam(int,int) noex ;
-extern int ucpwcache_fini() noex ;
-
+EXTERNC_beg
+    extern int ucpwcache_init() noex ;
+    extern int ucpwcache_name(ucentpw *,char *,int,cchar *) noex ;
+    extern int ucpwcache_uid(ucentpw *,char *,int,uid_t) noex ;
+    extern int ucpwcache_getstat(ucpwcache_st *) noex ;
+    extern int ucpwcache_setparam(int,int) noex ;
+    extern int ucpwcache_fini() noex ;
 EXTERNC_end
 
 
