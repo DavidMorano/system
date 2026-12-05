@@ -24,10 +24,8 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	termcharset(char *,int,int,int,cchar *) noex ;
-
+EXTERNC_beg
+    extern int	termcharset(char *,int,int,int,cchar *) noex ;
 EXTERNC_end
 
 
