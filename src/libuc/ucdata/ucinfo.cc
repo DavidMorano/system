@@ -56,7 +56,7 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<sys/utsname.h>		/* POSIX */
+#include	<sys/UTSNAME.h>		/* POSIX */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<new>			/* C++STD placement-new(c++) */
@@ -88,7 +88,6 @@ import libutil ;			/* |lenstr(3u)| */
 /* imported namespaces */
 
 using std::destroy_at ;			/* subroutine */
-using libu::strwcpy ;			/* subroutine */
 using libu::umem ;			/* variable */
 
 
@@ -113,9 +112,9 @@ namespace {
 	char		*nisdomain ;
         cint		nfields = 5 ;
 	int		flen ;		/* length of fields (buffers) above */
-	int start() noex ;
-	int finish() noex ;
-	int load() noex ;
+	int start	() noex ;
+	int finish	() noex ;
+	int load	() noex ;
     } ; /* end struct (auxinfo) */
     struct setname {
 	ucinfo_infoname	tmpname ;
@@ -161,14 +160,14 @@ namespace {
 	int getaux_install(setaux *) noex ;
 	void forkatbefore() noex {
 	    mx.lockbeg() ;
-	} ;
+	} ; /* end */
 	void forkatafter() noex {
 	    mx.lockend() ;
-	} ;
+	} ; /* end */
 	destruct ucinfo() noex {
 	    if (cint rs = fini() ; rs < 0) {
 	        ulogerror("ucinfo",rs,"dtor-fini") ;
-	    }
+	    } /* end */
 	} ; /* end destruct (ucinfo) */
     } ; /* end struct (ucinfo) */
 } /* end namespace */
@@ -234,7 +233,7 @@ int ucinfo::init() noex {
 	                if ((rs = uc_atexit(ucinfo_exit)) >= 0) ylikely {
 	                    finitdone = true ;
 	                    f = true ;
-	                }
+	                } /* end */
 	                if (rs < 0) {
 	                    uc_forkatexp(b,a,a) ;
 			} /* end if (error) */
@@ -254,7 +253,7 @@ int ucinfo::init() noex {
 		        rsl = SR_LOCKFAIL ;		/* <- failure */
 	            } else if (finitdone) {
 		        rsl = 1 ;			/* <- OK ready */
-	            }
+	            } /* end */
 	            return rsl ;
 	        } ; /* end lambda (lamb) */
 	        rs = tw(lamb) ;		/* <- time-watching occurs in there */
@@ -325,14 +324,17 @@ int ucinfo::getname_setup() noex {
 } /* end method (ucinfo::getname_setup) */
 
 int ucinfo::getname_load(setname *setp) noex {
-	cint		usz = szof(utsname) ;
+	cint		usz = szof(UTSNAME) ;
 	int		rs ;
 	int		rs1 ;
 	if (void *vp ; (rs = umem.mall(usz,&vp)) >= 0) ylikely {
-	    if (utsname *utsp = new(vp) utsname ; utsp) ylikely {
+	    if (UTSNAME *utsp = new(vp) UTSNAME ; utsp) ylikely {
                 if ((rs = u_uname(utsp)) >= 0) ylikely {
                     cint    nlen = (szof(utsp->sysname) - 1) ;
                     int     sz = 0 ;
+		    if (char *tp = strochr(utsp->nodename,'.')) {
+			*tp = eos ;
+		    } /* end if (strip any domain) */
                     sz += (lenstr(utsp->sysname,nlen) + 1) ;
                     sz += (lenstr(utsp->nodename,nlen) + 1) ;
                     sz += (lenstr(utsp->release,nlen) + 1) ;
@@ -341,19 +343,19 @@ int ucinfo::getname_load(setname *setp) noex {
                     if (char *bp ; (rs = umem.mall(sz,&bp)) >= 0) ylikely {
                         setp->strp = bp ;
                         setp->tmpname.sysname = bp ;
-                        bp = (strwcpy(bp,utsp->sysname,nlen) + 1) ;
+                        bp = (strcpyw(bp,utsp->sysname,nlen) + 1) ;
                         setp->tmpname.nodename = bp ;
-                        bp = (strwcpy(bp,utsp->nodename,nlen) + 1) ;
+                        bp = (strcpyw(bp,utsp->nodename,nlen) + 1) ;
                         setp->tmpname.release = bp ;
-                        bp = (strwcpy(bp,utsp->release,nlen) + 1) ;
+                        bp = (strcpyw(bp,utsp->release,nlen) + 1) ;
                         setp->tmpname.version = bp ;
-                        bp = (strwcpy(bp,utsp->version,nlen) + 1) ;
+                        bp = (strcpyw(bp,utsp->version,nlen) + 1) ;
                         setp->tmpname.machine = bp ;
-                        bp = (strwcpy(bp,utsp->machine,nlen) + 1) ;
+                        bp = (strcpyw(bp,utsp->machine,nlen) + 1) ;
                     } /* end if (memory-acquire) */
                 } /* end if (u_uname) */
 	        destroy_at(utsp) ;
-	    } /* end if (utsname) */
+	    } /* end if (UTSNAME) */
 	    rs1 = umem.free(vp) ;
 	    if (rs >= 0) rs = rs1 ;
 	} /* end if (m-a-f) */
@@ -372,7 +374,7 @@ int ucinfo::getname_install(setname *setp) noex {
 		} else {
 		    umem.free(setp->strp) ;
 		    setp->strp = nullptr ;
-                }
+                } /* end */
                 rs1 = mx.lockend ;
                 if (rs >= 0) rs = rs1 ;
             } /* end if (mutex) */
@@ -431,27 +433,27 @@ int ucinfo::getaux_load(setaux *setp) noex {
 		            {
                                 setp->tmpaux.architecture = bp ;
                                 sp = tap->architecture ;
-                                bp = (strwcpy(bp,sp,nlen) + 1) ;
+                                bp = (strcpyw(bp,sp,nlen) + 1) ;
 		            }
 		            {
                                 setp->tmpaux.platform = bp ;
                                 sp = tap->platform ;
-                                bp = (strwcpy(bp,sp,nlen) + 1) ;
+                                bp = (strcpyw(bp,sp,nlen) + 1) ;
 		            }
 		            {
                                 setp->tmpaux.hwprovider = bp ;
                                 sp = tap->hwprovider ;
-                                bp = (strwcpy(bp,sp,nlen) + 1) ;
+                                bp = (strcpyw(bp,sp,nlen) + 1) ;
 		            }
 		            {
                                 setp->tmpaux.hwserial = bp ;
                                 sp = tap->hwserial ;
-                                bp = (strwcpy(bp,sp,nlen) + 1) ;
+                                bp = (strcpyw(bp,sp,nlen) + 1) ;
 		            }
 		            {
                                 setp->tmpaux.nisdomain = bp ;
                                 sp = tap->nisdomain ;
-                                bp = (strwcpy(bp,sp,nlen) + 1) ;
+                                bp = (strcpyw(bp,sp,nlen) + 1) ;
 		            }
                         } /* end if (memory-acquire) */
                     } /* end if (ucinfo_auxload) */
@@ -504,7 +506,7 @@ int auxinfo::start() noex {
 		    hwprovider =	(a + ((flen + 1) * ai++)) ;
 		    hwserial =		(a + ((flen + 1) * ai++)) ;
 		    nisdomain =		(a + ((flen + 1) * ai++)) ;
-		}
+		} /* end block */
 	    } /* end if (memory-acquire) */
 	} /* end if (bufsizeget) */
 	return rs ;
@@ -528,11 +530,11 @@ int auxinfo::load() noex {
 	int		sz = 0 ;
 	if (a) ylikely {
 	    rs = SR_OK ;
-	    architecture	[0] = '\0' ;
-	    platform		[0] = '\0' ;
-	    hwprovider		[0] = '\0' ;
-	    hwserial		[0] = '\0' ;
-	    nisdomain		[0] = '\0' ;
+	    architecture	[0] = eos ;
+	    platform		[0] = eos ;
+	    hwprovider		[0] = eos ;
+	    hwserial		[0] = eos ;
+	    nisdomain		[0] = eos ;
 	    for (cauto &req : sais) {
 	        char	*nbuf = nullptr ;
 	        switch (req) {
@@ -558,7 +560,7 @@ int auxinfo::load() noex {
 		    } else if (rs == SR_NOTFOUND) {
 		        rs = SR_OK ;
 		        sz += 1 ;		/* for the NUL character */
-	                nbuf[0] = '\0' ;
+	                nbuf[0] = eos ;
 		    } /* end if */
 	        } else {
 		    sz += 1 ;
@@ -580,7 +582,7 @@ local void ucinfo_forkatafter() noex {
 local void ucinfo_exit() noex {
 	if (cint rs = ucinfo_data.fini() ; rs < 0) {
 	    ulogerror("ucinfo",rs,"exit-fini") ;
-	}
+	} /* end */
 } /* end subroutine (ucinfo_exit) */
 
 
