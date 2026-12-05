@@ -26,12 +26,12 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-extern int	strlinelen(cchar *,int,int) noex ;
+EXTERNC_beg
+    extern int	strlinelen(cchar *,int,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern int	strlinelen(cchar *,int) noex ;
+    extern int	strlinelen(cchar *,int) noex ;
 #endif /* __cplusplus */
 
 
