@@ -33,7 +33,6 @@
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
 #include	<mkchar.h>		/* LIBU */
 #include	<utmpsizes.hh>		/* LIBU */
