@@ -30,7 +30,7 @@
 	int matstro{x}c(cchar *const *a,int n,cchar *sp,int sl) noex
 
 	Arguments:
-	{x}		base, case, fold
+	{x}		one of: b, i, f
 	a		array of string to match against
 	n		minimum number of characters that must match
 	sp		string to test against array
@@ -43,6 +43,7 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
@@ -93,12 +94,15 @@ namespace {
 	toxc_f		toxc ;
 	comx_f		comx ;
 	matx_f		matx ;
-	int matstrox(con mainv,int,cchar *,int) noex ;
 	mater(toxc_f t,comx_f n,matx_f m) noex { 
 	    toxc = t ;
 	    comx = n ;
 	    matx = m ;
 	} ; /* end ctor */
+	int matstrox(con mainv,int,cchar *,int) const noex ;
+	int tox(int ch) const noex {
+	    return toxc(ch & UCHAR_MAX) ;
+	} ; /* end */
     } ; /* end struct (mater) */
 } /* end namespace */
 
@@ -132,26 +136,26 @@ namespace libu {
 
 /* local subroutines */
 
-int mater::matstrox(con mainv a,int n,cchar *sp,int 탎l) noex {
-	int		si = -1 ;
-	if (int sl ; a && ((sl = getlenstr(sp,탎l)) >= 0)) {
+int mater::matstrox(con mainv a,int n,cchar *sp,int 탎l) const noex {
+	int		ai = -1 ;
+	if (int sl ; a && ((sl = getlenstr(sp,탎l)) > 0)) ylikely {
 	    if (n >= 0) {
-	        cint	lch = toxc(sp[0]) ;
+	        cint lch = tox(sp[0]) ;
 	        for (int m, i = 0 ; a[i] ; i += 1) {
 	            cchar	*ap = a[i] ;
-	            if ((m = (lch == toxc(ap[0]))) > 0) {
+	            if ((m = (lch == tox(ap[0]))) > 0) {
 	                m = comx(ap,sp,sl) ;
 	            } /* end */
-	            if ((m == sl) && ((m >= n) || (ap[m] == '\0'))) {
-		        si = i ;
+	            if ((m == sl) && ((m >= n) || (ap[m] == eos))) {
+		        ai = i ;
 		        break ; 
 	            } /* end */
 	        } /* end for */
 	    } else {
-	        si = matx(a,sp,sl) ;
+	        ai = matx(a,sp,sl) ;
 	    } /* end */
 	} /* end if (getlenstr) */
-	return si ;
+	return ai ;
 } /* end method (mater::matstrox) */
 
 
