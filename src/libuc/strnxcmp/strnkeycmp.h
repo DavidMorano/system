@@ -26,49 +26,49 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnkeybasecmp		(cchar *,cchar *,int) noex ;
 extern int	strnkeycasecmp		(cchar *,cchar *,int) noex ;
 extern int	strnkeyfoldcmp		(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int	strnkeycmp	(cchar *a,cchar *sp,int sl) noex {
     	return strnkeybasecmp(a,sp,sl) ;
 } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnkeybasecmpo		(cchar *,cchar *,int) noex ;
 extern int	strnkeybasecmpr		(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnkeycasecmpo		(cchar *,cchar *,int) noex ;
 extern int	strnkeycasecmpr		(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnkeyfoldcmpo		(cchar *,cchar *,int) noex ;
 extern int	strnkeyfoldcmpr		(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnkeyxbasecmpo	(cchar *,cchar *,int) noex ;
 extern int	strnkeyxbasecmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnkeyxcasecmpo	(cchar *,cchar *,int) noex ;
 extern int	strnkeyxcasecmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	strnkeyxfoldcmpo	(cchar *,cchar *,int) noex ;
 extern int	strnkeyxfoldcmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int strnkeyxbasecmp	(cchar *s1,cchar *s2,int n) noex {
     	return strnkeyxbasecmpo(s1,s2,n) ;
 } /* end */
