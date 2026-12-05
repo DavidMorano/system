@@ -51,10 +51,8 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	uc_kvamatch(kva_t *,cchar *,cchar **) noex ;
-
+EXTERNC_beg
+    extern int	uc_kvamatch(kva_t *,cchar *,cchar **) noex ;
 EXTERNC_end
 
 
