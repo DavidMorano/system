@@ -33,7 +33,7 @@ enum ucprogdatas {
 #define	UCPROGDATA_DNETLOAD	ucprogdata_netload
 #define	UCPROGDATA_DSYSTAT	ucprogdata_systat
 
-EXTERNC_begin
+EXTERNC_beg
     extern int ucprogdata_init	() noex ;
     extern int ucprogdata_set	(int,cchar *,int,int) noex ;
     extern int ucprogdata_get	(int,char *,int) noex ;
