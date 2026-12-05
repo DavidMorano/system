@@ -1,0 +1,129 @@
+/* strcpywc SUPPORT (String-Copy-Write) */
+/* charset=ISO8859-1 */
+/* lang=C++20 */
+
+/* copy a counted c-string to a destination buffer w/ case conversion */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 2000-05-14, David A­D­ Morano
+	Originally written for Rightcore Network Services.
+
+*/
+
+/* Copyright © 2000 David A­D­ Morano.  All rights reserved. */
+
+/*******************************************************************************
+
+	Name:
+	strcpyw{x}c
+
+	Description
+	Copy a source string to a destination until either the end
+	of the source string is reached (by its end-marker) or the
+	length of the source string is exhausted.
+
+	Synopsis:
+	char *strcpyw{x}c(char *dp,cchar *sp,int sl) noex
+
+	Arguments:
+	{x}	one of: b, l, u, f
+	dp	string buffer that receives the copy
+	sp	the source string that is to be copied
+	sl	the maximum length to be copied
+
+	Returns:
+	-	the character pointer to the end of the destination
+
+
+*******************************************************************************/
+
+#include	<envstandards.h>	/* MUST be first to configure */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+#include	<usupport.h>		/* LIBU |chtoxc(3u)| */
+#include	<localmisc.h>		/* LIBU */
+
+#include	"strcpywc.h"
+
+
+/* local defines */
+
+
+/* imported namespaces */
+
+using libu::chtobc ;			/* subroutine */
+using libu::chtolc ;			/* subroutine */
+using libu::chtouc ;			/* subroutine */
+using libu::chtofc ;			/* subroutine */
+
+
+/* local typedefs */
+
+extern "C" {
+    typedef char (*chtoxc_f)(int) noex ;
+} /* end extern (C) */
+
+
+/* external subroutines */
+
+
+/* external variables */
+
+
+/* local structures */
+
+
+/* forward references */
+
+template<chtoxc_f chtoxc>
+local char *strcpywc(char *dp,cchar *sp,int sl) noex {
+    	if (dp && sp) ylikely {
+	    if (sl >= 0) {
+	        while (sl-- && *sp) {
+	            *dp++ = chtoxc(*sp++) ;
+	        } /* end while */
+	    } else {
+	        while (*sp) {
+		    *dp++ = chtoxc(*sp++) ;
+	        } /* end while */
+	    } /* end if */
+	    *dp = eos ;
+	} else {
+	    dp = nullptr ;
+	} /* end if (non-null) */
+	return dp ;
+} /* end subroutine-template (strcpywc) */
+
+
+/* local variables */
+
+
+/* exported variables */
+
+
+/* exported subroutines */
+
+char *strcpywbc(char *dp,cchar *sp,int sl) noex {
+	return strcpywc<chtobc>(dp,sp,sl) ;
+} /* end subroutine */
+
+char *strcpywlc(char *dp,cchar *sp,int sl) noex {
+	return strcpywc<chtolc>(dp,sp,sl) ;
+} /* end subroutine */
+
+char *strcpywuc(char *dp,cchar *sp,int sl) noex {
+	return strcpywc<chtouc>(dp,sp,sl) ;
+} /* end subroutine */
+
+char *strcpywfc(char *dp,cchar *sp,int sl) noex {
+	return strcpywc<chtofc>(dp,sp,sl) ;
+} /* end subroutine */
+
+
