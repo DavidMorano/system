@@ -35,12 +35,12 @@ DEFS +=
 
 INCS += uproc.h
 
-MODS +=
+MODS += usigblock.o
 
 LIBS +=
 
 
-DEPS=
+DEPS= usigblock.o
 
 OBJPART=
 
@@ -156,7 +156,7 @@ uprocess.o:		uprocess.cc	uprocess.h			$(INCS)
 usigs.o:		usigx.cc	usigx.h				$(INCS)
 uexecname.o:		uexecname.cc	uexecname.h			$(INCS)
 uprogname.o:		uprogname.cc	uprogname.h			$(INCS)
-uforkat.o:		uforkat.cc	uforkat.h			$(INCS)
+uforkat.o:		uforkat.cc	uforkat.h		$(DEPS)	$(INCS)
 
 usigblock.o:		usigblock.ccm	usigblock.hh			$(INCS)
 
