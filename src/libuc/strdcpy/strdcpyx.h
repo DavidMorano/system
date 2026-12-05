@@ -28,26 +28,24 @@
 
 
 EXTERNC_beg
-extern char *strdcpyx(char *,int,int,...) noex ;
+    extern char *strdcpyx(char *,int,int,...) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern char *strdcpy1(char *,int,cc *) noex ;
-extern char *strdcpy2(char *,int,cc *,cc *) noex ;
-extern char *strdcpy3(char *,int,cc *,cc *,cc *) noex ;
-extern char *strdcpy4(char *,int,cc *,cc *,cc *,cc *) noex ;
-extern char *strdcpy5(char *,int,cc *,cc *,cc *,cc *,cc *) noex ;
-extern char *strdcpy6(char *,int,cc *,cc *,cc *,cc *,cc *,cc *) noex ;
+    extern char *strdcpy1(char *,int,cc *) noex ;
+    extern char *strdcpy2(char *,int,cc *,cc *) noex ;
+    extern char *strdcpy3(char *,int,cc *,cc *,cc *) noex ;
+    extern char *strdcpy4(char *,int,cc *,cc *,cc *,cc *) noex ;
+    extern char *strdcpy5(char *,int,cc *,cc *,cc *,cc *,cc *) noex ;
+    extern char *strdcpy6(char *,int,cc *,cc *,cc *,cc *,cc *,cc *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-template<typename ... Args>
-inline char *strdcpy(char *dp,int dl,Args ... args) noex {
+    template<typename ... Args>
+    inline char *strdcpy(char *dp,int dl,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strdcpyx(dp,dl,na,args ...) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
