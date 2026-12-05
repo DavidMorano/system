@@ -115,10 +115,10 @@ cchar *strval(char *rbuf,cint val) noex {
 	if ((val >= 0) && (val >= 0)) {
 	    if (ctdec(rbuf,rlen,val) < 0) {
 	        strdcpy(rbuf,rlen,"invalid") ;
-	    }
+	    } /* end */
 	} else {
 	    strdcpy(rbuf,rlen,"negative") ;
-	}
+	} /* end */
 	return rbuf ;
 } /* end subroutine (strval) */
 
