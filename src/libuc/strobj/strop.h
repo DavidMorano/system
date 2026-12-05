@@ -88,7 +88,7 @@ struct strop : strop_head {
 typedef STROP		strop ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strop_start	(strop *,cchar *,int) noex ;
     extern int	strop_shrink	(strop *) noex ;
     extern int	strop_white	(strop *) noex ;
@@ -103,7 +103,7 @@ EXTERNC_begin
     extern int	strop_finish	(strop *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     inline int strop_whitedash(strop *op) noex {
 	return strop_whitechr(op,'-') ;
     } /* end */
