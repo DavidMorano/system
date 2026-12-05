@@ -36,13 +36,47 @@ struct ucnameo_head {
 	char		*a ;		/* the memory-allocation */
 } ; /* end struct */
 
+#ifdef	__cplusplus
+enum ucnameomems {
+	ucnameomem_start,
+	ucnameomem_finish,
+	ucnameomem_overlast
+} ; /* end enum (ucnameomems) */
+struct ucnameo ;
+struct ucnameo_co {
+	ucnameo		*op = nullptr ;
+	int		w = -1 ;
+	void operator () (ucnameo *p,int m) noex {
+	    op = p ;
+	    w = m ;
+	} ; /* end */
+	operator int () noex ;
+	int operator () () noex { 
+	    return operator int () ;
+	} ; /* end */
+} ; /* end struct (ucnameo_co) */
+struct ucnameo : ucnameo_head {
+	ucnameo_co	start ;
+	ucnameo_co	finish ;
+	ucnameo() noex {
+	    start	(this,ucnameomem_start) ;
+	    finish	(this,ucnameomem_finish) ;
+	    a		= nullptr ;
+	} ; /* end ctor */
+	ucnameo(const ucnameo &) = delete ;
+	ucnameo &operator = (const ucnameo &) = delete ;
+	void dtor	() noex ;
+	destruct ucnameo() {
+	    if (a) dtor() ;
+	} ; /* end */
+} ; /* end struct (ucnameo) */
+#else	/* __cplusplus */
 typedef UCNAMEO		ucnameo ;
+#endif /* __cplusplus */
 
-EXTERNC_begin
-
-extern int ucnameo_start	(ucnameo *) noex ;
-extern int ucnameo_finish	(ucnameo *) noex ;
-
+EXTERNC_beg
+    extern int ucnameo_start	(ucnameo *) noex ;
+    extern int ucnameo_finish	(ucnameo *) noex ;
 EXTERNC_end
 
 
