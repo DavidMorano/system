@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
    extern int strtabfind(cc *,int (*)[3],int,int,cc *,int) noex ;
 EXTERNC_end
 
