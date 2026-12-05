@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	uc_inproj(cchar *,cchar *,char *,int) noex ;
 EXTERNC_end
 
