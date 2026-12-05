@@ -27,42 +27,42 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strnbasecmp	(cchar *,cchar *,int) noex ;
     extern int	strnfoldcmp	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strnbasecmpo	(cchar *,cchar *,int) noex ;
     extern int	strnbasecmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strncasecmpo	(cchar *,cchar *,int) noex ;
     extern int	strncasecmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strnfoldcmpo	(cchar *,cchar *,int) noex ;
     extern int	strnfoldcmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strnxbasecmpo	(cchar *,cchar *,int) noex ;
     extern int	strnxbasecmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strnxcasecmpo	(cchar *,cchar *,int) noex ;
     extern int	strnxcasecmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strnxfoldcmpo	(cchar *,cchar *,int) noex ;
     extern int	strnxfoldcmpr	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int strnxbasecmp	(cchar *s1,cchar *s2,int n) noex {
     	return strnxbasecmpo(s1,s2,n) ;
     } /* end */
