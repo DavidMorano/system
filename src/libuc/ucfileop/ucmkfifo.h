@@ -51,7 +51,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_mkfifo(cchar *,mode_t) noex ;
 
