@@ -29,7 +29,7 @@ struct sysmemutil_data {
 
 typedef SYSMEMUTIL_DAT	sysmemutil_dat ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sysmemutil(sysmemutil_dat *) noex ;
 
