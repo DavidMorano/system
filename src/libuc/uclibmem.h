@@ -46,8 +46,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
+EXTERNC_beg
 extern int uc_libmemallocstrw(cchar *,int,cchar **) noex ;
 extern int uc_libmemallocitem(cvoid *,int,voidpp) noex ;
 extern int uc_libmemalloc(int,void *) noex ;
@@ -56,11 +55,9 @@ extern int uc_libmemcalloc(int,int,void *) noex ;
 extern int uc_libmemrealloc(void *,int,void *) noex ;
 extern int uc_libmemfree(void *) noex ;
 extern int uc_libmemrsfree(int,void *) noex ;
-
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace libuc {
     struct libmems {
 	int strw	(cchar *,int,cchar **) noex ;
@@ -75,6 +72,7 @@ namespace libuc {
 	int ml		(char **) noex ;
 	int mn		(char **) noex ;
 	int mp		(char **) noex ;
+	int mm		(char **) noex ;	/* name system node */
 	int nn		(char **) noex ;	/* name system node */
 	int un		(char **) noex ;	/* name system user */
 	int gn		(char **) noex ;	/* name system group */
@@ -100,64 +98,63 @@ namespace libuc {
     } ; /* end struct (libmems) */
     extern libmems	libmem ;
 } /* end namespace (libuc) */
-
-inline int lm_strw	(cchar *sp,int sl,cchar **rpp) noex {
-    	return libuc::libmem.strw(sp,sl,rpp) ;
-}
-inline int lm_item	(cvoid *sp,int sl,void **rpp) noex {
-    	return libuc::libmem.item(sp,sl,rpp) ;
-}
-inline int lm_mall	(int sz,void *vp) noex {
-    	return libuc::libmem.mall(sz,vp) ;
-}
-inline int lm_vall	(int sz,void *vp) noex {
-    	return libuc::libmem.vall(sz,vp) ;
-}
-inline int lm_call	(int ne,int esz,void *vp) noex {
-    	return libuc::libmem.call(ne,esz,vp) ;
-}
-inline int lm_rall	(void *cp,int nsz,void *vp) noex {
-    	return libuc::libmem.rall(cp,nsz,vp) ;
-}
-inline int lm_free	(void *vp) noex {
-    	return libuc::libmem.free(vp) ;
-}
-inline int lm_rsfree	(int rs,void *vp) noex {
-    	return libuc::libmem.rsfree(rs,vp) ;
-}
-
 #endif /* __cplusplus */
 
-EXTERNC_begin
+#ifdef	__cplusplus
+    inline int lm_strw	(cchar *sp,int sl,cchar **rpp) noex {
+    	return libuc::libmem.strw(sp,sl,rpp) ;
+    } /* end */
+    inline int lm_item	(cvoid *sp,int sl,void **rpp) noex {
+    	return libuc::libmem.item(sp,sl,rpp) ;
+    } /* end */
+    inline int lm_mall	(int sz,void *vp) noex {
+    	return libuc::libmem.mall(sz,vp) ;
+    } /* end */
+    inline int lm_vall	(int sz,void *vp) noex {
+    	return libuc::libmem.vall(sz,vp) ;
+    } /* end */
+    inline int lm_call	(int ne,int esz,void *vp) noex {
+    	return libuc::libmem.call(ne,esz,vp) ;
+    } /* end */
+    inline int lm_rall	(void *cp,int nsz,void *vp) noex {
+    	return libuc::libmem.rall(cp,nsz,vp) ;
+    } /* end */
+    inline int lm_free	(void *vp) noex {
+    	return libuc::libmem.free(vp) ;
+    } /* end */
+    inline int lm_rsfree	(int rs,void *vp) noex {
+    	return libuc::libmem.rsfree(rs,vp) ;
+    } /* end */
+#endif /* __cplusplus */
 
-extern int lm_ps(char **) noex ;	/* PS pagesize */
-extern int lm_ma(char **) noex ;	/* MA max-args */
-extern int lm_ml(char **) noex ;	/* ML max-line */
-extern int lm_mn(char **) noex ;	/* MN max-name */
-extern int lm_mp(char **) noex ;	/* MP max-path */
-extern int lm_mm(char **) noex ;	/* ML max-message */
-extern int lm_nn(char **) noex ;	/* NN node-name */
-extern int lm_un(char **) noex ;	/* UN user-name */
-extern int lm_gn(char **) noex ;	/* GN group-name */
-extern int lm_pn(char **) noex ;	/* PN project-name */
-extern int lm_protname(char **) noex ;	/* network prot-name */
-extern int lm_hostname(char **) noex ;	/* network host-name */
-extern int lm_servname(char **) noex ;	/* network serv-name */
-extern int lm_pw(char **) noex ;	/* PW entry object */
-extern int lm_sp(char **) noex ;	/* SP entry object */
-extern int lm_ua(char **) noex ;	/* UA entry object */
-extern int lm_gr(char **) noex ;	/* GR entry object */
-extern int lm_pj(char **) noex ;	/* PJ entry object */
-extern int lm_pr(char **) noex ;	/* PR entry object */
-extern int lm_nw(char **) noex ;	/* NW entry object */
-extern int lm_ho(char **) noex ;	/* HO entry object */
-extern int lm_sv(char **) noex ;	/* SV entry object */
-extern int lm_fs(char **) noex ;	/* FS type */
-extern int lm_sn(char **) noex ;	/* SN symbol-name */
-extern int lm_zn(char **) noex ;	/* ZN time-zone-name abbreviation */
-extern int lm_zi(char **) noex ;	/* ZI zone-info-name (Zone-Info) */
-extern int lm_ad(char **) noex ;	/* AD mail-addr */
-
+EXTERNC_beg
+    extern int lm_ps(char **) noex ;	/* PS pagesize */
+    extern int lm_ma(char **) noex ;	/* MA max-args */
+    extern int lm_ml(char **) noex ;	/* ML max-line */
+    extern int lm_mn(char **) noex ;	/* MN max-name */
+    extern int lm_mp(char **) noex ;	/* MP max-path */
+    extern int lm_mm(char **) noex ;	/* ML max-message */
+    extern int lm_nn(char **) noex ;	/* NN node-name */
+    extern int lm_un(char **) noex ;	/* UN user-name */
+    extern int lm_gn(char **) noex ;	/* GN group-name */
+    extern int lm_pn(char **) noex ;	/* PN project-name */
+    extern int lm_protname(char **) noex ;	/* network prot-name */
+    extern int lm_hostname(char **) noex ;	/* network host-name */
+    extern int lm_servname(char **) noex ;	/* network serv-name */
+    extern int lm_pw(char **) noex ;	/* PW entry object */
+    extern int lm_sp(char **) noex ;	/* SP entry object */
+    extern int lm_ua(char **) noex ;	/* UA entry object */
+    extern int lm_gr(char **) noex ;	/* GR entry object */
+    extern int lm_pj(char **) noex ;	/* PJ entry object */
+    extern int lm_pr(char **) noex ;	/* PR entry object */
+    extern int lm_nw(char **) noex ;	/* NW entry object */
+    extern int lm_ho(char **) noex ;	/* HO entry object */
+    extern int lm_sv(char **) noex ;	/* SV entry object */
+    extern int lm_fs(char **) noex ;	/* FS type */
+    extern int lm_sn(char **) noex ;	/* SN symbol-name */
+    extern int lm_zn(char **) noex ;	/* ZN time-zone-name abbreviation */
+    extern int lm_zi(char **) noex ;	/* ZI zone-info-name (Zone-Info) */
+    extern int lm_ad(char **) noex ;	/* AD mail-addr */
 EXTERNC_end
 
 
