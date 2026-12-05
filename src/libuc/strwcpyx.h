@@ -29,45 +29,45 @@
 #include	<strwcpyxx.h>
 
 
-EXTERNC_begin
-extern char *strwcpyx(char *,int,...) noex ;
-extern char *strwcpy (char *,cchar *,int) noex ;
+EXTERNC_beg
+    extern char *strwcpyx(char *,int,...) noex ;
+    extern char *strwcpy (char *,cchar *,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
-extern char *strwcpy1(char *,ccp,int) noex ;
-extern char *strwcpy2(char *,ccp,ccp,int) noex ;
-extern char *strwcpy3(char *,ccp,ccp,ccp,int) noex ;
-extern char *strwcpy4(char *,ccp,ccp,ccp,ccp,int) noex ;
-extern char *strwcpy5(char *,ccp,ccp,ccp,ccp,ccp,int) noex ;
-extern char *strwcpy6(char *,ccp,ccp,ccp,ccp,ccp,ccp,int) noex ;
+EXTERNC_beg
+    extern char *strwcpy1(char *,ccp,int) noex ;
+    extern char *strwcpy2(char *,ccp,ccp,int) noex ;
+    extern char *strwcpy3(char *,ccp,ccp,ccp,int) noex ;
+    extern char *strwcpy4(char *,ccp,ccp,ccp,ccp,int) noex ;
+    extern char *strwcpy5(char *,ccp,ccp,ccp,ccp,ccp,int) noex ;
+    extern char *strwcpy6(char *,ccp,ccp,ccp,ccp,ccp,ccp,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline char *strwcpy(char *dp,
+    inline char *strwcpy(char *dp,
 		cc *s1) noex {
 	return strwcpyx(dp,1,s1,-1) ;
-} /* end subroutine */
-inline char *strwcpy(char *dp,
+    } /* end subroutine */
+    inline char *strwcpy(char *dp,
 		cc *s1,cc *s2,int sl = -1) noex {
 	return strwcpyx(dp,2,s1,s2,sl) ;
-} /* end */
-inline char *strwcpy(char *dp,
+    } /* end */
+    inline char *strwcpy(char *dp,
 		cc *s1,cc *s2,cc *s3,int sl = -1) noex {
 	return strwcpyx(dp,3,s1,s2,s3,sl) ;
-} /* end */
-inline char *strwcpy(char *dp,
+    } /* end */
+    inline char *strwcpy(char *dp,
 		cc *s1,cc *s2,cc *s3,cc *s4,int sl = -1) noex {
 	return strwcpyx(dp,4,s1,s2,s3,s4,sl) ;
-} /* end */
-inline char *strwcpy(char *dp,
+    } /* end */
+    inline char *strwcpy(char *dp,
 		cc *s1,cc *s2,cc *s3,cc *s4,cc *s5,int sl = -1) noex {
 	return strwcpyx(dp,5,s1,s2,s3,s4,s5,sl) ;
-} /* end */
-inline char *strwcpy(char *dp,
+    } /* end */
+    inline char *strwcpy(char *dp,
 		cc *s1,cc *s2,cc *s3,cc *s4,cc *s5,cc *s6,int sl = -1) noex {
 	return strwcpyx(dp,6,s1,s2,s3,s4,s5,s6,sl) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
