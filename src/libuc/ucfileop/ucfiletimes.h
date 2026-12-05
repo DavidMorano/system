@@ -51,7 +51,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_filetime	(cchar *,CUTIMBUF *) noex ;
 extern int	uc_filetimes	(cchar *,CTIMEVAL *) noex ;
