@@ -26,7 +26,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int tcsetown(int,cchar *,uid_t,gid_t,mode_t) noex ;
 extern int tcsetlines(int,int) noex ;
