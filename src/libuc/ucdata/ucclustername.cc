@@ -87,7 +87,6 @@
 #include	<ucfork.h>		/* LIBUC |uc_forklock{x}(3uc)| */
 #include	<sigblocker.h>		/* LIBUC */
 #include	<sncpyx.h>		/* LIBUC */
-#include	<strwcpy.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
@@ -460,9 +459,9 @@ local int subinfo_cacheset(SI *sip,CN *uip,int ttl) noex {
 	        uca.a = bp ;
 	        aprev = uip->a ;
 	        uca.nn = bp ;
-	        bp = (strwcpy(bp,sip->nn,-1) + 1) ;
+	        bp = (strcpyw(bp,sip->nn,-1) + 1) ;
 	        uca.cn = bp ;
-	        bp = (strwcpy(bp,sip->rbuf,sip->rlen) + 1) ;
+	        bp = (strcpyw(bp,sip->rbuf,sip->rlen) + 1) ;
 	        uca.et = sip->dt ;
 	        uca.ttl = ttl ;
 	    } /* end if (m-a) */
