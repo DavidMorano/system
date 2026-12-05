@@ -157,7 +157,7 @@ int ucentua::load(char *uabuf,int ualen,CUAE *suap) noex {
 	            cint	ksz = szof(kva_t) ;
 	            cint	al = szof(void *) ;
 	            cint	n = suap->attr->length ;
-	            if (void *p ; (rs = si.block(ksz,al,&p)) >= 0) ylikely {
+	            if (void **p ; (rs = si.block(ksz,al,&p)) >= 0) {
 	                kva_t	*kvap = (kva_t *) p ;
 	                cint	dsz = (n * szof(kv_t)) ;
 	                attr = kvap ;
@@ -306,7 +306,7 @@ local int userattrent_parseattrload(UAE *uap,SI *sip,vecstr *alp,int n) noex {
 	cint		ksz = szof(kva_t) ;
 	cint		al = szof(void *) ;
 	int		rs ;
-	if (void *p ; (rs = sip->block(ksz,al,&p)) >= 0) ylikely {
+	if (void **p ; (rs = sip->block(ksz,al,&p)) >= 0) ylikely {
 	    kva_t	*kvap = (kva_t *) p ;
 	    cint	dsz = (n * szof(kv_t)) ;
 	    uap->attr = kvap ;
