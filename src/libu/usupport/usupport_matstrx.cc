@@ -31,7 +31,7 @@
 	int matstr{x}c(mainv a,cchar *sp,int sl) noex
 
 	Arguments:
-	{x}		base, case, fold
+	{x}		one of: b, i, f
 	a		array of string to match against
 	sp		string to test against array
 	sl		length of test string
@@ -52,28 +52,10 @@
 	rather than time (without the compiler doing that operation
 	itself).
 
-	Name:
-	matstrx
-
-	Description:
-	Match a given counted c-string to an entry in an array
-	of c-strings.
-
-	Synopsis:
-    	int matstrx(mainv a,cchar *sp,int sl) noex
-
-	Arguments:
-	a		array of c-strings
-	sp		given counted c-string pointer
-	sl		given counted c-string length
-
-	Returns:
-	>=0		there was a match and this is the matched array index
-	<0		no match
-
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
@@ -121,30 +103,10 @@ namespace {
 	toxc_f		toxc ;
 	comx_f		comx ;
 	mater(toxc_f f1,comx_f f2) noex : toxc(f1), comx(f2) { } ;
-	int operator () (con mainv a,cchar *sp,int sl) noex {
-    	    int		rc = -1 ;
-	    if (a && sp) {
-	        cint	lch = toxc(sp[0]) ;
-	        int	i{} ; /* used-afterwards */
-	        if (int m ; sl >= 0) {
-	            for (i = 0 ; a[i] ; i += 1) {
-		        if ((m = ((sl > 0) && (lch == toxc(a[i][0])))) > 0) {
-			    m = comx(a[i],sp,sl) ;
-		        }
-		        if ((m == sl) && (a[i][m] == '\0')) break ;
-	            } /* end for */
-	        } else {
-	            for (i = 0 ; a[i] ; i += 1) {
-		        if ((m = (lch == toxc(a[i][0]))) > 0) {
-			    m = comx(a[i],sp,-1) ;
-		        }
-		        if ((a[i][m] == '\0') && (sp[m] == '\0')) break ;
-	            } /* end for */
-	        } /* end if */
-	        rc = (a[i]) ? i : -1 ;
-	    } /* end if (non-null) */
-	    return rc ;
-        } /* end method (operator) */
+	int operator () (con mainv,ccharp,int) const noex ;
+	int tox(int ch) const noex {
+	    return toxc(ch & UCHAR_MAX) ;
+	} ; /* end */
     } ; /* end struct (mater) */
 } /* end namespace */
 
@@ -174,5 +136,35 @@ namespace libu {
 	return mo(a,sp,sl) ;
     } /* end subroutine (matstrfc) */
 } /* end namespace (libu) */
+
+
+/* local subroutines */
+
+int mater::operator () (con mainv a,cchar *sp,int sl) const noex {
+        int		ai = 0 ; /* return-value */
+	bool		f = false ;
+        if (a && sp) ylikely {
+            if (int m ; sl > 0) {
+                cint lch = tox(sp[0]) ;
+                for ( ; a[ai] ; ai += 1) {
+                    if ((m = ((sl > 0) && (lch == tox(a[ai][0])))) > 0) {
+                        m = comx(a[ai],sp,sl) ;
+                    }
+                    f = ((m == sl) && (a[ai][m] == eos)) ;
+		    if (f) break ;
+                } /* end for */
+            } else if (sl < 0) {
+                cint lch = tox(sp[0]) ;
+                for ( ; a[ai] ; ai += 1) {
+                    if ((m = (lch == tox(a[ai][0]))) > 0) {
+                        m = comx(a[ai],sp,-1) ;
+                    }
+                    f = ((a[ai][m] == eos) && (sp[m] == eos)) ;
+		    if (f) break ;
+                } /* end for */
+            } /* end if */
+        } /* end if (non-null) */
+        return (f) ? ai : -1 ;
+} /* end method (operator) */
 
 
