@@ -190,21 +190,6 @@ int lm_nn(char **rpp) noex {
 	return lm_mallsys(w,rpp) ;
 } /* end */
 
-int lm_proname(char **rpp) noex {
-	cint	w = bufsize_protname ;	/* network prot-name (protocol-name) */
-	return lm_mallsys(w,rpp) ;
-} /* end */
-
-int lm_hostname(char **rpp) noex {
-	cint	w = bufsize_hostname ;	/* network host-name (host-name) */
-	return lm_mallsys(w,rpp) ;
-} /* end */
-
-int lm_servname(char **rpp) noex {
-	cint	w = bufsize_servname ;	/* network serv-name (service-name) */
-	return lm_mallsys(w,rpp) ;
-} /* end */
-
 int lm_un(char **rpp) noex {
 	cint	w = bufsize_un ;
 	return lm_mallsys(w,rpp) ;
@@ -217,6 +202,21 @@ int lm_gn(char **rpp) noex {
 
 int lm_pn(char **rpp) noex {
 	cint	w = bufsize_pn ;
+	return lm_mallsys(w,rpp) ;
+} /* end */
+
+int lm_protname(char **rpp) noex {
+	cint	w = bufsize_protname ;	/* network prot-name (protocol-name) */
+	return lm_mallsys(w,rpp) ;
+} /* end */
+
+int lm_hostname(char **rpp) noex {
+	cint	w = bufsize_hostname ;	/* network host-name (host-name) */
+	return lm_mallsys(w,rpp) ;
+} /* end */
+
+int lm_servname(char **rpp) noex {
+	cint	w = bufsize_servname ;	/* network serv-name (service-name) */
 	return lm_mallsys(w,rpp) ;
 } /* end */
 
@@ -431,6 +431,12 @@ namespace libuc {
     int libmems::pn(char **rpp) noex {
 	return lm_mallsys(bufsize_pn,rpp) ;
     } ; /* end meþhod (libmems::pn) */
+    int libmems::mm(char **rpp) noex {
+	return lm_mallsys(bufsize_mm,rpp) ;
+    } ; /* end meþhod (libmems::mm) */
+    int libmems::nn(char **rpp) noex {
+	return lm_mallsys(bufsize_nn,rpp) ;
+    } ; /* end meþhod (libmems::nn) */
     int libmems::protname(char **rpp) noex {
 	return lm_mallsys(bufsize_protname,rpp) ;
     } ; /* end meþhod (libmems::protname) */
