@@ -29,16 +29,16 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
-
 /* deprecated (can give erroneous result) */
-[[deprecated("can give erroneous result")]] 
-extern char *strbasename(cchar *) noex ;
+EXTERNC_beg
+    [[deprecated("can give erroneous result")]] 
+    extern char *strbasename(cchar *) noex ;
+EXTERNC_end
 
 /* deprecated (writes to source string) */
-[[deprecated("writes to source string")]] 
-extern char *strdirname(char *) noex ; 
-
+EXTERNC_beg
+    [[deprecated("writes to source string")]] 
+    extern char *strdirname(char *) noex ; 
 EXTERNC_end
 
 
