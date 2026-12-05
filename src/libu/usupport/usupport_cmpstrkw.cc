@@ -45,9 +45,9 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
@@ -68,8 +68,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* imported namespaces */
 
-using std::min ;			/* subroutine */
-using std::max ;			/* subroutine */
 using libu::tobc ;			/* subroutine */
 using libu::touc ;			/* subroutine */
 using libu::tofc ;			/* subroutine */
@@ -98,45 +96,32 @@ namespace {
 	ccharp	sp ;
 	int	sl ;
 	strv(ccp p,int l) noex : sp(p), sl(l) { } ;
-	bool operator [] (int) noex ;
+	int operator [] (int) noex ;
     } ; /* end struct (strv) */
 } /* end namespace */
 
 
 /* forward references */
 
-local inline bool isgot(ccp sp,int sl) noex {
-    	return (sl && *sp) ;
-} /* end subroutine (isgot) */
-
-local inline bool isend(int ch) noex {
-    	return (ch == '=') || (ch == eos) ;
-} /* end subroutine */
+local inline int mkch(int ch) noex {
+    	ch &= UCHAR_MAX ;
+    	if (ch == '=') {
+	    ch = eos ;
+	} /* end */
+    	return ch ;
+} /* end subroutine (mkch) */
 
 local int cmpstrkwx(toxc_f tox,cchar *e1p,cchar *e2p,int e2l) noex {
 	int		rc = 0 ;
 	if (e1p && e2p) ylikely {
 	    strv e2(e2p,e2l) ;
 	    int ch1, ch2 ;
-	    for (int i = 0 ; *e1p && e2[i] ; i += 1) {
-		ch1 = mkchar(*e1p) ;
-                ch2 = mkchar(*e2p) ;
-                if ((ch1 == '=') || (ch2 == '=')) break ;
-                if (tox(ch1) != tox(ch2)) break ;
-                e1p += 1 ;
-                e2p += 1 ;
-            } /* end while */
-            if (*e1p != *e2p) {
-                ch1 = mkchar(*e1p) ;
-                ch2 = mkchar(*e2p) ;
-                if (isend(ch1)) {
-                    rc = isend(ch2) ? 0 : (- ch2) ;
-                } else if (isend(ch2)) {
-                    rc = (+ ch1) ;
-                } else {
-                    rc = tox(ch1) - tox(ch2) ;
-                } /* end if */
-            } /* end if (resolution) */
+	    for (int i = 0 ; true ; i += 1) {
+		ch1 = mkch(*e1p++) ;
+                ch2 = e2[i] ;
+                rc = tox(ch1) - tox(ch2) ;
+		if (rc || !ch1 || !ch2) break ;
+            } /* end for */
 	} /* end block */
 	return rc ;
 } /* end subroutine (cmpstrkwx) */
@@ -237,8 +222,18 @@ namespace libu {
 
 /* local subroutines */
 
-bool strv::operator [] (int i) noex {
-    return (i < sl) && sp[i] ;
+int strv::operator [] (int i) noex {
+    	int ch = eos ;
+    	if (sl >= 0) {
+	    if ((i < sl) && (sp[i] != '=')) {
+		ch = (sp[i] & UCHAR_MAX) ;
+	    }
+	} else {
+	    if (sp[i] != '=') {
+		ch = (sp[i] & UCHAR_MAX) ;
+	    }
+	} /* end */
+	return ch ;
 } /* end method (strv::operator) */
 
 
