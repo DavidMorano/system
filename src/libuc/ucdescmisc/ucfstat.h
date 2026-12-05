@@ -38,7 +38,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	uc_fstat(int,ustat *)	noex ;
 extern int	uc_fsize(int)		noex ;
