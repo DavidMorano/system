@@ -37,7 +37,7 @@ enum thrbasecmds {
 	thrbasecmd_overlast
 } ; /* end struct */
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*thrbase_f)(THRBASE *,void *) noex ;
 
@@ -66,7 +66,7 @@ typedef THRBASE		thrbase ;
 typedef	THRBASE_SI	thrbase_si;
 typedef THRBASE_INFO	thrbase_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*thrbase_sub)(thrbase *,void *) noex ;
 
