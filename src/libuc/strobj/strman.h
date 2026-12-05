@@ -27,7 +27,7 @@ struct strman_head {
 
 typedef	STRMAN		strman ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	strman_start		(strman *,cchar *,int) noex ;
     extern int	strman_breakfield	(strman *,cchar *,cchar **) noex ;
     extern int	strman_span		(strman *,cchar *) noex ;
@@ -35,7 +35,7 @@ EXTERNC_begin
     extern int	strman_finish		(strman *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int strman_whitecolon(strman *sop) noex {
 	return strman_whitechr(sop,':') ;
     } /* end */
