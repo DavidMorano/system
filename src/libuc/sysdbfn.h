@@ -27,7 +27,7 @@
 #include	<sysdbfiles.h>		/* LIBUC <- the money shot */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	sysdbfn_get(sysdbfiles,cchar *,cchar **) noex ;
 EXTERNC_end
 
