@@ -21,16 +21,11 @@
 
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
-#include	<usysrets.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
-
-extern int	termdevice(char *,int,int) noex ;
-
+EXTERNC_beg
+    extern int	termdevice(char *,int,int) noex ;
 EXTERNC_end
 
 
