@@ -26,7 +26,7 @@
 
 
 EXTERNC_begin
-extern int	pcsdialuucp(cchar *,cchar *,cchar *) noex ;
+    extern int	pcsdialuucp(cchar *,cchar *,cchar *) noex ;
 EXTERNC_end
 
 
