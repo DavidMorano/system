@@ -62,7 +62,7 @@ typedef	SEARCHKEYS_CUR	searchkeys_cur ;
 typedef	SEARCHKEYS_KW	searchkeys_kw ;
 typedef	SEARCHKEYS_PH	searchkeys_ph ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int searchkeys_start(searchkeys *,mainv) noex ;
 extern int searchkeys_popbegin(searchkeys *,searchkeys_pop *,int) noex ;
