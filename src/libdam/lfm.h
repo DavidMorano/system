@@ -80,7 +80,7 @@ typedef LFM		lfm ;
 typedef	LFM_IN		lfm_in ;
 typedef	LFM_CH		lfm_ch ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	lfm_start(lfm *,cc *,int,int,lfm_ch *,cc *,cc *,cc *) noex ;
 extern int	lfm_setpoll(lfm *,int) noex ;
