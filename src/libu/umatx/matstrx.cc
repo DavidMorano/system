@@ -70,6 +70,8 @@
 
 /* local defines */
 
+#define	ischzero(ch)		(ch == eos)
+
 
 /* imported namespaces */
 
@@ -137,39 +139,39 @@ int matstrfc(con mainv a,cchar *sp,int sl) noex {
 /* local subroutines */
 
 int mater::matpos(con mainv a,cchar *sp,int sl) const noex {
-         cint		lch = tox(sp[0]) ;
-         int		ai = 0 ;
-         for (int m ; a[ai] ; ai += 1) {
-             if ((m = ((sl > 0) && (lch == tox(a[ai][0])))) > 0) {
+        int		ai = 0 ; /* return-value */
+	bool		f = false ;
+	if (sl >= 0) {
+            for (int m ; a[ai] ; ai += 1) {
                 m = comx(a[ai],sp,sl) ;
-             } /* end */
-             if ((m == sl) && (a[ai][m] == eos)) break ;
-         } /* end for */
-         return ai ;
+                f = (a[ai][m] == eos) ;
+		f = f && ((m == sl) || (sp[m] == eos)) ;
+		if (f) break ;
+            } /* end for */
+	} /* end if (non-zero positive) */
+         return (f) ? ai : -1 ;
 } /* end method (matpos) */
 
 int mater::matneg(con mainv a,cchar *sp,int) const noex {
-         cint        lch = tox(sp[0]) ;
-         int         ai = 0 ;
-         for (int m ; a[ai] ; ai += 1) {
-             if ((m = (lch == tox(a[ai][0]))) > 0) {
-                 m = comx(a[ai],sp,-1) ;
-             } /* end */
-             if ((a[ai][m] == eos) && (sp[m] == eos)) break ;
-         } /* end for */
-         return ai ;
+        int		ai = 0 ; /* return-value */
+	bool		f = false ;
+        for (int m ; a[ai] ; ai += 1) {
+            m = comx(a[ai],sp,-1) ;
+            f = (a[ai][m] == eos) ;
+	    f = f && (sp[m] == eos) ;
+	    if (f) break ;
+	} /* end for */
+	return (f) ? ai : -1 ;
 } /* end method (matneg) */
 
 int mater::operator () (con mainv a,cchar *sp,int sl) const noex {
-	cnullptr	np{} ;
-        int		ai = -1 ;
+        int		ai = -1 ; /* return-value */
         if (a && sp) ylikely {
             if (sl >= 0) {
                 ai = matpos(a,sp,sl) ;
             } else {
                 ai = matneg(a,sp,sl) ;
             } /* end if */
-            if (a[ai] == np) ai = -1 ;
         } /* end if (non-null) */
 	return ai ;
 } /* end method (operator) */
