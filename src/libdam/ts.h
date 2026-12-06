@@ -93,7 +93,7 @@ typedef	TS_HDR		ts_hdr ;
 typedef	TS_CUR		ts_cur ;
 typedef	TS_ENT		ts_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int ts_open	(ts *,cchar *,int,mode_t) noex ;
 extern int ts_curbegin	(ts *,ts_cur *) noex ;
