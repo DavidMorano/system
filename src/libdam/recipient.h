@@ -52,7 +52,7 @@ typedef	RECIPIENT_VAL	recipient_val ;
 typedef	RECIPIENT_HCUR	recipient_hcur ;
 typedef	RECIPIENT_VCUR	recipient_vcur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int recipient_start(recipient *,int) noex ;
 extern int recipient_finish(recipient *) noex ;
