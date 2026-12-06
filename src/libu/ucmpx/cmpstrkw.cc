@@ -45,13 +45,13 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU |toxc(3u)| */
-#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
@@ -91,67 +91,21 @@ extern "C" {
 
 /* local structures */
 
+namespace {
+    struct strv {
+	ccharp	sp ;
+	int	sl ;
+	strv(ccp p,int l) noex : sp(p), sl(l) { } ;
+	int operator [] (int) const noex ;
+    } ; /* end struct (strv) */
+} /* end namespace */
+
 
 /* forward references */
 
-local inline int getn(cchar *s1,cchar *s2,int n) noex {
-	if (n < 0) {
-	    cint n1 = lenstr(s1) ;
-	    cint n2 = lenstr(s2) ;
-	    n = min(n1,n2) ;
-	} /* end if */
-	return n ;
-} /* end subroutine (getn) */
-
-local inline bool isend(int ch) noex {
-    	return (ch == '=') || (ch == '\0') ;
-} /* end subroutine */
-
-local int cmpstrkwx(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    if ((n = getn(e1p,e2p,n)) > 0) {
-	        for (int i = 0 ; (i < n) && *e1p && *e2p ; i += 1) {
-		    cint ch1 = mkchar(*e1p) ;
-                    cint ch2 = mkchar(*e2p) ;
-                    if ((ch1 == '=') || (ch2 == '=')) break ;
-                    if (tox(ch1) != tox(ch2)) break ;
-                    e1p += 1 ;
-                    e2p += 1 ;
-                } /* end while */
-                if (*e1p != *e2p) {
-                    cint ch1 = mkchar(*e1p) ;
-                    cint ch2 = mkchar(*e2p) ;
-                    if (isend(ch1)) {
-                        rc = isend(ch2) ? 0 : (- ch2) ;
-                    } else if (isend(ch2)) {
-                        rc = (+ ch1) ;
-                    } else {
-                        rc = tox(ch1) - tox(ch2) ;
-                    } /* end if */
-                } /* end if (resolution) */
-	    } /* end block */
-	} /* end if (non-null) */
-	return rc ;
-} /* end subroutine (cmpstrkwx) */
-
-local int cmpstrwø(cmpw_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
-    	int		rc = 0 ;
-	if (s1 || s2) ylikely {
-	    rc = +1 ;
-	    if (s1) {
-		rc = -1 ;
-		if (s2) {
-		    if (fo) {
-		        rc = (- fun(s1,s2,n)) ;
-		    } else {
-		        rc = (+ fun(s1,s2,n)) ;
-		    } /* end if (compare-order) */
-		}
-	    }
-	} /* end if */
-	return rc ;
-} /* end subroutine (cmpstrwø) */
+local inline int mkch(int) noex ;
+local int cmpstrkwx(toxc_f,ccharp,ccharp,int) noex ;
+local int cmpstrwøx(cmpw_f,ccharp,ccharp,int,cmporders) noex ;
 
 
 /* local variables */
@@ -199,27 +153,85 @@ int cmpstrkwfcr(cchar *s1,cchar *s2,int n) noex {
 } /* end subroutine */
 
 int cmpstrkwøbco(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrwø(cmpstrkwbc,s1,s2,n,cmporder_obverse) ;
+    	return cmpstrwøx(cmpstrkwbc,s1,s2,n,cmporder_obverse) ;
 } /* end subroutine */
 
 int cmpstrkwøbcr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrwø(cmpstrkwbc,s1,s2,n,cmporder_reverse) ;
+    	return cmpstrwøx(cmpstrkwbc,s1,s2,n,cmporder_reverse) ;
 } /* end subroutine */
 
 int cmpstrkwøico(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrwø(cmpstrkwic,s1,s2,n,cmporder_obverse) ;
+    	return cmpstrwøx(cmpstrkwic,s1,s2,n,cmporder_obverse) ;
 } /* end subroutine */
 
 int cmpstrkwøicr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrwø(cmpstrkwic,s1,s2,n,cmporder_reverse) ;
+    	return cmpstrwøx(cmpstrkwic,s1,s2,n,cmporder_reverse) ;
 } /* end subroutine */
 
 int cmpstrkwøfco(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrwø(cmpstrkwfc,s1,s2,n,cmporder_obverse) ;
+    	return cmpstrwøx(cmpstrkwfc,s1,s2,n,cmporder_obverse) ;
 } /* end subroutine */
 
 int cmpstrkwøfcr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrwø(cmpstrkwfc,s1,s2,n,cmporder_reverse) ;
+    	return cmpstrwøx(cmpstrkwfc,s1,s2,n,cmporder_reverse) ;
 } /* end subroutine */
+
+
+/* local subroutines */
+
+int strv::operator [] (int i) const noex {
+    	int ch = eos ;
+    	if (sl >= 0) {
+	    if ((i < sl) && (sp[i] != '=')) {
+		ch = (sp[i] & UCHAR_MAX) ;
+	    }
+	} else {
+	    if (sp[i] != '=') {
+		ch = (sp[i] & UCHAR_MAX) ;
+	    }
+	} /* end */
+	return ch ;
+} /* end method (strv::operator) */
+
+local inline int mkch(int ch) noex {
+    	ch &= UCHAR_MAX ;
+    	if (ch == '=') {
+	    ch = eos ;
+	} /* end */
+    	return ch ;
+} /* end subroutine (mkch) */
+
+local int cmpstrkwx(toxc_f tox,cchar *e1p,cchar *e2p,int e2l) noex {
+	int		rc = 0 ;
+	if (e1p && e2p) ylikely {
+	    strv e2(e2p,e2l) ;
+	    int ch1, ch2 ;
+	    for (int i = 0 ; true ; i += 1) {
+		ch1 = mkch(*e1p++) ;
+                ch2 = e2[i] ;
+                rc = tox(ch1) - tox(ch2) ;
+		if (rc || !ch1 || !ch2) break ;
+            } /* end for */
+	} /* end block */
+	return rc ;
+} /* end subroutine (cmpstrkwx) */
+
+local int cmpstrwøx(cmpw_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
+    	int		rc = 0 ;
+	if (s1 || s2) ylikely {
+	    rc = +1 ;
+	    if (s1) {
+		rc = -1 ;
+		if (s2) {
+		    if (fo) {
+		        rc = (- fun(s1,s2,n)) ;
+		    } else {
+		        rc = (+ fun(s1,s2,n)) ;
+		    } /* end if (compare-order) */
+		}
+	    }
+	} /* end if */
+	return rc ;
+} /* end subroutine (cmpstrwøx) */
 
 
