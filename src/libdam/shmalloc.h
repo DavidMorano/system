@@ -37,7 +37,7 @@ struct shmalloc_head {
 typedef	SHMALLOC	shmalloc ;
 typedef	SHMALLOC_BLK	shmalloc_blk ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int shmalloc_init	(shmalloc *,char *,int) noex ;
 extern int shmalloc_fini	(shmalloc *) noex ;
