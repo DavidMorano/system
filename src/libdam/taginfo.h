@@ -38,7 +38,7 @@ struct taginfo_head {
 
 typedef	TAGINFO		taginfo ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	taginfo_parse(taginfo *,cchar *,int) noex ;
 
