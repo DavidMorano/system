@@ -67,7 +67,7 @@ struct userid {
 	void dtor() noex ;
 } ; /* end struct (userid) */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	userid_star	(userid *,cchar * = nullptr) noex ;
 extern int	userid_finish	(userid *) noex ;
