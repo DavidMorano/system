@@ -38,7 +38,7 @@ struct siletter_result {
 
 typedef SILETTER_RES	siletter_res ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	siletter(siletter_res *,cchar *,int) noex ;
 
