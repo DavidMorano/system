@@ -92,37 +92,8 @@ extern "C" {
 
 /* forward references */
 
-local int cmpstrnxc(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
-        int             rc = 0 ;
-        if (e1p && e2p) ylikely {
-            int ch1, ch2 ;
-            for (int i = 0 ; (i < n) ; i += 1) {
-                ch1 = mkchar(*e1p++) ;
-                ch2 = mkchar(*e2p++) ;
-                rc = tox(ch1) - tox(ch2) ;
-                if (rc || !ch1 || !ch2) break ;
-            } /* end for */
-        } /* end if (non-null) */
-        return rc ;
-} /* end subroutine cmpstrnxc) */
-
-local int cmpstrnø(cmpn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
-    	int		rc = 0 ;
-	if (s1 || s2) ylikely {
-	    rc = +1 ;
-	    if (s1) {
-		rc = -1 ;
-		if (s2) {
-		    if (fo) {
-		        rc = (- fun(s1,s2,n)) ;
-		    } else {
-		        rc = (+ fun(s1,s2,n)) ;
-		    } /* end if (comparision order) */
-		}
-	    }
-	} /* end if */
-	return rc ;
-} /* end subroutine (strxcmp) */
+local int cmpstrnxc(toxc_f,ccharp,ccharp,int) noex ;
+local int cmpstrnøc(cmpn_f,ccharp,ccharp,int,cmporders) noex ;
 
 
 /* local variables */
@@ -177,31 +148,63 @@ int cmpstrnfcr(cchar *e1p,cchar *e2p,int n) noex {
     	return (- cmpstrnfc(e1p,e2p,n)) ;
 } /* end subroutine */
 
-int cmpstrnøbco(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrnbc,s1,s2,n,cmporder_obverse) ;
+int cmpstrnøcbco(cchar *s1,cchar *s2,int n) noex {
+    	return cmpstrnøc(cmpstrnbc,s1,s2,n,cmporder_obverse) ;
 } /* end subroutine */
 
-int cmpstrnøbcr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrnbc,s1,s2,n,cmporder_reverse) ;
+int cmpstrnøcbcr(cchar *s1,cchar *s2,int n) noex {
+    	return cmpstrnøc(cmpstrnbc,s1,s2,n,cmporder_reverse) ;
 } /* end subroutine */
 
-int cmpstrnøico(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrnic,s1,s2,n,cmporder_obverse) ;
+int cmpstrnøcico(cchar *s1,cchar *s2,int n) noex {
+    	return cmpstrnøc(cmpstrnic,s1,s2,n,cmporder_obverse) ;
 } /* end subroutine */
 
-int cmpstrnøicr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrnic,s1,s2,n,cmporder_reverse) ;
+int cmpstrnøcicr(cchar *s1,cchar *s2,int n) noex {
+    	return cmpstrnøc(cmpstrnic,s1,s2,n,cmporder_reverse) ;
 } /* end subroutine */
 
-int cmpstrnøfco(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrnfc,s1,s2,n,cmporder_obverse) ;
+int cmpstrnøcfco(cchar *s1,cchar *s2,int n) noex {
+    	return cmpstrnøc(cmpstrnfc,s1,s2,n,cmporder_obverse) ;
 } /* end subroutine */
 
-int cmpstrnøfcr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrnfc,s1,s2,n,cmporder_reverse) ;
+int cmpstrnøcfcr(cchar *s1,cchar *s2,int n) noex {
+    	return cmpstrnøc(cmpstrnfc,s1,s2,n,cmporder_reverse) ;
 } /* end subroutine */
 
 
 /* local subroutines */
+
+local int cmpstrnxc(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
+        int             rc = 0 ;
+        if (e1p && e2p) ylikely {
+            int ch1, ch2 ;
+            for (int i = 0 ; (i < n) ; i += 1) {
+                ch1 = mkchar(*e1p++) ;
+                ch2 = mkchar(*e2p++) ;
+                rc = tox(ch1) - tox(ch2) ;
+                if (rc || !ch1 || !ch2) break ;
+            } /* end for */
+        } /* end if (non-null) */
+        return rc ;
+} /* end subroutine cmpstrnxc) */
+
+local int cmpstrnøc(cmpn_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
+    	int		rc = 0 ;
+	if (s1 || s2) ylikely {
+	    rc = +1 ;
+	    if (s1) {
+		rc = -1 ;
+		if (s2) {
+		    if (fo) {
+		        rc = (- fun(s1,s2,n)) ;
+		    } else {
+		        rc = (+ fun(s1,s2,n)) ;
+		    } /* end if (comparision order) */
+		}
+	    }
+	} /* end if */
+	return rc ;
+} /* end subroutine (strxcmp) */
 
 
