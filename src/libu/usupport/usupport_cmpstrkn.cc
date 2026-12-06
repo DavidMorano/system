@@ -97,56 +97,10 @@ extern "C" {
 
 /* forward references */
 
-local inline int getn(cchar *s1,cchar *s2,int n) noex {
-	if (n < 0) {
-	    cint n1 = lenstr(s1) ;
-	    cint n2 = lenstr(s2) ;
-	    n = min(n1,n2) ;
-	} /* end if */
-	return n ;
-} /* end subroutine (getn) */
-
-local inline int mkch(int ch) noex {
-    	ch &= UCHAR_MAX ;
-    	if (ch == '=') {
-	    ch = eos ;
-	} /* end */
-    	return ch ;
-} /* end subroutine (mkch) */
-
-local int cmpstrknx(toxc_f tox,cchar *e1p,cchar *e2p,int µn) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    if (int n ; (n = getn(e1p,e2p,µn)) > 0) ylikely {
-	        int ch1, ch2 ;
-	        for (int i = 0 ; i < n ; i += 1) {
-		    ch1 = mkch(*e1p++) ;
-                    ch2 = mkch(*e2p++) ;
-                    rc = tox(ch1) - tox(ch2) ;
-		    if (rc || !ch1 || !ch2) break ;
-                } /* end for */
-	    } /* end block */
-	} /* end if (non-null) */
-	return rc ;
-} /* end subroutine (cmpstrknx) */
-
-local int cmpstrnø(cmpx_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
-    	int		rc = 0 ;
-	if (s1 || s2) ylikely {
-	    rc = +1 ;
-	    if (s1) {
-		rc = -1 ;
-		if (s2) {
-		    if (fo) {
-		        rc = (- fun(s1,s2,n)) ;
-		    } else {
-		        rc = (+ fun(s1,s2,n)) ;
-		    } /* end if (compare-order) */
-		}
-	    }
-	} /* end if */
-	return rc ;
-} /* end subroutine (cmpstrnø) */
+local inline int getn(ccharp,ccharp,int) noex ;
+local inline int mkch(int) noex ;
+local int cmpstrknx(toxc_f,ccharp,ccharp,int) noex ;
+local int cmpstrnøx(cmpx_f,ccharp,ccharp,int,cmporders) noex ;
 
 
 /* local variables */
@@ -198,29 +152,83 @@ namespace libu {
 
 namespace libu {
     int cmpstrknøbco(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrknbc,s1,s2,n,cmporder_obverse) ;
+    	return cmpstrnøx(cmpstrknbc,s1,s2,n,cmporder_obverse) ;
     } /* end subroutine */
     int cmpstrknøbcr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrknbc,s1,s2,n,cmporder_reverse) ;
+    	return cmpstrnøx(cmpstrknbc,s1,s2,n,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
 namespace libu {
     int cmpstrknøico(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrknic,s1,s2,n,cmporder_obverse) ;
+    	return cmpstrnøx(cmpstrknic,s1,s2,n,cmporder_obverse) ;
     } /* end subroutine */
     int cmpstrknøicr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrknic,s1,s2,n,cmporder_reverse) ;
+    	return cmpstrnøx(cmpstrknic,s1,s2,n,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
 namespace libu {
     int cmpstrknøfco(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrknfc,s1,s2,n,cmporder_obverse) ;
+    	return cmpstrnøx(cmpstrknfc,s1,s2,n,cmporder_obverse) ;
     } /* end subroutine */
     int cmpstrknøfcr(cchar *s1,cchar *s2,int n) noex {
-    	return cmpstrnø(cmpstrknfc,s1,s2,n,cmporder_reverse) ;
+    	return cmpstrnøx(cmpstrknfc,s1,s2,n,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
+
+
+/* local subroutines */
+
+local inline int getn(cchar *s1,cchar *s2,int n) noex {
+	if (n < 0) {
+	    cint n1 = lenstr(s1) ;
+	    cint n2 = lenstr(s2) ;
+	    n = min(n1,n2) ;
+	} /* end if */
+	return n ;
+} /* end subroutine (getn) */
+
+local inline int mkch(int ch) noex {
+    	ch &= UCHAR_MAX ;
+    	if (ch == '=') {
+	    ch = eos ;
+	} /* end */
+    	return ch ;
+} /* end subroutine (mkch) */
+
+local int cmpstrknx(toxc_f tox,cchar *e1p,cchar *e2p,int µn) noex {
+	int		rc = 0 ;
+	if (e1p && e2p) ylikely {
+	    if (int n ; (n = getn(e1p,e2p,µn)) > 0) ylikely {
+	        int ch1, ch2 ;
+	        for (int i = 0 ; i < n ; i += 1) {
+		    ch1 = mkch(*e1p++) ;
+                    ch2 = mkch(*e2p++) ;
+                    rc = tox(ch1) - tox(ch2) ;
+		    if (rc || !ch1 || !ch2) break ;
+                } /* end for */
+	    } /* end block */
+	} /* end if (non-null) */
+	return rc ;
+} /* end subroutine (cmpstrknx) */
+
+local int cmpstrnøx(cmpx_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
+    	int		rc = 0 ;
+	if (s1 || s2) ylikely {
+	    rc = +1 ;
+	    if (s1) {
+		rc = -1 ;
+		if (s2) {
+		    if (fo) {
+		        rc = (- fun(s1,s2,n)) ;
+		    } else {
+		        rc = (+ fun(s1,s2,n)) ;
+		    } /* end if (compare-order) */
+		}
+	    }
+	} /* end if */
+	return rc ;
+} /* end subroutine (cmpstrnøx) */
 
 
