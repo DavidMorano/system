@@ -49,7 +49,7 @@ typedef	SYSTEMS		systems ;
 typedef	SYSTEMS_CUR	systems_cur ;
 typedef	SYSTEMS_ENT	systems_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int systems_open		(systems *,cchar *) noex ;
 extern int systems_fileadd	(systems *,cchar *) noex ;
