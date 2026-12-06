@@ -17,7 +17,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	sockpeername(int,char *,int,cchar *) noex ;
 
