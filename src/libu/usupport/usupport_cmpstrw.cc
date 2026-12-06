@@ -25,13 +25,13 @@
 	is allowed to be counted instead of NUL terminated.
 
 	Synopsis:
-	int cmpstrw{x}(cchar *s1,cchar *s2,int s2len) noex
+	int cmpstrw{x}(cchar *s1,cchar *s2,int s2l) noex
 
 	Arguments:
 	{×}	one of: b, i, f
 	s1	one string
 	s2	second string
-	s2len	length of second string
+	s2l	length of second string
 
 	Returns:
 	>0	first string is greater than the second
@@ -127,37 +127,32 @@ namespace {
 /* exported subroutines */
 
 namespace libu {
-    int cmpstrwbc(cchar *s1,cchar *s2,int s2len) noex {
+    int cmpstrwbc(cchar *s1,cchar *s2,int s2l) noex {
 	cmperbc co ;
-	return co.x(s1,s2,s2len) ;
+	return co.x(s1,s2,s2l) ;
     } /* end subroutine (cmpstrwbc) */
-    int cmpstrwic(cchar *s1,cchar *s2,int s2len) noex {
+    int cmpstrwic(cchar *s1,cchar *s2,int s2l) noex {
 	cmperic co ;
-	return co.x(s1,s2,s2len) ;
+	return co.x(s1,s2,s2l) ;
     } /* end subroutine (cmpstrwic) */
-    int cmpstrwfc(cchar *s1,cchar *s2,int s2len) noex {
+    int cmpstrwfc(cchar *s1,cchar *s2,int s2l) noex {
 	cmperfc co ;
-	return co.x(s1,s2,s2len) ;
+	return co.x(s1,s2,s2l) ;
     } /* end subroutine (cmpstrwfc) */
 } /* end namespace (libu) */
 
 
 /* local subroutines */
 
-int cmper::x(cchar *s1,cchar *s2,int µs2len) const noex {
+int cmper::x(cchar *s1,cchar *s2,int µs2l) const noex {
 	int		rc = 0 ;
-	if (s1 && s2) ylikely {
-	    rc = tox(*s1) ;
-	    if (cint s2len = getlenstr(s2,µs2len) ; s2len > 0) ylikely {
-	        if ((rc = (tox(*s1) - tox(*s2))) == 0) {
-	             if (cint m = comx(s1,s2,s2len) ; m < s2len) {
-		        rc = tox(s1[m]) - tox(s2[m]) ;
-		    } else {
-		        rc = tox(s1[m]) ;
-		    } /* end */
-	        } /* end if (first characters were equal) */
-	    } /* end if (getlenstr) */
-	} /* end if (non-null) */
+	if (int s2l ; s1 && (s2l = getlenstr(s2,µs2l)) >= 0) ylikely {
+	    if (cint m = comx(s1,s2,s2l) ; m < s2l) {
+		rc = tox(s1[m]) - tox(s2[m]) ;
+	    } else {
+		rc = tox(s1[m]) ;
+	    } /* end */
+	} /* end if (getlenstr) */
 	return rc ;
 } /* end method (cmper::x) */
 
