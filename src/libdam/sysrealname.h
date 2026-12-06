@@ -72,7 +72,7 @@ typedef	SYSREALNAME_FL		sysrealname_fl ;
 typedef	SYSREALNAME_CUR		sysrealname_cur ;
 typedef	SYSREALNAME_INFO	sysrealname_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 extern int sysrealname_open(sysrealname *,cchar *) noex ;
 extern int sysrealname_getinfo(sysrealname *,sysrealname_info *) noex ;
 extern int sysrealname_curbeg(sysrealname *,sysrealname_cur *) noex ;
