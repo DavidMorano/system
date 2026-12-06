@@ -277,7 +277,7 @@ enum sesmsgrcs {
 	sesmsgrc_overlast
 } ; /* end enum */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int sesmsger_exit	(sesmsg_exit *,int,char *,int) noex ;
 extern int sesmsger_noop	(sesmsg_noop *,int,char *,int) noex ;
