@@ -25,7 +25,7 @@
 
 
 EXTERNC_begin
-extern int 	pcsgetserial(cchar *) noex ;
+    extern int 	pcsgetserial(cchar *) noex ;
 EXTERNC_end
 
 
