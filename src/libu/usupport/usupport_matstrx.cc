@@ -144,22 +144,18 @@ int mater::operator () (con mainv a,cchar *sp,int sl) const noex {
         int		ai = 0 ; /* return-value */
 	bool		f = false ;
         if (a && sp) ylikely {
-            if (int m ; sl > 0) {
-                cint lch = tox(sp[0]) ;
+            if (int m ; sl >= 0) {
                 for ( ; a[ai] ; ai += 1) {
-                    if ((m = ((sl > 0) && (lch == tox(a[ai][0])))) > 0) {
-                        m = comx(a[ai],sp,sl) ;
-                    }
-                    f = ((m == sl) && (a[ai][m] == eos)) ;
+                    m = comx(a[ai],sp,sl) ;
+                    f = (a[ai][m] == eos) ;
+                    f = f && ((m == sl) || (sp[m] == eos)) ;
 		    if (f) break ;
                 } /* end for */
             } else if (sl < 0) {
-                cint lch = tox(sp[0]) ;
                 for ( ; a[ai] ; ai += 1) {
-                    if ((m = (lch == tox(a[ai][0]))) > 0) {
-                        m = comx(a[ai],sp,-1) ;
-                    }
-                    f = ((a[ai][m] == eos) && (sp[m] == eos)) ;
+                    m = comx(a[ai],sp,-1) ;
+                    f = (a[ai][m] == eos) ;
+                    f = f && (sp[m] == eos) ;
 		    if (f) break ;
                 } /* end for */
             } /* end if */
