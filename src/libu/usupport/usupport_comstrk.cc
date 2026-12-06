@@ -83,6 +83,8 @@ extern "C" {
 
 /* forward references */
 
+local int comstrkxc(toxc_f,ccharp,ccharp,int) noex ;
+
 local inline int mkch(int ch) noex {
     	ch &= UCHAR_MAX ;
     	if (ch == '=') {
@@ -90,8 +92,6 @@ local inline int mkch(int ch) noex {
 	} /* end */
     	return ch ;
 } /* end subroutine (mkch) */
-
-local int comstrkxc(toxc_f,ccharp,ccharp,int) noex ;
 
 
 /* local variables */
