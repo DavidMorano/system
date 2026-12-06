@@ -38,7 +38,7 @@ struct shiftreg_head {
 
 typedef	SHIFTREG	shiftreg ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int shiftreg_start(shiftreg *,int) noex ;
 extern int shiftreg_finish(shiftreg *) noex ;
