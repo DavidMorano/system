@@ -818,7 +818,6 @@
 
 
 #ifdef	__cplusplus
-
 struct syshas_mgr {
     	typedef unsigned int	uint ;
         uint    shadow:1 ;
@@ -922,9 +921,10 @@ struct syshas_mgr {
 	uint	in4in6addr:1 ;
 	consteval syshas_mgr() noexcept ;
 } ; /* end struct (syshas_mgr) */
+#endif /* __cplusplus */
 
-extern const syshas_mgr		syshas ;
-
+#ifdef	__cplusplus
+    extern const syshas_mgr		syshas ;
 #endif /* __cplusplus */
 
 
