@@ -60,7 +60,7 @@ struct jobdb_head {
 typedef JOBDB		jobdb ;
 typedef JOBDB_ENT	jobdb_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int jobdb_start		(jobdb *,int,cchar *) noex ;
 extern int jobdb_newjob		(jobdb *,cchar *,int) noex ;
