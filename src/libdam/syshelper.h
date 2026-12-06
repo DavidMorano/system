@@ -32,7 +32,7 @@ struct syshelper_head {
 
 typedef SYSHELPER	syshelper ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int syshelper_start	(syshelper *,char *) noex ;
 extern int syshelper_getpid	(syshelper *,pid_t *) noex ;
