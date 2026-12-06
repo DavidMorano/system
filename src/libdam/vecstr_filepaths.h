@@ -25,7 +25,7 @@
 
 
 EXTERNC_beg
-extern int vecstr_filepaths(vecstr *,cchar *,cchar *) noex ;
+    extern int vecstr_filepaths(vecstr *,cchar *,cchar *) noex ;
 EXTERNC_end
 
 
