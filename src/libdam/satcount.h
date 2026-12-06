@@ -28,7 +28,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern uint	satcount(uint,uint,int) noex ;
 
