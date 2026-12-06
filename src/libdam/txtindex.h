@@ -59,7 +59,7 @@ typedef	TXTINDEX_CUR	txtindex_cur ;
 typedef	TXTINDEX_TAG	txtindex_tag ;
 typedef	TXTINDEX_INFO	txtindex_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int txtindex_open(txtindex *,cchar *,cchar *) noex ;
 extern int txtindex_count(txtindex *) noex ;
