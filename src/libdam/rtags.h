@@ -49,7 +49,7 @@ typedef	RTAGS		rtags ;
 typedef	RTAGS_CUR	rtags_cur ;
 typedef	RTAGS_TAG	rtags_tag ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*rtags_f)(cvoid **,cvoid **) noex ;
 
