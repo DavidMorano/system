@@ -67,7 +67,7 @@ struct streamsync : streamsync_head {
 typedef STREAMSYNC	streamsync ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int streamsync_start	(streamsync *,cchar *,int) noex ;
 extern int streamsync_test	(streamsync *,int) noex ;
