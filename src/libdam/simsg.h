@@ -66,7 +66,7 @@ struct simsg_msgsysmisc {
 	uchar	rc ;
 } ; /* end struct */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int simsg_sysmiscget(SIMSG_SYSMISCGET *,int,char *,int) noex ;
 extern int simsg_sysmisc(SIMSG_SYSMISC *,int,char *,int) noex ;
