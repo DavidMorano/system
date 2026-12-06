@@ -68,7 +68,7 @@ typedef struct {
 	u32	dk[4*(RIJNDAEL_MAXNR + 1)] ;	/* decrypt key schedule */
 } rijndael_ctx ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	rijndael_set_key(rijndael_ctx *, u_char *, int, int) noex ;
 extern int	rijndael_decrypt(rijndael_ctx *, u_char *, u_char *) noex ;
