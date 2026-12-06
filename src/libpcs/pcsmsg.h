@@ -159,19 +159,19 @@ enum pcsmsgrcs {
 } ; /* end enum */
 
 EXTERNC_begin
-extern int pcsmsg_getstatus(struct pcsmsg_getstatus *,int,char *,int) ;
-extern int pcsmsg_gethelp(struct pcsmsg_gethelp *,int,char *,int) ;
-extern int pcsmsg_getval(struct pcsmsg_getval *,int,char *,int) ;
-extern int pcsmsg_getname(struct pcsmsg_getname *,int,char *,int) ;
-extern int pcsmsg_getuser(struct pcsmsg_getuser *,int,char *,int) ;
-extern int pcsmsg_mark(struct pcsmsg_mark *,int,char *,int) ;
-extern int pcsmsg_exit(struct pcsmsg_exit *,int,char *,int) ;
-extern int pcsmsg_status(struct pcsmsg_status *,int,char *,int) ;
-extern int pcsmsg_val(struct pcsmsg_val *,int,char *,int) ;
-extern int pcsmsg_help(struct pcsmsg_help *,int,char *,int) ;
-extern int pcsmsg_name(struct pcsmsg_name *,int,char *,int) ;
-extern int pcsmsg_user(struct pcsmsg_user *,int,char *,int) ;
-extern int pcsmsg_ack(struct pcsmsg_ack *,int,char *,int) ;
+    extern int pcsmsg_getstatus(struct pcsmsg_getstatus *,int,char *,int) ;
+    extern int pcsmsg_gethelp(struct pcsmsg_gethelp *,int,char *,int) ;
+    extern int pcsmsg_getval(struct pcsmsg_getval *,int,char *,int) ;
+    extern int pcsmsg_getname(struct pcsmsg_getname *,int,char *,int) ;
+    extern int pcsmsg_getuser(struct pcsmsg_getuser *,int,char *,int) ;
+    extern int pcsmsg_mark(struct pcsmsg_mark *,int,char *,int) ;
+    extern int pcsmsg_exit(struct pcsmsg_exit *,int,char *,int) ;
+    extern int pcsmsg_status(struct pcsmsg_status *,int,char *,int) ;
+    extern int pcsmsg_val(struct pcsmsg_val *,int,char *,int) ;
+    extern int pcsmsg_help(struct pcsmsg_help *,int,char *,int) ;
+    extern int pcsmsg_name(struct pcsmsg_name *,int,char *,int) ;
+    extern int pcsmsg_user(struct pcsmsg_user *,int,char *,int) ;
+    extern int pcsmsg_ack(struct pcsmsg_ack *,int,char *,int) ;
 EXTERNC_end
 
 
