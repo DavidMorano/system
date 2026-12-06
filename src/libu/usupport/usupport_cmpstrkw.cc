@@ -52,7 +52,6 @@
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
-#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
 
@@ -96,53 +95,16 @@ namespace {
 	ccharp	sp ;
 	int	sl ;
 	strv(ccp p,int l) noex : sp(p), sl(l) { } ;
-	int operator [] (int) noex ;
+	int operator [] (int) const noex ;
     } ; /* end struct (strv) */
 } /* end namespace */
 
 
 /* forward references */
 
-local inline int mkch(int ch) noex {
-    	ch &= UCHAR_MAX ;
-    	if (ch == '=') {
-	    ch = eos ;
-	} /* end */
-    	return ch ;
-} /* end subroutine (mkch) */
-
-local int cmpstrkwx(toxc_f tox,cchar *e1p,cchar *e2p,int e2l) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    strv e2(e2p,e2l) ;
-	    int ch1, ch2 ;
-	    for (int i = 0 ; true ; i += 1) {
-		ch1 = mkch(*e1p++) ;
-                ch2 = e2[i] ;
-                rc = tox(ch1) - tox(ch2) ;
-		if (rc || !ch1 || !ch2) break ;
-            } /* end for */
-	} /* end block */
-	return rc ;
-} /* end subroutine (cmpstrkwx) */
-
-local int cmpstrnø(cmpx_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
-    	int		rc = 0 ;
-	if (s1 || s2) ylikely {
-	    rc = +1 ;
-	    if (s1) {
-		rc = -1 ;
-		if (s2) {
-		    if (fo) {
-		        rc = (- fun(s1,s2,n)) ;
-		    } else {
-		        rc = (+ fun(s1,s2,n)) ;
-		    } /* end if (compare-order) */
-		}
-	    }
-	} /* end if */
-	return rc ;
-} /* end subroutine (cmpstrnø) */
+local inline int mkch(int) noex ;
+local int cmpstrkwx(toxc_f,ccharp,ccharp,int) noex ;
+local int cmpstrwøx(cmpx_f,ccharp,ccharp,int,cmporders) noex ;
 
 
 /* local variables */
@@ -194,35 +156,35 @@ namespace libu {
 
 namespace libu {
     int cmpstrkwøbco(cchar *s1,cchar *s2,int w) noex {
-    	return cmpstrnø(cmpstrkwbc,s1,s2,w,cmporder_obverse) ;
+    	return cmpstrwøx(cmpstrkwbc,s1,s2,w,cmporder_obverse) ;
     } /* end subroutine */
     int cmpstrkwøbcr(cchar *s1,cchar *s2,int w) noex {
-    	return cmpstrnø(cmpstrkwbc,s1,s2,w,cmporder_reverse) ;
+    	return cmpstrwøx(cmpstrkwbc,s1,s2,w,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
 namespace libu {
     int cmpstrkwøico(cchar *s1,cchar *s2,int w) noex {
-    	return cmpstrnø(cmpstrkwic,s1,s2,w,cmporder_obverse) ;
+    	return cmpstrwøx(cmpstrkwic,s1,s2,w,cmporder_obverse) ;
     } /* end subroutine */
     int cmpstrkwøicr(cchar *s1,cchar *s2,int w) noex {
-    	return cmpstrnø(cmpstrkwic,s1,s2,w,cmporder_reverse) ;
+    	return cmpstrwøx(cmpstrkwic,s1,s2,w,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
 namespace libu {
     int cmpstrkwøfco(cchar *s1,cchar *s2,int w) noex {
-    	return cmpstrnø(cmpstrkwfc,s1,s2,w,cmporder_obverse) ;
+    	return cmpstrwøx(cmpstrkwfc,s1,s2,w,cmporder_obverse) ;
     } /* end subroutine */
     int cmpstrkwøfcr(cchar *s1,cchar *s2,int w) noex {
-    	return cmpstrnø(cmpstrkwfc,s1,s2,w,cmporder_reverse) ;
+    	return cmpstrwøx(cmpstrkwfc,s1,s2,w,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
 
 /* local subroutines */
 
-int strv::operator [] (int i) noex {
+int strv::operator [] (int i) const noex {
     	int ch = eos ;
     	if (sl >= 0) {
 	    if ((i < sl) && (sp[i] != '=')) {
@@ -235,5 +197,46 @@ int strv::operator [] (int i) noex {
 	} /* end */
 	return ch ;
 } /* end method (strv::operator) */
+
+local inline int mkch(int ch) noex {
+    	ch &= UCHAR_MAX ;
+    	if (ch == '=') {
+	    ch = eos ;
+	} /* end */
+    	return ch ;
+} /* end subroutine (mkch) */
+
+local int cmpstrkwx(toxc_f tox,cchar *e1p,cchar *e2p,int e2l) noex {
+	int		rc = 0 ;
+	if (e1p && e2p) ylikely {
+	    strv e2(e2p,e2l) ;
+	    int ch1, ch2 ;
+	    for (int i = 0 ; true ; i += 1) {
+		ch1 = mkch(*e1p++) ;
+                ch2 = e2[i] ;
+                rc = tox(ch1) - tox(ch2) ;
+		if (rc || !ch1 || !ch2) break ;
+            } /* end for */
+	} /* end block */
+	return rc ;
+} /* end subroutine (cmpstrkwx) */
+
+local int cmpstrwøx(cmpx_f fun,cchar *s1,cchar *s2,int n,co fo) noex {
+    	int		rc = 0 ;
+	if (s1 || s2) ylikely {
+	    rc = +1 ;
+	    if (s1) {
+		rc = -1 ;
+		if (s2) {
+		    if (fo) {
+		        rc = (- fun(s1,s2,n)) ;
+		    } else {
+		        rc = (+ fun(s1,s2,n)) ;
+		    } /* end if (compare-order) */
+		}
+	    }
+	} /* end if */
+	return rc ;
+} /* end subroutine (cmpstrwøx) */
 
 
