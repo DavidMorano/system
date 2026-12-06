@@ -35,7 +35,7 @@ struct schedvar_head {
 typedef	SCHEDVAR	schedvar ;
 typedef	SCHEDVAR_CUR	schedvar_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int schedvar_start(schedvar *) noex ;
 extern int schedvar_add(schedvar *,cchar *,cchar *,int) noex ;
