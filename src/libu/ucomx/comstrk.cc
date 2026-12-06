@@ -88,6 +88,8 @@ extern "C" {
 
 /* forward references */
 
+local int comstrkxc(toxc_f,ccharp,ccharp,int) noex ;
+
 local inline int mkch(int ch) noex {
     	ch &= UCHAR_MAX ;
     	if (ch == '=') {
@@ -95,6 +97,30 @@ local inline int mkch(int ch) noex {
 	} /* end */
     	return ch ;
 } /* end subroutine (mkch) */
+
+
+/* local variables */
+
+
+/* exported variables */
+
+
+/* external subroutines */
+
+int comstrkbc(cchar *bs,cchar *sp,int sl) noex {
+	return comstrkxc(tobc,bs,sp,sl) ;
+} /* end subroutine (comstrkbc) */
+
+int comstrkic(cchar *bs,cchar *sp,int sl) noex {
+	return comstrkxc(touc,bs,sp,sl) ;
+} /* end subroutine (comstrkic) */
+
+int comstrkfc(cchar *bs,cchar *sp,int sl) noex {
+	return comstrkxc(tofc,bs,sp,sl) ;
+} /* end subroutine (comstrkfc) */
+
+
+/* local subroutines */
 
 local int comstrkxc(toxc_f tox,cchar *bs,cchar *sp,int n) noex {
 	int		i = -1 ; /* return-value */
@@ -111,29 +137,5 @@ local int comstrkxc(toxc_f tox,cchar *bs,cchar *sp,int n) noex {
 	} /* end if (non-null) */
 	return i ;
 } /* end subroutine (comstrkxc) */
-
-
-/* local variables */
-
-
-/* exported variables */
-
-
-/* exported subroutines */
-
-
-/* external subroutines */
-
-int comstrkbc(cchar *bs,cchar *sp,int sl) noex {
-	return comstrkxc(tobc,bs,sp,sl) ;
-} /* end subroutine (comstrkbc) */
-
-int comstrkic(cchar *bs,cchar *sp,int sl) noex {
-	return comstrkxc(touc,bs,sp,sl) ;
-} /* end subroutine (comstrkic) */
-
-int comstrkfc(cchar *bs,cchar *sp,int sl) noex {
-	return comstrkxc(tofc,bs,sp,sl) ;
-} /* end subroutine (comstrkfc) */
 
 
