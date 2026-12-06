@@ -21,10 +21,10 @@
 	matstro{x}c
 
 	Description:
-	Check that the given string matches a MINIMUM number of
-	leading characters for some string in the given array of
-	strings.  If we get a match, we return the array index.  If
-	we do not match, we return "less-than-zero".
+	Check that the given string matches at least a MINIMUM
+	number of leading characters for some string in the given
+	array of strings.  If we get a match, we return the array
+	index.  If we do not match, we return "less-than-zero".
 
 	Synopsis:
 	int matstro{x}c(cchar *const *a,int n,cchar *sp,int sl) noex
