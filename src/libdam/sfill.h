@@ -38,7 +38,7 @@ struct sfill_head {
 
 typedef SFILL		sfill ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	sfill_start	(sfill *,int,bfile *) noex ;
 extern int	sfill_remaining	(sfill *) noex ;
