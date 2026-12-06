@@ -72,10 +72,10 @@ struct pcspoll_calls {
 EXTERNC_end
 
 EXTERNC_begin
-extern int	pcspoll_start(pcspoll *,pcsconf *,cchar *) noex ;
-extern int	pcspoll_info(pcspoll *,pcspoll_info *) noex ;
-extern int	pcspoll_cmd(pcspoll *,int) noex ;
-extern int	pcspoll_finish(pcspoll *) noex ;
+    extern int	pcspoll_start(pcspoll *,pcsconf *,cchar *) noex ;
+    extern int	pcspoll_info(pcspoll *,pcspoll_info *) noex ;
+    extern int	pcspoll_cmd(pcspoll *,int) noex ;
+    extern int	pcspoll_finish(pcspoll *) noex ;
 EXTERNC_end
 
 
