@@ -63,7 +63,7 @@ typedef	USERACCDB_FL	useraccdb_fl ;
 typedef	USERACCDB_CUR	useraccdb_cur ;
 typedef	USERACCDB_ENT	useraccdb_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int useraccdb_open(useraccdb *,cchar *,cchar *) noex ;
 extern int useraccdb_find(useraccdb *,useraccdb_ent *,char *,int,cchar *) noex ;
