@@ -90,45 +90,9 @@ extern "C" {
 
 /* forward references */
 
-local inline int mkch(int ch) noex {
-    	ch &= UCHAR_MAX ;
-    	if (ch == '=') {
-	    ch = eos ;
-	} /* end */
-    	return ch ;
-} /* end subroutine (mkch) */
-
-local int cmpstrkx(toxc_f tox,cchar *e1p,cchar *e2p) noex {
-	int		rc = 0 ;
-	if (e1p && e2p) ylikely {
-	    int ch1, ch2 ;
-	    forever {
-		ch1 = mkch(*e1p++) ;
-                ch2 = mkch(*e2p++) ;
-                rc = tox(ch1) - tox(ch2) ;
-		if (rc || !ch1 || !ch2) break ;
-            } /* end forever */
-	} /* end if (non-null) */
-	return rc ;
-} /* end subroutine (cmpstrkx) */
-
-local int cmpstrx(cmpx_f fun,cchar *s1,cchar *s2,co fo) noex {
-    	int		rc = 0 ;
-	if (s1 || s2) ylikely {
-	    rc = +1 ;
-	    if (s1) {
-		rc = -1 ;
-		if (s2) {
-		    if (fo) {
-		        rc = (- fun(s1,s2)) ;
-		    } else {
-		        rc = (+ fun(s1,s2)) ;
-		    } /* end if (comparison-order) */
-		}
-	    }
-	} /* end if */
-	return rc ;
-} /* end subroutine (cmpstrx) */
+local inline int mkch(int) noex ;
+local int cmpstrkx(toxc_f,ccharp,ccharp) noex ;
+local int cmpstrøx(cmpx_f,ccharp,ccharp,cmporders) noex ;
 
 
 /* local variables */
@@ -180,29 +144,72 @@ namespace libu {
 
 namespace libu {
     int cmpstrkøbco(cchar *s1,cchar *s2) noex {
-    	return cmpstrx(cmpstrkbc,s1,s2,cmporder_obverse) ;
+    	return cmpstrøx(cmpstrkbc,s1,s2,cmporder_obverse) ;
     } /* end subrouine */
     int cmpstrkøbcr(cchar *s1,cchar *s2) noex {
-    	return cmpstrx(cmpstrkbc,s1,s2,cmporder_reverse) ;
+    	return cmpstrøx(cmpstrkbc,s1,s2,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
 namespace libu {
     int cmpstrkøico(cchar *s1,cchar *s2) noex {
-    	return cmpstrx(cmpstrkic,s1,s2,cmporder_obverse) ;
+    	return cmpstrøx(cmpstrkic,s1,s2,cmporder_obverse) ;
     } /* end subrouine */
     int cmpstrkøicr(cchar *s1,cchar *s2) noex {
-    	return cmpstrx(cmpstrkic,s1,s2,cmporder_reverse) ;
+    	return cmpstrøx(cmpstrkic,s1,s2,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
 namespace libu {
     int cmpstrkøfco(cchar *s1,cchar *s2) noex {
-    	return cmpstrx(cmpstrkfc,s1,s2,cmporder_obverse) ;
+    	return cmpstrøx(cmpstrkfc,s1,s2,cmporder_obverse) ;
     } /* end subroutine */
     int cmpstrkøfcr(cchar *s1,cchar *s2) noex {
-    	return cmpstrx(cmpstrkfc,s1,s2,cmporder_reverse) ;
+    	return cmpstrøx(cmpstrkfc,s1,s2,cmporder_reverse) ;
     } /* end subroutine */
 } /* end namespace (libu) */
+
+
+/* local subroutines */
+
+local inline int mkch(int ch) noex {
+    	ch &= UCHAR_MAX ;
+    	if (ch == '=') {
+	    ch = eos ;
+	} /* end */
+    	return ch ;
+} /* end subroutine (mkch) */
+
+local int cmpstrkx(toxc_f tox,cchar *e1p,cchar *e2p) noex {
+	int		rc = 0 ;
+	if (e1p && e2p) ylikely {
+	    int ch1, ch2 ;
+	    forever {
+		ch1 = mkch(*e1p++) ;
+                ch2 = mkch(*e2p++) ;
+                rc = tox(ch1) - tox(ch2) ;
+		if (rc || !ch1 || !ch2) break ;
+            } /* end forever */
+	} /* end if (non-null) */
+	return rc ;
+} /* end subroutine (cmpstrkx) */
+
+local int cmpstrøx(cmpx_f fun,cchar *s1,cchar *s2,co fo) noex {
+    	int		rc = 0 ;
+	if (s1 || s2) ylikely {
+	    rc = +1 ;
+	    if (s1) {
+		rc = -1 ;
+		if (s2) {
+		    if (fo) {
+		        rc = (- fun(s1,s2)) ;
+		    } else {
+		        rc = (+ fun(s1,s2)) ;
+		    } /* end if (comparison-order) */
+		}
+	    }
+	} /* end if */
+	return rc ;
+} /* end subroutine (cmpstrøx) */
 
 
