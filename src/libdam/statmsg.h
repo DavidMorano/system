@@ -81,7 +81,7 @@ typedef	STATMSG_ID	statmsg_id ;
 typedef	STATMSG_MAP	statmsg_map ;
 typedef	STATMSG_CK	statmsg_ch ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int statmsg_open(statmsg *,cchar *) noex ;
 extern int statmsg_check(statmsg *,time_t) noex ;
