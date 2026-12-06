@@ -26,7 +26,7 @@
 
 
 EXTERNC_begin
-extern int	pcsgetprog(cchar *,char *,cchar *) noex ;
+    extern int	pcsgetprog(cchar *,char *,cchar *) noex ;
 EXTERNC_end
 
 
