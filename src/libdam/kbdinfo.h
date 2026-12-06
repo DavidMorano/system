@@ -78,7 +78,7 @@ typedef	KBDINFO			kbdinfo ;
 typedef	KBDINFO_ENT		kbdinfo_ent ;
 typedef	KBDINFO_CUR		kbdinfo_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int kbdinfo_open		(kbdinfo *,keysymer *,cchar *) noex ;
 extern int kbdinfo_count	(kbdinfo *) noex ;
