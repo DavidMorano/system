@@ -28,7 +28,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	freadln(FILE *,char *,int) noex ;
 extern int	fgetline(FILE *,char *,int) noex ;
