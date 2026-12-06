@@ -89,37 +89,8 @@ extern "C" {
 
 /* forward references */
 
-local int cmpstrxc(toxc_f tox,cchar *s1,cchar *s2) noex {
-	int		rc = 0 ;
-	if (s1 && s2) ylikely {
-	    int ch1, ch2 ;
-	    while (rc == 0) {
-	        ch1 = mkchar(*s1++) ;
-	        ch2 = mkchar(*s2++) ;
-	        rc = tox(ch1) - tox(ch2) ;
-	        if (!ch1 || !ch2) break ;
-	    } /* end while */
-	} /* end if (non-null) */
-	return rc ;
-} /* end subroutine (cmpstrxc) */
-
-local int cmpstrøx(cmpx_f fun,cchar *s1,cchar *s2,co fo) noex {
-    	int		rc = 0 ;
-	if (s1 || s2) ylikely {
-	    rc = +1 ;
-	    if (s1) {
-		rc = -1 ;
-		if (s2) {
-		    if (fo) {
-		        rc = (- fun(s1,s2)) ;
-		    } else {
-		        rc = (+ fun(s1,s2)) ;
-		    } /* end if (order) */
-		}
-	    }
-	} /* end if */
-	return rc ;
-} /* end subroutine (cmpstrøx) */
+local int cmpstrxc(toxc_f,ccharp,ccharp) noex ;
+local int cmpstrøx(cmpx_f,ccharp,ccharp,cmporders) noex ;
 
 
 /* local variables */
@@ -134,7 +105,7 @@ int cmpstrbc(cchar *s1,cchar *s2) noex {
     	int		rc = 0 ;
 	if (s1 && s2) ylikely {
 	    rc = cmpstr(s1,s2) ;
-	}
+	} /* end */
 	return rc ;
 } /* end subroutine (cmpstrbc) */
 int cmpstric(cchar *s1,cchar *s2) noex {
@@ -188,5 +159,40 @@ int cmpstrøfco(cchar *s1,cchar *s2) noex {
 int cmpstrøfcr(cchar *s1,cchar *s2) noex {
     	return cmpstrøx(cmpstrfc,s1,s2,cmporder_reverse) ;
 } /* end subroutine */
+
+
+/* local subroutines */
+
+local int cmpstrxc(toxc_f tox,cchar *s1,cchar *s2) noex {
+	int		rc = 0 ;
+	if (s1 && s2) ylikely {
+	    int ch1, ch2 ;
+	    forever {
+	        ch1 = mkchar(*s1++) ;
+	        ch2 = mkchar(*s2++) ;
+	        rc = tox(ch1) - tox(ch2) ;
+	        if (rc || !ch1 || !ch2) break ;
+	    } /* end forever */
+	} /* end if (non-null) */
+	return rc ;
+} /* end subroutine (cmpstrxc) */
+
+local int cmpstrøx(cmpx_f fun,cchar *s1,cchar *s2,co fo) noex {
+    	int		rc = 0 ;
+	if (s1 || s2) ylikely {
+	    rc = +1 ;
+	    if (s1) {
+		rc = -1 ;
+		if (s2) {
+		    if (fo) {
+		        rc = (- fun(s1,s2)) ;
+		    } else {
+		        rc = (+ fun(s1,s2)) ;
+		    } /* end if (order) */
+		}
+	    }
+	} /* end if */
+	return rc ;
+} /* end subroutine (cmpstrøx) */
 
 
