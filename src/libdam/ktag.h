@@ -50,7 +50,7 @@ typedef	KTAG_PA		ktag_pa ;
 typedef	KTAG_KEY	ktag_key ;
 typedef	KTAG_TAG	ktag_tag ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	ktag_start	(ktag *,ktag_pa *,uint,cchar *,int) noex ;
 extern int	ktag_add	(ktag *,cchar *,int) noex ;
