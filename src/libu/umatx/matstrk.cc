@@ -24,7 +24,8 @@
 	Check that the key of the given string matches EXACTLY some
 	key-string in the given array of strings.  If we get a
 	match, we return the array index.  If we do not match, we
-	return something "less-than-zero."
+	return something "less-than-zero."  Currently zero-lngth
+	keys are not allowed.
 
 	Synopsis:
 	int matstrk(con mainv a,cchar *sp,int sl) noex
@@ -37,6 +38,9 @@
 	Returns:
 	>=0		index of match in array
 	<0		no match found (not further distinguished)
+
+	Notes:
+	1.  Currently zero-lngth keys are not allowed.
 
 *******************************************************************************/
 
