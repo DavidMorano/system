@@ -91,12 +91,12 @@ typedef cmporders	co ;
 /* exported subroutines */
 
 namespace libu {
-    int cmpstrv(cchar *sp,cchar *vp) noex {
+    int cmpstrv(cchar *sp,cchar *vap) noex {
 	int		rc = 0 ;
-	if (sp && vp) ylikely {
+	if (sp && vap) ylikely {
 	    if (cchar *tp = strochr(sp,'=')) {
 	        sp = (tp + 1) ;
-		rc = cmpstr(sp,vp) ;
+		rc = cmpstr(sp,vap) ;
 	    } /* end if */
 	} /* end if (non-null) */
 	return rc ;
@@ -104,14 +104,14 @@ namespace libu {
 } /* end namespace (libu) */
 
 namespace libu {
-    int cmpstrvø(cchar *sp,cchar *vp) noex {
+    int cmpstrvø(cchar *sp,cchar *vap) noex {
     	int		rc = 0 ;
-	if (sp || vp) ylikely {
+	if (sp || vap) ylikely {
 	    rc = +1 ;
 	    if (sp) {
 		rc = -1 ;
-		if (vp) {
-		    rc = cmpstrv(sp,vp) ;
+		if (vap) {
+		    rc = cmpstrv(sp,vap) ;
 		} /* end */
 	    }
 	} /* end if */
