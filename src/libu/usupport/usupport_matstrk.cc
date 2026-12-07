@@ -24,7 +24,8 @@
 	Check that the key of the given string matches EXACTLY some
 	key-string in the given array of strings.  If we get a
 	match, we return the array index.  If we do not match, we
-	return something "less-than-zero."
+	return something "less-than-zero."  Currently, zero-length
+	keys are not allowed.
 
 	Synopsis:
 	int matstrk(con mainv a,cchar *sp,int sl) noex
@@ -42,6 +43,7 @@
 	1. This version does not use the |comstrkw(3usys)| subroutine
 	because that subroutine is not currently in the LIBU USYS
 	partition.
+	2.  Currently zero-lngth keys are not allowed.
 
 *******************************************************************************/
 
@@ -83,7 +85,7 @@ using libu::comstrk ;			/* subroutine */
 /* forward references */
 
 constexpr bool isend(cint ch) noex {
-	return (((ch) == eos) || ((ch) == '=')) ;
+	return ((ch == eos) || (ch == '=')) ;
 } /* end subroutine */
 
 
