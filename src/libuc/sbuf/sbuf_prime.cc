@@ -181,7 +181,7 @@ int sbuf_start(sbuf *op,char *dbuf,int dlen) noex {
 	    rs = SR_INVALID ;
 	    if (dlen > 0) ylikely {
 	        rs = SR_OK ;
-	        dbuf[0] = '\0' ;
+	        dbuf[0] = eos ;
 	        SBUF_RBUF = dbuf ;
 	        SBUF_RLEN = dlen ;
 	        SBUF_INDEX = 0 ;
