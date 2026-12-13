@@ -65,7 +65,7 @@ struct ptrwa : pthread_rwlockattr_t {
 typedef	PTRWA		ptrwa ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	ptrwa_create		(ptrwa *) noex ;
 extern int	ptrwa_destroy		(ptrwa *) noex ;
 extern int	ptrwa_setpshared	(ptrwa *,int) noex ;
