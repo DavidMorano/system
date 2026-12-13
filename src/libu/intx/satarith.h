@@ -27,13 +27,13 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int		iaddsat		(int,int)		noex ;
     extern long		laddsat		(long,long)		noex ;
     extern longlong	lladdsat	(longlong,longlong)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern uint		uiaddsat	(uint,uint)		noex ;
     extern ulong	uladdsat	(ulong,ulong)		noex ;
     extern ulonglong	ulladdsat	(ulonglong,ulonglong)	noex ;
