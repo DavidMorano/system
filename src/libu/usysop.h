@@ -42,7 +42,7 @@
 #include	<usupport.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_adjtime	(CTIMEVAL *tvp,TIMEVAL *ovp) noex ;
     extern int u_stime		(time_t *tp) noex ;
     extern int u_time		(time_t *rp) noex ;
