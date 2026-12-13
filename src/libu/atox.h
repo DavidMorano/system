@@ -27,7 +27,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern slonglong	atosll(cchar *) noex ;
     extern ulonglong	atoull(cchar *) noex ;
 EXTERNC_end
