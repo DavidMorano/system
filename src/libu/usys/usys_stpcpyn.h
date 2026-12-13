@@ -56,7 +56,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *stpcpyn(char *,ccharp,int) noex ;
 EXTERNC_end
 
