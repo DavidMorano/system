@@ -26,14 +26,14 @@
 
 
 EXTERNC_beg
-extern int cfhexstr	(cchar *,int,uchar *)		noex ;
+    extern int cfhexstr	(cchar *,int,uchar *)		noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int cfhexstr(cchar *sp,int sl,char *rbuf)	noex {
+    inline int cfhexstr(cchar *sp,int sl,char *rbuf)	noex {
     	uchar *ubuf = cast_reinterpret<uchar *>(rbuf) ;
 	return cfhexstr(sp,sl,ubuf) ;
-} /* end subroutine (cfhexstr) */
+    } /* end subroutine (cfhexstr) */
 #endif /* __cplusplus */
 
 
