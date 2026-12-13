@@ -25,7 +25,7 @@
 
 
 EXTERNC_beg
-extern int pathnext(cchar *,int,cchar **) noex ;
+    extern int pathnext(cchar *,int,cchar **) noex ;
 EXTERNC_end
 
 
