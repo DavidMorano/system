@@ -70,7 +70,7 @@
 
 /* local variables */
 
-static bufsizevar	znlen(bufsize_zn) ;	/* time-zone-name (abbr) */
+static bufsizevar	znlen(bufsize_za) ;	/* time-zone-name (abbr) */
 
 constexpr bool		f_darwin	= F_DARWIN ;
 constexpr bool		f_linux		= F_LINUX ;
