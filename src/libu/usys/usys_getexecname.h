@@ -53,7 +53,7 @@
 
 #ifndef	GETEXECNAME_DECLARATION
 #define	GETEXECNAME_DECLARATION
-EXTERNC_begin
+EXTERNC_beg
     extern cchar	*getexecname() noex ;
 EXTERNC_end
 #endif /* GETEXECNAME_DECLARATION */
