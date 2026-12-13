@@ -29,18 +29,18 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int intsati	(cint v)	noex {
 	return v ;
     } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int intsatl		(clong)		noex ;
     extern int intsatll		(clonglong)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int intsatui		(cuint)		noex ;
     extern int intsatul		(culong)	noex ;
     extern int intsatull	(culonglong)	noex ;
