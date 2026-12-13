@@ -153,7 +153,7 @@ local inline int znwcpy(char *zb,int zl,cc *zsp,int zsl = -1) noex {
 
 /* local variables */
 
-static bufsizevar	znlen			(bufsize_zn) ;
+static bufsizevar	znlen			(bufsize_za) ;
 cint			SecondsPerMinute	= 60 ;
 
 
