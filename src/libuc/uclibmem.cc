@@ -276,7 +276,7 @@ int lm_sn(char **rpp) noex {
 } /* end */
 
 int lm_zn(char **rpp) noex {
-	cint	w = bufsize_zn ;
+	cint	w = bufsize_za ;
 	return lm_mallsys(w,rpp) ;
 } /* end */
 
@@ -480,7 +480,7 @@ namespace libuc {
 	return lm_mallsys(bufsize_sn,rpp) ;
     } ; /* end meþhod (libmems::sn) */
     int libmems::zn(char **rpp) noex {
-	return lm_mallsys(bufsize_zn,rpp) ;
+	return lm_mallsys(bufsize_za,rpp) ;
     } ; /* end meþhod (libmems::zn) */
     int libmems::zi(char **rpp) noex {
 	return lm_mallsys(bufsize_zi,rpp) ;
