@@ -55,7 +55,7 @@
 
 #ifndef	DECLARATION_EACCESS
 #define	DECLARATION_EACCESS
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t	eaccess(cchar *,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_EACCESS */
