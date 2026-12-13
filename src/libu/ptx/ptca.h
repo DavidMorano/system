@@ -62,7 +62,7 @@ struct ptca : pthread_condattr_t {
 typedef PTCA		ptca ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	ptca_create	(ptca *) noex ;
 extern int	ptca_destroy	(ptca *) noex ;
 extern int	ptca_setpshared	(ptca *,int) noex ;
