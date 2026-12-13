@@ -41,7 +41,7 @@
 #include	<proginfo.hh>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int progmsgid(proginfo *,char *,int,int) noex ;
 
