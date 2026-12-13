@@ -74,8 +74,16 @@ int hdbstr::add(cchar *kstr,int klen,cchar *vstr,int vlen) noex {
 	return hdbstr_add(this,kstr,klen,vstr,vlen) ;
 } /* end method */
 
-int hdbstr::curbegin(hdbstr_cur *curp) noex {
-	return hdbstr_curbegin(this,curp) ;
+int hdbstr::have(cchar *kstr,int klen) noex {
+	return hdbstr_have(this,kstr,klen) ;
+} /* end method (hdbstr::have) */
+
+int hdbstr::getval(cchar *kstr,int klen,ccharpp rpp) noex {
+	return hdbstr_getval(this,kstr,klen,rpp) ;
+} /* end method (hdbstr::getval) */
+
+int hdbstr::curbeg(hdbstr_cur *curp) noex {
+	return hdbstr_curbeg(this,curp) ;
 } /* end method */
 
 int hdbstr::curget(hdbstr_cur *curp,cc **kpp,cc **vpp,int *vlp) noex {
@@ -102,8 +110,8 @@ int hdbstr::curend(hdbstr_cur *curp) noex {
 	return hdbstr_curend(this,curp) ;
 } /* end method */
 
-int hdbstr::fetch(cchar *kstr,int klen,hdbstr_cur *curp,cchar **rpp) noex {
-	return hdbstr_fetch(this,kstr,klen,curp,rpp) ;
+int hdbstr::curfetch(cchar *kstr,int klen,hdbstr_cur *curp,cchar **rpp) noex {
+	return hdbstr_curfetch(this,kstr,klen,curp,rpp) ;
 } /* end method */
 
 int hdbstr::delkey(cchar *kstr,int klen) noex {
@@ -121,7 +129,7 @@ int hdbstr::loadpairs(cchar *fn) noex {
 void hdbstr::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("hdbstr",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (hdbstr::dtor) */
 
 int hdbstr_co::operator () (int a) noex {
