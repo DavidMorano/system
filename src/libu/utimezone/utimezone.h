@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_timezone	(TIMEZONE *) noex ;
     extern int u_tzname		(char *,int) noex ;
     extern int u_tzabbr		(char *,int) noex ;
