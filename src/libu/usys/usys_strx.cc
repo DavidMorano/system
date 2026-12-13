@@ -61,5 +61,23 @@ char *strcpyw	(char *dp,cchar *sp,int sl) noex {
 	return dp ;
 } /* end subroutine (strcpyw) */
 
+char *strsetn(char *dp,int ch,int n) noex {
+	if (dp) {
+	    if (n > 0) {
+    	        csize nsz = size_t(n) ;
+	        memset(dp,ch,nsz) ;
+	        dp += n ;
+	    } /* end */
+	} /* end if (non-null) */
+	return dp ;
+} /* end subroutine (strsetn) */
+
+char *strsetw(char *dp,int ch,int n) noex {
+    	if (dp) {
+	    dp = strsetn(dp,ch,n) ;
+	    *dp = eos ;
+	} /* end if (non-null) */
+	return dp ;
+} /* end subroutine (strsetw) */
 
 
