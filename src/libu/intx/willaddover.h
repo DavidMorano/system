@@ -27,13 +27,13 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern bool willaddoveri	(int,int)		noex ;
     extern bool willaddoverl	(long,long)		noex ;
     extern bool willaddoverll	(longlong,longlong)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline bool willAddOver(int n1,int n2)	noex {
 	return willaddoveri(n1,n2) ;
     } /* end */
