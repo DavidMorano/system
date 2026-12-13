@@ -55,7 +55,7 @@
 /* the call is actually named |pipe2(2)| */
 #ifndef	DECLARATION_PIPES
 #define	DECLARATION_PIPES
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t	pipe2(int *,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_PIPES */
