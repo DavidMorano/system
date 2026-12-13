@@ -80,7 +80,7 @@ struct lockrw : lockrw_head {
 typedef LOCKRW		lockrw ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	lockrw_create	(lockrw *,int) noex ;
 extern int	lockrw_lockrd	(lockrw *,int) noex ;
 extern int	lockrw_lockwr	(lockrw *,int) noex ;
