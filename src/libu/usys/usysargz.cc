@@ -90,15 +90,15 @@ namespace usys {
     void usysargz::initonce() noex {
 	cnullptr	np{} ;
 	cnothrow	nt{} ;
-	if ((rss >= 0) && (name == nullptr)) {
+	if ((rss >= 0) && (nbuf == np)) {
 	    rss = SR_NOMEM ;
 	    if (char *tbuf = new(nt) char[tlen + 1]) {
 		const pid_t	pid = getpid() ;
 		if ((rss = usys_namepid(tbuf,tlen,pid)) >= 0) {
 		    nlen = rss ;
 		    rss = SR_NOMEM ;
-		    if ((name = new(nt) char[nlen + 1]) != np) {
-			rss = sncpy(name,nlen,tbuf) ;
+		    if ((nbuf = new(nt) char[nlen + 1]) != np) {
+			rss = sncpy(nbuf,nlen,tbuf) ;
 		    } /* end if (new-name) */
 		} /* end if (usys_namepid) */
 		delete [] tbuf ;
@@ -106,8 +106,8 @@ namespace usys {
 	} /* end if (was null) */
     } /* end method (usysargz::initonce) */
     int usysargz::get(char *rbuf,int rlen) noex {
-	if ((rss >= 0) && name) {
-	    rss = snwcpy(rbuf,rlen,name,nlen) ;
+	if ((rss >= 0) && nbuf) {
+	    rss = snwcpy(rbuf,rlen,nbuf,nlen) ;
 	} /* end */
 	return rss ;
     } /* end method (usysargz::get) */
@@ -115,9 +115,9 @@ namespace usys {
 
 namespace usys {
     void usysargz::dtor() noex {
-	if (name) {
-	    delete [] name ;
-	    name = nullptr ;
+	if (nbuf) {
+	    delete [] nbuf ;
+	    nbuf = nullptr ;
 	    nlen = 0 ;
 	} /* end if (memory-release) */
     } ; /* end struct (usysargz::dtor) */
