@@ -5,6 +5,7 @@
 /* string buffer object */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	0		/* debugging */
 #define	CF_FASTGROW	1		/* grow (extend) faster */
 
 /* revision history:
@@ -66,6 +67,7 @@
 #include	<cthex.h>		/* LIBUC */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU |DIGBUFLEN| */
+#include	<dprint.hh>		/* LIBU |DPRINTF(3u)| */
 
 #include	"buffer.h"
 
@@ -75,6 +77,9 @@ import libutil ;			/* |getlenstr(3u)| */
 
 /* local defines */
 
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 #ifndef	CF_FASTGROW
 #define	CF_FASTGROW	0
 #endif
@@ -101,10 +106,13 @@ using libuc::libmem ;			/* variable */
 
 /* forward references */
 
+local int buffer_newlen(buffer *,int) noex ;
+
 
 /* local variables */
 
-constexpr bool		f_fastgrow = CF_FASTGROW ;
+constexpr bool		f_debug		= CF_DEBUG ;
+constexpr bool		f_fastgrow	= CF_FASTGROW ;
 
 
 /* exported variables */
@@ -114,40 +122,51 @@ constexpr bool		f_fastgrow = CF_FASTGROW ;
 
 namespace buffer_ns {
     int buffer_ext(buffer *op,int req) noex {
-	int		rs = SR_OK ;
-	int		need ; /* used-below */
+	cnullptr	np{} ;
+	int		rs ;
+	DPRINTF("ent\n") ;
 	if (req < 0) req = op->startlen ;
-	need = ((op->clen + (req + 1)) - op->dlen) ;
-	if (need > 0) {
+	if ((rs = op->clen) >= 0) {
 	    int		nlen ; /* used-multiple */
-	    char	*nbuf{} ; /* used-multiple */
-	    if (op->dbuf) {
-	        nlen = max(op->startlen,need) ;
+	    charp	nbuf{} ; /* used-multiple */
+	    if (op->dbuf == np) {
+	        nlen = max(op->startlen,req) ;
 	        if ((rs = libmem.mall((nlen + 1),&nbuf)) >= 0) {
+		    nbuf[0] = eos ;
 	            op->dbuf = nbuf ;
 		    op->dlen = nlen ;
 	        } else {
-	            op->clen = rs ;
+	            op->clen = rs ; /* <- permanent error */
 	        } /* end if */
-	    } else {
-		nlen = op->dlen ;
-	        while ((op->clen + (req + 1)) > nlen) {
-		    if_constexpr (f_fastgrow) {
-	                nlen = ((nlen + 1) * 2) ;
-		    } else {
-	                nlen = (nlen + BUFFER_STARTLEN) ;
-		    }
-	        } /* end while */
-	        if ((rs = libmem.rall(op->dbuf,nlen,&nbuf)) >= 0) {
+	    } else if (req > 0) {
+	        nlen = buffer_newlen(op,req) ;
+	        if ((rs = libmem.rall(op->dbuf,(nlen + 1),&nbuf)) >= 0) {
 	            op->dbuf = nbuf ;
 		    op->dlen = nlen ;
 	        } else {
-	            op->clen = rs ;
+	            op->clen = rs ; /* <- permanent error */
 		} /* end if */
 	    } /* end if */
 	} /* end if (extension needed) */
+	DPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
     } /* end subroutine (buffer_ext) */
 } /* end namespace (buffer_ns) */
+
+
+/* local subroutines */
+
+local int buffer_newlen(buffer *op,int req) noex {
+	int	goal = op->dlen + req ;
+	int	nlen = 0 ;
+	while (nlen < goal) {
+	    if_constexpr (f_fastgrow) {
+	        nlen = ((op->dlen + 1) * 2) ;
+	    } else {
+	        nlen = (op->dlen + BUFFER_STARTLEN) ;
+	    } /* end if_conex (f_fastgrow)  */
+	} /* end while */
+	return nlen ;
+} /* end subroutine (buffer_newlen) */
 
 
