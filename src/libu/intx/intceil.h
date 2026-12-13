@@ -29,7 +29,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int		iceil	(int,int)	noex ;
     extern long		lceil	(long,int)	noex ;
     extern longlong	llceil	(longlong,int)	noex ;
@@ -37,7 +37,7 @@ EXTERNC_begin
     extern intptr_t	ipceil	(intptr_t,int)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern uint		uceil	(uint,int)	noex ;
     extern ulong	ulceil	(ulong,int)	noex ;
     extern ulonglong	ullceil	(ulonglong,int)	noex ;
