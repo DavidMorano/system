@@ -53,19 +53,19 @@
 #include	<stdintx.h>		/* LIBU extended integer types */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *sitostr	(sint,		char *) noex ;
     extern char *sltostr	(slong,		char *) noex ;
     extern char *slltostr	(slonglong,	char *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *uitostr	(uint,		char *) noex ;
     extern char *ultostr	(ulong,		char *) noex ;
     extern char *ulltostr	(ulonglong,	char *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline char *itostr	(int v,		char *endp) noex {
     	return sitostr(v,endp) ;
     } /* end subroutine */
