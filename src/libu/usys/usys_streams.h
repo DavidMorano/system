@@ -164,13 +164,13 @@ struct strioctl {
 	int		ic_timout ;	/* timeout */
 } ; /* end struct */
 
-EXTERNC_begin
+EXTERNC_beg
 extern unixret_t isastream(int) noex ;
 extern unixret_t fattach(int,cchar *) noex ;
 extern unixret_t fdetach(cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 extern unixret_t getmsg(int,STRBUF *,STRBUF *,int *) noex ;
 extern unixret_t getpmsg(int,STRBUF *,STRBUF *,int *,int *) noex ;
 extern unixret_t putmsg(int,STRBUF *,STRBUF *,int) noex ;
