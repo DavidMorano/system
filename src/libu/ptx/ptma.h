@@ -81,7 +81,7 @@ struct ptma : pthread_mutexattr_t {
 typedef PTMA		ptma ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	ptma_create		(ptma *) noex ;
 extern int	ptma_destroy		(ptma *) noex ;
 extern int	ptma_getprioceiling	(ptma *,int *) noex ;
