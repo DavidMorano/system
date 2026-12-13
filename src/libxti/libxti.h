@@ -36,7 +36,7 @@
 
 #include	<snxti.h>
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	ut_open(cchar *,int,UTINFO *) noex ;
     extern int	ut_bind(int,UTBIND *,UTBIND *) noex ;
     extern int	ut_listen(int,UTCALL *) noex ;
@@ -47,7 +47,7 @@ EXTERNC_begin
     extern int	ut_close(int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	ut_alloc(int,int,int,void **) noex ;
     extern int	ut_free(void *,int) noex ;
 EXTERNC_end
