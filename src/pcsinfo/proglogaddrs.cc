@@ -5,7 +5,6 @@
 /* log messages addresses */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUGS	0		/* compile-time debug print-outs */
 #define	CF_DEBUG	0		/* switchable debug print-outs */
 
 /* revision history:
@@ -130,7 +129,7 @@ extern int	sfsubstance(cchar *,int,cchar **) ;
 
 local int proglogaddr(struct proginfo *,MAILMSG *,int) ;
 
-#if	CF_DEBUG || CF_DEBUGS
+#if	CF_DEBUG
 local int debug_fsize(bfile *) ;
 #endif
 
@@ -149,15 +148,13 @@ static cint	hikeys[] = {
 } ;
 
 
+/* exported variables */
+
+
 /* exported subroutines */
 
-
-int proglogaddrs(pip,msgp)
-struct proginfo	*pip ;
-MAILMSG		*msgp ;
-{
+int proglogaddrs(PI *pip,MAILMSG *msgp) noex {
 	int		rs = SR_OK ;
-
 	if (pip->fl.logmsg) {
 	    int		i ;
 	    for (i = 0 ; hikeys[i] >= 0 ; i += 1) {
@@ -165,14 +162,11 @@ MAILMSG		*msgp ;
 	        if (rs < 0) break ;
 	    } /* end for */
 	}
-
 	return rs ;
-}
-/* end subroutine (proglogaddrs) */
+} /* end subroutine (proglogaddrs) */
 
 
 /* local subroutines */
-
 
 local int proglogaddr(pip,msgp,hi)
 struct proginfo	*pip ;
@@ -258,7 +252,6 @@ int		hi ;
 	} /* end if (have header) */
 
 	return rs ;
-}
-/* end subroutine (proglogaddr) */
+} /* end subroutine (proglogaddr) */
 
 
