@@ -71,7 +71,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU |u_getenviron(3u)| */
-#include	<ucmpx.h>		/* LIBU |cmpstrkey(3u)| */
+#include	<ucmpx.h>		/* LIBU |cmpstrk(3u)| */
 #include	<uclibmem.h>		/* LIBUC */
 #include	<ucsysconf.h>		/* LIBUC */
 #include	<ucinfo.h>		/* LIBUC */
@@ -441,12 +441,12 @@ local int envmk_mkenv(envmk *op) noex {
 	    vechand	*elp = op->envp ;
 	    bool	f_path = false ;
 	    cchar	*varpath = varname.path ;
-	    if ((rs >= 0) && (op->envv != nullptr)) {
+	    if ((rs >= 0) && op->envv) {
 	        for (int i = 0 ; (rs >= 0) && op->envv[i] ; i += 1) {
 	            cchar	*kp = op->envv[i] ;
 	            if (matkeystr(envbad,kp,-1) < 0) {
 	                if ((! f_path) && (kp[0] == 'P')) {
-	                    f_path = (cmpstrkey(kp,varpath) == 0) ;
+	                    f_path = (cmpstrk(kp,varpath) == 0) ;
 	                } /* end */
 	                n += 1 ;
 	                if ((rs = elp->add(kp)) >= 0) {
