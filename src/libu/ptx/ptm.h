@@ -88,7 +88,7 @@ struct ptm : pthread_mutex_t {
 typedef PTM		ptm ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int ptm_create		(ptm *,ptma *) noex ;
 extern int ptm_destroy		(ptm *) noex ;
 extern int ptm_lockbeg		(ptm *) noex ;
@@ -99,7 +99,7 @@ extern int ptm_setprioceiling	(ptm *,int,int *) noex ;
 extern int ptm_getprioceiling	(ptm *,int *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
 local inline int ptm_lock	(ptm *op) noex {
     	return ptm_lockbeg(op) ;
 } /* end */
