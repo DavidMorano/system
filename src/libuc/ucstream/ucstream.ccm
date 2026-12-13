@@ -86,7 +86,7 @@ export {
 	    if (fd >= 0) dtor() ;
 	} ; /* end dtor */
     private:
-	int	iclose() noex ;
+	int		iclose() noex ;
     } ; /* end class (ucstream) */
 } /* end export */
 
