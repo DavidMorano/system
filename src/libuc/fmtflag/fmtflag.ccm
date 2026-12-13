@@ -83,7 +83,7 @@ export {
 	operator bool () noex ;
 	bool operator () () noex { 
 	    return operator bool () ;
-	} ;
+	} ; /* end */
     } ; /* end struct (fmtflag_co) */
     struct fmtflag {
 	fmtflag_co	alternate ;
@@ -104,13 +104,13 @@ export {
 	fmtflag(cint a) noex : fg(a) { } ;
 	operator int () noex {
 	    return fg ;
-	} ;
+	} ; /* end */
 	bool operator [] (int idx) noex {
 	    return bool((fg >> idx) & 1) ;
-	} ;
+	} ; /* end */
 	operator bool () noex {
 	    return bool(fg) ;
-	} ;
+	} ; /* end */
     } ; /* end struct (fmtflag) */
 } /* end export */
 
