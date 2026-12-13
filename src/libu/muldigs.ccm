@@ -79,7 +79,7 @@ constexpr inline int addc(mut Dig *r,Dig v0,Dig v1,int ci = 0) noex {
     constexpr void vclear(int n,mut Dig *v) noex {
 	for (int i = 0 ; i < n ; i += 1) {
 	    v[i] = 0 ;
-	}
+	} /* end for */
     } /* end subroutine (vclear) */
 
 /* n= number-product-result digits */
