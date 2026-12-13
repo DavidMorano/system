@@ -40,13 +40,12 @@
 
 #include	<permsched.h>		/* LIBUC */
 
+
 EXTERNC_beg
-
-extern int permids	(ids *,custat *,int)			noex ;
-extern int permidf	(ids *,cchar *,int)			noex ;
-extern int perm		(cchar *,uid_t,gid_t,const gid_t *,int)	noex ;
-extern int permf	(int,uid_t,gid_t,const gid_t *,int)	noex ;
-
+    extern int permids	(ids *,custat *,int)			noex ;
+    extern int permidf	(ids *,cchar *,int)			noex ;
+    extern int perm	(cchar *,uid_t,gid_t,con gid_t *,int)	noex ;
+    extern int permf	(int    ,uid_t,gid_t,con gid_t *,int)	noex ;
 EXTERNC_end
 
 
