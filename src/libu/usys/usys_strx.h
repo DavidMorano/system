@@ -51,6 +51,11 @@ EXTERNC_beg
     extern charp strcpyw(charp,ccharp,int)	noex ;
 EXTERNC_end
 
+EXTERNC_beg
+    extern charp strsetn(char *,int,int)	noex ;
+    extern charp strsetw(char *,int,int)	noex ;
+EXTERNC_end
+
 #ifdef	__cplusplus
     inline charp strcpyw(charp db,ccharp sp)	noex {
 	return strcpyw(db,sp,-1) ;
