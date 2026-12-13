@@ -54,7 +54,7 @@
 #define	ENDIANSTR	endianstr
 #endif
 
-EXTERNC_begin
+EXTERNC_beg
     extern uint32_t	ntohi(uint32_t) noex ;
     extern uint32_t	htoni(uint32_t) noex ;
 EXTERNC_end
