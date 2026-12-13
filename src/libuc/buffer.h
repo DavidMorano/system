@@ -32,7 +32,7 @@
 
 
 struct buffer_head {
-	char		*dbuf ;		/* the "buffer" */
+	charp		dbuf ;		/* the "buffer" */
 	int		dlen ;		/* current buffer extent */
 	int		startlen ;	/* saved for expansion purposes */
 	int		clen ;		/* current (occupied) length */
@@ -58,7 +58,7 @@ struct buffer_co {
 	} ; /* end */
 	int operator () (int = 0) noex ;
 	operator int () noex {
-	    return operator () () ;
+	    return operator () (-1) ;
 	} ; /* end */
 } ; /* end struct (buffer_co) */
 struct buffer : buffer_head {
@@ -69,7 +69,7 @@ struct buffer : buffer_head {
 	buffer_co	len ;
 	buffer_co	finish ;
 	buffer() noex {
-	    strsize	(this,buffermem_start) ;
+	    start	(this,buffermem_start) ;
 	    strsize	(this,buffermem_strsize) ;
 	    reset	(this,buffermem_reset) ;
 	    getprev	(this,buffermem_getprev) ;
@@ -168,7 +168,7 @@ EXTERNC_end
 #ifdef	__cplusplus
 
 namespace buffer_ns {
-    int buffer_ext(buffer *,int) noex ;
+    extern int buffer_ext(buffer *,int) noex ;
 } /* end namespace */
 
 inline int buffer_bin(buffer *op,int v) noex {
