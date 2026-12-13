@@ -34,7 +34,7 @@
 #include	<usysbase.h>		/* CSTD */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	timespec_load(TIMESPEC *,time_t,long) noex ;
 
