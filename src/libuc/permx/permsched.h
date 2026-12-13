@@ -38,9 +38,7 @@
 
 
 EXTERNC_beg
-
-extern int permsched(mainv,vecstr *,char *,int,cc *,mode_t) noex ;
-
+    extern int permsched(mainv,vecstr *,char *,int,cc *,mode_t) noex ;
 EXTERNC_end
 
 
