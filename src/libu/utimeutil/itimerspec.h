@@ -37,7 +37,7 @@
 #include	<timespec.h>		/* CSTD */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	itimerspec_load(ITIMERSPEC *,CTIMESPEC *,CTIMESPEC *) noex ;
 
