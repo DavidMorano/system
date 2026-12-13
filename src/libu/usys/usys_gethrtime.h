@@ -56,7 +56,7 @@ typedef unsigned long		hrtime_t ;
 
 #ifndef	DECLARATION_GETHRTIME
 #define	DECLARATION_GETHRTIME
-EXTERNC_begin
+EXTERNC_beg
     extern hrtime_t gethrtime() noex ;
 EXTERNC_end
 #endif /* DECLARATION_GETHRTIME */
