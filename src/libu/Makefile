@@ -72,8 +72,8 @@ OBJ17= ptx.o sigblocker.o
 OBJ18= stdclib.o strbcpy.o
 OBJ19= stdfnames.o stdfiles.o
 
-OBJ20= uinet.o ustream.o
-OBJ21= strnul.o intx.o chrset.o 
+OBJ20= uinet.o ustream.o strnul.o
+OBJ21= loadvals.o intx.o chrset.o 
 OBJ22= ugetloadavg.o uiconv.o bitgrp.o
 OBJ23= syscontain.o 
 
@@ -98,7 +98,7 @@ OBJ38= typecodes.o charnames.o
 OBJ39= strtox.o atox.o stox.o stringto.o
 
 OBJ40= ascii.o ubufdefs.o vardefs.o
-OBJ41= memord.o fnm.o 
+OBJ41= memord.o fnm.o xidend.o
 OBJ42=
 OBJ43=
 
@@ -566,7 +566,7 @@ libutil.dir:
 
 # VARITHMETIC
 varithmetic.o:		varithmetic.dir 
-varithmetic.dir:	bitmanip.o muldigs.o
+varithmetic.dir:	bitmanip.o loadvals.o muldigs.o 
 	makesubdir $@
 
 # INREXT
@@ -661,7 +661,7 @@ dprint.o:		dprint.cc	dprint.hh			$(INCS)
 
 # ARITHMETIC
 muldigs.o:		muldigs.ccm
-loadvals.o:		loadvals.ccm
+loadvals.o:		loadvals.ccm bitmanip.o
 
 # STRBCPY
 strbcpy.o:		strbcpy.dir
@@ -694,5 +694,6 @@ ubufdefs.o:		ubufdefs.cc		ubufdefs.h		$(INCS)
 vardefs.o:		vardefs.cc		vardefs.h		$(INCS)
 memord.o:		memord.cc		memord.hh		$(INCS)
 fnm.o:			fnm.cc			fnm.hh			$(INCS)
+xidend.o:		xidend.cc		xidend.hh		$(INCS)	
 
 
