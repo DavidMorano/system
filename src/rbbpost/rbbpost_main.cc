@@ -5,7 +5,6 @@
 /* RBBPOST news spooler */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUGS	0		/* compile-time */
 #define	CF_DEBUG	0		/* run-time */
 #define	CF_DEBUGMALL	1		/* debug memory-allocations */
 #define	CF_DEBUGCONF	0		/* debug PCSCONF */
@@ -76,9 +75,11 @@
 #include	<localmisc.h>		/* LIBU */
 #include	<bfile.h>		/* LIBB */
 
-#include	"config.h"
-#include	"defs.h"
+#include	"rbbpost_config.h"
 
+#pragma		GCC dependency		"mod/libutil.ccm"
+
+import libutil ;			/* |lenstr(3u)| */
 
 /* local defines */
 
@@ -87,33 +88,33 @@
 #endif
 
 #define	LI		locinfo
-#define	LI_FL	locinfo_flags
+#define	LI_FL		locinfo_flags
 
 
 /* external subroutines */
 
 extern int	printhelp(void *,cchar *,cchar *,cchar *) ;
-extern int	proginfo_setpiv(PROGINFO *,cchar *,const pivars *) ;
+extern int	proginfo_setpiv(PI *,cchar *,const pivars *) ;
 
-extern int	proglog_begin(PROGINFO *,USERINFO *) ;
-extern int	proglog_end(PROGINFO *) ;
-extern int	proglog_printf(PROGINFO *,cchar *,...) ;
+extern int	proglog_begin(PI *,USERINFO *) ;
+extern int	proglog_end(PI *) ;
+extern int	proglog_printf(PI *,cchar *,...) ;
 
-extern int	proguserlist_begin(PROGINFO *) ;
-extern int	proguserlist_end(PROGINFO *) ;
+extern int	proguserlist_begin(PI *) ;
+extern int	proguserlist_end(PI *) ;
 
-extern int	prognamecache_begin(PROGINFO *,USERINFO *) ;
-extern int	prognamecache_end(PROGINFO *) ;
+extern int	prognamecache_begin(PI *,USERINFO *) ;
+extern int	prognamecache_end(PI *) ;
 
-extern int	progartmaint(PROGINFO *,struct tdinfo *) ;
-extern int	progarts(PROGINFO *,struct tdinfo *,vechand *,bfile *,
+extern int	progartmaint(PI *,struct tdinfo *) ;
+extern int	progarts(PI *,struct tdinfo *,vechand *,bfile *,
 			vecstr *) ;
 
 #ifdef	COMMENT
-extern int	broadcast(PROGINFO *,vecitem *,BBHOSTS *,BBHOSTS *) ;
+extern int	broadcast(PI *,vecitem *,BBHOSTS *,BBHOSTS *) ;
 #endif
 
-#if	CF_DEBUGS || CF_DEBUG
+#if	CF_DEBUG || CF_DEBUG
 extern int	debugopen(cchar *) ;
 extern int	debugprintf(cchar *,...) ;
 extern int	debugclose() ;
@@ -153,7 +154,7 @@ struct locinfo {
 	vecstr		stores ;
 	EMA		hdrfroms ;
 	HDBSTR		ngmap ;
-	PROGINFO	*pip ;
+	PI	*pip ;
 	cchar		*prlocal ;
 	cchar		*clustername ;
 	cchar		*nisdomain ;
@@ -172,31 +173,31 @@ struct locinfo {
 
 /* forward references */
 
-local int	usage(PROGINFO *) ;
+local int	usage(PI *) ;
 
-local int	procopts(PROGINFO *,keyopt *) ;
-local int	procbase(PROGINFO *,ARGINFO *,bits *,cchar *,cchar *,cchar *) ;
-local int	procargs(PROGINFO *,struct tdinfo *,ARGINFO *,bits *,
+local int	procopts(PI *,keyopt *) ;
+local int	procbase(PI *,ARGINFO *,bits *,cchar *,cchar *,cchar *) ;
+local int	procargs(PI *,struct tdinfo *,ARGINFO *,bits *,
 			cchar *,cchar *,cchar *) ;
-local int	procspecs(PROGINFO *,vecstr *,cchar *,int) ;
-local int	procinput(PROGINFO *,struct tdinfo *,vecstr *,cchar *) ;
+local int	procspecs(PI *,vecstr *,cchar *,int) ;
+local int	procinput(PI *,struct tdinfo *,vecstr *,cchar *) ;
 
-local int	procartloads(PROGINFO *,struct tdinfo *,VECHAND *,vecstr *) ;
-local int	procartload(PROGINFO *,struct tdinfo *,ARTICLE *,cchar *,int) ;
-local int	procartloader(PROGINFO *,struct tdinfo *,char *,int,cchar *) ;
+local int	procartloads(PI *,struct tdinfo *,VECHAND *,vecstr *) ;
+local int	procartload(PI *,struct tdinfo *,ARTICLE *,cchar *,int) ;
+local int	procartloader(PI *,struct tdinfo *,char *,int,cchar *) ;
 
-local int	procartdel(PROGINFO *,struct tdinfo *,ARTICLE *) ;
+local int	procartdel(PI *,struct tdinfo *,ARTICLE *) ;
 
-local int	procartfins(PROGINFO *,vechand *) ;
-local int	procnewsdname(PROGINFO *pip) ;
-local int	procartdname(PROGINFO *,struct tdinfo *) ;
+local int	procartfins(PI *,vechand *) ;
+local int	procnewsdname(PI *pip) ;
+local int	procartdname(PI *,struct tdinfo *) ;
 
-local int	procuserinfo_begin(PROGINFO *,USERINFO *) ;
-local int	procuserinfo_end(PROGINFO *) ;
-local int	procpcsconf_begin(PROGINFO *,PCSCONF *) ;
-local int	procpcsconf_end(PROGINFO *) ;
+local int	procuserinfo_begin(PI *,USERINFO *) ;
+local int	procuserinfo_end(PI *) ;
+local int	procpcsconf_begin(PI *,PCSCONF *) ;
+local int	procpcsconf_end(PI *) ;
 
-local int	locinfo_start(LI *,PROGINFO *) ;
+local int	locinfo_start(LI *,PI *) ;
 local int	locinfo_finish(LI *) ;
 local int	locinfo_setentry(LI *,cchar **,cchar *,int) ;
 local int	locinfo_hdrfrom(LI *,cchar *,int) ;
@@ -236,7 +237,7 @@ static cchar	*argopts[] = {
 	"expires",
 	"maint",
 	"cores",
-	NULL
+	nullptr
 } ;
 
 enum argopts {
@@ -289,7 +290,7 @@ static cchar	*akonames[] = {
 	"expires",
 	"maint",
 	"cores",
-	NULL
+	nullptr
 } ;
 
 enum akonames {
@@ -317,7 +318,7 @@ static const uchar	aterms[] = {
 
 int main(int argc,cchar *argv[],cchar *envv[])
 {
-	PROGINFO	pi, *pip = &pi ;
+	PI	pi, *pip = &pi ;
 	LI		li, *lip = &li ;
 	ARGINFO		ainfo ;
 	bits		pargs ;
@@ -325,7 +326,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	TMZ		stz ;
 	bfile		errfile ;
 
-#if	(CF_DEBUGS || CF_DEBUG) && CF_DEBUGMALL
+#if	(CF_DEBUG || CF_DEBUG) && CF_DEBUGMALL
 	uint		mo_start = 0 ;
 #endif
 
@@ -334,31 +335,31 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	int		rs, rs1 ;
 	int		ex = EX_INFO ;
 	int		f_optminus, f_optplus, f_optequal ;
-	int		f_version = FALSE ;
-	int		f_usage = FALSE ;
-	int		f_help = FALSE ;
+	int		f_version = false ;
+	int		f_usage = false ;
+	int		f_help = false ;
 
 	cchar		*argp, *aop, *akp, *avp ;
-	cchar		*argval = NULL ;
-	cchar		*pr = NULL ;
-	cchar		*sn = NULL ;
-	cchar		*afname = NULL ;
-	cchar		*efname = NULL ;
-	cchar		*ofname = NULL ;
-	cchar		*ifname = NULL ;
-	cchar		*cfname = NULL ;
-	cchar		*ndname = NULL ;
+	cchar		*argval = nullptr ;
+	cchar		*pr = nullptr ;
+	cchar		*sn = nullptr ;
+	cchar		*afname = nullptr ;
+	cchar		*efname = nullptr ;
+	cchar		*ofname = nullptr ;
+	cchar		*ifname = nullptr ;
+	cchar		*cfname = nullptr ;
+	cchar		*ndname = nullptr ;
 	cchar		*cp ;
 
 
-#if	CF_DEBUGS || CF_DEBUG
-	if ((cp = getourenv(envv,VARDEBUGFNAME)) != NULL) {
+#if	CF_DEBUG || CF_DEBUG
+	if ((cp = getourenv(envv,VARDEBUGFNAME)) != nullptr) {
 	    rs = debugopen(cp) ;
 	    debugprintf("main: starting DFD=%d\n",rs) ;
 	}
-#endif /* CF_DEBUGS */
+#endif /* CF_DEBUG */
 
-#if	(CF_DEBUGS || CF_DEBUG) && CF_DEBUGMALL
+#if	(CF_DEBUG || CF_DEBUG) && CF_DEBUGMALL
 	uc_mallset(1) ;
 	uc_mallout(&mo_start) ;
 #endif
@@ -373,16 +374,16 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	    goto badprogstart ;
 	}
 
-	if ((cp = getenv(VARBANNER)) == NULL) cp = BANNER ;
+	if ((cp = getenv(VARBANNER)) == nullptr) cp = BANNER ;
 	rs = proginfo_setbanner(pip,cp) ;
 
 /* initialize some stuff before command line argument processing */
 
 	pip->verboselevel = 1 ;
-	pip->fl.logprog = TRUE ;
-	pip->fl.logenv = TRUE ;
-	pip->fl.logmsg = TRUE ;
-	pip->fl.logzone = TRUE ;
+	pip->fl.logprog = true ;
+	pip->fl.logenv = true ;
+	pip->fl.logmsg = true ;
+	pip->fl.logzone = true ;
 
 	pip->lip = lip ;
 	if (rs >= 0) rs = locinfo_start(lip,pip) ;
@@ -402,7 +403,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	ai_max = 0 ;
 	ai_pos = 0 ;
 	argr = argc ;
-	for (ai = 0 ; (ai < argc) && (argv[ai] != NULL) ; ai += 1) {
+	for (ai = 0 ; (ai < argc) && (argv[ai] != nullptr) ; ai += 1) {
 	    if (rs < 0) break ;
 	    argr -= 1 ;
 	    if (ai == 0) continue ;
@@ -429,15 +430,15 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	            aop = argp + 1 ;
 	            akp = aop ;
 	            aol = argl - 1 ;
-	            f_optequal = FALSE ;
-	            if ((avp = strchr(aop,'=')) != NULL) {
-	                f_optequal = TRUE ;
+	            f_optequal = false ;
+	            if ((avp = strchr(aop,'=')) != nullptr) {
+	                f_optequal = true ;
 	                akl = avp - aop ;
 	                avp += 1 ;
 	                avl = aop + argl - 1 - avp ;
 	                aol = akl ;
 	            } else {
-	                avp = NULL ;
+	                avp = nullptr ;
 	                avl = 0 ;
 	                akl = aol ;
 	            }
@@ -448,7 +449,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 	                case argopt_root:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            pr = avp ;
 	                    } else {
@@ -465,7 +466,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 	                case argopt_tmpdir:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            pip->tmpdname = avp ;
 	                    } else {
@@ -482,7 +483,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 /* version */
 	                case argopt_version:
-	                    f_version = TRUE ;
+	                    f_version = true ;
 	                    if (f_optequal)
 	                        rs = SR_INVALID ;
 	                    break ;
@@ -539,13 +540,13 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                    break ;
 
 	                case argopt_help:
-	                    f_help = TRUE ;
+	                    f_help = true ;
 	                    break ;
 
 /* program search-name */
 	                case argopt_sn:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            sn = avp ;
 	                    } else {
@@ -563,7 +564,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* argument-list file name */
 	                case argopt_af:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            afname = avp ;
 	                    } else {
@@ -581,7 +582,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* error file name */
 	                case argopt_ef:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            efname = avp ;
 	                    } else {
@@ -599,7 +600,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* input file-name */
 	                case argopt_if:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            ifname = avp ;
 	                    } else {
@@ -617,7 +618,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* configuration file-name */
 	                case argopt_cf:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            cfname = avp ;
 	                    } else {
@@ -635,7 +636,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* log file-name */
 	                case argopt_lf:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            pip->lfname = avp ;
 	                    } else {
@@ -664,10 +665,10 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 /* article-expire mode */
 	                case argopt_expire:
-	                    pip->fl.artexpires = TRUE ;
-	                    pip->fin.artexpires = TRUE ;
+	                    pip->fl.artexpires = true ;
+	                    pip->fin.artexpires = true ;
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl) {
 	                            rs = optbool(avp,avl) ;
 	                            pip->fl.artexpires = (rs > 0) ;
@@ -677,10 +678,10 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 /* article-maintenance mode */
 	                case argopt_maint:
-	                    pip->fl.artmaint = TRUE ;
-	                    pip->fin.artmaint = TRUE ;
+	                    pip->fl.artmaint = true ;
+	                    pip->fin.artmaint = true ;
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl) {
 	                            rs = optbool(avp,avl) ;
 	                            pip->fl.artmaint = (rs > 0) ;
@@ -690,10 +691,10 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 /* core removal in article spool area */
 	                case argopt_cores:
-	                    pip->fl.artcores = TRUE ;
-	                    pip->fin.artcores = TRUE ;
+	                    pip->fl.artcores = true ;
+	                    pip->fin.artcores = true ;
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl) {
 	                            rs = optbool(avp,avl) ;
 	                            pip->fl.artcores = (rs > 0) ;
@@ -718,7 +719,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                    case 'D':
 	                        pip->debuglevel = 1 ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl) {
 	                                rs = optvalue(avp,avl) ;
 	                                pip->debuglevel = rs ;
@@ -729,7 +730,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* mailer program */
 	                    case 'M':
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl)
 	                                pip->prog_mailer = avp ;
 	                        } else {
@@ -747,7 +748,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* alternate newsgroup spool area */
 	                    case 'N':
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl)
 	                                ndname = avp ;
 	                        } else {
@@ -763,12 +764,12 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                        break ;
 
 	                    case 'Q':
-	                        pip->fl.quiet = TRUE ;
+	                        pip->fl.quiet = true ;
 	                        break ;
 
 	                    case 'E':
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl)
 	                                pr = avp ;
 	                        } else {
@@ -784,7 +785,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                        break ;
 
 	                    case 'V':
-	                        f_version = TRUE ;
+	                        f_version = true ;
 	                        break ;
 
 /* expiration specification */
@@ -806,10 +807,10 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                            argr -= 1 ;
 	                            argl = strlen(argp) ;
 	                            if (argl) {
-	                                lip->have.hdrfroms = TRUE ;
-	                                lip->fin.hdrfroms = TRUE ;
+	                                lip->have.hdrfroms = true ;
+	                                lip->fin.hdrfroms = true ;
 	                                if (argp[0] == '+') {
-	                                    lip->fl.def_from = TRUE ;
+	                                    lip->fl.def_from = true ;
 	                                } else if (argp[0] != '-') {
 					    cint	al = argl ;
 					    cchar	*ap = argp ;
@@ -824,7 +825,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                    case 's':
 	                        pip->subjectmode = 1 ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl)
 	                                pip->msgsubject = avp ;
 	                        } else {
@@ -846,7 +847,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                    case 'v':
 	                        pip->verboselevel = 2 ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl) {
 	                                rs = optvalue(avp,avl) ;
 	                                pip->verboselevel = rs ;
@@ -855,7 +856,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                        break ;
 
 	                    case '?':
-	                        f_usage = TRUE ;
+	                        f_usage = true ;
 	                        break ;
 
 	                    default:
@@ -883,12 +884,12 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 	} /* end while (all command line argument processing) */
 
-	if (efname == NULL) efname = getenv(VAREFNAME) ;
-	if (efname == NULL) efname = BFILE_STDERR ;
+	if (efname == nullptr) efname = getenv(VAREFNAME) ;
+	if (efname == nullptr) efname = BFILE_STDERR ;
 	if ((rs1 = bopen(&errfile,efname,"wca",0666)) >= 0) {
 	    pip->efp = &errfile ;
-	    pip->open.errfile = TRUE ;
-	    bcontrol(&errfile,BC_SETBUFLINE,TRUE) ;
+	    pip->open.errfile = true ;
+	    bcontrol(&errfile,BC_SETBUFLINE,true) ;
 	} else if (! isFailOpen(rs1)) {
 	    if (rs >= 0) rs = rs1 ;
 	}
@@ -929,7 +930,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 /* help file */
 
 	if (f_help)
-	    rs = printhelp(NULL,pip->pr,pip->searchname,HELPFNAME) ;
+	    rs = printhelp(nullptr,pip->pr,pip->searchname,HELPFNAME) ;
 
 	if (f_version || f_help || f_usage)
 	    goto retearly ;
@@ -939,17 +940,17 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 /* initialization after argument capture */
 
-	if ((rs >= 0) && (pip->n == 0) && (argval != NULL)) {
+	if ((rs >= 0) && (pip->n == 0) && (argval != nullptr)) {
 	    rs = optvalue(argval,-1) ;
 	    pip->n = rs ;
 	}
 
-	if (afname == NULL) afname = getenv(VARAFNAME) ;
-	if (ifname == NULL) ifname = getenv(VARIFNAME) ;
-	if (cfname == NULL) cfname = getenv(VARCFNAME) ;
+	if (afname == nullptr) afname = getenv(VARAFNAME) ;
+	if (ifname == nullptr) ifname = getenv(VARIFNAME) ;
+	if (cfname == nullptr) cfname = getenv(VARCFNAME) ;
 
-	if (pip->tmpdname == NULL) pip->tmpdname = getenv(VARTMPDNAME) ;
-	if (pip->tmpdname == NULL) pip->tmpdname = TMPDNAME ;
+	if (pip->tmpdname == nullptr) pip->tmpdname = getenv(VARTMPDNAME) ;
+	if (pip->tmpdname == nullptr) pip->tmpdname = TMPDNAME ;
 
 	if (rs >= 0) {
 	    rs = pip->nowinit ;
@@ -959,7 +960,7 @@ int main(int argc,cchar *argv[],cchar *envv[])
 
 	if (rs >= 0) {
 	    if ((rs = procopts(pip,&akopts)) >= 0) {
-	        if (pip->lfname == NULL) {
+	        if (pip->lfname == nullptr) {
 		    pip->lfname = getenv(VARLFNAME) ;
 		}
 	        if ((rs = tmz_isset(&stz)) > 0) {
@@ -995,17 +996,17 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	    USERINFO	u ;
 	    cchar	*pn = pip->progname ;
 	    cchar	*fmt ;
-	    if ((rs = userinfo_start(&u,NULL)) >= 0) {
+	    if ((rs = userinfo_start(&u,nullptr)) >= 0) {
 	        if ((rs = procuserinfo_begin(pip,&u)) >= 0) {
 	            PCSCONF	pc, *pcp = &pc ;
 	            cchar	*pr = pip->pr ;
-	            if (cfname != NULL) {
+	            if (cfname != nullptr) {
 	                if (pip->euid != pip->uid) u_seteuid(pip->uid) ;
 	                if (pip->egid != pip->gid) u_setegid(pip->gid) ;
 	            }
 	            if ((rs = pcsconf_start(pcp,pr,envv,cfname)) >= 0) {
 	                pip->pcsconf = pcp ;
-	                pip->open.pcsconf = TRUE ;
+	                pip->open.pcsconf = true ;
 	                if ((rs = procpcsconf_begin(pip,pcp)) >= 0) {
 	                    PCSPOLL	poll ;
 	                    cchar	*sn = pip->searchname ;
@@ -1037,8 +1038,8 @@ int main(int argc,cchar *argv[],cchar *envv[])
 	                    rs1 = procpcsconf_end(pip) ;
 	                    if (rs >= 0) rs = rs1 ;
 	                } /* end if (procpcsconf) */
-	                pip->open.pcsconf = FALSE ;
-	                pip->pcsconf = NULL ;
+	                pip->open.pcsconf = false ;
+	                pip->pcsconf = nullptr ;
 	                rs1 = pcsconf_finish(pcp) ;
 	                if (rs >= 0) rs = rs1 ;
 	            } /* end if (pcsconf) */
@@ -1086,15 +1087,15 @@ retearly:
 	    debugprintf("main: exiting ex=%u (%d)\n",ex,rs) ;
 #endif
 
-	if (pip->efp != NULL) {
-	    pip->open.errfile = FALSE ;
+	if (pip->efp != nullptr) {
+	    pip->open.errfile = false ;
 	    bclose(pip->efp) ;
-	    pip->efp = NULL ;
+	    pip->efp = nullptr ;
 	}
 
 	if (pip->open.akopts) {
 	    keyopt_finish(&akopts) ;
-	    pip->open.akopts = FALSE ;
+	    pip->open.akopts = false ;
 	}
 
 	bits_finish(&pargs) ;
@@ -1107,7 +1108,7 @@ badlocstart:
 
 badprogstart:
 
-#if	(CF_DEBUGS || CF_DEBUG) && CF_DEBUGMALL
+#if	(CF_DEBUG || CF_DEBUG) && CF_DEBUGMALL
 	{
 	    uint	mi[12] ;
 	    uint	mo ;
@@ -1145,7 +1146,7 @@ badprogstart:
 	}
 #endif /* CF_DEBUGMALL */
 
-#if	(CF_DEBUGS || CF_DEBUG)
+#if	CF_DEBUG
 	debugclose() ;
 #endif
 
@@ -1166,7 +1167,7 @@ badarg:
 /* local subroutines */
 
 
-local int usage(PROGINFO *pip)
+local int usage(PI *pip)
 {
 	int		rs = SR_OK ;
 	int		wlen = 0 ;
@@ -1191,14 +1192,14 @@ local int usage(PROGINFO *pip)
 
 
 /* process the program ako-options */
-local int procopts(PROGINFO *pip,keyopt *kop)
+local int procopts(PI *pip,keyopt *kop)
 {
 	LI		*lip = pip->lip ;
 	int		rs = SR_OK ;
 	int		c = 0 ;
 	cchar		*cp ;
 
-	if ((cp = getourenv(pip->envv,VAROPTS)) != NULL) {
+	if ((cp = getourenv(pip->envv,VAROPTS)) != nullptr) {
 	    rs = keyopt_loads(kop,cp,-1) ;
 	}
 
@@ -1212,13 +1213,13 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 	        while ((kl = keyopt_curenumkeys(kop,&kcur,&kp)) >= 0) {
 
 	            if ((oi = matostr(akonames,2,kp,kl)) >= 0) {
-	                vl = keyopt_fetch(kop,kp,NULL,&vp) ;
+	                vl = keyopt_fetch(kop,kp,nullptr,&vp) ;
 	                switch (oi) {
 	                case akoname_squery:
 	                    if (! lip->fin.squery) {
-	                        lip->have.squery = TRUE ;
-	                        lip->fin.squery = TRUE ;
-	                        lip->fl.squery = TRUE ;
+	                        lip->have.squery = true ;
+	                        lip->fin.squery = true ;
+	                        lip->fl.squery = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            lip->fl.squery = (rs > 0) ;
@@ -1227,9 +1228,9 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 	                    break ;
 	                case akoname_expires:
 	                    if (! pip->fin.artexpires) {
-	                        pip->have.artexpires = TRUE ;
-	                        pip->fin.artexpires = TRUE ;
-	                        pip->fl.artexpires = TRUE ;
+	                        pip->have.artexpires = true ;
+	                        pip->fin.artexpires = true ;
+	                        pip->fl.artexpires = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            pip->fl.artexpires = (rs > 0) ;
@@ -1238,9 +1239,9 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 	                    break ;
 	                case akoname_maint:
 	                    if (! pip->fin.artmaint) {
-	                        pip->have.artmaint = TRUE ;
-	                        pip->fin.artmaint = TRUE ;
-	                        pip->fl.artmaint = TRUE ;
+	                        pip->have.artmaint = true ;
+	                        pip->fin.artmaint = true ;
+	                        pip->fl.artmaint = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            pip->fl.artmaint = (rs > 0) ;
@@ -1249,9 +1250,9 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 	                    break ;
 	                case akoname_cores:
 	                    if (! pip->fin.artcores) {
-	                        pip->have.artcores = TRUE ;
-	                        pip->fin.artcores = TRUE ;
-	                        pip->fl.artcores = TRUE ;
+	                        pip->have.artcores = true ;
+	                        pip->fin.artcores = true ;
+	                        pip->fl.artcores = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            pip->fl.artcores = (rs > 0) ;
@@ -1282,7 +1283,7 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 /* end subroutine (procopts) */
 
 
-local int procuserinfo_begin(PROGINFO *pip,USERINFO *uip)
+local int procuserinfo_begin(PI *pip,USERINFO *uip)
 {
 	int		rs = SR_OK ;
 
@@ -1327,12 +1328,12 @@ local int procuserinfo_begin(PROGINFO *pip,USERINFO *uip)
 /* end subroutine (procuserinfo_begin) */
 
 
-local int procuserinfo_end(PROGINFO *pip)
+local int procuserinfo_end(PI *pip)
 {
 	int		rs = SR_OK ;
 	int		rs1 ;
 
-	if (pip == NULL) return SR_FAULT ;
+	if (pip == nullptr) return SR_FAULT ;
 
 	rs1 = prognamecache_end(pip) ;
 	if (rs >= 0) rs = rs1 ;
@@ -1342,7 +1343,7 @@ local int procuserinfo_end(PROGINFO *pip)
 /* end subroutine (procuserinfo_end) */
 
 
-local int procpcsconf_begin(PROGINFO *pip,PCSCONF *pcp)
+local int procpcsconf_begin(PI *pip,PCSCONF *pcp)
 {
 	int		rs = SR_OK ;
 
@@ -1384,18 +1385,18 @@ local int procpcsconf_begin(PROGINFO *pip,PCSCONF *pcp)
 /* end subroutine (procpcsconf_begin) */
 
 
-local int procpcsconf_end(PROGINFO *pip)
+local int procpcsconf_end(PI *pip)
 {
 	int		rs = SR_OK ;
 
-	if (pip == NULL) return SR_FAULT ;
+	if (pip == nullptr) return SR_FAULT ;
 
 	return rs ;
 }
 /* end subroutine (procpcsconf_end) */
 
 
-local int procbase(PROGINFO *pip,ARGINFO *aip,bits *app,cchar *afn,cchar *ofn,
+local int procbase(PI *pip,ARGINFO *aip,bits *app,cchar *afn,cchar *ofn,
 		cchar *ifn)
 {
 	int		rs ;
@@ -1436,7 +1437,7 @@ local int procbase(PROGINFO *pip,ARGINFO *aip,bits *app,cchar *afn,cchar *ofn,
 
 
 local int procargs(pip,tip,aip,app,afn,ofn,ifn)
-PROGINFO	*pip ;
+PI	*pip ;
 struct tdinfo	*tip ;
 ARGINFO		*aip ;
 bits		*app ;
@@ -1465,7 +1466,7 @@ cchar		*ifn ;
 	        for (ai = 1 ; ai < aip->argc ; ai += 1) {
 
 	            f = (ai <= aip->ai_max) && (bits_test(app,ai) > 0) ;
-	            f = f || ((ai > aip->ai_pos) && (aip->argv[ai] != NULL)) ;
+	            f = f || ((ai > aip->ai_pos) && (aip->argv[ai] != nullptr)) ;
 	            if (f) {
 	                cp = aip->argv[ai] ;
 		        if (cp[0] != '\0') {
@@ -1479,7 +1480,7 @@ cchar		*ifn ;
 	        } /* end for */
 	    } /* end if (ok) */
 
-	    if ((rs >= 0) && (afn != NULL) && (afn[0] != '\0')) {
+	    if ((rs >= 0) && (afn != nullptr) && (afn[0] != '\0')) {
 	        bfile	afile, *afp = &afile ;
 
 	        if (strcmp(afn,"-") == 0) afn = BFILE_STDIN ;
@@ -1558,7 +1559,7 @@ cchar		*ifn ;
 /* end subroutine (procargs) */
 
 
-local int procspecs(PROGINFO *pip,vecstr *nlp,cchar *lbuf,int llen)
+local int procspecs(PI *pip,vecstr *nlp,cchar *lbuf,int llen)
 {
 	FIELD		fsb ;
 	int		rs ;
@@ -1581,7 +1582,7 @@ local int procspecs(PROGINFO *pip,vecstr *nlp,cchar *lbuf,int llen)
 /* end subroutine (procspecs) */
 
 
-local int procinput(PROGINFO *pip,struct tdinfo *tip,vecstr *nlp,cchar *ifn)
+local int procinput(PI *pip,struct tdinfo *tip,vecstr *nlp,cchar *ifn)
 {
 	vechand		arts, *alp = &arts ;
 	int		rs ;
@@ -1598,7 +1599,7 @@ local int procinput(PROGINFO *pip,struct tdinfo *tip,vecstr *nlp,cchar *ifn)
 	    bfile		ifile, *ifp = &ifile ;
 	    cchar		*ifn = ifn ;
 
-	    if ((ifn == NULL) || (ifn[0] == '\0') || (ifn[0] == '-')) 
+	    if ((ifn == nullptr) || (ifn[0] == '\0') || (ifn[0] == '-')) 
 		ifn = BFILE_STDIN ;
 
 	    if ((rs = bopen(ifp,ifn,"r",m)) >= 0) {
@@ -1660,7 +1661,7 @@ local int procinput(PROGINFO *pip,struct tdinfo *tip,vecstr *nlp,cchar *ifn)
 
 
 local int procartloads(pip,tip,alp,nlp)
-PROGINFO	*pip ;
+PI	*pip ;
 struct tdinfo	*tip ;
 VECHAND		*alp ;
 vecstr		*nlp ;
@@ -1674,7 +1675,7 @@ vecstr		*nlp ;
 	int		c = 0 ;
 
 	for (ai = 0 ; vechand_get(alp,ai,&aip) >= 0 ; ai += 1) {
-	    if (aip != NULL) {
+	    if (aip != nullptr) {
 
 	    if ((rs = article_getaddrema(aip,at,&emap)) >= 0) {
 	        EMAENTRY	*ep ;
@@ -1694,7 +1695,7 @@ vecstr		*nlp ;
 
 	        if (rs >= 0) {
 	            for (i = 0 ; vecstr_get(nlp,i,&np) >= 0 ; i += 1) {
-	                if (np == NULL) continue ;
+	                if (np == nullptr) continue ;
 	                nl = strlen(np) ;
 	                if ((rs = ema_haveaddr(emap,np,nl)) == 0) {
 	                    ac += 1 ;
@@ -1722,7 +1723,7 @@ vecstr		*nlp ;
 
 
 local int procartload(pip,tip,aip,np,nl)
-PROGINFO	*pip ;
+PI	*pip ;
 struct tdinfo	*tip ;
 ARTICLE		*aip ;
 cchar		*np ;
@@ -1799,7 +1800,7 @@ int		nl ;
 
 
 local int procartloader(pip,tip,ngdname,ngdlen,sp)
-PROGINFO	*pip ;
+PI	*pip ;
 struct tdinfo	*tip ;
 char		ngdname[] ;
 int		ngdlen ;
@@ -1834,14 +1835,14 @@ cchar		*sp ;
 /* end subroutine (procartloader) */
 
 
-local int procartdel(PROGINFO *pip,TDINFO *tip,ARTICLE *aip)
+local int procartdel(PI *pip,TDINFO *tip,ARTICLE *aip)
 {
 	cint	st = articlestr_articleid ;
 	int		rs ;
 	cchar		*sp ;
 
-	if (pip == NULL) return SR_FAULT ;
-	if (aip == NULL) return SR_FAULT ;
+	if (pip == nullptr) return SR_FAULT ;
+	if (aip == nullptr) return SR_FAULT ;
 
 	if ((rs = article_getstr(aip,st,&sp)) >= 0) {
 	    if ((rs = pathadd(tip->tdname,tip->tdlen,sp)) >= 0) {
@@ -1857,7 +1858,7 @@ local int procartdel(PROGINFO *pip,TDINFO *tip,ARTICLE *aip)
 /* end subroutine (procloaddel) */
 
 
-local int procartfins(PROGINFO *pip,vechand *alp)
+local int procartfins(PI *pip,vechand *alp)
 {
 	ARTICLE		*aip ;
 	int		rs = SR_OK ;
@@ -1869,10 +1870,10 @@ local int procartfins(PROGINFO *pip,vechand *alp)
 	    debugprintf("main/procartfins: ent\n") ;
 #endif
 
-	if (pip == NULL) return SR_FAULT ;
+	if (pip == nullptr) return SR_FAULT ;
 
 	for (i = 0 ; vechand_get(alp,i,&aip) >= 0 ; i += 1) {
-	    if (aip != NULL) {
+	    if (aip != nullptr) {
 #if	CF_DEBUG
 	        if (DEBUGLEVEL(4))
 	            debugprintf("main/procartfins: article_finish()\n") ;
@@ -1903,7 +1904,7 @@ local int procartfins(PROGINFO *pip,vechand *alp)
 /* end subroutine (procartfins) */
 
 
-local int procnewsdname(PROGINFO *pip)
+local int procnewsdname(PI *pip)
 {
 	int		rs = SR_OK ;
 	int		rs1 ;
@@ -1913,9 +1914,9 @@ local int procnewsdname(PROGINFO *pip)
 	    debugprintf("main/procnewsdname: ent\n") ;
 #endif
 
-	if (pip->newsdname == NULL) pip->newsdname = getenv(VARNEWSDNAME) ;
+	if (pip->newsdname == nullptr) pip->newsdname = getenv(VARNEWSDNAME) ;
 
-	if ((pip->newsdname == NULL) && pip->open.pcsconf) {
+	if ((pip->newsdname == nullptr) && pip->open.pcsconf) {
 	    PCSCONF	*pcp = pip->pcsconf ;
 	    PCSCONF_CUR	cur ;
 	    cint	vlen = VBUFLEN ;
@@ -1948,7 +1949,7 @@ local int procnewsdname(PROGINFO *pip)
 #endif
 	} /* end if (pcsconf) */
 
-	if (pip->newsdname == NULL) pip->newsdname = NEWSDNAME ;
+	if (pip->newsdname == nullptr) pip->newsdname = NEWSDNAME ;
 
 #if	CF_DEBUG
 	if (DEBUGLEVEL(3)) {
@@ -1977,7 +1978,7 @@ local int procnewsdname(PROGINFO *pip)
 /* end subroutine (procnewsdname) */
 
 
-local int procartdname(PROGINFO *pip,struct tdinfo *tip)
+local int procartdname(PI *pip,struct tdinfo *tip)
 {
 	int		rs ;
 	cchar		*artcname = ARTCNAME ;
@@ -2006,11 +2007,11 @@ local int procartdname(PROGINFO *pip,struct tdinfo *tip)
 /* end subroutine (procartdname) */
 
 
-local int locinfo_start(LI *lip,PROGINFO *pip)
+local int locinfo_start(LI *lip,PI *pip)
 {
 	int		rs ;
 
-	if (lip == NULL) return SR_FAULT ;
+	if (lip == nullptr) return SR_FAULT ;
 
 	memset(lip,0,sizeof(LI)) ;
 	lip->pip = pip ;
@@ -2018,46 +2019,40 @@ local int locinfo_start(LI *lip,PROGINFO *pip)
 
 	if ((rs = vecstr_start(&lip->stores,0,0)) >= 0) {
 	    rs = ema_start(&lip->hdrfroms) ;
-	    if (rs < 0) 
+	    if (rs < 0) {
 		vecstr_finish(&lip->stores) ;
+	    } /* end if (error) */
 	}
 
 	return rs ;
-}
-/* end subroutine (locinfo_start) */
+} /* end subroutine (locinfo_start) */
 
-
-local int locinfo_finish(LI *lip)
-{
+local int locinfo_finish(LI *lip) noex {
 	int		rs = SR_OK ;
 	int		rs1 ;
-
-	if (lip == NULL) return SR_FAULT ;
-
+	if (lip == nullptr) return SR_FAULT ;
 	if (lip->open.ngmap) {
-	    lip->open.ngmap = FALSE ;
+	    lip->open.ngmap = false ;
 	    rs1 = hdbstr_finish(&lip->ngmap) ;
 	    if (rs >= 0) rs = rs1 ;
 	}
-
+	{
 	rs1 = ema_finish(&lip->hdrfroms) ;
 	if (rs >= 0) rs = rs1 ;
-
+	}
+	{
 	rs1 = vecstr_finish(&lip->stores) ;
 	if (rs >= 0) rs = rs1 ;
-
+	}
 	return rs ;
-}
-/* end subroutine (locinfo_finish) */
+} /* end subroutine (locinfo_finish) */
 
-
-int locinfo_setentry(LI *lip,cchar **epp,cchar *vp,int vl)
-{
+int locinfo_setentry(LI *lip,cchar **epp,cchar *vp,int vl) noex {
 	int		rs = SR_OK ;
 	int		len = 0 ;
 
-	if (lip == NULL) return SR_FAULT ;
-	if (epp == NULL) return SR_FAULT ;
+	if (lip == nullptr) return SR_FAULT ;
+	if (epp == nullptr) return SR_FAULT ;
 
 	if (! lip->open.stores) {
 	    rs = vecstr_start(&lip->stores,4,0) ;
@@ -2066,57 +2061,50 @@ int locinfo_setentry(LI *lip,cchar **epp,cchar *vp,int vl)
 
 	if (rs >= 0) {
 	    int	oi = -1 ;
-	    if (*epp != NULL) {
+	    if (*epp != nullptr) {
 		oi = vecstr_findaddr(&lip->stores,*epp) ;
 	    }
-	    if (vp != NULL) {
+	    if (vp != nullptr) {
 	        len = strnlen(vp,vl) ;
 	        rs = vecstr_store(&lip->stores,vp,len,epp) ;
 	    } else {
-	        *epp = NULL ;
+	        *epp = nullptr ;
 	    }
 	    if ((rs >= 0) && (oi >= 0)) {
 	        vecstr_del(&lip->stores,oi) ;
 	    }
 	} /* end if */
-
 	return (rs >= 0) ? len : rs ;
-}
-/* end subroutine (locinfo_setentry) */
+} /* end subroutine (locinfo_setentry) */
 
-
-local int locinfo_hdrfrom(LI *lip,cchar *sp,int sl)
-{
+local int locinfo_hdrfrom(LI *lip,cchar *sp,int sl) noex {
 	EMA		*emap = &lip->hdrfroms ;
 	int		rs ;
-	lip->fl.hdrfroms = TRUE ;
+	lip->fl.hdrfroms = true ;
 	rs = ema_parse(emap,sp,sl) ;
 	return rs ;
-}
-/* end subroutine (locinfo_hdrfrom) */
+} /* end subroutine (locinfo_hdrfrom) */
 
-
-local int locinfo_mkhdrfrom(LI *lip)
-{
-	PROGINFO	*pip = lip->pip ;
+local int locinfo_mkhdrfrom(LI *lip) noex {
+	PI	*pip = lip->pip ;
 	int		rs = SR_OK ;
 	int		len = 0 ;
 
 	if ((! lip->have.hdrfroms) || lip->fl.def_from) {
 	if (! lip->fl.hdrfroms) {
 
-	if (lip->hdrfromaddr == NULL)
+	if (lip->hdrfromaddr == nullptr)
 	    lip->hdrfromaddr = getourenv(pip->envv,VARPROGMAILFROM) ;
 
-	if (lip->hdrfromaddr == NULL)
-	    lip->hdrfromaddr = getourenv(pip->envv,VARMAILFROM) ;
+	if (lip->hdrfromaddr == nullptr)
+	    lip->hdrfromaddr = getourenv(pip->envv,VAemaILFROM) ;
 
-	if (lip->hdrfromaddr == NULL) {
+	if (lip->hdrfromaddr == nullptr) {
 	    rs = locinfo_mkhdrfromaddr(lip) ;
 	    len = rs ;
 	}
 
-	if ((rs >= 0) && (lip->hdrfromaddr != NULL)) {
+	if ((rs >= 0) && (lip->hdrfromaddr != nullptr)) {
 
 	    if (len <= 0) len = strlen(lip->hdrfromaddr) ;
 
@@ -2127,7 +2115,7 @@ local int locinfo_mkhdrfrom(LI *lip)
 			strlinelen(lip->hdrfromaddr,len,40)) ;
 #endif
 
-	    lip->fl.hdrfroms = TRUE ;
+	    lip->fl.hdrfroms = true ;
 	    rs = ema_parse(&lip->hdrfroms,lip->hdrfromaddr,len) ;
 
 #if	CF_DEBUG
@@ -2154,20 +2142,20 @@ local int locinfo_mkhdrfrom(LI *lip)
 
 local int locinfo_mkhdrfromname(LI *lip)
 {
-	PROGINFO	*pip = lip->pip ;
+	PI	*pip = lip->pip ;
 	int		rs = SR_OK ;
 	int		len = 0 ;
 
-	if (lip->hdrfromname == NULL) {
+	if (lip->hdrfromname == nullptr) {
 	int		nbl = 0 ;
 	cchar		*prpcs = pip->pr ;
-	cchar		*nbp = NULL ;
+	cchar		*nbp = nullptr ;
 	char		namebuf[REALNAMELEN + 1] ;
 
 /* try PCS first */
 
 	namebuf[0] = '\0' ;
-	if (prpcs != NULL) {
+	if (prpcs != nullptr) {
 	    nbp = namebuf ;
 	    rs = pcsfullname(prpcs,namebuf,REALNAMELEN,pip->username) ;
 	    if ((rs == SR_NOENT) || (rs == SR_ACCESS)) {
@@ -2180,19 +2168,19 @@ local int locinfo_mkhdrfromname(LI *lip)
 
 /* try USERINFO-derived possibilities */
 
-	    if ((nbp == NULL) || (nbp[0] == '\0')) {
+	    if ((nbp == nullptr) || (nbp[0] == '\0')) {
 	        nbp = lip->fullname ;
 	        nbl = -1 ;
 	    }
 
-	    if ((nbp == NULL) || (nbp[0] == '\0')) {
+	    if ((nbp == nullptr) || (nbp[0] == '\0')) {
 	        nbp = lip->name ;
 	        nbl = -1 ;
 	    }
 
 /* store any result */
 
-	    if ((nbp != NULL) && (nbp[0] != '\0')) {
+	    if ((nbp != nullptr) && (nbp[0] != '\0')) {
 	        cchar	**vpp = &lip->hdrfromname ;
 	        rs = locinfo_setentry(lip,vpp,nbp,nbl) ;
 	        len = rs ;
@@ -2217,17 +2205,17 @@ local int locinfo_mkhdrfromname(LI *lip)
 
 local int locinfo_mkhdrfromaddr(LI *lip)
 {
-	PROGINFO	*pip = lip->pip ;
+	PI	*pip = lip->pip ;
 	int		rs = SR_OK ;
 	int		rs1 ;
 	int		bl = 0 ;
 
-	if (lip->hdrfromaddr == NULL) {
+	if (lip->hdrfromaddr == nullptr) {
 	BUFFER		b ;
 
 /* cache the clustername if necessary */
 
-	if (lip->clustername == NULL)
+	if (lip->clustername == nullptr)
 	    lip->clustername = getourenv(pip->envv,VARCLUSTER) ;
 
 /* put an address together */
@@ -2237,7 +2225,7 @@ local int locinfo_mkhdrfromaddr(LI *lip)
 	    cchar	*nn = pip->nodename ;
 
 	    {
-	        cchar	*cp = (cn != NULL) ? cn : nn ;
+	        cchar	*cp = (cn != nullptr) ? cn : nn ;
 	        buffer_strw(&b,pip->username,-1) ;
 	        buffer_chr(&b,'@') ;
 	        buffer_strw(&b,cp,-1) ;
@@ -2245,11 +2233,11 @@ local int locinfo_mkhdrfromaddr(LI *lip)
 
 /* add a name if we can find one */
 
-	    if (lip->hdrfromname == NULL) {
+	    if (lip->hdrfromname == nullptr) {
 	        rs = locinfo_mkhdrfromname(lip) ;
 	    }
 
-	    if ((rs >= 0) && (lip->hdrfromname != NULL)) {
+	    if ((rs >= 0) && (lip->hdrfromname != nullptr)) {
 	        buffer_chr(&b,' ') ;
 	        buffer_chr(&b,CH_LPAREN) ;
 	        buffer_strw(&b,lip->hdrfromname,-1) ;
@@ -2283,7 +2271,7 @@ local int locinfo_hdrfromget(LI *lip,EMA **epp)
 	int		rs ;
 	if ((rs = locinfo_mkhdrfrom(lip)) >= 0) {
 	    if ((rs = ema_count(&lip->hdrfroms)) >= 0) {
-	        if (epp != NULL) *epp = &lip->hdrfroms ;
+	        if (epp != nullptr) *epp = &lip->hdrfroms ;
 	    }
 	}
 	return rs ;
@@ -2292,19 +2280,18 @@ local int locinfo_hdrfromget(LI *lip,EMA **epp)
 
 
 /* our little NG-directory cache (caching only positive hits) */
-local int locinfo_ngdname(LI *lip,char *ngdname,cchar *np,int nl)
-{
-	PROGINFO	*pip = lip->pip ;
+local int locinfo_ngdname(LI *lip,char *ngdname,cchar *nap,int nal) noex {
+	PI	*pip = lip->pip ;
 	HDBSTR		*mlp = &lip->ngmap ;
 	int		rs = SR_OK ;
 	int		rs1 ;
 	int		vl = 0 ;
 	cchar		*vp ;
 
-	if (ngdname == NULL) return SR_FAULT ;
-	if (np == NULL) return SR_FAULT ;
+	if (ngdname == nullptr) return SR_FAULT ;
+	if (nap == nullptr) return SR_FAULT ;
 
-	if (nl < 0) nl = strlen(np) ;
+	if (nal < 0) nal = lenstr(nap) ;
 
 	if (! lip->open.ngmap) {
 	    cint	f = (pip->fl.artmaint || pip->fl.artexpires) ;
@@ -2314,7 +2301,7 @@ local int locinfo_ngdname(LI *lip,char *ngdname,cchar *np,int nl)
 	}
 
 	if (rs >= 0) {
-	    if ((rs = hdbstr_fetch(mlp,np,nl,NULL,&vp)) >= 0) {
+	    if ((rs = hdbstr_getval(mlp,nap,nal,&vp)) >= 0) {
 	        vl = rs ;
 	        rs = mkpath1w(ngdname,vp,vl) ;
 	    } else if (rs == SR_NOTFOUND) {
@@ -2322,11 +2309,11 @@ local int locinfo_ngdname(LI *lip,char *ngdname,cchar *np,int nl)
 	        cchar	*pr = pip->pr ;
 	        cchar	*nd = pip->newsdname ;
 	        cchar	*ngname ;
-	        if ((rs = nulstr_start(&n,np,nl,&ngname)) >= 0) {
+	        if ((rs = nulstr_start(&n,nap,nal,&ngname)) >= 0) {
 	            char	rbuf[MAXPATHLEN+1] ;
 	            if ((rs = pcsngdname(pr,rbuf,nd,ngname)) >= 0) {
 	                vl = rs ;
-	                if ((rs = hdbstr_add(mlp,np,nl,rbuf,rs)) >= 0) {
+	                if ((rs = hdbstr_add(mlp,nap,nal,rbuf,rs)) >= 0) {
 	                    rs = mkpath1w(ngdname,rbuf,vl) ;
 			}
 	            } /* end if (pcsngdname) */
@@ -2339,15 +2326,15 @@ local int locinfo_ngdname(LI *lip,char *ngdname,cchar *np,int nl)
 	return (rs >= 0) ? vl : rs ;
 } /* end subroutine (locinfo_ngdname) */
 
-int progngdname(PROGINFO *pip,char *ngdname,cchar *nap,int nl) noex {
+int progngdname(PI *pip,char *ngdname,cchar *nap,int nl) noex {
 	LI	*lip = pip->lip ;
 	return locinfo_ngdname(lip,ngdname,nap,nl) ;
 } /* end subroutine (progngdname) */
 
-int progmsgfromema(PROGINFO *pip,EMA **epp) noex {
+int progmsgfromema(PI *pip,EMA **epp) noex {
 	LI		*lip = pip->lip ;
 	int		rs ;
-	if (pip == NULL) return SR_FAULT ;
+	if (pip == nullptr) return SR_FAULT ;
 	rs = locinfo_hdrfromget(lip,epp) ;
 #if	CF_DEBUG
 	if (DEBUGLEVEL(5))
@@ -2356,10 +2343,10 @@ int progmsgfromema(PROGINFO *pip,EMA **epp) noex {
 	return rs ;
 } /* end subroutine (progmsgfromget) */
 
-int progexpiration(PROGINFO *pip,cchar **rpp) noex {
+int progexpiration(PI *pip,cchar **rpp) noex {
 	int		rs = SR_OK ;
 
-	if (pip == NULL) return SR_FAULT ;
+	if (pip == nullptr) return SR_FAULT ;
 	if (pip->ti_expires > 0) {
 	    if (pip->expdate[0] == '\0') {
 	        strtime_msg(pip->ti_expires,pip->expdate) ;
@@ -2367,8 +2354,8 @@ int progexpiration(PROGINFO *pip,cchar **rpp) noex {
 	    rs = strlen(pip->expdate) ;
 	} /* end if (have expiration date) */
 
-	if (rpp != NULL) {
-	    *rpp = (rs > 0) ? pip->expdate : NULL ;
+	if (rpp != nullptr) {
+	    *rpp = (rs > 0) ? pip->expdate : nullptr ;
 	}
 
 	return rs ;
@@ -2382,18 +2369,20 @@ local int pcsconf_mkdir(PCSCONF *pp,char *name,more_t mode) noex {
 	mode_t		um ;
 	int		rs ;
 	int		cl ;
-	int		f_popparent = FALSE ;
+	int		f_popparent = false ;
 	cchar		*cp ;
 	char		dirbuf[MAXPATHLEN + 1] ;
-
+	{
 	rs = pcsconf_getpcsuid(pp,&uid_pcs) ;
 	if (rs < 0) goto ret0 ;
-
+	}
+	{
 	rs = pcsconf_getpcsgid(pp,&gid_pcs) ;
 	if (rs < 0) goto ret0 ;
-
+	}
+	{
 	rs = u_access(name,(R_OK | X_OK)) ;
-
+	}
 	if (rs >= 0)
 	    goto ret0 ;
 
@@ -2409,7 +2398,7 @@ local int pcsconf_mkdir(PCSCONF *pp,char *name,more_t mode) noex {
 	    goto done ;
 
 	if ((rs > 0) && (uid_pcs >= 0)) {
-	    f_popparent = TRUE ;
+	    f_popparent = true ;
 	    strwcpy(dirbuf,cp,cl) ;
 	}
 
