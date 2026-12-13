@@ -40,6 +40,10 @@
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<clanguage.h>		/* <- is this safe? */
 #include	<utypedefs.h>		/* <- is this safe? */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+
 
 #define	DEFAULT_POLICY		"solaris"
 #define	SUSER_POLICY		"suser"		/* fallback: old policy */
@@ -86,28 +90,26 @@ typedef struct kva_s {
 	kv_t    *data;			/* array of key value pairs */
 } kva_t ;				/* Key-value array */
 
-EXTERNC_begin
-
-extern char *kva_match(kva_t *, char *) noex ;
-extern int _auth_match(cchar *, cchar *) noex ;
-extern char *_argv_to_csl(char **strings) noex ;
-extern char **_csl_to_argv(char *csl) noex ;
-extern char *_do_unescape(char *src) noex ;
-extern void _free_argv(char **p_argv) noex ;
-extern int _insert2kva(kva_t *, char *, char *) noex ;
-extern int _kva2str(kva_t *, char *, int, char *, char *) noex ;
-extern kva_t *_kva_dup(kva_t *) noex ;
-extern void _kva_free(kva_t *) noex ;
-extern void _kva_free_value(kva_t *, char *) noex ;
-extern kva_t *_new_kva(int size) noex ;
-extern kva_t *_str2kva(char *, char *, char *) noex ;
-extern int _enum_auths(cchar *, int (*)(cchar *, void *, void *),
-    void *ctxt, void *pres) noex ;
-extern int _enum_profs(cchar *,
-    int (*)(cchar *, kva_t *, void *, void *), void *ctxt, void *pres) noex ;
-extern int _enum_attrs(cchar *,
-    int (*)(cchar *, kva_t *, void *, void *), void *ctxt, void *pres) noex ;
-
+EXTERNC_beg
+    extern char *kva_match(kva_t *, char *) noex ;
+    extern int _auth_match(cchar *, cchar *) noex ;
+    extern char *_argv_to_csl(char **strings) noex ;
+    extern char **_csl_to_argv(char *csl) noex ;
+    extern char *_do_unescape(char *src) noex ;
+    extern void _free_argv(char **p_argv) noex ;
+    extern int _insert2kva(kva_t *, char *, char *) noex ;
+    extern int _kva2str(kva_t *, char *, int, char *, char *) noex ;
+    extern kva_t *_kva_dup(kva_t *) noex ;
+    extern void _kva_free(kva_t *) noex ;
+    extern void _kva_free_value(kva_t *, char *) noex ;
+    extern kva_t *_new_kva(int size) noex ;
+    extern kva_t *_str2kva(char *, char *, char *) noex ;
+    extern int _enum_auths(cchar *,int (*)(cchar *,void *,void *),
+        void *, void *) noex ;
+    extern int _enum_profs(cchar *,
+        int (*)(cchar *, kva_t *,void *,void *),void *,void *) noex ;
+    extern int _enum_attrs(cchar *,
+        int (*)(cchar *,kva_t *,void *,void *),void *,void *) noex ;
 EXTERNC_end
 
 
