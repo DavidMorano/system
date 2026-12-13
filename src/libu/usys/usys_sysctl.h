@@ -65,7 +65,7 @@
 
 #ifndef	SYSCTL_DECLARATION
 #define	SYSCTL_DECLARATION
-EXTERNC_begin
+EXTERNC_beg
     extern int sysctl(int *,uint32_t,void *,size_t *,void *,size_t) noex ;
     extern int sysctlbyname(cchar *,void *,size_t *,void *,size_t) noex ;
 EXTERNC_end
