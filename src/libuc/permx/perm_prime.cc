@@ -156,9 +156,6 @@ constexpr tryer_m	tries[] = {
 	&tryer::oth
 } ; /* end array (tries) */
 
-constexpr uid_t		uidend = (-1) ;
-constexpr gid_t		gidend = (-1) ;
-
 constexpr permtaber	perms ;
 
 
