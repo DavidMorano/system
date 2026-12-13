@@ -26,28 +26,28 @@
 
 
 EXTERNC_beg
-extern int	cfdecf	(cchar *,int,float *)		noex ;
-extern int	cfdecd	(cchar *,int,double *)		noex ;
-extern int	cfdecld	(cchar *,int,longdouble *)	noex ;
+    extern int	cfdecf	(cchar *,int,float *)			noex ;
+    extern int	cfdecd	(cchar *,int,double *)			noex ;
+    extern int	cfdecld	(cchar *,int,longdouble *)		noex ;
 EXTERNC_end
 
 /* historical (from about 1995 or earlier) */
 EXTERNC_beg
-local inline int cfdouble(cchar *sp,int sl,double *rp)	noex {
+    local inline int cfdouble(cchar *sp,int sl,double *rp)	noex {
     	return cfdecd(sp,sl,rp) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int	cfdec	(cchar *sp,int sl,float *rp)		noex {
+    inline int	cfdec	(cchar *sp,int sl,float *rp)		noex {
     	return cfdecf(sp,sl,rp) ;
-} /* end */
-inline int	cfdec	(cchar *sp,int sl,double *rp)		noex {
+    } /* end */
+    inline int	cfdec	(cchar *sp,int sl,double *rp)		noex {
     	return cfdecd(sp,sl,rp) ;
-} /* end */
-inline int	cfdec	(cchar *sp,int sl,longdouble *rp)	noex {
+    } /* end */
+    inline int	cfdec	(cchar *sp,int sl,longdouble *rp)	noex {
     	return cfdecld(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
