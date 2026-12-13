@@ -33,9 +33,7 @@
 
 
 EXTERNC_beg
-
-extern int	fmtstr(char *,int,int,cchar *,va_list) noex ;
-
+    extern int	fmtstr(char *,int,int,cchar *,va_list) noex ;
 EXTERNC_end
 
 
