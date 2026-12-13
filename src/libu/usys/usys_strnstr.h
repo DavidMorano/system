@@ -34,7 +34,7 @@
 #else /* SYSHAS_STRNSTR */
 /******************************************************************************/
 
-EXTERNC_begin
+EXTERNC_beg
     extern charp	strnstr(cchar *,cchar *,size_t) noex ;
 EXTERNC_end
 
