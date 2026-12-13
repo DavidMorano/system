@@ -52,7 +52,7 @@ enum utos {
 
 extern int	utimeout[] ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	u_timeout(int,int) noex ;
 
