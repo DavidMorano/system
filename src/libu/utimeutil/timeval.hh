@@ -89,7 +89,7 @@
 #endif
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int timeval_load	(mut TIMEVAL *,time_t,int) noex ;
 extern int timeval_add	(mut TIMEVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
