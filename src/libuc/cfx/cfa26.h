@@ -26,39 +26,39 @@
 
 
 EXTERNC_beg
-extern int cfa26i	(cchar *,int,int *)		noex ;
-extern int cfa26l	(cchar *,int,long *)		noex ;
-extern int cfa26ll	(cchar *,int,longlong *)	noex ;
+    extern int cfa26i	(cchar *,int,int *)		noex ;
+    extern int cfa26l	(cchar *,int,long *)		noex ;
+    extern int cfa26ll	(cchar *,int,longlong *)	noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int cfa26ui	(cchar *,int,uint *)		noex ;
-extern int cfa26ul	(cchar *,int,ulong *)		noex ;
-extern int cfa26ull	(cchar *,int,ulonglong *)	noex ;
+    extern int cfa26ui	(cchar *,int,uint *)		noex ;
+    extern int cfa26ul	(cchar *,int,ulong *)		noex ;
+    extern int cfa26ull	(cchar *,int,ulonglong *)	noex ;
 EXTERNC_end
 
 #if	__cplusplus
-inline int cfa26(cchar *sp,int sl,int *rp)		noex {
+    inline int cfa26(cchar *sp,int sl,int *rp)		noex {
 	return cfa26i(sp,sl,rp) ;
-} /* end */
-inline int cfa26(cchar *sp,int sl,long *rp)		noex {
+    } /* end */
+    inline int cfa26(cchar *sp,int sl,long *rp)		noex {
 	return cfa26l(sp,sl,rp) ;
-} /* end */
-inline int cfa26(cchar *sp,int sl,longlong *rp)		noex {
+    } /* end */
+    inline int cfa26(cchar *sp,int sl,longlong *rp)	noex {
 	return cfa26ll(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #if	__cplusplus
-inline int cfa26(cchar *sp,int sl,uint *rp)		noex {
+    inline int cfa26(cchar *sp,int sl,uint *rp)		noex {
 	return cfa26ui(sp,sl,rp) ;
-} /* end */
-inline int cfa26(cchar *sp,int sl,ulong *rp)		noex {
+    } /* end */
+    inline int cfa26(cchar *sp,int sl,ulong *rp)	noex {
 	return cfa26ul(sp,sl,rp) ;
-} /* end */
-inline int cfa26(cchar *sp,int sl,ulonglong *rp) 	noex {
+    } /* end */
+    inline int cfa26(cchar *sp,int sl,ulonglong *rp) 	noex {
 	return cfa26ull(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
