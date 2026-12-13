@@ -26,39 +26,39 @@
 
 
 EXTERNC_beg
-extern int cfromansi	(cchar *,int,sint *)		noex ;
-extern int cfromansl	(cchar *,int,slong *)		noex ;
-extern int cfromansll	(cchar *,int,slonglong *)	noex ;
+    extern int cfromansi	(cchar *,int,sint *)		noex ;
+    extern int cfromansl	(cchar *,int,slong *)		noex ;
+    extern int cfromansll	(cchar *,int,slonglong *)	noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int cfromanui	(cchar *,int,uint *)		noex ;
-extern int cfromanul	(cchar *,int,ulong *)		noex ;
-extern int cfromanull	(cchar *,int,ulonglong *)	noex ;
+    extern int cfromanui	(cchar *,int,uint *)		noex ;
+    extern int cfromanul	(cchar *,int,ulong *)		noex ;
+    extern int cfromanull	(cchar *,int,ulonglong *)	noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int cfroman(cchar *sp,int sl,sint *rp)		noex {
+    inline int cfroman(cchar *sp,int sl,sint *rp)		noex {
 	return cfromansi(sp,sl,rp) ;
-} /* end */
-inline int cfroman(cchar *sp,int sl,slong *rp)		noex {
+    } /* end */
+    inline int cfroman(cchar *sp,int sl,slong *rp)		noex {
 	return cfromansl(sp,sl,rp) ;
-} /* end */
-inline int cfroman(cchar *sp,int sl,slonglong *rp)	noex {
+    } /* end */
+    inline int cfroman(cchar *sp,int sl,slonglong *rp)		noex {
 	return cfromansll(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #if	__cplusplus
-inline int cfroman(cchar *sp,int sl,uint *rp)		noex {
+    inline int cfroman(cchar *sp,int sl,uint *rp)		noex {
 	return cfromanui(sp,sl,rp) ;
-} /* end */
-inline int cfroman(cchar *sp,int sl,ulong *rp)		noex {
+    } /* end */
+    inline int cfroman(cchar *sp,int sl,ulong *rp)		noex {
 	return cfromanul(sp,sl,rp) ;
-} /* end */
-inline int cfroman(cchar *sp,int sl,ulonglong *rp)	noex {
+    } /* end */
+    inline int cfroman(cchar *sp,int sl,ulonglong *rp)		noex {
 	return cfromanull(sp,sl,rp) ; /* end */
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
