@@ -25,7 +25,7 @@
 #include	<proginfo.hh>		/* LIBPROG */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int proglogzone_begin(proginfo *) noex ;
 extern int proglogzone_end(proginfo *) noex ;
