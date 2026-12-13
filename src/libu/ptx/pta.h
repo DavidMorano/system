@@ -73,7 +73,7 @@ struct pta : pthread_attr_t {
 typedef PTA		pta ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	pta_create		(pta *) noex ;
 extern int	pta_destroy		(pta *) noex ;
 extern int	pta_setstacksize	(pta *,size_t) noex ;
