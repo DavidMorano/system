@@ -29,7 +29,7 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int		ifloor		(int,int)	noex ;
     extern long		lfloor		(long,int)	noex ;
     extern longlong	llfloor		(longlong,int)	noex ;
@@ -37,7 +37,7 @@ EXTERNC_begin
     extern intptr_t	ipfloor		(intptr_t,int)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern uint		ufloor		(uint,int)	noex ;
     extern ulong	ulfloor		(ulong,int)	noex ;
     extern ulonglong	ullfloor	(ulonglong,int)	noex ;
