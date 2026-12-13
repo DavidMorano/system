@@ -26,49 +26,49 @@
 
 
 EXTERNC_beg
-extern int cfbinsi	(cchar *,int,sint *)		noex ;
-extern int cfbinsl	(cchar *,int,slong *)		noex ;
-extern int cfbinsll	(cchar *,int,slonglong *)	noex ;
+    extern int cfbinsi	(cchar *,int,sint *)			noex ;
+    extern int cfbinsl	(cchar *,int,slong *)			noex ;
+    extern int cfbinsll	(cchar *,int,slonglong *)		noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int cfbinui	(cchar *,int,uint *)		noex ;
-extern int cfbinul	(cchar *,int,ulong *)		noex ;
-extern int cfbinull	(cchar *,int,ulonglong *)	noex ;
+    extern int cfbinui	(cchar *,int,uint *)			noex ;
+    extern int cfbinul	(cchar *,int,ulong *)			noex ;
+    extern int cfbinull	(cchar *,int,ulonglong *)		noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int cfbini(cchar *sp,int sl,int *rp)		noex {
+    local inline int cfbini(cchar *sp,int sl,int *rp)		noex {
 	return cfbinsi(sp,sl,rp) ;
-} /* end */
-local inline int cfbinl(cchar *sp,int sl,long *rp)		noex {
+    } /* end */
+    local inline int cfbinl(cchar *sp,int sl,long *rp)		noex {
 	return cfbinsl(sp,sl,rp) ;
-} /* end */
-local inline int cfbinll(cchar *sp,int sl,longlong *rp)		noex {
+    } /* end */
+    local inline int cfbinll(cchar *sp,int sl,longlong *rp)	noex {
 	return cfbinsll(sp,sl,rp) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 #if	__cplusplus
-inline int cfbin(cchar *sp,int sl,int *rp)		noex {
+    inline int cfbin(cchar *sp,int sl,int *rp)			noex {
 	return cfbini(sp,sl,rp) ;
-} /* end */
-inline int cfbin(cchar *sp,int sl,long *rp)		noex {
+    } /* end */
+    inline int cfbin(cchar *sp,int sl,long *rp)			noex {
 	return cfbinl(sp,sl,rp) ;
-} /* end */
-inline int cfbin(cchar *sp,int sl,longlong *rp)		noex {
+    } /* end */
+    inline int cfbin(cchar *sp,int sl,longlong *rp)		noex {
 	return cfbinll(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #if	__cplusplus
-inline int cfbin(cchar *sp,int sl,uint *rp)		noex {
+inline int cfbin(cchar *sp,int sl,uint *rp)			noex {
 	return cfbinui(sp,sl,rp) ;
 } /* end */
-inline int cfbin(cchar *sp,int sl,ulong *rp)		noex {
+inline int cfbin(cchar *sp,int sl,ulong *rp)			noex {
 	return cfbinul(sp,sl,rp) ;
 } /* end */
-inline int cfbin(cchar *sp,int sl,ulonglong *rp)	noex {
+inline int cfbin(cchar *sp,int sl,ulonglong *rp)		noex {
 	return cfbinull(sp,sl,rp) ;
 } /* end */
 #endif /* __cplusplus */
