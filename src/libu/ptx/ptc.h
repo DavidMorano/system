@@ -100,7 +100,7 @@ struct ptc : pthread_cond_t {
 typedef PTC		ptc ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	ptc_create		(ptc *,ptca *) noex ;
 extern int	ptc_destroy		(ptc *) noex ;
 extern int	ptc_broadcast		(ptc *) noex ;
