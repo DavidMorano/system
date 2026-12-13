@@ -39,7 +39,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *strochr(cchar *,int) noex ;
 EXTERNC_end
 
