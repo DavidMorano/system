@@ -102,7 +102,7 @@ enum filetypes {
 #endif
 
 
-EXTERNC_begin
+EXTERNC_beg
     local inline filetypes filetype(mode_t m) noex {
 	cushort	uv = ushort(m) ;
 	return filetypes((uv & S_IFMT) >> 12) ;
