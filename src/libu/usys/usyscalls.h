@@ -95,6 +95,7 @@
 #include	<atox.h>		/* string-to-integer */
 #include	<stox.hh>		/* string-to-integer */
 #include	<xxtostr.h>		/* integer-to-string */
+#include	<xidend.hh>
 
 #include	<stdintx.h>
 #include	<ccfile.hh>
