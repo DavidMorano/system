@@ -187,7 +187,7 @@ local int	getznlen	() noex ;
 
 /* local variables */
 
-static bufsizevar	znlen		(bufsize_zn) ;
+static bufsizevar	znlen		(bufsize_za) ;
 static offer		gmoff ;
 cint			baseyear	= TMTIME_YEARBASE ;
 cint			OneMinute	= 60 ;
