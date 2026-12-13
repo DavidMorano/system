@@ -36,7 +36,7 @@
 #include	<proginfo.hh>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	proguserlist_begin(proginfo *) noex ;
 extern int	proguserlist_end(proginfo *) noex ;
