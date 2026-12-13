@@ -41,7 +41,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern sysret_t	getprocuid(pid_t) noex ;
 EXTERNC_end
 
