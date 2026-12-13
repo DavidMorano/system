@@ -35,7 +35,7 @@
 #include	<timeval.hh>		/* CSTD */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int itimerval_load(mut ITIMERVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
 
