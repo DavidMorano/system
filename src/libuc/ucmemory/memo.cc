@@ -194,7 +194,7 @@ int memo::sn		(char **rpp) noex {
     	return allocstr(rpp,bufsize_sn) ;
 } /* end */
 int memo::zn		(char **rpp) noex {
-    	return allocstr(rpp,bufsize_zn) ;
+    	return allocstr(rpp,bufsize_za) ;
 } /* end */
 int memo::zi		(char **rpp) noex {
     	return allocstr(rpp,bufsize_zi) ;
