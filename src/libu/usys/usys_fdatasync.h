@@ -55,7 +55,7 @@
 
 #ifndef	DECLARAION_FDATASYNC
 #define	DECLARAION_FDATASYNC
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t fdatasync(int) noex ;
 EXTERNC_end
 #endif /* DECLARAION_FDATASYNC */
