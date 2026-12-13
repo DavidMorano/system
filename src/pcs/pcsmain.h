@@ -1,4 +1,9 @@
-/* config */
+/* pcs_config HEADER */
+/* charset=ISO8859-1 */
+/* lang=C++20 (conformance reviewed) */
+
+/* PCS server program */
+/* version %I% last-modified %G% */
 
 
 /* revision history:
@@ -10,8 +15,13 @@
 
 /* Copyright © 2000 David A­D­ Morano.  All rights reserved. */
 
-#ifndef	PCS_INCLUDE
-#define	PCS_INCLUDE	1
+#ifndef	PCSCONFIG_INCLUDE
+#define	PCSCONFIG_INCLUDE
+
+
+#include	<envstandards.h>	/* ordered first to configure */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbse.h>		/* LIBU */
 
 
 #define	VERSION		"0a"
@@ -125,6 +135,7 @@
 
 #define	OPT_LOGPROG	TRUE
 
-#endif /* PCS_INCLUDE */
+
+#endif /* PCSCONFIG_INCLUDE */
 
 
