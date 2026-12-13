@@ -64,7 +64,7 @@ enum bufsizes {
 	bufsize_sv,		/* entry service */
 	bufsize_fs,		/* filesystem-type */
 	bufsize_sn,		/* symbol-name */
-	bufsize_zn,		/* time-zone-name (common abbreviated form) */
+	bufsize_za,		/* zone-abbreviation */
 	bufsize_zi,		/* zone-info-name (newer concept) */
 	bufsize_mailaddr,	/* mail-addr */
 	bufsize_overlast
