@@ -71,6 +71,7 @@ namespace usys {
 		for (rl = 0 ; (rl < dl) && *sp ; rl += 1) {
 		    *dp++ = *sp++ ;
 		} /* end for */
+		*dp = eos ;
 		if ((rl == dl) && *sp) {
 		    rs = SR_OVERFLOW ;
 		} /* end if (error) */
