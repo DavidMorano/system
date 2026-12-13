@@ -81,7 +81,7 @@ consteval void bufsizer::mknames() noex {
 	n[bufsize_sv]		= "SV" ;	/* entry network service */
 	n[bufsize_fs]		= "FS" ;	/* filesystem-type */
 	n[bufsize_sn]		= "SN" ;	/* symbol-name */
-	n[bufsize_zn]		= "ZN" ;	/* time-zone-name abbr */
+	n[bufsize_za]		= "ZN" ;	/* time-zone-name abbr */
 	n[bufsize_zi]		= "ZI" ;	/* zone-info-name */
 	n[bufsize_mailaddr]	= "MAILADDR" ;	/* mail-address */
 	n[bufsize_overlast]	= nullptr ;
