@@ -5,6 +5,7 @@
 /* Key-Value Hash DataBase for Strings */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	1		/* debugging */
 
 /* revision history:
 
@@ -41,6 +42,7 @@
 #include	<hdb.h>			/* LIBUC */
 #include	<strdcpyx.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
+#include	<dprint.hh>		/* LIBU */
 
 #include	"hdbstr.h"
 
@@ -56,6 +58,10 @@ import libutil ;			/* |lenstr(3u)| */
 
 #define	HS		hdbstr
 #define	HS_CUR		hdbstr_cur
+
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 
 
 /* imported namespaces */
@@ -102,7 +108,7 @@ local inline int hdbstr_magic(hdbstr *op,Args ... args) noex {
 	int		rs = SR_FAULT ;
 	if (op && (args && ...)) ylikely {
 	    rs = SR_OK ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (hdbstr_magic) */
 
@@ -111,7 +117,8 @@ local int	hdbstr_finents(hdbstr *) noex ;
 
 /* local variables */
 
-constexpr char		objname[] = "hdbstr" ;
+constexpr char		objname[]	= "hdbstr" ;
+cbool			f_debug		= CF_DEBUG ;
 
 
 /* exported variables */
@@ -125,7 +132,7 @@ int hdbstr_start(hdbstr *op,int ne) noex {
 	    rs = hdb_start(op,ne,0,nullptr,nullptr) ;
 	    if (rs < 0) {
 		hdbstr_dtor(op) ;
-	    }
+	    } /* end if (error) */
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (hdbstr_start) */
@@ -139,15 +146,15 @@ int hdbstr_finish(hdbstr *op) noex {
 		rs1 = hdbstr_finents(op) ;
 		if (rs >= 0) rs = rs1 ;
 		n = rs1 ;
-	    }
+	    } /* end */
 	    {
 		rs1 = hdb_finish(op) ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 		rs1 = hdbstr_dtor(op) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return (rs >= 0) ? n : rs ;
 } /* end subroutine (hdbstr_finish) */
@@ -156,7 +163,7 @@ local int hdbstr_finents(hdbstr *op) noex {
 	cint		rsn = SR_NOTFOUND ;
 	int		rs ;
 	int		rs1 ;
-	int		n = 0 ;
+	int		n = 0 ; /* return-value */
 	if (hdb_cur cur ; (rs = hdb_curbeg(op,&cur)) >= 0) ylikely {
             hdb_dat	key{} ;
             hdb_dat	val{} ;
@@ -209,6 +216,38 @@ int hdbstr_add(hdbstr *op,cchar *kstr,int klen,cchar *vstr,int vlen) noex {
 	return rs ;
 } /* end subroutine (hdbstr_add) */
 
+int hdbstr_curbeg(hdbstr *op,hc *curp) noex {
+	int		rs ;
+	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
+	    rs = hdb_curbeg(op,curp) ;
+	} /* end if (magic) */
+	return rs ;
+} /* end subroutine (hdbstr_curbeg) */
+
+int hdbstr_curend(hdbstr *op,hc *curp) noex {
+	int		rs ;
+	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
+	    rs = hdb_curend(op,curp) ;
+	} /* end if (magic) */
+	return rs ;
+} /* end subroutine (hdbstr_curend) */
+
+int hdbstr_curdone(hdbstr *op,hc *curp) noex {
+	int		rs ;
+	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
+	    rs = hdb_curdone(op,curp) ;
+	} /* end if (magic) */
+	return rs ;
+} /* end subroutine (hdbstr_curdone) */
+
+int hdbstr_curcopy(hdbstr *op,hc *curp,hc *othp) noex {
+	int		rs ;
+	if ((rs = hdbstr_magic(op,curp,othp)) >= 0) ylikely {
+	    rs = hdb_curcopy(op,curp,othp) ;
+	} /* end if (magic) */
+	return rs ;
+} /* end subroutine (hdbstr_curcopy) */
+
 /* enumerate all of the entries */
 int hdbstr_curenum(hdbstr *op,hc *curp,cc **kpp,cc **vpp,int *vlp) noex {
 	int		rs ;
@@ -234,9 +273,13 @@ int hdbstr_curenum(hdbstr *op,hc *curp,cc **kpp,cc **vpp,int *vlp) noex {
 } /* end subroutine (hdbstr_curenum) */
 
 /* fetch the next entry value matching the given key */
-int hdbstr_fetch(hdbstr *op,cc *kstr,int klen,hc *curp,cc **rpp) noex {
+int hdbstr_curfetch(hdbstr *op,cc *kstr,int klen,hc *curp,cc **rpp) noex {
 	int		rs ;
-	int		vl = 0 ;
+	int		rl = 0 ; /* return-value */
+	{
+	    strnul ks(kstr,klen) ;
+	    DPRINTF("ent k=%s\n",ccp(ks)) ;
+        }
 	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
 	    hdb_dat	key ;
 	    hdb_dat	val{} ;
@@ -244,17 +287,19 @@ int hdbstr_fetch(hdbstr *op,cc *kstr,int klen,hc *curp,cc **rpp) noex {
 	    key.len = (klen < 0) ? lenstr(kstr) : klen ;
 	    if (rpp) *rpp = nullptr ;
 	    if ((rs = hdb_fetch(op,key,curp,&val)) >= 0) {
-	        vl = val.len ;
+	        rl = val.len ;
 	        if (rpp) {
 	            *rpp = charp(val.buf) ;
 		}
 	    } /* end */
+	    DPRINTF("mid4 rs=%d\n",rs) ;
 	} /* end if (magic) */
-	return (rs >= 0) ? vl : rs ;
-} /* end subroutine (hdbstr_fetch) */
+	DPRINTF("ret rs=%d rl=%d\n",rs,rl) ;
+	return (rs >= 0) ? rl : rs ;
+} /* end subroutine (hdbstr_curfetch) */
 
 /* fetch the next entry value matching the given key */
-int hdbstr_fetchrec(hdbstr *op,cc *kstr,int klen,hc *curp,cc **kpp,cc **vpp,
+int hdbstr_curfetchrec(hdbstr *op,cc *kstr,int klen,hc *curp,cc **kpp,cc **vpp,
 		int *vlp) noex {
 	int		rs ;
 	int		len = 0 ;
@@ -279,7 +324,7 @@ int hdbstr_fetchrec(hdbstr *op,cc *kstr,int klen,hc *curp,cc **kpp,cc **vpp,
 	    } /* end if (had entry) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? len : rs ;
-} /* end subroutine (hdbstr_fetchrec) */
+} /* end subroutine (hdbstr_curfetchrec) */
 
 /* get the current record under the cursor */
 int hdbstr_curget(hdbstr *op,hc *curp,cc **kpp,cc **vpp,int *vlp) noex {
@@ -325,6 +370,36 @@ int hdbstr_nextkey(hdbstr *op,cchar *kstr,int klen,hc *curp) noex {
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (hdbstr_nextkey) */
+
+int hdbstr_curdel(hdbstr *op,hc *curp,int f_adv) noex {
+	int		rs ;
+	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
+	    hdb_dat	key{} ;
+	    hdb_dat	val{} ;
+	    if ((rs = hdb_curget(op,curp,&key,&val)) >= 0) ylikely {
+	        cchar	*kp = charp(key.buf) ;
+	        if ((rs = hdb_curdel(op,curp,f_adv)) >= 0) ylikely {
+	            if (kp) {
+			void *vp = voidp(kp) ;
+			libmem.free(vp) ;
+		    }
+	        } /* end */
+	    } /* end if */
+	} /* end if (magic) */
+	return rs ;
+} /* end subroutine (hdbstr_curdel) */
+
+/* 0=have-not, 1=have-yes */
+int hdbstr_have(hdbstr *op,cchar *kstr,int klen) noex {
+	int		rs ;
+	if ((rs = hdbstr_magic(op,kstr)) >= 0) ylikely {
+	    hdb_dat key{} ;
+	    key.buf = kstr ;
+	    key.len = (klen < 0) ? lenstr(kstr) : klen ;
+	    rs = hdb_have(op,key) ;
+	} /* end if (magic) */
+	return rs ;
+} /* end subroutine (hdbstr_have) */
 
 /* delete all of the entries that match a key */
 int hdbstr_delkey(hdbstr *op,cchar *kstr,int klen) noex {
@@ -379,56 +454,6 @@ int hdbstr_delkey(hdbstr *op,cchar *kstr,int klen) noex {
 	return rs ;
 } /* end subroutine (hdbstr_delkey) */
 
-int hdbstr_curdel(hdbstr *op,hc *curp,int f_adv) noex {
-	int		rs ;
-	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
-	    hdb_dat	key{} ;
-	    hdb_dat	val{} ;
-	    if ((rs = hdb_curget(op,curp,&key,&val)) >= 0) ylikely {
-	        cchar	*kp = charp(key.buf) ;
-	        if ((rs = hdb_curdel(op,curp,f_adv)) >= 0) ylikely {
-	            if (kp) {
-			void *vp = voidp(kp) ;
-			libmem.free(vp) ;
-		    }
-	        } /* end */
-	    } /* end if */
-	} /* end if (magic) */
-	return rs ;
-} /* end subroutine (hdbstr_curdel) */
-
-int hdbstr_curbegin(hdbstr *op,hc *curp) noex {
-	int		rs ;
-	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
-	    rs = hdb_curbeg(op,curp) ;
-	} /* end if (magic) */
-	return rs ;
-} /* end subroutine (hdbstr_curbegin) */
-
-int hdbstr_curend(hdbstr *op,hc *curp) noex {
-	int		rs ;
-	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
-	    rs = hdb_curend(op,curp) ;
-	} /* end if (magic) */
-	return rs ;
-} /* end subroutine (hdbstr_curend) */
-
-int hdbstr_curdone(hdbstr *op,hc *curp) noex {
-	int		rs ;
-	if ((rs = hdbstr_magic(op,curp)) >= 0) ylikely {
-	    rs = hdb_curdone(op,curp) ;
-	} /* end if (magic) */
-	return rs ;
-} /* end subroutine (hdbstr_curdone) */
-
-int hdbstr_curcopy(hdbstr *op,hc *curp,hc *othp) noex {
-	int		rs ;
-	if ((rs = hdbstr_magic(op,curp,othp)) >= 0) ylikely {
-	    rs = hdb_curcopy(op,curp,othp) ;
-	} /* end if (magic) */
-	return rs ;
-} /* end subroutine (hdbstr_curcopy) */
-
 int hdbstr_delall(hdbstr *op) noex {
 	int		rs ;
 	if ((rs = hdbstr_magic(op)) >= 0) ylikely {
@@ -452,7 +477,7 @@ hdbstr_iter hdbstr::begin() noex {
 	if (void *vp ; (rs = libmem.mall(csz,&vp)) >= 0) ylikely {
 	    it.curp = (hdb_cur *) vp ;
 	    it.op = this ;
-	    rs = hdbstr_curbegin(it.op,it.curp) ;
+	    rs = hdbstr_curbeg(it.op,it.curp) ;
 	    if (rs < 0) {
 		libmem.free(it.curp) ;
 		it.curp = nullptr ;
