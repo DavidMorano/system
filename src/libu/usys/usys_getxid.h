@@ -40,7 +40,7 @@
 
 #ifndef	DECLARATION_GETXID
 #define	DECLARATION_GETXID
-EXTERNC_begin
+EXTERNC_beg
     local inline uid_t getruid() noex {
 	return getuid() ;
     } /* end sub */
