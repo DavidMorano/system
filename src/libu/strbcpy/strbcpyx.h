@@ -27,12 +27,12 @@
 #include	<strbcpyxw.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *strbcpy (char,int,cc *) noex ;
     extern char *strbcpyx(char *,int,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *strbcpy1(char *,int,cc *) noex ;
     extern char *strbcpy2(char *,int,cc *,cc *) noex ;
     extern char *strbcpy3(char *,int,cc *,cc *,cc *) noex ;
