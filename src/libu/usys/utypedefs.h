@@ -141,7 +141,7 @@ typedef const sysret_t		csysret_t ;
 #ifndef	TYPEDEF_SIGF
 #define	TYPEDEF_SIGF
 #if	(! defined(SYSHAS_TYPESIGF)) || (SYSHAS_TYPESIGF == 0)
-EXTERNC_begin
+EXTERNC_beg
 typedef void (*sig_f)(int) noex ;
 EXTERNC_end
 #endif /* syshas */
@@ -157,7 +157,7 @@ than what Apple-Darwin is using it for.
 #ifndef	TYPEDEF_SIGT
 #define	TYPEDEF_SIGT
 #if	(! defined(SYSHAS_TYPESIGT)) || (SYSHAS_TYPESIGT == 0)
-EXTERNC_begin
+EXTERNC_beg
 typedef void (*sig_t)(int) noex ;
 EXTERNC_end
 #endif /* syshas */
@@ -165,14 +165,14 @@ EXTERNC_end
 
 #ifndef	TYPEDEF_VOIDF
 #define	TYPEDEF_VOIDF
-EXTERNC_begin
+EXTERNC_beg
 typedef void (*void_f)() noex ;
 EXTERNC_end
 #endif /* TYPEDEF_VOIDF */
 
 #ifndef	TYPEDEF_SORTVCMP
 #define	TYPEDEF_SORTVCMP
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*sort_vcmp)(const void *,const void *) noex ;
 typedef int (*sortvcmp_f)(const void *,const void *) noex ;
 EXTERNC_end
@@ -522,7 +522,7 @@ typedef const fd_set		cfdset ;
 
 #ifndef	TYPEDEF_VOIDF
 #define	TYPEDEF_VOIDF
-EXTERNC_begin
+EXTERNC_beg
 typedef void (*void_f)() noex ;
 EXTERNC_end
 #endif /* TYPEDEF_VOIDF */
@@ -530,14 +530,14 @@ EXTERNC_end
 
 #ifndef	TYPEDEF_QSORTF
 #define	TYPEDEF_QSORTF
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*qsort_f)(const void *,const void *) noex ;
 EXTERNC_end
 #endif	/* TYPEDEF_QSORTF */
 
 #ifndef	TYPEDEF_SORTVCMP
 #define	TYPEDEF_SORTVCMP
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*sort_vcmp)(const void *,const void *) noex ;
 typedef int (*sortvcmp_f)(const void *,const void *) noex ;
 EXTERNC_end
