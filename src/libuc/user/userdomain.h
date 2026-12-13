@@ -24,7 +24,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int userdomain(cchar *,char *,int,cchar *) noex ;
 EXTERNC_end
 
