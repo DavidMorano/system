@@ -64,7 +64,7 @@ typedef uintptr_t	mqd_t ;
 
 #ifndef	DECLARATION_PMQ
 #define	DECLARATION_PMQ
-EXTERNC_begin
+EXTERNC_beg
     extern mqd_t mq_open(cchar *,int,mode_t,const MQATTR *) noex ;
     extern unixret_t mq_close(mqd_t) noex ;
     extern unixret_t mq_send(mqd_t,cchar *,int,int) noex ;
