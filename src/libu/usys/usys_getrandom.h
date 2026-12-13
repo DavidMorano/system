@@ -53,7 +53,7 @@ enum grnds {
 
 #ifndef	DECLARATION_GETRANDOM
 #define	DECLARATION_GETRANDOM
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t	getrandom(void *,size_t,uint) noex ;
 EXTERNC_end
 #endif /* DECLARATION_GETRANDOM */
