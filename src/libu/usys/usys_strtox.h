@@ -41,16 +41,16 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern sint		strtosi(cchar *,char **,int)		noex ;
     extern uint		strtoui(cchar *,char **,int)		noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern slong	strtosl(cchar *,char **,int)		noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int	strtoi(cchar *s,char **endpp,int b)	noex {
 	return strtosi(s,endpp,b) ;
     } /* end subroutine (strtoi) */
