@@ -60,7 +60,7 @@ typedef int	taskid_t ;
 
 #ifndef	DECLARATION_GETTASKID
 #define	DECLARATION_GETTASKID
-EXTERNC_begin
+EXTERNC_beg
     extern taskid_t gettaskid() noex ;
 EXTERNC_end
 #endif /* DECLARATION_GETTASKID */
