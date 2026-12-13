@@ -502,7 +502,7 @@ namespace libuc {
 	return sysbuf(bufsize_sn,cpp) ;
     } ; /* end */
     int mems::zn(char **cpp) noex {
-	return sysbuf(bufsize_zn,cpp) ;
+	return sysbuf(bufsize_za,cpp) ;
     } ; /* end */
     int mems::zi(char **cpp) noex {
 	return sysbuf(bufsize_zi,cpp) ;
