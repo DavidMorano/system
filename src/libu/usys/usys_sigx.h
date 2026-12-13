@@ -45,7 +45,7 @@
 
 #ifndef	DECLARATION_SIGQUEUE
 #define	DECLARATION_SIGQUEUE
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t sigqueue(pid_t,int,const SIGVAL) noex ;
 EXTERNC_end
 #endif /* DECLARATION_SIGUEUE */
@@ -58,7 +58,7 @@ EXTERNC_end
 
 #ifndef	DECLARATION_SIGSEND
 #define	DECLARATION_SIGSEND
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t sigsend(idtype_t,id_t,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_SIGSEND */
@@ -92,7 +92,7 @@ typedef struct procset		procset_t ;
 
 #ifndef	DECLARATION_SIGSENDSET
 #define	DECLARATION_SIGSENDSET
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t sigsendset(procset_t *,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_SIGSENDSET */
@@ -105,7 +105,7 @@ EXTERNC_end
 
 #ifndef	DECLARATION_PTHREADSIGQUEUE
 #define	DECLARATION_PTHREADSIGQUEUE
-EXTERNC_begin
+EXTERNC_beg
     extern errno_t pthread_sigqueue(pthread_t,int,const SIGVAL) noex ;
 EXTERNC_end
 #endif /* DECLARATION_PTHREADSIGQUEUE */
