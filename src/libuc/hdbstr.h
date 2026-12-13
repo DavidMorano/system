@@ -89,14 +89,16 @@ struct hdbstr : hdb {
 	hdbstr(const hdbstr &) = delete ;
 	hdbstr &operator = (const hdbstr &) = delete ;
 	int add		(cchar *,int,cchar *,int) noex ;
-	int curbegin	(hdbstr_cur *) noex ;
+	int have	(cchar *,int) noex ;
+	int getval	(cchar *,int,cchar **) noex ;
+	int curbeg	(hdbstr_cur *) noex ;
 	int curend	(hdbstr_cur *) noex ;
 	int curget	(hdbstr_cur *,cc **,cc **,int *) noex ;
 	int curenum	(hdbstr_cur *,cc **,cc **,int *) noex ;
 	int curnext	(hdbstr_cur *) noex ;
 	int curdel	(hdbstr_cur *,int) noex ;
 	int curdone	(hdbstr_cur *) noex ;
-	int fetch	(cchar *,int,hdbstr_cur *,cchar **) noex ;
+	int curfetch	(cchar *,int,hdbstr_cur *,cchar **) noex ;
 	int delkey	(cchar *,int) noex ;
 	int loadkeys	(cchar *) noex ;
 	int loadpairs	(cchar *) noex ;
@@ -112,27 +114,37 @@ typedef HDBSTR		hdbstr ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int hdbstr_start(hdbstr *,int) noex ;
-extern int hdbstr_add(hdbstr *,cchar *,int,cchar *,int) noex ;
-extern int hdbstr_curbegin(hdbstr *,hdbstr_cur *) noex ;
-extern int hdbstr_curget(hdbstr *,hdbstr_cur *,cchar **,cchar **,int *) noex ;
-extern int hdbstr_curenum(hdbstr *,hdbstr_cur *,cchar **,cchar **,int *) noex ;
-extern int hdbstr_curnext(hdbstr *,hdbstr_cur *) noex ;
-extern int hdbstr_curdel(hdbstr *,hdbstr_cur *,int) noex ;
-extern int hdbstr_fetch(hdbstr *,cchar *,int,hdbstr_cur *,cchar **) noex ;
-extern int hdbstr_fetchrec(hdbstr *,cchar *,int,hdbstr_cur *,
-				cchar **,cchar **,int *) noex ;
-extern int hdbstr_nextkey(hdbstr *,cchar *,int,hdbstr_cur *) noex ;
-extern int hdbstr_curcopy(hdbstr *,hdbstr_cur *,hdbstr_cur *) noex ;
-extern int hdbstr_curdone(hdbstr *,hdbstr_cur *) noex ;
-extern int hdbstr_curend(hdbstr *,hdbstr_cur *) noex ;
-extern int hdbstr_delkey(hdbstr *,cchar *,int) noex ;
-extern int hdbstr_delall(hdbstr *) noex ;
-extern int hdbstr_count(hdbstr *) noex ;
-extern int hdbstr_finish(hdbstr *) noex ;
+    extern int hdbstr_start	(hdbstr *,int) noex ;
+    extern int hdbstr_add	(hdbstr *,cchar *,int,cchar *,int) noex ;
+    extern int hdbstr_have	(hdbstr *,cchar *,int) noex ;
+    extern int hdbstr_curbeg	(hdbstr *,hdbstr_cur *) noex ;
+    extern int hdbstr_curget	(hdbstr *,hdbstr_cur *,cchar **,
+					cchar **,int *) noex ;
+    extern int hdbstr_curenum	(hdbstr *,hdbstr_cur *,cchar **,
+					cchar **,int *) noex ;
+    extern int hdbstr_curnext(hdbstr *,hdbstr_cur *) noex ;
+    extern int hdbstr_curdel(hdbstr *,hdbstr_cur *,int) noex ;
+    extern int hdbstr_curfetch(hdbstr *,cchar *,int,hdbstr_cur *,
+	    				cchar **) noex ;
+    extern int hdbstr_curfetchrec(hdbstr *,cchar *,int,hdbstr_cur *,
+					cchar **,cchar **,int *) noex ;
+    extern int hdbstr_nextkey(hdbstr *,cchar *,int,hdbstr_cur *) noex ;
+    extern int hdbstr_curcopy(hdbstr *,hdbstr_cur *,hdbstr_cur *) noex ;
+    extern int hdbstr_curdone(hdbstr *,hdbstr_cur *) noex ;
+    extern int hdbstr_curend(hdbstr *,hdbstr_cur *) noex ;
+    extern int hdbstr_delkey	(hdbstr *,cchar *,int) noex ;
+    extern int hdbstr_delall	(hdbstr *) noex ;
+    extern int hdbstr_count	(hdbstr *) noex ;
+    extern int hdbstr_finish	(hdbstr *) noex ;
+EXTERNC_end
 
-extern int hdbstr_loadkeys(hdbstr *,cchar *) noex ;
-extern int hdbstr_loadpairs(hdbstr *,cchar *) noex ;
+EXTERNC_beg
+    extern int hdbstr_loadkeys	(hdbstr *,cchar *) noex ;
+    extern int hdbstr_loadpairs	(hdbstr *,cchar *) noex ;
+EXTERNC_end
+
+EXTERNC_beg
+    extern int hdbstr_getval	(hdbstr *,cchar *,int,cchar **) noex ;
 EXTERNC_end
 
 
