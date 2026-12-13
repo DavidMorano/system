@@ -40,12 +40,12 @@ MODS +=
 LIBS +=
 
 
-OBJ0= hdbstr_prime.o hdbstr_obj.o hdbstr_iter.o
-OBJ1= hdbstr_loadkeys.o hdbstr_loadpairs.o
-OBJ2=
-OBJ3=
+OBJ0= hdbstr_prime.o hdbstr_obj.o 
+OBJ1= hdbstr_iter.o
+OBJ2= hdbstr_loadkeys.o hdbstr_loadpairs.o
+OBJ3= hdbstr_getval.o
 
-OBJA= obj0.o obj1.o
+OBJA= obj0.o obj1.o obj2.o obj3.o
 OBJB=
 
 OBJ= $(OBJA)
@@ -151,5 +151,6 @@ hdbstr_obj.o:		hdbstr_obj.cc		$(INCS)
 hdbstr_iter.o:		hdbstr_iter.cc		$(INCS)
 hdbstr_loadkeys.o:	hdbstr_loadkeys.cc	$(INCS)
 hdbstr_loadpairs.o:	hdbstr_loadpairs.cc	$(INCS)
+hdbstr_getval.o:	hdbstr_getval.cc	$(INCS)
 
 
