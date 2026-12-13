@@ -129,30 +129,30 @@ typedef HDB		hdb ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int hdb_start	(hdb *,int,int,hdbhash_f,hdbcmp_f) noex ;
-extern int hdb_have	(hdb *,hdb_dat) noex ;
-extern int hdb_store	(hdb *,hdb_dat,hdb_dat) noex ;
-extern int hdb_curbeg	(hdb *,hdb_cur *) noex ;
-extern int hdb_curenum	(hdb *,hdb_cur *,hdb_dat *,hdb_dat *) noex ;
-extern int hdb_curget	(hdb *,hdb_cur *,hdb_dat *,hdb_dat *) noex ;
-extern int hdb_curnext	(hdb *,hdb_cur *) noex ;
-extern int hdb_curdel	(hdb *,hdb_cur *,int) noex ;
-extern int hdb_curend	(hdb *,hdb_cur *) noex ;
-extern int hdb_curdone	(hdb *,hdb_cur *) noex ;
-extern int hdb_curcopy	(hdb *,hdb_cur *,hdb_cur *) noex ;
-extern int hdb_fetch	(hdb *,hdb_dat,hdb_cur *,hdb_dat *) noex ;
-extern int hdb_fetchrec	(hdb *,hdb_dat,hdb_cur *,
+    extern int hdb_start	(hdb *,int,int,hdbhash_f,hdbcmp_f) noex ;
+    extern int hdb_have		(hdb *,hdb_dat) noex ;
+    extern int hdb_store	(hdb *,hdb_dat,hdb_dat) noex ;
+    extern int hdb_curbeg	(hdb *,hdb_cur *) noex ;
+    extern int hdb_curenum	(hdb *,hdb_cur *,hdb_dat *,hdb_dat *) noex ;
+    extern int hdb_curget	(hdb *,hdb_cur *,hdb_dat *,hdb_dat *) noex ;
+    extern int hdb_curnext	(hdb *,hdb_cur *) noex ;
+    extern int hdb_curdel	(hdb *,hdb_cur *,int) noex ;
+    extern int hdb_curend	(hdb *,hdb_cur *) noex ;
+    extern int hdb_curdone	(hdb *,hdb_cur *) noex ;
+    extern int hdb_curcopy	(hdb *,hdb_cur *,hdb_cur *) noex ;
+    extern int hdb_fetch	(hdb *,hdb_dat,hdb_cur *,hdb_dat *) noex ;
+    extern int hdb_fetchrec	(hdb *,hdb_dat,hdb_cur *,
 			hdb_dat *,hdb_dat *) noex ;
-extern int hdb_getkeyrec(hdb *,hdb_dat,hdb_cur *,
+    extern int hdb_getkeyrec	(hdb *,hdb_dat,hdb_cur *,
 			hdb_dat *,hdb_dat *) noex ;
-extern int hdb_nextrec	(hdb *,hdb_dat,hdb_cur *) noex ;
-extern int hdb_delkey	(hdb *,hdb_dat) noex ;
-extern int hdb_delall	(hdb *) noex ;
-extern int hdb_count	(hdb *) noex ;
-extern int hdb_hashtablen(hdb *,uint *) noex ;
-extern int hdb_hashtabcounts(hdb *,int *,int) noex ;
-extern int hdb_audit	(hdb *) noex ;
-extern int hdb_finish	(hdb *) noex ;
+    extern int hdb_nextrec	(hdb *,hdb_dat,hdb_cur *) noex ;
+    extern int hdb_delkey	(hdb *,hdb_dat) noex ;
+    extern int hdb_delall	(hdb *) noex ;
+    extern int hdb_count	(hdb *) noex ;
+    extern int hdb_hashtablen	(hdb *,uint *) noex ;
+    extern int hdb_hashtabcounts(hdb *,int *,int) noex ;
+    extern int hdb_audit	(hdb *) noex ;
+    extern int hdb_finish	(hdb *) noex ;
 EXTERNC_end
 
 
