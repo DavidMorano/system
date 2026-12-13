@@ -39,19 +39,17 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* ordered first to configure */
-
-#include	<unistd.h>		/* |getpid(2)| */
+#include	<unistd.h>		/* POSIX® |getpid(2)| */
 #include	<cerrno>		/* CSTD */
 #include	<climits>		/* CSTD */
 #include	<cstddef>		/* CSTD */
-#include	<cstdlib>		/* |getenv(3c)| + |getprogname(3c)| */
-#include	<cstring>		/* CSTD |strchr(3c)| */
-#include	<clanguage.h>
-#include	<utypedefs.h>
-#include	<utypealiases.h>
-#include	<usysdefs.h>
-#include	<usysrets.h>
-#include	<localmisc.h>
+#include	<cstdlib>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+#include	<usysrets.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
 #include	"usys_pathpid.h"
 
@@ -68,7 +66,7 @@ namespace usys {
 	    if (olen > 0) {
 		if ((rs = proc_pidpath(pid,obuf,olen)) < 0) {
 		    rs = (neg errno) ;
-		}
+		} /* end if (error) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
@@ -80,7 +78,7 @@ namespace usys {
 	    if (olen > 0) {
 		if ((rs = proc_name(pid,obuf,olen)) < 0) {
 		    rs = (neg errno) ;
-		}
+		} /* end if (error) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
