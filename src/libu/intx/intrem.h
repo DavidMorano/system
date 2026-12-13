@@ -26,13 +26,13 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int		irem	(int,int)	noex ;
     extern long		lrem	(long,int)	noex ;
     extern longlong	llrem	(longlong,int)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern uint		urem	(uint,int)	noex ;
     extern ulong	ulrem	(ulong,int)	noex ;
     extern ulonglong	ullrem	(ulonglong,int)	noex ;
