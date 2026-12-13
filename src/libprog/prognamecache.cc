@@ -29,16 +29,19 @@
 #include	<sys/types.h>
 #include	<sys/param.h>
 #include	<unistd.h>
-#include	<climits>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<cstring>
-#include	<usystem.h>
+#include	<climits>		/* CSTD */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<uclibsubs.h>		/* LIBUC */
 #include	<userinfo.h>
 #include	<namecache.h>
-#include	<localmisc.h>
+#include	<localmisc.h>		/* LIBU */
 
-#include	"proginfo.h"
+#include	"proginfo.hh"
 
 
 /* local defines */
