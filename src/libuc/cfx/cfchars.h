@@ -26,39 +26,39 @@
 
 
 EXTERNC_beg
-extern int cfcharsi	(cchar *,int,int *)		noex ;
-extern int cfcharsl	(cchar *,int,long *)		noex ;
-extern int cfcharsll	(cchar *,int,longlong *)	noex ;
+    extern int cfcharsi		(cchar *,int,int *)		noex ;
+    extern int cfcharsl		(cchar *,int,long *)		noex ;
+    extern int cfcharsll	(cchar *,int,longlong *)	noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int cfcharsui	(cchar *,int,uint *)		noex ;
-extern int cfcharsul	(cchar *,int,ulong *)		noex ;
-extern int cfcharsull	(cchar *,int,ulonglong *)	noex ;
+    extern int cfcharsui	(cchar *,int,uint *)		noex ;
+    extern int cfcharsul	(cchar *,int,ulong *)		noex ;
+    extern int cfcharsull	(cchar *,int,ulonglong *)	noex ;
 EXTERNC_end
 
 #if	__cplusplus
-inline int cfchars(cchar *sp,int sl,int *rp)		noex {
+    inline int cfchars(cchar *sp,int sl,int *rp)		noex {
 	return cfcharsi(sp,sl,rp) ;
-} /* end */
-inline int cfchars(cchar *sp,int sl,long *rp)		noex {
+    } /* end */
+    inline int cfchars(cchar *sp,int sl,long *rp)		noex {
 	return cfcharsl(sp,sl,rp) ;
-} /* end */
-inline int cfchars(cchar *sp,int sl,longlong *rp)	noex {
+    } /* end */
+    inline int cfchars(cchar *sp,int sl,longlong *rp)		noex {
 	return cfcharsll(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #if	__cplusplus
-inline int cfchars(cchar *sp,int sl,uint *rp)		noex {
+    inline int cfchars(cchar *sp,int sl,uint *rp)		noex {
 	return cfcharsui(sp,sl,rp) ;
-} /* end */
-inline int cfchars(cchar *sp,int sl,ulong *rp)		noex {
+    } /* end */
+    inline int cfchars(cchar *sp,int sl,ulong *rp)		noex {
 	return cfcharsul(sp,sl,rp) ;
-} /* end */
-inline int cfchars(cchar *sp,int sl,ulonglong *rp)	noex {
+    } /* end */
+    inline int cfchars(cchar *sp,int sl,ulonglong *rp)		noex {
 	return cfcharsull(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
