@@ -50,7 +50,7 @@
 
 extern int t_errno ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern voidp xti_alloc	(int,int,int) noex ;
     extern int	xti_open	(cchar *,int,struct t_info *) noex ;
     extern int	xti_bind	(int,struct t_bind *,struct t_bind *) noex ;
