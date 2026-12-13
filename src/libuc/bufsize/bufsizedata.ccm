@@ -186,7 +186,7 @@ export {
 	        ip->name = _SC_SYMBOL_MAX ;
 		ip->defval = SYMNAMELEN ;	/* symbol-name */
 	        break ;
-	    case bufsize_zn:
+	    case bufsize_za:
 	        ip->name = _SC_TZNAME_MAX ;
 		ip->defval = ZNBUFLEN ;		/* time-zone-name */
 	        break ;
