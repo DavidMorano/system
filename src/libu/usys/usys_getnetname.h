@@ -41,7 +41,7 @@
 #ifndef	DECLARATION_GETNETNAME
 #define	DECLARATION_GETNETNAME
 /* 0=not-found, 1=found */
-EXTERNC_begin
+EXTERNC_beg
     extern int	getnetname(char *) noex ;
 EXTERNC_end
 #endif /* DECLARATION_GETNETNAME */
