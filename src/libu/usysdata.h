@@ -46,7 +46,7 @@
 #include	<usysauxinfo.h>		/* the request codes */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_uname		(UTSNAME *) noex ;
     extern int u_getnodename	(char *,int) noex ;
     extern int u_gethostname	(char *,int) noex ;
