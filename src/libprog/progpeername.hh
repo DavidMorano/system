@@ -42,7 +42,7 @@
 #include	<proginfo.hh>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int progpeername(proginfo *,clientinfo *,char *,int) noex ;
  
