@@ -34,16 +34,16 @@
 
 namespace usys {
     struct usysargz {
-    	char		*name{} ;
 	std::once_flag	ox ;
+    	charp		nbuf ;
 	int		nlen ;
-	int		rss = SR_OK ;
-	usysargz() = default ;
+	int		rss ;
+	usysargz() noex : nbuf(nullptr), nlen(0), rss(0) { } ;
 	operator int 	() noex ;
 	int get		(char *,int) noex ;
 	void dtor	() noex ;
 	destruct usysargz() {
-	    if (name) dtor() ;
+	    if (nbuf) dtor() ;
 	} ; /* end */
 	void initonce() noex ;
     } ; /* end struct (usysargz) */
