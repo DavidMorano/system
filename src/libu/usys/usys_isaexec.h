@@ -55,7 +55,7 @@
 
 #ifndef	DECLARATION_ISAEXEC
 #define	DECLARATION_ISAEXEC
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t isaexec(cchar *,char *const *,char *const *) noex ;
 EXTERNC_end
 #endif /* DECLARATION_ISAEXEC */
