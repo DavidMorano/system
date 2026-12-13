@@ -26,7 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int intcmpsc		(char,char)		noex ;
     extern int intcmpss		(short,short)		noex ;
     extern int intcmpsi		(int,int)		noex ;
@@ -34,7 +34,7 @@ EXTERNC_begin
     extern int intcmpsll	(longlong,longlong)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int intcmpuc		(uchar,uchar)		noex ;
     extern int intcmpus		(ushort,ushort)		noex ;
     extern int intcmpui		(uint,uint)		noex ;
