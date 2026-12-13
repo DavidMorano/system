@@ -43,7 +43,7 @@
 
 #ifndef	SUBROUTINE_HASXX
 #define	SUBROUTINE_HASXX
-EXTERNC_begin
+EXTERNC_beg
     local inline bool hasmore(cchar *sp,int sl) noex {
     	return (sl && *sp) ;
     } /* end */
