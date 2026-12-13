@@ -25,13 +25,13 @@
 
 
 EXTERNC_beg
-extern int pathdangle(cchar *,int) noex ;
+    extern int pathdangle(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-local inline int pathdangle(cchar *sp) noex {
+    local inline int pathdangle(cchar *sp) noex {
     	return pathdangle(sp,-1) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
