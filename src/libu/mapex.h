@@ -45,7 +45,7 @@ struct mapex_map {
 #ifndef	EXTERN_MAXEX
 #define	EXTERN_MAXEX
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mapex(const mapex_map *,int) noex ;
 EXTERNC_end
 
