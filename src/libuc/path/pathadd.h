@@ -26,56 +26,59 @@
 
 
 EXTERNC_beg
-extern int pathnaddw(char *,int,int,cchar *,int) noex ;
-extern int pathnaddx(char *,int,int,int,cchar *,...) noex ;
+    extern int pathnaddw(char *,int,int,cchar *,int) noex ;
+    extern int pathnaddx(char *,int,int,int,cchar *,...) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int pathnadd(char *pbuf,int plen,int pl,cchar *sp) noex {
+    local inline int pathnadd(char *pbuf,int plen,int pl,cchar *sp) noex {
 	return pathnaddw(pbuf,plen,pl,sp,-1) ;
-} /* end subroutine */
+    } /* end subroutine */
 EXTERNC_end
 
 EXTERNC_beg
-extern int pathaddw(char *,int,cchar *,int) noex ;
-extern int pathaddx(char *,int,int,cchar *,...) noex ;
+    extern int pathaddw(char *,int,cchar *,int) noex ;
+    extern int pathaddx(char *,int,int,cchar *,...) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int pathadd(char *pbuf,int pl,cchar *sp) noex {
+    local inline int pathadd(char *pbuf,int pl,cchar *sp) noex {
 	return pathaddw(pbuf,pl,sp,-1) ;
-} /* end subroutine (pathadd) */
+    } /* end subroutine (pathadd) */
 EXTERNC_end
 
 #ifdef	__cplusplus
-local inline int pathaddw(char *pbuf,int pl,cchar *sp) noex {
-	return pathaddw(pbuf,pl,sp,-1) ;
-} /* end subroutine (pathaddw) */
-#endif /* __cplusplus */
-
-#ifdef	__cplusplus
-inline int pathnadd(char *pbuf,int plen,int pl,cchar *sp,int sl) noex {
-	return pathnaddw(pbuf,plen,pl,sp,sl) ;
-} /* end subroutine */
-inline int pathnaddw(char *pbuf,int plen,int pl,cchar *sp) noex {
-	return pathnaddw(pbuf,plen,pl,sp,-1) ;
-} /* end subroutine */
-#endif /* __cplusplus */
-
-#ifdef	__cplusplus
-template<conccharp ... Args>
-inline int pathnadd(char *dbuf,int dl,Args ... args) noex {
-	cint		na = npack(Args) ;
-	return pathnaddx(dbuf,dl,na,args ...) ;
-} /* end subroutine */
-inline int pathadd(char *pbuf,int pl,cchar *sp,int sl) noex {
-	return pathaddw(pbuf,pl,sp,sl) ;
-} /* end subroutine */
-template<conccharp ... Args>
-inline int pathadd(char *dbuf,int dl,Args ... args) noex {
-	cint		na = npack(Args) ;
+    inline int pathadd(char *pbuf,int pl,cchar *sp,int sl) noex {
+        return pathaddw(pbuf,pl,sp,sl) ;
+    } /* end subroutine */
+    template<conccharp ... Args>
+    inline int pathadd(char *dbuf,int dl,Args ... args) noex {
+	cint na = npack(Args) ;
 	return pathaddx(dbuf,dl,na,args ...) ;
-} /* end subroutine */
+    } /* end subroutine */
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+    local inline int pathaddw(char *pbuf,int pl,cchar *sp) noex {
+	return pathaddw(pbuf,pl,sp,-1) ;
+    } /* end subroutine (pathaddw) */
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+    inline int pathnadd(char *pbuf,int plen,int pl,cchar *sp,int sl) noex {
+	return pathnaddw(pbuf,plen,pl,sp,sl) ;
+    } /* end subroutine */
+    template<conccharp ... Args>
+    inline int pathnadd(char *dbuf,int dl,Args ... args) noex {
+	cint na = npack(Args) ;
+	return pathnaddx(dbuf,dl,na,args ...) ;
+    } /* end subroutine */
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+    inline int pathnaddw(char *pbuf,int plen,int pl,cchar *sp) noex {
+	return pathnaddw(pbuf,plen,pl,sp,-1) ;
+    } /* end subroutine */
 #endif /* __cplusplus */
 
 
