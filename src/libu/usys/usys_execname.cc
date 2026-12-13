@@ -78,8 +78,10 @@
 #include	<ulogerror.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"usys.h"
-#include	"usys_snx.hh"		/* |snwcpy(3usys)| */
+#include	"usys_strx.h"		/* |strcpyw(3usys)| */
+#include	"usys_snwcpy.hh"	/* |snwcpy(3usys)| */
+#include	"usys_snx.hh"
+#include	"usys_darwinexec.h"
 #include	"usys_execname.hh"
 
 #ifndef	MAXPATH
@@ -108,9 +110,7 @@ namespace {
 		    elen = rss ;
 		    rss = SR_NOMEM ;
 		    if ((ebuf = new(nt) char[elen + 1]) != np) ylikely {
-			csize	esize = size_t(elen) ;
-			strncpy(ebuf,tbuf,esize) ;
-			ebuf[elen] = '\0' ;
+			strcpyw(ebuf,tbuf,elen) ;
 			rss = elen ;
 		    } /* end if (new-ebuf) */
 	        } /* end if (darwin_execname) */
