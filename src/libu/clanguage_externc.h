@@ -22,7 +22,7 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 
 
-#ifndef	EXTERNC_begin
+#ifndef	EXTERNC_beg
 #ifdef	__cplusplus
 #define	EXTERNC_begin		extern "C" {
 #define	EXTERNC_beg		extern "C" {
@@ -32,7 +32,7 @@
 #define	EXTERNC_beg		/* externc_beg */
 #define	EXTERNC_end		/* externc_end */
 #endif /* __cplusplus */
-#endif /* EXTERNC_begin */
+#endif /* EXTERNC_beg */
 
 
 #endif /* CLANGUAGEEXTERNC_INCLUDE */
