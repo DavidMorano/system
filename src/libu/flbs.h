@@ -49,13 +49,13 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	flbsi	(int)		noex ;
     extern int	flbsl	(long)		noex ;
     extern int	flbsll	(longlong)	noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	flbsui	(uint)		noex ;
     extern int	flbsul	(ulong)		noex ;
     extern int	flbsull	(ulonglong)	noex ;
