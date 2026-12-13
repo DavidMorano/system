@@ -1202,7 +1202,7 @@ tmz_co::operator int () noex {
 
 vars::operator int () noex {
     	int		rs ;
-	if ((rs = bufsizeget(bufsize_zn)) >= 0) ylikely {
+	if ((rs = bufsizeget(bufsize_za)) >= 0) ylikely {
 	    znlen = rs ;
 	} /* end if */
 	return rs ;
