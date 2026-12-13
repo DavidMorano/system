@@ -26,39 +26,39 @@
 
 
 EXTERNC_beg
-extern int cfdecmfi	(cchar *,int,int *)		noex ;
-extern int cfdecmfl	(cchar *,int,long *)		noex ;
-extern int cfdecmfll	(cchar *,int,longlong *)	noex ;
+    extern int cfdecmfi		(cchar *,int,int *)			noex ;
+    extern int cfdecmfl		(cchar *,int,long *)			noex ;
+    extern int cfdecmfll	(cchar *,int,longlong *)		noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int cfdecmfui	(cchar *,int,uint *)		noex ;
-extern int cfdecmful	(cchar *,int,ulong *)		noex ;
-extern int cfdecmfull	(cchar *,int,ulonglong *)	noex ;
+    extern int cfdecmfui	(cchar *,int,uint *)			noex ;
+    extern int cfdecmful	(cchar *,int,ulong *)			noex ;
+    extern int cfdecmfull	(cchar *,int,ulonglong *)		noex ;
 EXTERNC_end
 
 #if	__cplusplus
-inline int cfdecmf(cchar *sp,int sl,int *rp = nullptr)		noex {
+    inline int cfdecmf(cchar *sp,int sl,int *rp = nullptr)		noex {
 	return cfdecmfi(sp,sl,rp) ;
-} /* end */
-inline int cfdecmf(cchar *sp,int sl,long *rp = nullptr)		noex {
+    } /* end */
+    inline int cfdecmf(cchar *sp,int sl,long *rp = nullptr)		noex {
 	return cfdecmfl(sp,sl,rp) ;
-} /* end */
-inline int cfdecmf(cchar *sp,int sl,longlong *rp = nullptr)	noex {
+    } /* end */
+    inline int cfdecmf(cchar *sp,int sl,longlong *rp = nullptr)		noex {
 	return cfdecmfll(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #if	__cplusplus
-inline int cfdecmf(cchar *sp,int sl,uint *rp = nullptr)		noex {
+    inline int cfdecmf(cchar *sp,int sl,uint *rp = nullptr)		noex {
 	return cfdecmfui(sp,sl,rp) ;
-} /* end */
-inline int cfdecmf(cchar *sp,int sl,ulong *rp = nullptr)	noex {
+    } /* end */
+    inline int cfdecmf(cchar *sp,int sl,ulong *rp = nullptr)		noex {
 	return cfdecmful(sp,sl,rp) ;
-} /* end */
-inline int cfdecmf(cchar *sp,int sl,ulonglong *rp = nullptr)	noex {
+    } /* end */
+    inline int cfdecmf(cchar *sp,int sl,ulonglong *rp = nullptr)	noex {
 	return cfdecmfull(sp,sl,rp) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
