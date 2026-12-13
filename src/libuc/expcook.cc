@@ -5,6 +5,7 @@
 /* Expand-Cookie - creates the substitution variables for cookie escapes */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	0		/* debugging */
 
 /* revision history:
 
@@ -53,6 +54,7 @@
 #include	<snwcpy.h>		/* LIBUC */
 #include	<strn.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
+#include	<dprint.hh>		/* LIBU |DPRINTF(3u)| */
 
 #include	"expcook.h"
 
@@ -63,6 +65,10 @@ import libutil ;			/* |lenstr(3u)| */
 /* local defines */
 
 #define	EX	expcook
+
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	1		/* debugging */
+#endif
 
 
 /* imported namespaces */
@@ -118,6 +124,8 @@ local int	mkcomp(char *,int,cchar *,int,cchar *,int) noex ;
 
 /* local variables */
 
+cbool		f_debug		= CF_DEBUG ;
+
 
 /* exported variables */
 
@@ -158,24 +166,25 @@ int expcook_finish(EX *op) noex {
 } /* end subroutine (expcook_finish) */
 
 int expcook_add(EX *op,cchar *kbuf,cchar *vbuf,int vlen) noex {
-	cnullptr	np{} ;
 	int		rs ;
+	DPRINTF("ent\n") ;
 	if ((rs = expcook_magic(op,kbuf)) >= 0) ylikely {
 	    hdbstr	*slp = op->hlp ;
 	    cint	kl = lenstr(kbuf) ;
-	    if ((rs = slp->fetch(kbuf,kl,np,np)) >= 0) {
+	    if ((rs = slp->have(kbuf,kl)) > 0) {
 	        rs = slp->delkey(kbuf,kl) ;
-	    } else if (rs == SR_NOTFOUND) {
+	    } else if (rs == SR_NOTFOUND) { /* <- not-needed */
 	        rs = SR_OK ;
 	    } /* end */
 	    if ((rs >= 0) && vbuf) {
 	        rs = slp->add(kbuf,kl,vbuf,vlen) ;
 	    } /* end */
 	} /* end if (magic) */
+	DPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (expcook_add) */
 
-int expcook_curbegin(EX *op,expcook_cur *curp) noex {
+int expcook_curbeg(EX *op,expcook_cur *curp) noex {
 	cnullptr	np{} ;
 	cnothrow	nt{} ;
 	int		rs ;
@@ -183,7 +192,7 @@ int expcook_curbegin(EX *op,expcook_cur *curp) noex {
 	    rs = SR_NOMEM ;
 	    if ((curp->clp = new(nt) hdbstr_cur) != np) ylikely {
 	        hdbstr	*slp = op->hlp ;
-	        rs = slp->curbegin(curp->clp) ;
+	        rs = slp->curbeg(curp->clp) ;
 		if (rs < 0) {
 		    delete curp->clp ;
 		    curp->clp = nullptr ;
@@ -191,7 +200,7 @@ int expcook_curbegin(EX *op,expcook_cur *curp) noex {
 	    } /* end if (new-hdbstr) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (expcook_curbegin) */
+} /* end subroutine (expcook_curbeg) */
 
 int expcook_curend(EX *op,expcook_cur *curp) noex {
 	int		rs ;
@@ -231,7 +240,7 @@ int expcook_findkey(EX *op,cchar *kp,int kl,cchar **rpp) noex {
 	int		rs ;
 	if ((rs = expcook_magic(op,kp,rpp)) >= 0) ylikely {
 	    hdbstr	*slp = op->hlp ;
-	    rs = slp->fetch(kp,kl,nullptr,rpp) ;
+	    rs = slp->getval(kp,kl,rpp) ;
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (expcook_findkey) */
@@ -248,10 +257,11 @@ int expcook_delkey(EX *op,cchar *key) noex {
 int expcook_exp(EX *op,int wch,char *rbuf,int rlen,cchar *sp,int sl) noex {
 	int		rs ;
 	int		rs1 ;
-	int		bl = 0 ;
+	int		bl = 0 ; /* return-value */
+	DPRINTF("ent\n") ;
 	if ((rs = expcook_magic(op,rbuf,sp)) >= 0) ylikely {
 	    if (sl < 0) sl = lenstr(sp) ;
-	    rbuf[0] = '\0' ;
+	    rbuf[0] = eos ;
 	    if (rlen > 0) {
 	        if (buffer bo ; (rs = bo.start(rlen)) >= 0) ylikely {
 	            if ((rs = expcook_expbuf(op,wch,&bo,sp,sl)) >= 0) ylikely {
@@ -260,7 +270,7 @@ int expcook_exp(EX *op,int wch,char *rbuf,int rlen,cchar *sp,int sl) noex {
 	                    if (bp) {
 	                        rs = snwcpy(rbuf,rlen,bp,bl) ;
 			    }
-	                }
+	                } /* end if (get) */
 	            } /* end if (expcook_expbuf) */
 	            rs1 = bo.finish ;
 		    if (rs >= 0) rs = rs1 ;
@@ -269,6 +279,7 @@ int expcook_exp(EX *op,int wch,char *rbuf,int rlen,cchar *sp,int sl) noex {
 	        rs = SR_OVERFLOW ;
 	    } /* end */
 	} /* end if (magic) */
+	DPRINTF("ret rs=%d\n",rs) ;
 	return (rs >= 0) ? bl : rs ;
 } /* end subroutine (expcook_exp) */
 
@@ -276,6 +287,7 @@ int expcook_expbuf(EX *op,int wch,buffer *bufp,cchar *sp,int sl) noex {
     	cnullptr	np{} ;
 	int		rs ;
 	int		len = 0 ;
+	DPRINTF("ent\n") ;
 	if ((rs = expcook_magic(op,bufp,sp)) >= 0) ylikely {
 	    cint	sch = '%' ;
 	    cchar	*ss = "{}" ;
@@ -287,7 +299,7 @@ int expcook_expbuf(EX *op,int wch,buffer *bufp,cchar *sp,int sl) noex {
 	            cchar	*kp = nullptr ;
 		    len += rs ;
 	            sl -= intconv((tp + 1) - sp) ;
-	            sp = (tp+1) ;
+	            sp = (tp + 1) ;
 	            if (sl > 0) {
 	                if (sp[0] == sch) {
 	                    rs = bufp->chr(sch) ;
@@ -331,6 +343,7 @@ int expcook_expbuf(EX *op,int wch,buffer *bufp,cchar *sp,int sl) noex {
 	        len += rs ;
 	    } /* end */
 	} /* end if (magic) */
+	DPRINTF("ret rs=%d\n",rs) ;
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (expcook_expbuf) */
 
@@ -338,16 +351,15 @@ int expcook_expbuf(EX *op,int wch,buffer *bufp,cchar *sp,int sl) noex {
 /* private subroutines */
 
 local int expcook_prockey(EX *op,int wch,buffer *bufp,cchar *kp,int kl) noex {
-    	cnullptr	np{} ;
 	int		rs = SR_NOTFOUND ;
-	int		len = 0 ;
+	int		len = 0 ; /* return-value */
 	if (kl < 0) kl = lenstr(kp) ;
 	if (kl > 0) ylikely {
 	    hdbstr	*slp = op->hlp ;
-	    if (cchar *vp{} ; (rs = slp->fetch(kp,kl,np,&vp)) >= 0) {
-	        cint	vl = rs ;
-	        if (vl > 0) {
-	            rs = bufp->strw(vp,vl) ;
+	    if (cchar *vap{} ; (rs = slp->getval(kp,kl,&vap)) >= 0) {
+	        cint val = rs ;
+	        if (val > 0) {
+	            rs = bufp->strw(vap,val) ;
 		    len += rs ;
 	        } /* end */
 	    } else if (rs == SR_NOTFOUND) {
@@ -399,8 +411,8 @@ int expcook::add(cchar *kbuf,cchar *vbuf,int vlen) noex {
 	return expcook_add(this,kbuf,vbuf,vlen) ;
 } /* end method */
 
-int expcook::curbegin(expcook_cur *curp) noex {
-	return expcook_curbegin(this,curp) ;
+int expcook::curbeg(expcook_cur *curp) noex {
+	return expcook_curbeg(this,curp) ;
 } /* end method */
 
 int expcook::curend(expcook_cur *curp) noex {
