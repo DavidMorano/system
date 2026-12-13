@@ -57,11 +57,11 @@
 #include	<usys_stpcpyn.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *usys_stpcpy(char *,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *stpcpy1(char *,cc *) noex ;
     extern char *stpcpy2(char *,cc *,cc *) noex ;
     extern char *stpcpy3(char *,cc *,cc *,cc *) noex ;
