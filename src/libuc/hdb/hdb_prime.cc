@@ -448,7 +448,7 @@ int hdb_store(hdb *op,HDB_D key,DAT val) noex {
 	return rs ;
 } /* end subroutine (hdb_store) */
 
-/* determine if we have a key in the database already; 0=not-have, 1=have */
+/* have key already; 0=have-not, 1=have-yes */
 int hdb_have(hdb *op,hdb_dat key) noex {
     	int		rs ;
 	if ((rs = hdb_magic(op,key.buf)) >= 0) ylikely {
