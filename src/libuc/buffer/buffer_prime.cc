@@ -5,6 +5,7 @@
 /* string buffer object */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	0		/* debugging */
 #define	CF_BUFSTART	0		/* allcate buffer from start */
 #define	CF_FASTGROW	1		/* grow (extend) faster */
 
@@ -54,6 +55,7 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstdarg>		/* CSTD */
+#include	<cstdio>		/* CSTD */
 #include	<algorithm>		/* CSTD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
@@ -67,6 +69,7 @@
 #include	<cthex.h>		/* LIBUC */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU |DIGBUFLEN| */
+#include	<dprint.hh>		/* LIBU |DPRINTF(3u)| */
 
 #include	"buffer.h"
 
@@ -76,10 +79,12 @@ import libutil ;			/* |getlenstr(3u)| */
 
 /* local defines */
 
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 #ifndef	CF_BUFSTART
 #define	CF_BUFSTART	0
 #endif
-
 #ifndef	CF_FASTGROW
 #define	CF_FASTGROW	0
 #endif
@@ -124,7 +129,8 @@ local inline int buffer_ctor(buffer *op,Args ... args) noex {
 /* local variables */
 
 
-constexpr bool		f_bufstart = CF_BUFSTART ;
+constexpr bool		f_debug		= CF_DEBUG ;
+constexpr bool		f_bufstart	= CF_BUFSTART ;
 
 
 /* exported variables */
@@ -134,14 +140,14 @@ constexpr bool		f_bufstart = CF_BUFSTART ;
 
 int buffer_start(buffer *op,int startlen) noex {
 	int		rs ;
+	DPRINTF("ent\n") ;
 	if ((rs = buffer_ctor(op)) >= 0) ylikely {
 	    op->startlen = max(startlen,BUFFER_STARTLEN) ;
-	    if_constexpr (f_bufstart) {
-	        if ((rs = buffer_ext(op,-1)) >= 0) {
-	            op->dbuf[0] = '\0' ;
-	        }
-	    } /* end if_constexpr (f_bufstart) */
+	    if_conex (f_bufstart) {
+	        rs = buffer_ext(op,-1) ;
+	    } /* end if_conex (f_bufstart) */
 	} /* end if (non-null) */
+	DPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (buffer_start) */
 
@@ -155,9 +161,9 @@ int buffer_finish(buffer *op) noex {
 	        rs1 = libmem.free(op->dbuf) ;
 	        if (rs >= 0) rs = rs1 ;
 	        op->dbuf = nullptr ;
+	        op->dlen = 0 ;
 	    } /* end if (memory-release) */
 	    len = op->clen ;
-	    op->dlen = 0 ;
 	    op->startlen = 0 ;
 	    op->clen = 0 ;
 	} /* end if (non-null) */
@@ -192,17 +198,17 @@ int buffer_adv(buffer *op,int advlen) noex {
 int buffer_strw(buffer *op,cchar *sp,int 탎l) noex {
 	int		rs = SR_FAULT ;
 	int		len = 0 ;
-	if (op && sp) ylikely {
+	DPRINTF("ent\n") ;
+	if (int sl ; op && (sl = getlenstr(sp,탎l)) >= 0) ylikely {
 	    if ((rs = op->clen) >= 0) ylikely {
-		if (int sl ; (sl = getlenstr(sp,탎l)) >= 0) ylikely {
-	            if ((rs = buffer_ext(op,sl)) >= 0) ylikely {
-	                char	*bp = (op->dbuf + op->clen) ;
-	                len = intconv(strcpyw(bp,sp,sl) - bp) ;
-	                op->clen += len ;
-	            } /* end if (buffer_ext) */
-		} /* end if (getlenstr) */
+	        if ((rs = buffer_ext(op,sl)) >= 0) ylikely {
+	            charp bp = (op->dbuf + op->clen) ;
+	            len = intconv(strcpyw(bp,sp,sl) - bp) ;
+	            op->clen += len ;
+	        } /* end if (buffer_ext) */
 	    } /* end if (valid) */
-	} /* end if (non-null) */
+	} /* end if (getlenstr) */
+	DPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (buffer_strw) */
 
@@ -212,7 +218,7 @@ int buffer_chr(buffer *op,int ch) noex {
 	    if ((rs = op->clen) >= 0) ylikely {
 	        if ((rs = buffer_ext(op,1)) >= 0) ylikely {
 	            op->dbuf[(op->clen)++] = char(ch) ;
-	            op->dbuf[op->clen] = '\0' ;
+	            op->dbuf[op->clen] = eos ;
 	        } /* end if (buffer_ext) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -222,18 +228,16 @@ int buffer_chr(buffer *op,int ch) noex {
 int buffer_buf(buffer *op,cchar *sp,int 탎l) noex {
 	int		rs = SR_FAULT ;
 	int		rl = 0 ; /* return-value */
-	if (op && sp) ylikely {
+	if (int sl ; op && (sl = getlenstr(sp,탎l)) >= 0) ylikely {
 	    if ((rs = op->clen) >= 0) ylikely {
-		if (int sl ; (sl = getlenstr(sp,탎l)) >= 0) ylikely {
-	            if ((rs = buffer_ext(op,sl)) >= 0) ylikely {
-	                char	*bp = (op->dbuf + op->clen) ;
-	                memcopy(bp,sp,sl) ;
-	                op->clen += sl ;
-			rl = sl ;
-	            } /* end if (buffer_ext) */
-		} /* end if (getlenstr) */
+	        if ((rs = buffer_ext(op,sl)) >= 0) ylikely {
+	            charp bp = (op->dbuf + op->clen) ;
+	            memcopy(bp,sp,sl) ;
+	            op->clen += sl ;
+	            rl = sl ;
+	        } /* end if (buffer_ext) */
 	    } /* end if (valid) */
-	} /* end if (non-null) */
+	} /* end if (getlenstr) */
 	return (rs >= 0) ? rl : rs ;
 } /* end subroutine (buffer_buf) */
 
@@ -242,15 +246,18 @@ int buffer_vprintf(buffer *op,cchar *fmt,va_list ap) noex {
 	int		rs1 ;
 	int		rl = 0 ; /* return-value */
 	if (op && fmt) ylikely {
-	    if (char *lbuf ; (rs = libmem.ml(&lbuf)) >= 0) {
-		cint llen = rs ;
-	        if ((rs = fmtstr(lbuf,llen,0x01,fmt,ap)) >= 0) ylikely {
-	            rs = buffer_strw(op,lbuf,rs) ;
-		    rl = rs ;
-	        } /* end */
-		rs1 = libmem.free(lbuf) ;
-		if (rs >= 0) rs = rs1 ;
-	    } /* end if (m-a-f) */
+	    if ((rs = op->clen) >= 0) ylikely {
+	        if (char *lbuf ; (rs = libmem.ml(&lbuf)) >= 0) {
+		    cint fo	= fmtoptm.clean ;
+		    cint llen	= rs ;
+	            if ((rs = fmtstr(lbuf,llen,fo,fmt,ap)) >= 0) ylikely {
+	                rs = buffer_strw(op,lbuf,rs) ;
+		        rl = rs ;
+	            } /* end */
+		    rs1 = libmem.free(lbuf) ;
+		    if (rs >= 0) rs = rs1 ;
+	        } /* end if (m-a-f) */
+	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? rl : rs ;
 } /* end subroutine (buffer_vprintf) */
@@ -271,13 +278,17 @@ int buffer_printf(buffer *op,cchar *fmt,...) noex {
 int buffer_get(buffer *op,cchar **spp) noex {
 	int		rs = SR_FAULT ;
 	int		len = 0 ;
-	if (op && spp) ylikely {
-	    len = op->clen ;
-	    if (spp) {
-	        if ((rs = buffer_ext(op,1)) >= 0) ylikely {
-	            *spp = (rs >= 0) ? op->dbuf : nullptr ;
-	        }
-	    } /* end */
+	if (op) ylikely {
+	    if ((rs = op->clen) >= 0) ylikely {
+	        len = op->clen ;
+	        if (spp) {
+	            if ((rs = buffer_ext(op,0)) >= 0) ylikely {
+	                *spp = op->dbuf ;
+	            } else {
+		        *spp = nullptr ;
+		    } /* end */
+	        } /* end */
+	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return (rs >= 0) ? len : rs ;
 } /* end subroutine (buffer_get) */
@@ -289,7 +300,7 @@ int buffer_getprev(buffer *op) noex {
 		cint bl = op->clen ;
 		char *bp = op->dbuf ;
 		rs = mkchar(bp[bl - 1]) ;
-	    }
+	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (buffer_getprev) */
@@ -328,7 +339,7 @@ int buffer::get(cchar **rpp) noex {
 void buffer::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("buffer",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (buffer::dtor) */
 
 int buffer_co::operator () (int v) noex {
