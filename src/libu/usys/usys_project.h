@@ -68,7 +68,7 @@ typedef int	projid_t ;
 
 #ifndef	DECLARATION_GETPROJID
 #define	DECLARATION_GETPROJID
-EXTERNC_begin
+EXTERNC_beg
     extern projid_t getprojid() noex ;
     extern projid_t getprojidbyname(cchar *) noex ;
 EXTERNC_end
@@ -76,7 +76,7 @@ EXTERNC_end
 
 #ifndef	DECLARATION_INPROJ
 #define	DECLARATION_INPROJ
-EXTERNC_begin
+EXTERNC_beg
     extern int inproj(cchar *,cchar *,void *,size_t) noex ;
 EXTERNC_end
 #endif /* DECLARATION_INPROJ */
@@ -96,7 +96,7 @@ struct project {
 #ifndef	DECLARATION_GETPJ
 #define	DECLARATION_GETPJ
 /* Solaris® implementation */
-EXTERNC_begin
+EXTERNC_beg
     extern void setprojent(void) noex ;
     extern void endprojent(void) noex ;
     extern CPROJECT *getprojent(PROJECT *,void *,size_t) noex ;
