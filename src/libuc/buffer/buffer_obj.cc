@@ -130,7 +130,7 @@ int buffer::printf(cchar *fmt,...) noex {
 	    va_beg(ap,fmt) ;
 	    rs = buffer_vprintf(this,fmt,ap) ;
 	    va_end(ap) ;
-	}
+	} /* end if */
 	return rs ;
 } /* end method (buffer::printf) */
 
