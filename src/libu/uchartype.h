@@ -26,7 +26,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern bool	iswhite(int) noex attrpure ;
     extern bool	isbinar(int) noex attrconst ;
     extern bool	isoctal(int) noex attrconst ;
