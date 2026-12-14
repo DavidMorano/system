@@ -30,10 +30,8 @@
 
 #if	F_DARWIN || F_LIBUX
 
-EXTERNC_begin
-
-extern cchar	*getexecname() noex ;
-
+EXTERNC_beg
+    extern cchar	*getexecname() noex ;
 EXTERNC_end
 
 #endif /* F_DARWIN || F_LIBUX */
