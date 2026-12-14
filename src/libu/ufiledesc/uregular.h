@@ -37,7 +37,7 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_closeonexec	(int,int)		noex ;
 extern int u_nonblock		(int,int)		noex ;
