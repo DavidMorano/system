@@ -165,7 +165,7 @@ typedef MAILBOX_FL		mailbox_fl ;
 typedef MAILBOX_MFL		mailbox_mfl ;
 typedef MAILBOX_MI		mailbox_mi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailbox_open		(mailbox *,cchar *,int) noex ;
 extern int mailbox_getinfo	(mailbox *,mailbox_info *) noex ;
