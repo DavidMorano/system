@@ -128,7 +128,7 @@ int proginfo::eprintf(cchar *fmt,...) noex {
 	int		len = 0 ; /* return-value */
 	if (fmt) ylikely {
 	    rs = SR_INVALID ;
-	    if (cchar *pn = progname.valp) ylikely {
+	    if (cchar *pn = progname.vap) ylikely {
 	        rs = SR_OK ;
 	        if (fmt[0]) ylikely {
 	            va_begin(ap,fmt) ;
@@ -161,7 +161,7 @@ int proginfo_eprint::operator () (cchar *sp,int sl) noex {
     	    rs = SR_FAULT ;
 	    if (sp) ylikely {
 	        rs = SR_INVALID ;
-	        if (cchar *pn = op->progname.valp) ylikely {
+	        if (cchar *pn = op->progname.vap) ylikely {
 	            cchar *bp ;
 	            if (nulstr ss ; (rs = ss.start(sp,sl,&bp)) >= 0) ylikely {
 		        cint bl = rs ;
