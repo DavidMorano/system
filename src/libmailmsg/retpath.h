@@ -30,7 +30,7 @@
 
 typedef	RETPATH		retpath ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int retpath_start(retpath *) noex ;
 extern int retpath_parse(retpath *,cchar *,int) noex ;
