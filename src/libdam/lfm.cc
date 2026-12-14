@@ -84,6 +84,7 @@
 #include	<strn.h>		/* LIBUC */
 #include	<strwcpy.h>		/* LIBUC */
 #include	<cfdec.h>		/* LIBUC */
+#include	<fmtstr.h>		/* LIBUC */
 #include	<strtime.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<iserror.h>		/* LIBUC */
@@ -110,10 +111,6 @@ using libuc::mem ;			/* variable */
 
 
 /* external subroutines */
-
-extern "C" {
-    extern int	fmtstr(char *,int,int,cchar *,va_list) noex ;
-} /* end extern (C) */
 
 
 /* external variables */
