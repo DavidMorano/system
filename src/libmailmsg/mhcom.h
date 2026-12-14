@@ -78,7 +78,7 @@ struct mhcom : mhcom_head {
 typedef MHCOM		mhcom ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mhcom_start(mhcom *,cchar *,int) noex ;
 extern int mhcom_getval(mhcom *,cchar **) noex ;
