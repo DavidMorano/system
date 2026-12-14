@@ -36,7 +36,7 @@
 #define	LOCALHOSTPART		"*LOCAL*"
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailaddrparse(cchar *,int,char *,char *) noex ;
 extern int mailaddrjoin(char *,int,cchar *,cchar *,mailaddrtypes) noex ;
