@@ -37,7 +37,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	u_fcntl(int,int,...) noex ;
     extern int	u_fgetfl(int) noex ;
     extern int	u_fgetfd(int) noex ;
