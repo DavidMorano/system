@@ -34,7 +34,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_alarm		(int) noex ;
 extern int u_kill		(pid_t,int) noex ;
