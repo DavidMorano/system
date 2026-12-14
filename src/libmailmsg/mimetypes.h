@@ -35,7 +35,7 @@ typedef MIMETYPES	mimetypes ;
 typedef MIMETYPES_CUR	mimetypes_cur ;
 typedef MIMETYPES_DAT	mimetypes_dat ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mimetypes_start	(mimetypes *) noex ;
 extern int mimetypes_finish	(mimetypes *) noex ;
