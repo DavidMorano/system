@@ -21,6 +21,12 @@
   	Names:
 	uforkat
 	uatæxit
+	ustatfile
+	ustatfilefs
+	ustatfilevfs
+	ugetcwd
+	uaccess
+	udiraccess
 
 	Description:
 	I am providing a couple of basic library calls for use in
@@ -33,11 +39,11 @@
 module ;
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<sys/param.h>		/* |statfs| */
-#include	<sys/mount.h>		/* |statfs| */
-#include	<sys/statvfs.h>		/* |statvfs| */
-#include	<sys/stat.h>		/* |stat(3c)| */
-#include	<pthread.h>		/* |pthread_forkat(3c)| */
+#include	<sys/param.h>		/* POSIX® |statfs| */
+#include	<sys/mount.h>		/* POSIX® |statfs| */
+#include	<sys/statvfs.h>		/* POSIX® |statvfs| */
+#include	<sys/stat.h>		/* POSIX® |stat(3c)| */
+#include	<pthread.h>		/* POSIX® |pthread_forkat(3c)| */
 #include	<cerrno>		/* CSTD */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD |atexit(3c)| */
