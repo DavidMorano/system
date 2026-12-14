@@ -26,13 +26,13 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrwbc(cchar *,cchar *,int) noex ;	/* base */
     extern int cmpstrwic(cchar *,cchar *,int) noex ;	/* insensitive */
     extern int cmpstrwfc(cchar *,cchar *,int) noex ;	/* fold */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int cmpstrw(cchar *bs,cchar *sp,int sl) noex {
 	return cmpstrwbc(bs,sp,sl) ;
     } /* end */
