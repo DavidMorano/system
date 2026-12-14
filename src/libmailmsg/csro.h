@@ -49,7 +49,7 @@ typedef	CSRO_VAL	csro_val ;
 typedef	CSRO_NCUR	csro_ncur ;
 typedef	CSRO_VCUR	csro_vcur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int csro_start(csro *,int) noex ;
 extern int csro_finish(csro *) noex ;
