@@ -27,7 +27,7 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int ulogerror(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
