@@ -42,9 +42,9 @@ LIBS +=
 
 
 OBJ00_USYS= usys_xxx.o
-OBJ01_USYS= usys_sunos.o 
-OBJ02_USYS= usys_darwin.o usys_darwinexec.o usys_darwinargz.o
-OBJ03_USYS= usys_linux.o 
+OBJ01_USYS= usys_sunos.o usys_linux.o 
+OBJ02_USYS= usys_darwin.o usys_darwinargz.o
+OBJ03_USYS= usys_darwinexec.o usys_darwinpath.o 
 
 OBJ04_USYS= usys_pathpid.o usys_project.o usys_task.o
 OBJ05_USYS= usys_ttynamerp.o usysargz.o usys_nprocs.o
@@ -69,7 +69,7 @@ OBJ19_USYS= usys_execname.o usys_termios.o
 OBJ20_USYS= usys_strx.o usys_strxbrk.o usys_strxchr.o
 OBJ21_USYS= usys_stpcpy.o usys_stpcpyn.o
 OBJ22_USYS= usys_strbcpy.o usys_strsub.o
-OBJ23_USYS= usys_lenstr.o usys_hasx.o
+OBJ23_USYS= usys_lenstr.o usys_hasx.o usys_isnot.o
 
 OBJ24_USYS= usys_cmp.o
 OBJ25_USYS= usys_strnstr.o
@@ -287,13 +287,15 @@ obj_j2.o:		$(OBJ_J2)
 usys_xxx.o:		usys_xxx.cc		usys_xxx.h		$(INCS)
 usys_sunos.o:		usys_sunos.cc		usys_sunos.h		$(INCS)
 usys_darwin.o:		usys_darwin.cc		usys_darwin.h		$(INCS)
+usys_darwinargz.o:	usys_darwinargz.cc	usys_darwinargz.hh	$(INCS)
+usys_darwinexec.o:	usys_darwinexec.cc	usys_darwinexec.hh	$(INCS)
+usys_darwinepath.o:	usys_darwinpath.cc	usys_darwinpath.hh	$(INCS)
 usys_darwinttyname.o:	usys_darwinttyname.cc	usys_darwin.h		$(INCS)
-usys_darwinexec.o:	usys_darwinexec.cc	usys_darwinexec.h	$(INCS)
-usys_darwinargz.o:	usys_darwinargz.cc	usys_darwinargz.h	$(INCS)
 usys_linux.o:		usys_linux.cc		usys_linux.h		$(INCS)
 
 # utilities
 usys_hasx.o:		usys_hasx.cc		usys_hasx.h		$(INCS)
+usys_isnot.o:		usys_isnot.cc		usys_isnot.hh		$(INCS)
 usys_ufcntl.o:		usys_ufcntl.cc		usys_ufcntl.h		$(INCS)
 usys_ugetdents.o:	usys_ugetdents.cc	usys_ugetdents.h	$(INCS)
 usys_ugetnisdom.o:	usys_ugetnisdom.cc	usys_ugetnisdom.h	$(INCS)
