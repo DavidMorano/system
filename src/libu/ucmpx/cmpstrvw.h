@@ -19,7 +19,7 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	cmpstrvw	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
