@@ -34,7 +34,7 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	u_terminal(int) noex ;
 extern int	u_termattrget(int,TERMIOS *) noex ;
