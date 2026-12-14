@@ -287,7 +287,7 @@ extern cpcchar		mailmsghdrs_names[] ;
 
 typedef	MAILMSGHDRS	mailmsghdrs ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsghdrs_start(mailmsghdrs *,mailmsg *) noex ;
 extern int mailmsghdrs_finish(mailmsghdrs *) noex ;
