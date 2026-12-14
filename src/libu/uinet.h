@@ -81,7 +81,7 @@
 #endif
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern bool	isin4mapped	(ushort *) noex ;
     extern bool	isin6loopback	(ushort *) noex ;
 EXTERNC_end
