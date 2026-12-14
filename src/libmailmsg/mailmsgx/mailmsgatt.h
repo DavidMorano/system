@@ -33,7 +33,7 @@
 
 typedef MAILMSGATT	mailmsgatt ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsgatt_start(mailmsgatt *) noex ;
 extern int mailmsgatt_finish(mailmsgatt *) noex ;
