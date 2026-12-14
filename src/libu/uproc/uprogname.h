@@ -41,7 +41,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int u_progname(char *,int) noex ;
 EXTERNC_end
 
