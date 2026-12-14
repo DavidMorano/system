@@ -92,7 +92,7 @@ typedef PTRWLOCK	ptrwlock ;
 #endif /* __cplusplus */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	ptrwlock_create		(ptrwlock *,ptrwa *) noex ;
 extern int	ptrwlock_lockrd		(ptrwlock *) noex ;
 extern int	ptrwlock_lockrdtry	(ptrwlock *) noex ;
