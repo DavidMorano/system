@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	u_writefd(int,int) noex ;
     extern int	u_writefile(int,cchar *) noex ;
     extern int	u_filecopy(cchar *,cchar *) noex ;
