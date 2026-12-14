@@ -48,7 +48,7 @@ struct mailfiles_entry {
 typedef	MAILFILES		mailfiles ;
 typedef	MAILFILES_ENT		mailfiles_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailfiles_start(mailfiles *) noex ;
 extern int mailfiles_finish(mailfiles *) noex ;
