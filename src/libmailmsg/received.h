@@ -86,7 +86,7 @@ struct received : received_head {
 typedef	RECEIVED	received ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int received_start(received *,cchar *,int) noex ;
 extern int received_getkey(received *,int,cchar **) noex ;
