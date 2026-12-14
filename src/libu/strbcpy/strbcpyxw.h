@@ -26,11 +26,11 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *strbcpyxw(char *,int,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern char *strbcpy1w(char *,int,cc *,int) noex ;
     extern char *strbcpy2w(char *,int,cc *,cc *,int) noex ;
     extern char *strbcpy3w(char *,int,cc *,cc *,cc *,int) noex ;
