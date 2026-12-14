@@ -33,10 +33,10 @@
 #include	<sys/stat.h>
 #include	<unistd.h>
 #include	<fcntl.h>
-#include	<ctime>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>		/* |getenv(3c)| */
-#include	<cstring>
+#include	<ctime>			/* CSTD */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD */
 #include	<clanguage.h>
 #include	<usysbase.h>
 #include	<bfile.h>
@@ -726,16 +726,13 @@ int main(int argc,mainv argv,mainv envv) {
 	        bnl = sfbasename(cp,cl,&bnp) ;
 
 	        rs1 = SR_NOENT ;
-	        if (bnl > 0)
-	            rs1 = hdbstr_fetch(&mdb,bnp,bnl,nullptr,nullptr) ;
-
+	        if (bnl > 0) {
+	            rs1 = hdbstr_have(&mdb,bnp,bnl) ;
+		}
 	        if (rs1 == SR_NOENT) {
-
-	            cp[cl++] = '\n' ;
+	            cp[cl++] = eol ;
 	            rs = bwrite(&outfile,cp,cl) ;
-	            if (rs < 0)
-	                break ;
-
+	            if (rs < 0) break ;
 	        }
 
 	    } /* end if (got a filename) */
