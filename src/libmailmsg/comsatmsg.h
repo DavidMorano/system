@@ -74,7 +74,7 @@ struct comsatmsg : comsatmsg_head {
 typedef COMSATMSG	comsatmsg ;
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int comsatmsg_start	(comsatmsg *) noex ;
 extern int comsatmsg_rd		(comsatmsg,char *,int) noex ;
