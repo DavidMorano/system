@@ -41,7 +41,7 @@
 #include	<filer.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	filer_writehdr		(filer *,cchar *,int) noex ;
 extern int	filer_writehdrkey	(filer *,cchar *) noex ;
