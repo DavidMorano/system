@@ -36,7 +36,7 @@
 #include	<funcodes.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	u_reade(int,void *,int,int,int) noex ;
 
