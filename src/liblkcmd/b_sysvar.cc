@@ -55,22 +55,24 @@
 #include	<sys/param.h>
 #include	<unistd.h>
 #include	<fcntl.h>
-#include	<cstdlib>
-#include	<cstring>
-
-#include	<usystem.h>
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<baops.h>		/* LIBU */
+#include	<nulstr.h>		/* LIBU */
 #include	<bits.h>
 #include	<keyopt.h>
 #include	<paramopt.h>
-#include	<nulstr.h>
 #include	<vecstr.h>
 #include	<hdbstr.h>
 #include	<filer.h>
 #include	<field.h>
 #include	<char.h>
 #include	<ids.h>
-#include	<exitcodes.h>
-#include	<localmisc.h>
+#include	<exitcodes.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
 #include	"shio.h"
 #include	"kshlib.h"
@@ -79,6 +81,9 @@
 #include	"varmk.h"
 #include	"var.h"
 
+#pragma		GCC dependency		"mod/libutil.ccm"
+
+import libutil ;			/* |lenstr(3u)| */
 
 /* local defines */
 
@@ -105,8 +110,8 @@
 #define	DEBFNAME	"sysvar.deb"
 #define	PO_FILENAME	"file"
 
-#define	LOCINFO		struct locinfo
-#define	LOCINFO_FL	struct locinfo_flags
+#define	LOCINFO		locinfo
+#define	LOCINFO_FL	locinfo_flags
 
 
 /* external subroutines */
@@ -182,24 +187,6 @@ local int	hasweird(cchar *,int) ;
 
 /* local variables */
 
-static cchar	*argopts[] = {
-	"ROOT",
-	"VERSION",
-	"VERBOSE",
-	"HELP",
-	"LOGFILE",
-	"sn",
-	"af",
-	"ef",
-	"of",
-	"if",
-	"gf",
-	"db",
-	"df",
-	"dump",
-	NULL
-} ;
-
 enum argopts {
 	argopt_root,
 	argopt_version,
@@ -216,6 +203,24 @@ enum argopts {
 	argopt_df,
 	argopt_dump,
 	argopt_overlast
+} ;
+
+static cchar	*argopts[] = {
+	"ROOT",
+	"VERSION",
+	"VERBOSE",
+	"HELP",
+	"LOGFILE",
+	"sn",
+	"af",
+	"ef",
+	"of",
+	"if",
+	"gf",
+	"db",
+	"df",
+	"dump",
+	nullptr
 } ;
 
 static const PIVARS	initvars = {
@@ -240,15 +245,6 @@ static const MAPEX	mapexs[] = {
 	{ 0, 0 }
 } ;
 
-static cchar	*akonames[] = {
-	"set",
-	"list",
-	"dump",
-	"audit",
-	"star",
-	NULL
-} ;
-
 enum akonames {
 	akoname_set,
 	akoname_list,
@@ -256,6 +252,15 @@ enum akonames {
 	akoname_audit,
 	akoname_star,
 	akoname_overlast
+} ;
+
+static cchar	*akonames[] = {
+	"set",
+	"list",
+	"dump",
+	"audit",
+	"star",
+	nullptr
 } ;
 
 static const uchar	qterms[] = {
@@ -285,25 +290,26 @@ static cchar	*wstrs[] = {
 	"LANG",
 	"UMASK",
 	"PATH",
-	NULL
+	nullptr
 } ;
 
 static cchar	*pstrs[] = {
 	"LC_",
-	NULL
+	nullptr
 } ;
+
+
+/* exported variables */
 
 
 /* exported subroutines */
 
-
-int b_sysvar(int argc,cchar *argv[],void *contextp)
-{
+int b_sysvar(int argc,cchar *argv[],void *contextp) noex {
 	int		rs ;
 	int		rs1 ;
 	int		ex = EX_OK ;
 
-	if ((rs = lib_kshbegin(contextp,NULL)) >= 0) {
+	if ((rs = lib_kshbegin(contextp,nullptr)) >= 0) {
 	    cchar	**envv = (cchar **) environ ;
 	    ex = mainsub(argc,argv,envv,contextp) ;
 	    rs1 = lib_kshend() ;
@@ -348,25 +354,25 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	int		n ;
 	int		ex = EX_INFO ;
 	int		f_optminus, f_optplus, f_optequal ;
-	int		f_version = FALSE ;
-	int		f_usage = FALSE ;
-	int		f_help = FALSE ;
+	int		f_version = false ;
+	int		f_usage = false ;
+	int		f_help = false ;
 
 	cchar		*argp, *aop, *akp, *avp ;
-	cchar		*argval = NULL ;
+	cchar		*argval = nullptr ;
 	char		tmpdbfname[MAXPATHLEN + 1] ;
-	cchar		*pr = NULL ;
-	cchar		*sn = NULL ;
-	cchar		*afname = NULL ;
-	cchar		*efname = NULL ;
-	cchar		*ofname = NULL ;
-	cchar		*gfname = NULL ;
-	cchar		*dbname = NULL ;
+	cchar		*pr = nullptr ;
+	cchar		*sn = nullptr ;
+	cchar		*afname = nullptr ;
+	cchar		*efname = nullptr ;
+	cchar		*ofname = nullptr ;
+	cchar		*gfname = nullptr ;
+	cchar		*dbname = nullptr ;
 	cchar		*cp ;
 
 
 #if	CF_DEBUGS || CF_DEBUG
-	if ((cp = getourenv(envv,VARDEBUGFNAME)) != NULL) {
+	if ((cp = getourenv(envv,VARDEBUGFNAME)) != nullptr) {
 	    rs = debugopen(cp) ;
 	    debugprintf("b_sysvar: starting DFD=%d\n",rs) ;
 	}
@@ -383,7 +389,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	    goto badprogstart ;
 	}
 
-	if ((cp = getourenv(envv,VARBANNER)) == NULL) cp = BANNER ;
+	if ((cp = getourenv(envv,VARBANNER)) == nullptr) cp = BANNER ;
 	rs = proginfo_setbanner(pip,cp) ;
 
 /* initialize */
@@ -413,7 +419,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	ai_max = 0 ;
 	ai_pos = 0 ;
 	argr = argc ;
-	for (ai = 0 ; (ai < argc) && (argv[ai] != NULL) ; ai += 1) {
+	for (ai = 0 ; (ai < argc) && (argv[ai] != nullptr) ; ai += 1) {
 	    if (rs < 0) break ;
 	    argr -= 1 ;
 	    if (ai == 0) continue ;
@@ -440,15 +446,15 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	            aop = argp + 1 ;
 	            akp = aop ;
 	            aol = argl - 1 ;
-	            f_optequal = FALSE ;
-	            if ((avp = strchr(aop,'=')) != NULL) {
-	                f_optequal = TRUE ;
+	            f_optequal = false ;
+	            if ((avp = strchr(aop,'=')) != nullptr) {
+	                f_optequal = true ;
 	                akl = avp - aop ;
 	                avp += 1 ;
 	                avl = aop + argl - 1 - avp ;
 	                aol = akl ;
 	            } else {
-	                avp = NULL ;
+	                avp = nullptr ;
 	                avl = 0 ;
 	                akl = aol ;
 	            }
@@ -459,7 +465,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 /* version */
 	                case argopt_version:
-	                    f_version = TRUE ;
+	                    f_version = true ;
 	                    if (f_optequal)
 	                        rs = SR_INVALID ;
 	                    break ;
@@ -468,7 +474,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	                case argopt_verbose:
 	                    pip->verboselevel = 2 ;
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl) {
 	                            rs = optvalue(avp,avl) ;
 	                            pip->verboselevel = rs ;
@@ -479,7 +485,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* program root */
 	                case argopt_root:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            pr = avp ;
 	                    } else {
@@ -495,13 +501,13 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	                    break ;
 
 	                case argopt_help:
-	                    f_help = TRUE ;
+	                    f_help = true ;
 	                    break ;
 
 /* program search-name */
 	                case argopt_sn:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            sn = avp ;
 	                    } else {
@@ -519,7 +525,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* argument file */
 	                case argopt_af:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            afname = avp ;
 	                    } else {
@@ -537,7 +543,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* error file name */
 	                case argopt_ef:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            efname = avp ;
 	                    } else {
@@ -555,7 +561,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* output name */
 	                case argopt_of:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            ofname = avp ;
 	                    } else {
@@ -572,7 +578,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 	                case argopt_if:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            cp = avp ;
 	                    } else {
@@ -589,9 +595,9 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 /* get-file */
 	                case argopt_gf:
-	                    lip->fl.query = TRUE ;
+	                    lip->fl.query = true ;
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            gfname = avp ;
 	                    } else {
@@ -609,7 +615,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* DB name */
 	                case argopt_db:
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            dbname = avp ;
 	                    } else {
@@ -627,10 +633,10 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* dump file */
 	                case argopt_df:
 	                case argopt_dump:
-	                    lip->have.dump = TRUE ;
-	                    lip->finval.dump = TRUE ;
+	                    lip->have.dump = true ;
+	                    lip->finval.dump = true ;
 	                    if (f_optequal) {
-	                        f_optequal = FALSE ;
+	                        f_optequal = false ;
 	                        if (avl)
 	                            lip->dumpfname = avp ;
 	                    } else {
@@ -663,7 +669,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	                    case 'D':
 	                        pip->debuglevel = 1 ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl) {
 	                                rs = optvalue(avp,avl) ;
 	                                pip->debuglevel = rs ;
@@ -673,7 +679,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 /* quiet mode */
 	                    case 'Q':
-	                        pip->fl.quiet = TRUE ;
+	                        pip->fl.quiet = true ;
 	                        break ;
 
 /* program-root */
@@ -690,7 +696,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 /* version */
 	                    case 'V':
-	                        f_version = TRUE ;
+	                        f_version = true ;
 	                        break ;
 
 /* specify a "set" file */
@@ -711,7 +717,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* get a variable by name */
 	                    case 'g':
 	                    case 'n':
-	                        lip->fl.query = TRUE ;
+	                        lip->fl.query = true ;
 	                        if (argr > 0) {
 	                            argp = argv[++ai] ;
 	                            argr -= 1 ;
@@ -725,11 +731,11 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 /* list mode */
 	                    case 'l':
 	                    case 'a':
-	                        lip->have.list = TRUE ;
-	                        lip->finval.list = TRUE ;
-	                        lip->fl.list = TRUE ;
+	                        lip->have.list = true ;
+	                        lip->finval.list = true ;
+	                        lip->fl.list = true ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl) {
 	                                rs = optbool(avp,avl) ;
 	                                lip->fl.list = (rs > 0) ;
@@ -758,11 +764,11 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 /* set mode */
 	                    case 's':
-	                        lip->have.set = TRUE ;
-	                        lip->finval.set = TRUE ;
-	                        lip->fl.set = TRUE ;
+	                        lip->have.set = true ;
+	                        lip->finval.set = true ;
+	                        lip->fl.set = true ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl) {
 	                                rs = optbool(avp,avl) ;
 	                                lip->fl.set = (rs > 0) ;
@@ -772,11 +778,11 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 /* unique mode */
 	                    case 'u':
-	                        lip->have.uniq = TRUE ;
-	                        lip->finval.uniq = TRUE ;
-	                        lip->fl.uniq = TRUE ;
+	                        lip->have.uniq = true ;
+	                        lip->finval.uniq = true ;
+	                        lip->fl.uniq = true ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl) {
 	                                rs = optbool(avp,avl) ;
 	                                lip->fl.uniq = (rs > 0) ;
@@ -788,7 +794,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	                    case 'v':
 	                        pip->verboselevel = 2 ;
 	                        if (f_optequal) {
-	                            f_optequal = FALSE ;
+	                            f_optequal = false ;
 	                            if (avl) {
 	                                rs = optvalue(avp,avl) ;
 	                                pip->verboselevel = rs ;
@@ -797,7 +803,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 	                        break ;
 
 	                    case '?':
-	                        f_usage = TRUE ;
+	                        f_usage = true ;
 	                        break ;
 
 	                    default:
@@ -825,12 +831,12 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 	} /* end while (all command line argument processing) */
 
-	if (efname == NULL) efname = getourenv(envv,VAREFNAME) ;
-	if (efname == NULL) efname = STDFNERR ;
+	if (efname == nullptr) efname = getourenv(envv,VAREFNAME) ;
+	if (efname == nullptr) efname = STDFNERR ;
 	if ((rs1 = shio_open(&errfile,efname,"wca",0666)) >= 0) {
 	    pip->efp = &errfile ;
-	    pip->open.errfile = TRUE ;
-	    shio_control(&errfile,SHIO_CSETBUFLINE,TRUE) ;
+	    pip->open.errfile = true ;
+	    shio_control(&errfile,SHIO_CSETBUFLINE,true) ;
 	} else if (! isFailOpen(rs1)) {
 	    if (rs >= 0) rs = rs1 ;
 	}
@@ -875,7 +881,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 #if	CF_SFIO
 	    printhelp(sfstdout,pip->pr,pip->searchname,HELPFNAME) ;
 #else
-	    printhelp(NULL,pip->pr,pip->searchname,HELPFNAME) ;
+	    printhelp(nullptr,pip->pr,pip->searchname,HELPFNAME) ;
 #endif
 	}
 
@@ -887,23 +893,23 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 /* load up the environment options */
 
-	if ((rs >= 0) && (pip->n == 0) && (argval != NULL)) {
+	if ((rs >= 0) && (pip->n == 0) && (argval != nullptr)) {
 	    rs = optvalue(argval,-1) ;
 	    pip->n = rs ;
 	}
 
-	if (afname == NULL) afname = getourenv(envv,VARAFNAME) ;
+	if (afname == nullptr) afname = getourenv(envv,VARAFNAME) ;
 
-	if (ofname == NULL) ofname = getourenv(envv,VAROFNAME) ;
+	if (ofname == nullptr) ofname = getourenv(envv,VAROFNAME) ;
 
 	if (rs >= 0) {
 	    rs = procopts(pip,&akopts) ;
 	}
 
-	if (dbname == NULL) dbname = getourenv(envv,VARDBNAME) ;
-	if (dbname == NULL) dbname = DBNAME ;
+	if (dbname == nullptr) dbname = getourenv(envv,VARDBNAME) ;
+	if (dbname == nullptr) dbname = DBNAME ;
 
-	if ((rs >= 0) && (strchr(dbname,'/') == NULL)) {
+	if ((rs >= 0) && (strchr(dbname,'/') == nullptr)) {
 	    rs = mkpath2(tmpdbfname,DBDNAME,dbname) ;
 	    dbname = tmpdbfname ;
 	}
@@ -929,7 +935,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 	if (rs >= 0) {
 	if ((rs = ids_load(&pip->id)) >= 0) {
-	    int	f = FALSE ;
+	    int	f = false ;
 
 /* process all set-files */
 
@@ -940,7 +946,7 @@ local int mainsub(int argc,cchar *argv[],cchar *envv[],void *contextp)
 
 	    if ((rs >= 0) && ((n > 0) || lip->fl.set)) {
 
-	        lip->fl.set = TRUE ;
+	        lip->fl.set = true ;
 	        if ((rs = procsysdefs(pip)) >= 0) {
 	            rs = procset(pip,dbname) ;
 		}
@@ -1003,19 +1009,19 @@ retearly:
 	        pip->progname,ex,rs) ;
 	}
 
-	if (pip->efp != NULL) {
-	    pip->open.errfile = FALSE ;
+	if (pip->efp != nullptr) {
+	    pip->open.errfile = false ;
 	    shio_close(pip->efp) ;
-	    pip->efp = NULL ;
+	    pip->efp = nullptr ;
 	}
 
 	if (pip->open.aparams) {
-	    pip->open.aparams = FALSE ;
+	    pip->open.aparams = false ;
 	    paramopt_finish(&aparams) ;
 	}
 
 	if (pip->open.akopts) {
-	    pip->open.akopts = FALSE ;
+	    pip->open.akopts = false ;
 	    keyopt_finish(&akopts) ;
 	}
 
@@ -1113,7 +1119,7 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 	int		c = 0 ;
 	cchar		*cp ;
 
-	if ((cp = getourenv(pip->envv,VAROPTS)) != NULL) {
+	if ((cp = getourenv(pip->envv,VAROPTS)) != nullptr) {
 	    rs = keyopt_loads(kop,cp,-1) ;
 	}
 
@@ -1128,15 +1134,15 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	            if ((oi = matostr(akonames,2,kp,kl)) >= 0) {
 
-	                vl = keyopt_fetch(kop,kp,NULL,&vp) ;
+	                vl = keyopt_fetch(kop,kp,nullptr,&vp) ;
 
 	                switch (oi) {
 
 	                case akoname_set:
 	                    if (! lip->finval.set) {
-	                        lip->have.set = TRUE ;
-	                        lip->finval.set = TRUE ;
-	                        lip->fl.set = TRUE ;
+	                        lip->have.set = true ;
+	                        lip->finval.set = true ;
+	                        lip->fl.set = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            lip->fl.set = (rs > 0) ;
@@ -1146,9 +1152,9 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	                case akoname_list:
 	                    if (! lip->finval.list) {
-	                        lip->have.list = TRUE ;
-	                        lip->finval.list = TRUE ;
-	                        lip->fl.list = TRUE ;
+	                        lip->have.list = true ;
+	                        lip->finval.list = true ;
+	                        lip->fl.list = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            lip->fl.list = (rs > 0) ;
@@ -1158,8 +1164,8 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	                case akoname_dump:
 	                    if (! lip->finval.dump) {
-	                        lip->have.dump = TRUE ;
-	                        lip->finval.dump = TRUE ;
+	                        lip->have.dump = true ;
+	                        lip->finval.dump = true ;
 	                        if (vl > 0)
 	                            lip->dumpfname = vp ;
 	                    }
@@ -1167,9 +1173,9 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	                case akoname_audit:
 	                    if (! lip->finval.audit) {
-	                        lip->have.audit = TRUE ;
-	                        lip->finval.audit = TRUE ;
-	                        lip->fl.audit = TRUE ;
+	                        lip->have.audit = true ;
+	                        lip->finval.audit = true ;
+	                        lip->fl.audit = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            lip->fl.audit = (rs > 0) ;
@@ -1179,9 +1185,9 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	                case akoname_star:
 	                    if (! lip->finval.star) {
-	                        lip->have.star = TRUE ;
-	                        lip->finval.star = TRUE ;
-	                        lip->fl.star = TRUE ;
+	                        lip->have.star = true ;
+	                        lip->finval.star = true ;
+	                        lip->fl.star = true ;
 	                        if (vl > 0) {
 	                            rs = optbool(vp,vl) ;
 	                            lip->fl.star = (rs > 0) ;
@@ -1223,7 +1229,7 @@ cchar		*gfn ;
 	cchar		*pn = pip->progname ;
 	cchar		*fmt ;
 
-	if ((ofn == NULL) || (ofn[0] == '\0') || (ofn[0] == '-'))
+	if ((ofn == nullptr) || (ofn[0] == '\0') || (ofn[0] == '-'))
 	    ofn = STDFNOUT ;
 
 	if ((rs = shio_open(ofp,ofn,"wct",0666)) >= 0) {
@@ -1238,12 +1244,12 @@ cchar		*gfn ;
 	        for (ai = 1 ; ai < aip->argc ; ai += 1) {
 
 	            f = (ai <= aip->ai_max) && (bits_test(bop,ai) > 0) ;
-	            f = f || ((ai > aip->ai_pos) && (aip->argv[ai] != NULL)) ;
+	            f = f || ((ai > aip->ai_pos) && (aip->argv[ai] != nullptr)) ;
 	            if (f) {
 	                cp = aip->argv[ai] ;
 	                if (cp[0] != '\0') {
 	                    pan += 1 ;
-	                    lip->fl.query = TRUE ;
+	                    lip->fl.query = true ;
 	                    rs = locinfo_qkey(lip,cp,-1) ;
 	                }
 	            }
@@ -1252,7 +1258,7 @@ cchar		*gfn ;
 	        } /* end for */
 	    } /* end if (ok) */
 
-	    if ((rs >= 0) && (afn != NULL) && (afn[0] != '\0')) {
+	    if ((rs >= 0) && (afn != nullptr) && (afn[0] != '\0')) {
 	        SHIO	afile, *afp = &afile ;
 
 	        if (strcmp(afn,"-") == 0)
@@ -1272,7 +1278,7 @@ cchar		*gfn ;
 	                if ((cl = sfskipwhite(lbuf,len,&cp)) > 0) {
 	                    if (cp[0] != '#') {
 	                        pan += 1 ;
-	                        lip->fl.query = TRUE ;
+	                        lip->fl.query = true ;
 	                        rs = locinfo_qkey(lip,cp,cl) ;
 	                    }
 	                }
@@ -1349,7 +1355,7 @@ local int procfile(PROGINFO *pip,cchar fnp[],int fnl)
 	int		rs ;
 	int		c = 0 ;
 
-	if (fnp == NULL) return SR_FAULT ;
+	if (fnp == nullptr) return SR_FAULT ;
 
 	rs = procvarfile(pip,fnp,fnl) ;
 	c = rs ;
@@ -1402,7 +1408,7 @@ local int procsysdef(PROGINFO *pip,cchar fname[])
 	    debugprintf("main/procsysdef: fname=%s\n",fname) ;
 #endif
 
-	if (fname == NULL) return SR_FAULT ;
+	if (fname == nullptr) return SR_FAULT ;
 
 	if (fname[0] == '\0') return SR_INVALID ;
 
@@ -1422,9 +1428,9 @@ local int procsysdef(PROGINFO *pip,cchar fname[])
 	        if ((rs = vecstr_envfile(&lvars,fname)) >= 0) {
 
 	            for (i = 0 ; vecstr_get(&lvars,i,&cp) >= 0 ; i += 1) {
-	                if (cp == NULL) continue ;
+	                if (cp == nullptr) continue ;
 
-	                if ((tp = strchr(cp,'=')) == NULL) continue ;
+	                if ((tp = strchr(cp,'=')) == nullptr) continue ;
 
 	                f = (matstr(wstrs,cp,(tp - cp)) >= 0) ;
 	                f = f || (matpstr(pstrs,10,cp,(tp - cp)) >= 0) ;
@@ -1490,7 +1496,7 @@ local int process(PROGINFO *pip,cchar dbname[],void *ofp,cchar gfname[])
 
 	    } /* end if (list mode) */
 
-	    if ((rs >= 0) && (lip->dumpfname != NULL)) {
+	    if ((rs >= 0) && (lip->dumpfname != nullptr)) {
 
 	        rs = procdumpfile(pip,&sv,lip->dumpfname) ;
 
@@ -1502,14 +1508,14 @@ local int process(PROGINFO *pip,cchar dbname[],void *ofp,cchar gfname[])
 	        cchar	*kp ;
 
 	        for (i = 0 ; vecstr_get(qlp,i,&kp) >= 0 ; i += 1) {
-	            if (kp != NULL) {
+	            if (kp != nullptr) {
 	                c += 1 ;
 	                rs = procqkey(pip,ofp,&sv,kp,-1) ;
 		    }
 	            if (rs < 0) break ;
 	        } /* end for */
 
-	        if ((rs >= 0) && (gfname != NULL)) {
+	        if ((rs >= 0) && (gfname != nullptr)) {
 	            rs = procgetfile(pip,ofp,&sv,gfname) ;
 	        }
 
@@ -1535,7 +1541,7 @@ local int procdumpfile(PROGINFO *pip,VAR *svp,cchar *dumpfname)
 	int		rs1 ;
 	int		c = 0 ;
 
-	if (dumpfname == NULL) return SR_FAULT ;
+	if (dumpfname == nullptr) return SR_FAULT ;
 
 	if (dumpfname[0] != '\0') {
 	    SHIO	dfile, *dfp = &dfile ;
@@ -1573,7 +1579,7 @@ local int procoutall(PROGINFO *pip,VAR *svp,void *ofp)
 	    if ((rs = var_curbegin(svp,&cur)) >= 0) {
 
 	        while (rs >= 0) {
-	            vl = var_curenum(svp,&cur,kbuf,klen,NULL,vlen) ;
+	            vl = var_curenum(svp,&cur,kbuf,klen,nullptr,vlen) ;
 	            if (vl == SR_NOTFOUND) break ;
 	            rs = vl ;
 
@@ -1590,13 +1596,13 @@ local int procoutall(PROGINFO *pip,VAR *svp,void *ofp)
 	    } /* end if (cursor) */
 
 	    if (rs >= 0)
-	        rs = vecstr_sort(klp,NULL) ;
+	        rs = vecstr_sort(klp,nullptr) ;
 
 	    if (rs >= 0) {
 	        cchar	*kp ;
 	        int	i ;
 	        for (i = 0 ; vecstr_get(klp,i,&kp) >= 0 ; i += 1) {
-	            if (kp == NULL) continue ;
+	            if (kp == nullptr) continue ;
 
 	            if ((rs = var_curbegin(svp,&cur)) >= 0) {
 
@@ -1654,7 +1660,7 @@ local int procgetfile(PROGINFO *pip,void *ofp,VAR *vfp,cchar gfname[])
 	    debugprintf("b_sysvar/procgetfile: gfname=%s\n",gfname) ;
 #endif
 
-	if (gfname == NULL)
+	if (gfname == nullptr)
 	    goto ret0 ;
 
 	if (gfname[0] == '\0')
@@ -1767,7 +1773,7 @@ local int procset(PROGINFO *pip,cchar dbname[])
 {
 	ustat	sb ;
 	int		rs ;
-	if (dbname == NULL) return SR_FAULT ;
+	if (dbname == nullptr) return SR_FAULT ;
 	if ((rs = u_stat(pip->pr,&sb)) >= 0) {
 	    const gid_t	gid = sb.st_gid ;
 	    rs = procseter(pip,dbname,gid) ;
@@ -1801,7 +1807,7 @@ local int procseter(PROGINFO *pip,cchar dbname[],gid_t gid)
 	        int	kl ;
 	        int	vl = 0 ;
 	        cchar	*kp, *vp ;
-	        if ((rs = hdbstr_curbegin(&lip->vars,&cur)) >= 0) {
+	        if ((rs = hdbstr_curbeg(&lip->vars,&cur)) >= 0) {
 
 	            while (rs >= 0) {
 	                kl = hdbstr_curenum(&lip->vars,&cur,&kp,&vp,&vl) ;
@@ -1869,8 +1875,8 @@ local int procvarfile(PROGINFO *pip,cchar *fnp,int fnl) noex {
 	char		lbuf[LINEBUFLEN + 1] ;
 	char		vbuf[VBUFLEN + 1] ;
 
-	if (pip == NULL) return SR_FAULT ;
-	if (fnp == NULL) return SR_FAULT ;
+	if (pip == nullptr) return SR_FAULT ;
+	if (fnp == nullptr) return SR_FAULT ;
 
 	if ((fnl < 0) || (fnp[fnl] != '\0')) {
 	    mkpath1w(fname,fnp,fnl) ;
@@ -1916,19 +1922,16 @@ local int procvarfile(PROGINFO *pip,cchar *fnp,int fnl) noex {
 #endif
 
 	                if ((kl == 6) && (strncasecmp(we,kp,kl) == 0)) {
-
 	                    kl = field_get(&fsb,fterms,&kp) ;
-
 	                } /* end if (elimination of 'export') */
 
 	                if ((kl > 0) && (! hasweird(kp,kl))) {
 
 	                    rs1 = SR_OK ;
-	                    if (lip->fl.uniq)
-	                        rs1 = hdbstr_fetch(varp,kp,kl,NULL,NULL) ;
-
-	                    if ((rs1 == SR_NOTFOUND) || (! lip->fl.uniq)) {
-
+	                    if (lip->fl.uniq) {
+	                        rs1 = hdbstr_have(varp,kp,kl) ;
+			    }
+	                    if ((rs1 == 0) || (! lip->fl.uniq)) {
 	                        vp = vbuf ;
 	                        vl = 0 ;
 	                        if (fsb.term != '#') {
@@ -1968,26 +1971,21 @@ local int procvarfile(PROGINFO *pip,cchar *fnp,int fnl) noex {
 }
 /* end subroutine (procvarfile) */
 
-
-local int locinfo_start(LOCINFO *lip,PROGINFO *pip)
-{
+local int locinfo_start(LOCINFO *lip,PROGINFO *pip) noex {
 	int		rs ;
-
-	memset(lip,0,sizeof(LOCINFO)) ;
+	memclear(lip) ;
 	lip->pip = pip ;
-
 	if ((rs = hdbstr_start(&lip->vars,DEFNVARS)) >= 0) {
 	    if ((rs = vecstr_start(&lip->queries,10,0)) >= 0) {
-	        lip->fl.uniq = TRUE ;
+	        lip->fl.uniq = true ;
 	    }
-	    if (rs < 0)
+	    if (rs < 0) {
 	        hdbstr_finish(&lip->vars) ;
+	    } /* end if (error) */
 	} /* end if (hdbstr-start) */
 
 	return rs ;
-}
-/* end subroutine (locinfo_start) */
-
+} /* end subroutine (locinfo_start) */
 
 local int locinfo_finish(LOCINFO *lip)
 {
@@ -2057,41 +2055,34 @@ local int locinfo_addvar(LOCINFO *lip,cchar *cp,int cl)
 
 	kp = cp ;
 	kl = cl ;
-	vp = NULL ;
+	vp = nullptr ;
 	vl = 0 ;
-	if ((tp = strnchr(cp,cl,'=')) != NULL) {
+	if ((tp = strnchr(cp,cl,'=')) != nullptr) {
 	    vp = (tp + 1) ;
 	    vl = -1 ;
 	    kl = (tp - cp) ;
 	}
 
-	rs1 = SR_NOTFOUND ;
-	if (lip->fl.uniq)
-	    rs1 = hdbstr_fetch(varp,kp,kl,NULL,NULL) ;
-
-	if ((rs1 == SR_NOTFOUND) || (! lip->fl.uniq)) {
+	rs1 = 0 ;
+	if (lip->fl.uniq) {
+	    rs1 = hdbstr_have(varp,kp,kl) ;
+	}
+	if ((rs1 == 0) || (! lip->fl.uniq)) {
 	    c += 1 ;
 	    rs = hdbstr_add(varp,kp,kl,vp,vl) ;
 	}
 
 	return (rs >= 0) ? c : rs ;
-}
-/* end subroutine (locinfo_addvar) */
+} /* end subroutine (locinfo_addvar) */
 
-
-local int hasweird(cchar *sp,int sl)
-{
-	int		i ;
-	int		f = FALSE ;
-
-	for (i = 0 ; (i != sl) && (sp[i] != '\0') ; i += 1) {
+local int hasweird(cchar *sp,int sl) noex {
+	int		f = false ;
+	for (int i = 0 ; (i != sl) && sp[i] i += 1) {
 	    cint	ch = MKCHAR(sp[i]) ;
 	    f = ((! isalnumlatin(ch)) && (ch != '_')) ;
 	    if (f) break ;
 	} /* end if */
-
 	return f ;
-}
-/* end subroutine (hasweird) */
+} /* end subroutine (hasweird) */
 
 
