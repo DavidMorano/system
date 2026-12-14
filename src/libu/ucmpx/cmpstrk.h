@@ -29,49 +29,49 @@
 #include	<cmpstrkw.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrkbco(cchar *,cchar *) noex ;
     extern int cmpstrkbcr(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrkico(cchar *,cchar *) noex ;
     extern int cmpstrkicr(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrkfco(cchar *,cchar *) noex ;
     extern int cmpstrkfcr(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrkbc(cchar *,cchar *) noex ;
     extern int cmpstrkic(cchar *,cchar *) noex ;
     extern int cmpstrkfc(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int cmpstrk(cchar *s1,cchar *s2) noex {
     	return cmpstrkbc(s1,s2) ;
     } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrkøbco(cchar *,cchar *) noex ;
     extern int cmpstrkøbcr(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrkøico(cchar *,cchar *) noex ;
     extern int cmpstrkøicr(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmpstrkøfco(cchar *,cchar *) noex ;
     extern int cmpstrkøfcr(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int cmpstrkøbc(cchar *s1,cchar *s2) noex {
     	return cmpstrkøbco(s1,s2) ;
     } /* end */
