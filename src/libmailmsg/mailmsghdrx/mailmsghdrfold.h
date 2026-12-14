@@ -41,7 +41,7 @@ struct mailmsghdrfold_head {
 typedef MAILMSGHDRFOLD		mailmsghdrfold ;
 typedef MAILMSGHDRFOLD_FL	mailmsghdrfold_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsghdrfold_start(mailmsghdrfold *,int,int,cchar *,int) noex ;
 extern int mailmsghdrfold_get(mailmsghdrfold *,int,cchar **) noex ;
