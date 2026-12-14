@@ -1,4 +1,9 @@
-/* config -- header defaults */
+/* pcsinfo_config HEADER -- header defaults */
+/* charset=ISO8859-1 */
+/* lang=C++20 (conformance reviewed) */
+
+/* PCSINFO program */
+/* version %I% last-modified %G% */
 
 
 /* revision history:
@@ -10,8 +15,14 @@
 
 /* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
+#ifndef	PCSINFOCONFIG_INCLUDE
+#define	PCSINFOCONFIG_INCLUDE
 
-#define	P_PCSINFO	1
+
+#include	<envstandards.h>	/* ordered first to configure */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+
 
 #define	VERSION		"0"
 #define	WHATINFO	"@(#)pcsinfo "
@@ -112,5 +123,8 @@
 
 #define	PORTSPEC_COMSAT		"biff"
 #define	PORTSPEC_MAILPOLL	"mailpoll"
+
+
+#endif /* PCSINFOCONFIG_INCLUDE */
 
 
