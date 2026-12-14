@@ -367,7 +367,7 @@ constexpr char		aterms[] = {
 	0x00, 0x00, 0x00, 0x00
 } ; /* end array */
 
-static bufsizevar	zalen(bufsize_zn) ;
+static bufsizevar	zalen(bufsize_za) ;
 
 
 /* exported variables */
