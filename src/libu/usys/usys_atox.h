@@ -41,12 +41,12 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern sint		atosi(cchar *) noex ;
     extern uint		atoui(cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern slong	atosl(cchar *) noex ;
     extern ulong	atoul(cchar *) noex ;
 EXTERNC_end
