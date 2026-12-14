@@ -52,7 +52,7 @@
 typedef long		sysvmsgtype ;
 #endif
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_msgget(key_t,int) noex ;
     extern int u_msgctl(int,int,MSQIDDS *) noex ;
     extern int u_msgrcv(int,void *,int,sysvmsgtype,int) noex ;
