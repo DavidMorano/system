@@ -34,7 +34,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_getdents(int,void *,int) noex ;
 
