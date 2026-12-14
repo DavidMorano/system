@@ -221,14 +221,14 @@ int tardir::get(int idx,ustat *sbp,ccharpp rpp) noex {
 	return (rs >= 0) ? idx : rs ;
 } /* end method (tardir::get) */
 
-int tardir::curbegin(tardir_cur *curp) noex {
+int tardir::curbeg(tardir_cur *curp) noex {
     	int		rs ;
 	if ((rs = magic(curp)) >= 0) ylikely {
 	    curp->i = -1 ;
 	    rs = SR_OK ;
 	} /* end if (tardir_magic) */
 	return rs ;
-} /* end method (tardir::curbegin) */
+} /* end method (tardir::curbeg) */
 
 int tardir::curend(tardir_cur *curp) noex {
     	int		rs ;
