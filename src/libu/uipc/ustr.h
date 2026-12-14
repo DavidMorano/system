@@ -38,7 +38,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_fattach(int,cchar *) noex ;
     extern int u_strmsgget(int,STRBUF *,STRBUF *,int *) noex ;
     extern int u_strmsggetp(int,STRBUF *,STRBUF *,int *,int *) noex ;
@@ -46,11 +46,11 @@ EXTERNC_begin
     extern int u_strmsgputp(int,STRBUF *,STRBUF *,int,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_detach(cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int u_fdetach(cchar *fname) noex {
     	return u_detach(fname) ;
     } /* end subroutine */
