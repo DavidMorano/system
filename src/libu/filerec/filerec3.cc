@@ -41,16 +41,16 @@
 module ;
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<new>
-#include	<utility>		/* |pair(3c++)| */
-#include	<unordered_set>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usyscalls.h>
-#include	<ulogerror.h>
-#include	<localmisc.h>
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<new>			/* C++STD */
+#include	<utility>		/* C++STD |pair(3c++)| */
+#include	<unordered_set>		/* C++STD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<ulogerror.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
 module filerec ;
 
@@ -90,7 +90,7 @@ filerec_iter filerec::begin() noex {
     	filerec_iter	it ;
 	if (setp) ylikely {
 	    it.baseit = setp->begin() ;
-	}
+	} /* end */
     	return it ;
 } /* end method (filerec::begin) */
 
@@ -98,7 +98,7 @@ filerec_iter filerec::end() noex {
     	filerec_iter	it ;
 	if (setp) ylikely {
 	    it.baseit = setp->end() ;
-	}
+	} /* end */
     	return it ;
 } /* end method (filerec::end) */
 
