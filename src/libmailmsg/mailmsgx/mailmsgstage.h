@@ -63,7 +63,7 @@ struct mailmsgstage_head {
 typedef MAILMSGSTAGE		mailmsgstage ;
 typedef MAILMSGSTAGE_FL		mailmsgstage_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsgstage_start(mailmsgstage *,int,int,int) noex ;
 extern int mailmsgstage_count(mailmsgstage *) noex ;
