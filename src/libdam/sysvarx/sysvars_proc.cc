@@ -196,7 +196,7 @@ int sysvars_procset(hdbstr *vlp,cchar *dbn,mode_t om) noex {
 	        cint		of = O_CREAT ;
 	        cint		vn = DEFNVARS ;
 	        if (varmk svars ; (rs = varmk_open(&svars,dbn,of,om,vn)) >= 0) {
-		    cauto hcb = hdbstr_curbegin ;
+		    cauto hcb = hdbstr_curbeg ;
 	            if (hdbstr_cur cur ; (rs2 = hcb(vlp,&cur)) >= 0) ylikely {
 	            int		val ;
 	            cchar	*kp ;
@@ -239,8 +239,7 @@ local int procvarln(hdbstr *vlp,cchar *cp,int cl) noex {
                 }
             } /* end if (elimination of 'export') */
             if ((kl > 0) && (! hasweird(kp,kl))) {
-                cvoid       *n = nullptr ;
-                if ((rs = hdbstr_fetch(vlp,kp,kl,n,n)) == rsn) {
+                if ((rs = hdbstr_have(vlp,kp,kl) == 0) {
                     cchar *vap = vbuf ;
                     int val = 0 ;
                     if (fsb.term != '#') {
@@ -259,7 +258,6 @@ local int procvarln(hdbstr *vlp,cchar *cp,int cl) noex {
 } /* end subroutine (procvarln) */
 
 local int procvarfile(hdbstr *vlp,cchar *fname) noex {
-	cint		rsn = SR_NOTFOUND ;
 	cint		to = TO_READ ;
 	int		rs ;
 	int		rs1 ;
@@ -317,7 +315,7 @@ local int procaddvar(hdbstr *vlp,cchar *sp,int sl) noex {
 	    val = -1 ;
 	    kl = intconv(tp - sp) ;
 	} /* end if (had equal sign) */
-	if ((rs = hdbstr_fetch(vlp,kp,kl,np,np)) == rsn) {
+	if ((rs = hdbstr_curfetch(vlp,kp,kl)) == 0) {
 	    c += 1 ;
 	    rs = hdbstr_add(vlp,kp,kl,vap,val) ;
 	} /* end if */
