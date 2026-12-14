@@ -30,13 +30,13 @@
 module ;
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<vector>
-#include	<string>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<localmisc.h>
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<vector>		/* C++STD */
+#include	<string>		/* C++STD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
 export module tardir:vecent ;
 
@@ -85,11 +85,11 @@ struct vecent_st {
     	vecent		*op = nullptr ;
     	void operator () (vecent *p,int) noex {
     	    op = p ;
-    	} ;
+    	} ; /* end */
     	int operator () (mainv = nullptr) noex ;
     	operator int () noex {
     	    return operator () (nullptr) ;
-    	} ;
+    	} ; /* end */
 } ; /* end struct (vecent_st) */
 struct vecent_co {
         vecent          *op = nullptr ;
@@ -101,7 +101,7 @@ struct vecent_co {
         operator int () noex ;
         int operator () () noex {
             return operator int () ;
-        } ;
+        } ; /* end */
 } ; /* end struct (vecent_co) */
 struct vecent : vector<vecent_ent> {
         friend          vecent_st ;
@@ -129,7 +129,7 @@ struct vecent : vector<vecent_ent> {
         operator int () noex ;
         destruct vecent() {
             if (magval) dtor() ;
-        } ;
+        } ; /* end */
     private:
         int istart(mainv) noex ;
         int icount() noex ;
@@ -160,7 +160,7 @@ template<typename ... Args> int vecent_ma::operator () (Args ... args) noex {
     	int		rs = SR_FAULT ;
 	if ((... && args)) {
 	    rs = (op->magval == vecent_magicval) ? SR_OK : SR_NOTOPEN ;
-	}
+	} /* end */
 	return rs ;
 } /* end method (vecent_ma::operator) */
 
