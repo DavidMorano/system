@@ -35,9 +35,10 @@ DEFS +=
 
 INCS += proginfo.hh
 
-MODS += proginfo_base.o proginfo_rand.o proginfo_log.o
+MODS += proginfo_base.o proginfo_rand.o
+MODS += proginfo_log.o proginfo_help.o
 
-LIBS += -luo -lu
+LIBS += -ldebug -luo -lu -lf
 
 
 # overall
@@ -55,8 +56,9 @@ PI_BASE0= proginfo_base1.o
 PI_BASE1= proginfo_base2.o
 PI_BASE2= proginfo_base3.o proginfo_base4.o
 PI_BASE3= proginfo_base5.o proginfo_base6.o
+PI_BASE4= proginfo_base7.o
 
-PI_BASE= pi_base0.o pi_base1.o pi_base2.o pi_base3.o
+PI_BASE= pi_base0.o pi_base1.o pi_base2.o pi_base3.o pi_base4.o
 
 MOD_BASE= proginfo_base.o
 
@@ -81,12 +83,21 @@ PI_LOG= pi_log0.o pi_log1.o
 
 MOD_LOG= proginfo_log.o
 
+# help
+PR_HELP= proginfo_help0.o
+
+PI_HELP= proginfo_help1.o
+
+MOD_HELP= proginfo_help0.o
+
+PRS= $(PR_BASE) $(PR_RAND) $(PR_LOG) $(PR_HELP)
+
 OBJ0= proginfo_base.o
 OBJ1= proginfo_rand.o
 OBJ2= proginfo_log.o
-OBJ3=
+OBJ3= proginfo_help.o
 
-OBJ= obj0.o obj1.o obj2.o
+OBJ= obj0.o obj1.o obj2.o obj3.o
 
 
 INCDIRS=
@@ -109,8 +120,6 @@ LDFLAGS		?= $(MAKELDFLAGS)
 default:		all
 
 all:			$(ALL)
-
-so:			$(T).so
 
 
 .c.i:
@@ -172,6 +181,18 @@ pi_base2.o:		$(PI_BASE2)
 pi_base3.o:		$(PI_BASE3)
 	$(LD) -r -o $@ $(LDFLAGS) $^
 
+pi_base4.o:		$(PI_BASE4)
+	$(LD) -r -o $@ $(LDFLAGS) $^
+
+pi_base5.o:		$(PI_BASE5)
+	$(LD) -r -o $@ $(LDFLAGS) $^
+
+pi_base6.o:		$(PI_BASE6)
+	$(LD) -r -o $@ $(LDFLAGS) $^
+
+pi_base7.o:		$(PI_BASE7)
+	$(LD) -r -o $@ $(LDFLAGS) $^
+
 pi_base.o:		$(PI_BASE)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
@@ -209,10 +230,10 @@ pi_log.o:		$(PI_LOG)
 
 
 # module
-proginfo.o:		$(PR_PROG) $(MOD_BASE) $(MOD_RAND) $(MOD_LOG)
+proginfo.o:		$(PR_PROG) $(MODS)
 	$(LD) -r -o $@ $(LDFLAGS) $^
 
-proginfo0.o:		proginfo.ccm $(PR_BASE) $(PR_RAND) $(PR_LOG)	$(INCS)
+proginfo0.o:		proginfo.ccm $(PRS) 				$(INCS)
 	gxx -c -x c++ -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
 
 # sub-module
@@ -230,6 +251,7 @@ proginfo_base3.o:	proginfo_base3.cc		$(PR_BASE)	$(INCS)
 proginfo_base4.o:	proginfo_base4.cc		$(PR_BASE)	$(INCS)
 proginfo_base5.o:	proginfo_base5.cc		$(PR_BASE)	$(INCS)
 proginfo_base6.o:	proginfo_base6.cc		$(PR_BASE)	$(INCS)
+proginfo_base7.o:	proginfo_base7.cc		$(PR_BASE)	$(INCS)
 
 # sub-module-primary
 proginfo_rand.o:	$(PA_RAND) $(PR_RAND) $(PI_RAND)
@@ -250,6 +272,15 @@ proginfo_log2.o:	proginfo_log2.cc $(PR_BASE) $(PR_LOG)		$(INCS)
 proginfo_log3.o:	proginfo_log3.cc $(PR_BASE) $(PR_LOG)		$(INCS)
 proginfo_log4.o:	proginfo_log4.cc $(PR_BASE) $(PR_LOG)		$(INCS)
 proginfo_log5.o:	proginfo_log5.cc $(PR_BASE) $(PR_LOG)		$(INCS)
+
+# sub-module-primary
+proginfo_help.o:	$(PA_HELP) $(PR_HELP) $(PI_HELP)
+	$(LD) -r -o $@ $(LDFLAGS) $^
+
+proginfo_help0.o:	proginfo_help.ccm $(PR_BASE)			$(INCS)
+	gxx -c -x c++ -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
+
+proginfo_help1.o:	proginfo_help1.cc $(PR_BASE) $(PR_HELP)		$(INCS)
 
 progmsgid.o:		progmsgid.cc	progmsgid.h			$(INCS)
 proguserlist.o:		proguserlist.cc	proguserlist.h			$(INCS)
