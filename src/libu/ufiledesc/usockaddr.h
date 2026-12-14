@@ -33,7 +33,7 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_sockaddrrem(int,void *,int *) noex ;
 extern int u_sockaddrloc(int,void *,int *) noex ;
