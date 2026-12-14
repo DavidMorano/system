@@ -26,14 +26,14 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern char	* strbcpybcx(char *,int,int,...) noex ;
     extern char	* strbcpylcx(char *,int,int,...) noex ;
     extern char	* strbcpyucx(char *,int,int,...) noex ;
     extern char	* strbcpyfcx(char *,int,int,...) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern char	* strbcpybc (char *,int,cchar *) noex ;
     extern char	* strbcpylc (char *,int,cchar *) noex ;
     extern char	* strbcpyuc (char *,int,cchar *) noex ;
