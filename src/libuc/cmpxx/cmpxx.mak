@@ -52,14 +52,10 @@ OBJ5=
 OBJ6=
 OBJ7=
 
-OBJ8=
-OBJ9=
-
 OBJA= obj0.o obj1.o obj2.o obj3.o
 OBJB= obj4.o
-OBJC= obj8.o obj9.o
 
-OBJ= obja.o objb.o
+OBJ= obja.o
 
 
 INCDIRS +=
@@ -150,20 +146,10 @@ obj7.o:			$(OBJ7)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
-obj8.o:			$(OBJ8)
-	$(LD) -r $(LDFLAGS) -o $@ $^
-
-obj9.o:			$(OBJ9)
-	$(LD) -r $(LDFLAGS) -o $@ $^
-
-
 obja.o:			$(OBJA)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 objb.o:			$(OBJB)
-	$(LD) -r $(LDFLAGS) -o $@ $^
-
-objc.o:			$(OBJC)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
