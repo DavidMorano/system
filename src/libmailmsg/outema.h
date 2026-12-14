@@ -60,7 +60,7 @@ struct outema_head {
 typedef	OUTEMA		outema ;
 typedef	OUTEMA_FL	outema_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	outema_start	(outema *,filer *,int) noex ;
 extern int	outema_ent	(outema *,ema_ent *) noex ;
