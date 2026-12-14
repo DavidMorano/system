@@ -50,7 +50,7 @@ typedef MMENVDAT	mmenvdat ;
 typedef MMENVDAT_FL	mmenvdat_fl ;
 typedef MMENVDAT_ELEM	mmenvdat_elem ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	mailmsgmatenv(mmenvdat *,cchar *,int) noex ;
 
