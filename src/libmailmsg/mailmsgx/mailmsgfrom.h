@@ -27,7 +27,7 @@ struct mailmsgfrom_head {
 
 typedef	MAILMSGFROM	mailmsgfrom ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	mailmsgfrom_start	(mailmsgfrom *,char *,int) noex ;
 extern int	mailmsgfrom_test	(mailmsgfrom *,time_t) noex ;
