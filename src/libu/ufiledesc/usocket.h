@@ -34,7 +34,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_bind		(int,cvoid *,int) noex ;
 extern int u_connect		(int,cvoid *,int) noex ;
