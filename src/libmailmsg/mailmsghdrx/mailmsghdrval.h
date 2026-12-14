@@ -29,7 +29,7 @@ struct mailmsghdrval_head {
 
 typedef MAILMSGHDRVAL		mailmsghdrval ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsghdrval_start(mailmsghdrval *,int,cchar *,int) noex ;
 extern int mailmsghdrval_add(mailmsghdrval *,cchar *,int) noex ;
