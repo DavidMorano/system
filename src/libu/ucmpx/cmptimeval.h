@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int cmptimeval(CTIMEVAL *,CTIMEVAL *) noex ;
 EXTERNC_end
 
