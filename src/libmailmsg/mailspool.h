@@ -38,7 +38,7 @@ struct mailspool_head {
 
 typedef	MAILSPOOL	mailspool ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailspool_open(mailspool *,cchar *,cchar *,int,mode_t,int) noex ;
 extern int mailspool_setlockinfo(mailspool *,cchar *,int) noex ;
