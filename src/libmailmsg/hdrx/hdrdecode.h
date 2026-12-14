@@ -52,7 +52,7 @@ struct hdrdecode_head {
 typedef HDRDECODE	hdrdecode ;
 typedef	HDRDECODE_FL	hdrdecode_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int hdrdecode_start(hdrdecode *,cchar *) noex ;
 extern int hdrdecode_proc(hdrdecode *,wchar_t *,int,cchar *,int) noex ;
