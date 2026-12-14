@@ -83,7 +83,7 @@ namespace uprocess {
 
 #endif /* __cplusplus */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_atexit(void_f) noex ;
 extern int u_exit(int ex) noex ;
