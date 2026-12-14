@@ -48,7 +48,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_open	(cchar *,int,mode_t) noex ;
     extern int u_creat	(cchar *,mode_t) noex ;
     extern int u_openat	(int,cchar *,int,mode_t) noex ;
@@ -63,20 +63,20 @@ EXTERNC_begin
 EXTERNC_end
 
 /* special */
-EXTERNC_begin
+EXTERNC_beg
     extern int u_socketpair(int,int,int,int *) noex ;
     extern int u_pipe(int *) noex ;
     extern int u_pipe2(int *,int) noex ;
     extern int u_piper(int *,int,int) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int u_pipes(int *pipes,int of) noex {
 	return u_pipe2(pipes,of) ;
     } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int uopen_init() noex ;
     extern int uopen_fini() noex ;
 EXTERNC_end
