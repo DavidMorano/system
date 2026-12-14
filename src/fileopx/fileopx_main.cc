@@ -36,15 +36,18 @@
 #include	<sys/param.h>
 #include	<sys/stat.h>
 #include	<unistd.h>
-#include	<ctime>
-#include	<csignal>
-#include	<climits>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<cstring>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usyscalls.h>
+#include	<ctime>			/* CSTD */
+#include	<csignal>		/* CSTD */
+#include	<climits>		/* CSTD */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<baops.h>		/* LIBU */
+#include	<bwops.h>		/* LIBU */
+#include	<nulstr.h>
 #include	<uclibmem.h>
 #include	<estrings.h>
 #include	<sighand.h>
@@ -52,8 +55,6 @@
 #include	<bits.h>
 #include	<keyopt.h>
 #include	<paramopt.h>
-#include	<baops.h>
-#include	<bfile.h>
 #include	<hdb.h>
 #include	<fsdirtree.h>
 #include	<removes.h>
@@ -62,22 +63,21 @@
 #include	<filelines.h>
 #include	<strn.h>
 #include	<sfx.h>
-#include	<bwops.h>
 #include	<cfdec.h>
 #include	<field.h>
-#include	<nulstr.h>
 #include	<vstrcmp.h>
 #include	<strwcmp.h>
 #include	<nleadstr.h>
 #include	<matxstr.h>
 #include	<strtime.h>
 #include	<isnot.h>
-#include	<exitcodes.h>
-#include	<localmisc.h>
+#include	<exitcodes.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 #include	<libdebug.h>		/* LIBDEBUG */
+#include	<bfile.h>		/* LIBB */
 
 #include	"config.h"
-#include	"proginfo.h"
+#include	"proginfo.hh"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -3932,8 +3932,9 @@ local int procdir_begin(PI *pip) noex {
 	    if ((rs = hdbstr_start(ndp,0)) >= 0) {
 	        pip->open.dirs = true ;
 	    }
-	    if (rs < 0)
+	    if (rs < 0) {
 	        hdb_finish(dbp) ;
+	    } /* end if (error) */
 	} /* end if (hdb_start) */
 	return rs ;
 } /* end subroutine (procdir_begin) */
@@ -4011,11 +4012,11 @@ local int procdir_addid(PI *pip,dev_t dev,ino_t ino) noex {
 	        rs = hdb_store(dbp,key,val) ;
 	        if (rs < 0) {
 	            dirid_finish(dip) ;
-		}
+		} /* end if (error) */
 	    } /* end if (dir-id) */
 	    if (rs < 0) {
 	        lm_free(dip) ;
-	    }
+	    } /* end if (error) */
 	} /* end if (memory-allocation) */
 	return rs ;
 } /* end subroutine (procdir_addid) */
@@ -4023,14 +4024,9 @@ local int procdir_addid(PI *pip,dev_t dev,ino_t ino) noex {
 local int procdir_haveprefix(PI *pip,cchar *fp,int fl) noex {
 	hdbstr		*plp = &pip->dirnames ;
 	int		rs = SR_OK ;
-	int		pl ;
 	cchar		*pp ;
-	if ((pl = sfdirname(fp,fl,&pp)) > 0) {
-	    if ((rs = hdbstr_fetch(plp,pp,pl,nullptr,nullptr)) >= 0) {
-	        rs = 1 ;
-	    } else if (rs == SR_NOTFOUND) {
-	        rs = 0 ;
-	    }
+	if (int pl ; (pl = sfdirname(fp,fl,&pp)) > 0) {
+	    rs = hdbstr_have(plp,pp,pl) ;
 	}
 	return rs ;
 } /* end subroutine (procdir_haveprefix) */
@@ -4038,9 +4034,9 @@ local int procdir_haveprefix(PI *pip,cchar *fp,int fl) noex {
 local int procdir_addprefix(PI *pip,cchar *sp,int nl) noex {
 	hdbstr		*plp = &pip->dirnames ;
 	int		rs ;
-	if ((rs = hdbstr_fetch(plp,sp,nl,nullptr,nullptr)) >= 0) {
+	if ((rs = hdbstr_have(plp,sp,nl)) > 0) {
 	    rs = 1 ;
-	} else if (rs == SR_NOTFOUND) {
+	} else if (rs == 0) {
 	    if ((rs = hdbstr_add(plp,sp,nl,nullptr,0)) >= 0) {
 	        rs = 0 ;
 	    }
