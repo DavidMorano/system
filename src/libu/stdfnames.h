@@ -59,7 +59,7 @@
 
 extern ccharp		stdfname[stdfile_overlast + 1] ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int		getstdfname(cchar *,int) noex ;
 EXTERNC_end
 
