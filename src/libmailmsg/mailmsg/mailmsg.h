@@ -44,7 +44,7 @@ struct mailmsg_head {
 
 typedef MAILMSG		mailmsg ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsg_start	(mailmsg *) noex ;
 extern int mailmsg_loadmb	(mailmsg *,mailbox *,off_t) noex ;
