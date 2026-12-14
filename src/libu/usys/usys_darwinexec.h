@@ -1,6 +1,6 @@
 /* usys_darwinexec HEADER */
 /* charset=ISO8859-1 */
-/* lang=C20 */
+/* lang=C++20 */
 
 /* Apple Darwin operating system support */
 /* version %I% last-modified %G% */
@@ -33,6 +33,7 @@
 
 #ifndef	USYSDARWINEXEC_INCLUDE
 #define	USYSDARWINEXEC_INCLUDE
+#ifdef	__cplusplus
 
 
 #include	<envstandards.h>	/* ordered first to configure */
@@ -46,7 +47,6 @@
 
 /* USYSDARWIN start */
 #if	defined(OSNAME_Darwin) && (OSNAME_Darwin > 0)
-
 
 
 /*----------------------------------------------------------------------------*/
@@ -66,6 +66,7 @@ namespace usys {
 /* USYSDARWIN finish */
 
 
+#endif /* __cplusplus */
 #endif /* USYSDARWINEXEC_INCLUDE */
 
 
