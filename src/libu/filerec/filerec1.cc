@@ -62,7 +62,6 @@ module filerec ;
 using std::unordered_set ;              /* type */
 using std::pair ;                       /* type */
 using libu::umem ;			/* variable */
-using std::nothrow ;			/* constant */
 
 
 /* local typedefs */
@@ -95,12 +94,13 @@ typedef filerec::stype::iterator	setiter ;
 
 int filerec::istart(int n) noex {
 	cnullptr	np{} ;
+	cnothrow	nt{} ;
 	int		rs = SR_INVALID ;
 	if (n >= 0) ylikely {
 	    if (n == 0) n = filerec_deftablen ;
 	    try {
 	        rs = SR_NOMEM ;
-	        if ((setp = new(nothrow) stype(n)) != np) {
+	        if ((setp = new(nt) stype(n)) != np) {
 	            rs = SR_OK ;
 	        } /* end if (new-stype) */
 	    } catch (...) {
@@ -118,11 +118,11 @@ int filerec::ifinish() noex {
 	    {
 		rs1 = finents() ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 	        delete setp ;
 	        setp = nullptr ;
-	    }
+	    } /* end */
 	} /* end if (open) */
 	return rs ;
 } /* end method (filerec::ifinish) */
@@ -151,7 +151,7 @@ int filerec::checkin(custat *sbp,cchar *fn) noex {
 		            f = ret.second ; /* 0=not_added, 1=added */
 		        } catch (...) {
 		            rs = SR_NOMEM ;
-		        }
+		        } /* end */
 		        if (rs < 0) {
 			    char *bp = cast_const<charp>(cp) ;
 			    umem.free(bp) ;
@@ -194,7 +194,7 @@ int filerec::finents() noex {
 void filerec::dtor() noex {
 	if (cint rs = finish ; rs < 0) nlikely {
 	    ulogerror("filerec",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end method (filerec::dtor) */
 
 filerec::operator int () noex {
