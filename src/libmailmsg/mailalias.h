@@ -123,7 +123,7 @@ typedef	MAILALIAS_CUR	mailalias_cur ;
 typedef	MAILALIAS_FI	mailalias_fi ;
 typedef	MAILALIAS_FL	mailalias_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	mailalias_open(mailalias *,cc *,cc *,int,mode_t,int) noex ;
 extern int	mailalias_getinfo(mailalias *,mailalias_info *) noex ;
