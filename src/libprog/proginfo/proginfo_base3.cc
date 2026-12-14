@@ -5,7 +5,7 @@
 /* program information */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUG	0		/* debugging */
+#define	CF_DEBUG	1		/* debugging */
 
 /* revision history:
 
@@ -58,6 +58,7 @@ module ;
 #include	<vardefs.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
+#include	<libdebug.h>		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
 #include	<prognamevar.hh>	/* LIBDAM */
 
 #include	"proginfo.hh"
@@ -106,21 +107,41 @@ statcexpr bool		f_debug		= CF_DEBUG ;
 /* exported subroutines */
 
 int proginfo_progdname(PI *pip) noex {
-	int		rs ;
-	if (pip->progdname.valp == nullptr) {
-	    if ((rs = proginfo_progename(pip)) >= 0) {
-	        if (ccp enp = pip->progename.valp) {
-	            ccharp	dp ; /* used-afterwards */
-	            if (int dl ; (dl = sfdirname(enp,-1,&dp)) > 0) {
-	                ccharpp vpp = &pip->progdname.valp ;
-	                rs = pip->setent(vpp,dp,dl) ;
-	            } /* end */
-	        } /* end if (non-null) */
-	    } /* end if (proginfo_progename) */
-	} else {
-	    rs = lenstr(pip->progdname.valp) ;
-	} /* end */
-	return rs ;
+    	cnullptr	np{} ;
+	int		rs = SR_FAULT ;
+	int		len = 0 ; /* return-value */
+	DEBUGPRINTF("ent\n") ;
+	if (pip) ylikely {
+	    if ((rs = pip->prs) >= 0) ylikely {
+		    DEBUGPRINTF("mid0\n") ;
+	        if (pip->progdname.vap == np) {
+		    DEBUGPRINTF("mid1\n") ;
+	            if ((rs = proginfo_progename(pip)) >= 0) {
+		    DEBUGPRINTF("mid2\n") ;
+	                if (ccp enp = pip->progename.vap) {
+	                    ccharp dp ; /* used-afterwards */
+		    DEBUGPRINTF("mid3 enp=%s\n",enp) ;
+	                    if (int dl ; (dl = sfdirname(enp,-1,&dp)) > 0) {
+	                        ccharpp vpp = &pip->progdname.vap ;
+				len = dl ;
+		    DEBUGPRINTF("mid4 len=%d\n",len) ;
+	                        rs = pip->setent(vpp,dp,dl) ;
+	                    } /* end */
+	                } /* end if (non-null) */
+	            } /* end if (proginfo_progename) */
+	        } else {
+	            len = lenstr(pip->progdname.vap) ;
+	        } /* end */
+	    } /* end if (valid) */
+	} /* end if (non-null) */
+	if_conex (f_debug) {
+	    if ((rs >= 0) && (len > 0)) {
+		DEBUGPRINTF("progdname=%s\n",pip->progdname.vap) ;
+	    }
+	}
+	if (rs < 0) pip->prs = rs ;
+	DEBUGPRINTF("ret rs=%d len=%d\n",rs,len) ;
+	return (rs >= 0) ? len : rs ;
 } /* end subroutine (proginfo_progdname) */
 
 
