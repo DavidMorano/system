@@ -70,7 +70,7 @@ typedef	LOOKADDR_SL	lookaddr_sf ;
 typedef	LOOKADDR_US	lookaddr_us ;
 typedef	LOOKADDR_UF	lookaddr_uf ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int lookaddr_start(lookaddr *,cchar *,cchar *) noex ;
 extern int lookaddr_userbegin(lookaddr *,lookaddr_us *,cchar *) noex ;
