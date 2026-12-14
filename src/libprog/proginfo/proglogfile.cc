@@ -114,21 +114,19 @@ int progloger_begin(PI *pip,cchar *lfn,userinfo *uip) noex {
 			    custime	dt = pip->daytime ;
 	                    cchar	*pn = pip->progname ;
 			    cchar	*sn = pip->searchname ;
-			    cchar	*vn = pip->version ;
+			    cchar	*vn = pip->progver ;
 	                    f_opened = true ;
 	                    pip->pfopen.logprog = true ;
-
-	                    if (pip->debuglevel > 0)
+	                    if (pip->debuglevel > 0) {
 	                        bprintf(pip->efp,"%s: lf=%s\n",pn,lfn) ;
-
-	                    if (pip->logsize > 0)
+			    }
+	                    if (pip->logsize > 0) {
 	                        logfile_cksize(lhp,pip->logsize) ;
-
+			    }
 	                    logfile_userinfo(lhp,uip,dt,sn,vn) ;
-
 	                } else if (isNotPresent(rs)) {
 	                    rs = SR_OK ;
-			}
+			} /* end */
 	            } /* end if */
 	        } /* end if */
 	    } /* end if (proglogfname) */
