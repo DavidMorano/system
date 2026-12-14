@@ -54,8 +54,9 @@
 #if	defined(OSNAME_Darwin) && (OSNAME_Darwin > 0)
 
 
-#include	<usys_darwinargz.h>
-#include	<usys_darwinexec.h>
+#include	<usys_darwinargz.hh>
+#include	<usys_darwinpath.hh>
+#include	<usys_darwinexec.hh>
 #include	<usysargz.hh>
 
 /*----------------------------------------------------------------------------*/
@@ -105,7 +106,7 @@ struct procset {
 typedef struct procset		procset_t ;
 #endif
 
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t sigsend(idtype_t,id_t,int) noex ;
     extern unixret_t sigsendset(procset_t *,int) noex ;
     extern unixret_t sigqueue(pid_t,int,const union sigval) noex ;
@@ -119,7 +120,7 @@ EXTERNC_end
 /* SIGWAITINFO begin */
 #if	(!defined(SYSHAS_SIGWAITINFO)) || (SYSHAS_SIGWAITINFO == 0)
 
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t sigwaitinfo(const sigset_t *,siginfo_t *) noex ;
     extern unixret_t sigtimedwait(const sigset_t *,siginfo_t *,
 	    		CTIMESPEC *) noex ;
@@ -160,7 +161,7 @@ typedef int	timer_t ;
 #define	TIMER_ABSTIME	1		/* hack! */
 #endif
 
-EXTERNC_begin
+EXTERNC_beg
     extern errno_t timer_create(clockid_t,SIGEVENT *,timer_t *) noex ;
     extern errno_t timer_delete(timer_t) noex ;
     extern errno_t timer_settime(timer_t,int,CITIMERSPEC *,ITIMERSPEC *) noex ;
@@ -186,7 +187,7 @@ EXTERNC_end
 #define	PTC		pthread_cond_t
 #endif
 
-EXTERNC_begin
+EXTERNC_beg
     extern errno_t pthread_cond_reltimedwait_np(PTC *,PTM *,CTIMESPEC *) noex ;
 EXTERNC_end
 
@@ -206,7 +207,7 @@ EXTERNC_end
 
 #ifndef	DECLARATION_PTHREADMUTEXATTR
 #define	DECLARATION_PTHREADMUTEXATTR
-EXTERNC_begin
+EXTERNC_beg
     extern errno_t pthread_mutexattr_setrobust_np(PTMA *,int) noex ;
     extern errno_t pthread_mutexattr_getrobust_np(PTMA *,int *) noex ;
 EXTERNC_end
@@ -232,7 +233,7 @@ EXTERNC_end
 
 #ifndef	DECLARATION_MEMCNTL
 #define	DECLARATION_MEMCNTL
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t memcntl(void *,size_t,int,void *,int,int) noex ;
 EXTERNC_end
 #endif /* DECLARATION_MEMCNTL */
@@ -248,7 +249,7 @@ EXTERNC_end
 
 #ifndef	DECLARATION_SEMINIT
 #define	DECLARATION_SEMINIT
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t darwinsem_init(sem_t *,int,unsigned int) noex ;
     extern unixret_t darwinsem_destroy(sem_t *) noex ;
 EXTERNC_end
@@ -285,7 +286,7 @@ EXTERNC_end
 #ifdef	COMMENT /* should not be necessary on Darwin */
 #ifndef	DECLARATION_RENAME
 #define	DECLARATION_RENAME
-EXTERNC_begin
+EXTERNC_beg
     extern unixret_t rename(cchar *,cchar *) noex ;
 EXTERNC_end
 #endif
