@@ -33,7 +33,7 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_ataccess	(int,cchar *,int,int) noex ;
 extern int u_atperm	(int,cchar *,int) noex ;
