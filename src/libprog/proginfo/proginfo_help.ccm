@@ -1,0 +1,85 @@
+/* proginfo_help MODULE (primary) */
+/* charset=ISO8859-1 */
+/* lang=C++20 */
+
+/* print out a help file if we have one */
+/* version %I% last-modified %G% */
+
+#define	CF_DEBUG	0		/* debugging */
+
+/* revision history:
+
+	= 1998-11-01, David A­D­ Morano
+	The subroutine was written to get some common code for the
+	printing of help files.
+
+*/
+
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
+
+/*******************************************************************************
+
+	Name:
+	piprhelp
+
+	Description:
+	This subroutine will search for a program helpfile and print
+	it out (by default to STDOUT).  A root filename is supplied
+	(usually 'help') but along with a program root.  The
+	"standard" places within the program root directory tree
+	are scanned for the help file.
+
+	Synopsis:
+	int piprhelp(PI *pip,cchar *sn,cchar *hfname) noex
+
+	Arguments:
+	pip		program root directory path
+	sn		program search name
+	hfname		program help filename
+
+	Returns:
+	>=0		OK
+	<0		error (system-return)
+
+*******************************************************************************/
+
+module ;
+
+#include	<envstandards.h>	/* MUST be first to configure */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<new>			/* C++STD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<ucmem.h>		/* LIBUC */
+#include	<ucopen.h>		/* LIBUC */
+#include	<ucdesc.h>		/* LIBUC */
+#include	<ucfileop.h>		/* LIBUC */
+#include	<ucstream.hh>		/* LIBUC */
+#include	<bufsizeget.h>		/* LIBUC */
+#include	<bufsizevar.hh>		/* LIBUC */
+#include	<getx.h>		/* LIBUC |getnodedomain(3uc)| */
+#include	<vecstr.h>		/* LIBUC */
+#include	<expcook.h>		/* LIBUC */
+#include	<snx.h>			/* LIBUC */
+#include	<sfx.h>			/* LIBUC */
+#include	<rmx.h>			/* LIBUC */
+#include	<mkpathx.h>		/* LIBUC */
+#include	<permx.h>		/* LIBUC */
+#include	<isnot.h>		/* LIBUC */
+#include	<mkchar.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+#include	<libdebug.h>		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
+#include	<proginfo.hh>
+
+
+export module proginfo.help ;
+
+import proginfo.base ;
+
+export {
+    int piprinthelp(PI *,cchar *,cchar * = nullptr) noex ;
+} /* end export */
+
+
