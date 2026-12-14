@@ -46,8 +46,7 @@ LIBS +=
 
 USYSBASIC_OBJ += usysbasic0.o usysbasic1.o usysbasic2.o
 USYSBASIC_OBJ += usysbasic3.o usysbasic4.o usysbasic5.o
-USYSBASIC_OBJ += usysbasic6.o
-
+USYSBASIC_OBJ += usysbasic6.o usysbasic7.o
 
 OBJ00_UMODS = valuelims.o 
 OBJ01_UMODS = builtin.o
@@ -255,6 +254,7 @@ usysbasic3.o:		usysbasic3.cc usysbasic0.o
 usysbasic4.o:		usysbasic4.cc usysbasic0.o
 usysbasic5.o:		usysbasic5.cc usysbasic0.o
 usysbasic6.o:		usysbasic6.cc usysbasic0.o
+usysbasic7.o:		usysbasic7.cc usysbasic0.o
 
 # NUMBASEDIGS (module)
 numbasedigs.o:		numbasedigs.ccm
