@@ -41,7 +41,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_dup(int) noex ;
     extern int u_dups(int,int) noex ;
     extern int u_dup2(int,int) noex ;
