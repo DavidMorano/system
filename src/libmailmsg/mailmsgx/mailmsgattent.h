@@ -43,7 +43,7 @@ struct mailmsgattent_head {
 
 typedef MAILMSGATTENT	mailmsgattent ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsgattent_start(mailmsgattent *,cc *,cc *,cc *,int) noex ;
 extern int mailmsgattent_type(mailmsgattent *,mimetypes *) noex ;
