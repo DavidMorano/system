@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* get the Present-Working-Directory (PWD) of the process */
+/* |strwcpy| subroutine */
 /* version %I% last-modified %G% */
 
 
@@ -18,6 +18,7 @@
 /*******************************************************************************
 
 	Names:
+	strwcpy
 
 	Description:
 
