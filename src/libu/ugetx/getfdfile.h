@@ -38,7 +38,7 @@
 #endif
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	getfdfile(cchar *,int) noex ;
 
