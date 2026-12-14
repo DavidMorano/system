@@ -57,6 +57,7 @@ module ;
 #include	<bufsizeget.h>		/* LIBUC */
 #include	<buffer.h>		/* LIBUC */
 #include	<hash.h>		/* LIBUC |hashmunch(3uc)| */
+#include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"proginfo.hh"
@@ -129,44 +130,45 @@ export {
 /* local subroutines */
 
 local int mkrand_light(PI *pip) noex {
-    	cnullptr	np{} ;
 	const pid_t	pid = getppid() ;
-	ulong		rv = 0 ;
-	ulong		v ;
-	int		rs = SR_OK ;
-	int		rs1 ;
-	if_constexpr (f_comment) {
-	    v = gethostid() ;
-	    rv ^= (v << 32) ;
-	} /* end if_constexpr (f_comment) */
-	{
-	    v = pip->uid ;
-	    rv ^= (v << 32) ;
-	}
-	{
-	    v = ulong(pid) ;
-	    rv += (v << 16) ;
-	}
-	{
-	    v = pip->pid ;
-	    rv += v ;
-	}
-	if (TIMEVAL tod ; (rs1 = uc_gettimeofday(&tod,np)) >= 0) {
-	    v = tod.tv_sec ;
-	    rv ^= (v << 32) ;
-	    rv ^= tod.tv_usec ;
-	    rv ^= rs1 ;
-	} else {
-	    v = pip->daytime ;
-	    rv ^= (v << 32) ;
-	}
-	{
-	   v = pip->serial ;
-	   rv += v ;
-	}
-	if (rs >= 0) {
-	    pip->randvar += rv ;
-	}
+    	cnullptr	np{} ;
+	int		rs ;
+	if ((rs = pip->retxid) >= 0) {
+	    ulong	rv = 0 ; /* resulting-value */
+	    ulong	v ;
+	    if_constexpr (f_comment) {
+	        v = gethostid() ;
+	        rv ^= (v << 32) ;
+	    } /* end if_constexpr (f_comment) */
+	    {
+	        v = pip->ruid ;
+	        rv ^= (v << 16) ;
+	    }
+	    {
+	        v = pip->rgid ;
+	        rv ^= (v << 32) ;
+	    }
+	    {
+	        v = ulong(pid) ;
+	        rv += (v << 16) ;
+	    }
+	    {
+	        v = pip->pid ;
+	        rv += v ;
+	    }
+	    if (TIMEVAL tod ; (rs = uc_gettimeofday(&tod,np)) >= 0) {
+	        rv ^= (tod.tv_sec << 32) ;
+	        rv ^= (tod.tv_usec << 0) ;
+	        rv ^= rs ;
+	    } /* end if (uc_gettimeofday) */
+	    {
+	       v = pip->serial ;
+	       rv += v ;
+	    }
+	    if (rs >= 0) {
+	        pip->randvar += rv ;
+	    } /* end */
+	} /* end if (retxid) */
 	return rs ;
 } /* end subroutine (mkrand_light) */
 
