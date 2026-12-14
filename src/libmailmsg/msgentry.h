@@ -68,7 +68,7 @@ struct msgentry_head {
 typedef MSGENTRY	msgentry ;
 typedef MSGENTRY_FL	msgentry_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	msgentry_start		(msgentry *) noex ;
 extern int	msgentry_finish		(msgentry *) noex ;
