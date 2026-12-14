@@ -27,19 +27,19 @@
 #include	<cmporders.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	cmpvstrbc(cchar **,cchar **) noex ;
     extern int	cmpvstric(cchar **,cchar **) noex ;
     extern int	cmpvstrfc(cchar **,cchar **) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	cmpvstrbcx(cchar **,cchar **,cmporders) noex ;
     extern int	cmpvstricx(cchar **,cchar **,cmporders) noex ;
     extern int	cmpvstrfcx(cchar **,cchar **,cmporders) noex ;
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int cmpvstrbco(cchar **s1pp,cchar **s2pp) noex {
 	return cmpvstrbcx(s1pp,s2pp,cmporder_obverse) ;
     } /* end */
@@ -48,7 +48,7 @@ EXTERNC_begin
     } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int cmpvstrico(cchar **s1pp,cchar **s2pp) noex {
 	return cmpvstricx(s1pp,s2pp,cmporder_obverse) ;
     } /* end */
@@ -57,7 +57,7 @@ EXTERNC_begin
     } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int cmpvstrfco(cchar **s1pp,cchar **s2pp) noex {
 	return cmpvstrfcx(s1pp,s2pp,cmporder_obverse) ;
     } /* end */
@@ -66,7 +66,7 @@ EXTERNC_begin
     } /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int cmpvstr(cchar **s1pp,cchar **s2pp) noex {
 	return cmpvstrbc(s1pp,s2pp) ;
     } /* end */
