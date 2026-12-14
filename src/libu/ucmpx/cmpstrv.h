@@ -22,7 +22,7 @@
 #include	<cmpstrvw.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int	cmpstrv		(cchar *,cchar *) noex ;
 extern int	cmpstrvø	(cchar *,cchar *) noex ;
 EXTERNC_end
