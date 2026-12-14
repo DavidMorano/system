@@ -5,7 +5,7 @@
 /* program information */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUG	0		/* debugging */
+#define	CF_DEBUG	1		/* debugging */
 
 /* revision history:
 
@@ -58,8 +58,8 @@ module ;
 #include	<strn.h>		/* LIBUC */
 #include	<strw.h>		/* LIBUC */
 #include	<sncpy.h>		/* LIBUC */
-#include	<matstr.h>		/* LIBUC */
 #include	<hasx.h>		/* LIBUC */
+#include	<xidend.hh>		/* LIBU */
 #include	<vardefs.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -148,19 +148,14 @@ local int proginfo_dtor(PI *op) noex {
 	return rs ;
 } /* end subroutine (proginfo_dtor) */
 
-local int	proginfo_hargz	(PI *) noex ;		/* helper */
-local int	proginfo_hver	(PI *,cchar *) noex ;	/* helper */
-local int	proginfo_setdefnames(PI *) noex ;	/* helper */
+local int	proginfo_procargz	(PI *) noex ;		/* helper */
+local int	proginfo_procver	(PI *,cchar *) noex ;	/* helper */
+local int	proginfo_procdefs	(PI *) noex ;	/* helper */
 
 #ifdef	COMMENT
 local int	proginfo_setdefdn(PI *) noex ;
 local int	proginfo_setdefpn(PI *) noex ;
 #endif
-
-local ccharp	char_progname	(PI *) noex ;
-local ccharp	char_progename	(PI *) noex ;
-local ccharp	char_progdname	(PI *) noex ;
-local ccharp	char_rootdname	(PI *) noex ;
 
 [[maybe_unused]]
 local bool	hasourbad(cchar *,int) noex ;
@@ -189,11 +184,11 @@ int proginfo::pstart(int ac,mainv av,mainv ev,ccp v) noex {
 	    if ((rs = sdp->start(vn,vo)) >= 0) ylikely {
 	        if ((rs = idp->load) >= 0) ylikely {
 	            if ((rs = proginfo_pwd(this)) >= 0) ylikely {
-		        if ((rs = proginfo_hargz(this)) >= 0) ylikely {
-	                    if ((rs = proginfo_setdefnames(this)) >= 0) {
-			        rs = proginfo_hver(this,v) ;
+		        if ((rs = proginfo_procargz(this)) >= 0) ylikely {
+	                    if ((rs = proginfo_procdefs(this)) >= 0) {
+			        rs = proginfo_procver(this,v) ;
 	                    }
-	                } /* end if (proginfo_hargz) */
+	                } /* end if (proginfo_procargz) */
 	            } /* end if (pwd) */
 		} /* end if (ids_start) */
 	        if (rs < 0) {
@@ -250,6 +245,19 @@ int proginfo::pretpid() noex {
 	return rs ;
 } /* end method (proginfo:pretpid) */
 
+int proginfo::pretxid() noex {
+    	int		rs = SR_OK ;
+	{
+	    ruid = getruid() ;
+	    rgid = getrgid() ;
+	}
+	{
+	    euid = geteuid() ;
+	    egid = getegid() ;
+	}
+	return rs ;
+} /* end method (proginfo:pretxid) */
+
 int proginfo::pncpu() noex {
 	int		rs ;
 	if ((rs = ncpus) == 0) {
@@ -258,19 +266,19 @@ int proginfo::pncpu() noex {
 	return rs ;
 } /* end method (proginfo::pncpu) */
 
-int proginfo::setent(cchar **epp,cchar *valp,int vall) noex {
+int proginfo::setent(cchar **epp,cchar *vap,int vall) noex {
 	int		rs = SR_BUGCHECK ;
 	int		len = 0 ;
 	if (sdp) ylikely {
 	    rs = SR_FAULT ;
-	    if (int oi = -1 ; epp && valp) ylikely {
+	    if (int oi = -1 ; epp && vap) ylikely {
 		rs = SR_OK ;
 	        if (*epp) {
 	            oi = sdp->findaddr(*epp) ;
 	        }
-	        if (valp) {
-	            len = lenstr(valp,vall) ;
-	            rs = sdp->store(valp,len,epp) ;
+	        if (vap) {
+	            len = lenstr(vap,vall) ;
+	            rs = sdp->store(vap,len,epp) ;
 	        } else {
 	            *epp = nullptr ;
 	        } /* end */
@@ -283,28 +291,23 @@ int proginfo::setent(cchar **epp,cchar *valp,int vall) noex {
 } /* end subroutine (proginfo::setentry) */
 
 int proginfo::setversion(ccharp ver) noex {
-	int		rs = SR_FAULT ;
-	if (ver) ylikely {
-	    ccharpp vpp = &version ;
-	    rs = setent(vpp,ver) ;
-	} /* end */
-	return rs ;
+    	return proginfo_procver(this,ver) ;
 } /* end subroutine (proginfo::setversion) */
 
-int proginfo::setbanner(cchar *valp) noex {
+int proginfo::setbanner(cchar *vap) noex {
 	int		rs = SR_FAULT ;
-	if (valp) ylikely {
+	if (vap) ylikely {
 	    ccharpp vpp = &banner ;
-	    rs = setent(vpp,valp,-1) ;
+	    rs = setent(vpp,vap,-1) ;
 	} /* end */
 	return rs ;
 } /* end subroutine (proginfo_setbanner) */
 
 #ifdef	COMMENT
-int proginfo::setsearch(cchar *var,cchar *valp) noex {
+int proginfo::setsearch(cchar *var,cchar *vap) noex {
 	int		rs = SR_FAULT ;
 	int		cl = -1 ;
-	cchar		*cp = valp ;
+	cchar		*cp = vap ;
 
 	if ((cp == nullptr) && (var != nullptr)) {
 	    cp = getourenv(envv,var) ;
@@ -508,7 +511,7 @@ int proginfo_pwd(PI *pip) noex {
 int proginfo_progpname(PI *pip) noex {
     	int		rs ;
 	int		rs1 ;
-	if (pip->progname.valp == nullptr) {
+	if (pip->progname.vap == nullptr) {
 	    if (charp nbuf ; (rs = mem.mn(&nbuf)) >= 0) ylikely {
 	        cint	ac = pip->argc ;
 	        mainv	av = pip->argv ;
@@ -516,12 +519,12 @@ int proginfo_progpname(PI *pip) noex {
 	        cint	nlen = rs ;
 	        if (cchar *pn = prognamevar(ac,av,ev)) {
 		    if (cchar *rp ; (rs = pip->setent(&rp,pn)) >= 0) {
-		        pip->progname.valp = rp ;
+		        pip->progname.vap = rp ;
 		    } /* end if */
 	        } else {
 		    if ((rs = u_progname(nbuf,nlen)) >= 0) {
 		        if (cchar *rp ; (rs = pip->setent(&rp,nbuf,rs)) >= 0) {
-		            pip->progname.valp = rp ;
+		            pip->progname.vap = rp ;
 		        } /* end if */
 		    } /* end if */
 	        } /* end if */
@@ -529,7 +532,7 @@ int proginfo_progpname(PI *pip) noex {
 	        if (rs >= 0) rs = rs1 ;
 	    } /* end if (m-a-f) */
 	} else {
-	    rs = lenstr(pip->progname.valp) ;
+	    rs = lenstr(pip->progname.vap) ;
 	} /* end */
 	return rs ;
 } /* end subroutine (proginfo_progpname) */
@@ -539,8 +542,8 @@ int proginfo_getpname(PI *pip,char *rbuf,int rlen) noex {
 	if (pip && rbuf) ylikely {
 	    rbuf[0] = eos ;
 	    if ((rs = proginfo_progpname(pip)) >= 0) ylikely {
-	        if (pip->progname.valp) {
-	            rs = sncpy(rbuf,rlen,pip->progname.valp) ;
+	        if (pip->progname.vap) {
+	            rs = sncpy(rbuf,rlen,pip->progname.vap) ;
 	        } /* end */
 	    } /* end */
 	} /* end if (non-null) */
@@ -552,8 +555,8 @@ int proginfo_getename(PI *pip,char *rbuf,int rlen) noex {
 	if (pip && rbuf) ylikely {
 	    rbuf[0] = eos ;
 	    if ((rs = proginfo_progename(pip)) >= 0) ylikely {
-	        if (pip->progename.valp) {
-	            rs = sncpy(rbuf,rlen,pip->progename.valp) ;
+	        if (pip->progename.vap) {
+	            rs = sncpy(rbuf,rlen,pip->progename.vap) ;
 	        } /* end */
 	    } /* end */
 	} /* end if (non-null) */
@@ -612,25 +615,38 @@ int proginfo_nodename(PI *pip) noex {
 
 /* local subroutines */
 
-#ifdef	COMMENT
-local int proginfo_setdefnames(PI *pip) noex {
+local int proginfo_procargz(PI *pip) noex {
+    	int		rs = SR_OK ;
+	(void) pip ;
+	return rs ;
+} /* end subroutine (proginfo_procargz) */
+
+local int proginfo_procdefs(PI *pip) noex {
+    	cnullptr	np{} ;
 	int		rs = SR_OK ;
-	if (pip->progname == nullptr) {
+	DEBUGPRINTF("ent\n") ;
+	if (pip->progname == np) {
+	    DEBUGPRINTF("pn=%s \n",ccp(pip->progname)) ;
 	    if ((rs = proginfo_progename(pip)) >= 0) {
-	        if (pip->progename != nullptr) {
-	            rs = proginfo_setprogname(pip,pip->progename) ;
+	    DEBUGPRINTF("mid1 rs=%d\n",rs) ;
+	        if (pip->progename) {
+	    DEBUGPRINTF("mid2 rs=%d\n",rs) ;
+	            rs = proginfo_progpname(pip) ;
 	        }
 	    }
 	} /* end if */
+	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
-} /* end subroutine (proginfo_setdefnames) */
-#else /* COMMENT */
-local int proginfo_setdefnames(PI *pip) noex {
-	int		rs = SR_OK ;
-	(void) pip ;
+} /* end subroutine (proginfo_procdefs) */
+
+local int proginfo_procver(PI *pip,ccharp v) noex {
+    	int		rs = SR_OK ;
+	if (v) {
+	    ccharpp vpp = &pip->progver ;
+	    rs = pip->setent(vpp,v) ;
+	} /* end if (non-null) */
 	return rs ;
-} /* end subroutine (proginfo_setdefnames) */
-#endif /* COMMENT */
+} /* end subroutine (proginfo_procver) */
 
 #ifdef	COMMENT
 /* Set Default (program) Directory-Name */
@@ -641,7 +657,7 @@ local int proginfo_setdefdn(PI *pip) noex {
 	    cchar	*cp ;
 	    if ((rs >= 0) && (pip->progename != nullptr)) {
 	        if ((cl = sfdirname(pip->progename,-1,&cp)) > 0) {
-	            cchar	**vpp = &pip->progdname ;
+	            ccharpp vpp = &pip->progdname ;
 	            rs = pip->setent(vpp,cp,cl) ;
 	        }
 	    } /* end if */
@@ -653,8 +669,9 @@ local int proginfo_setdefdn(PI *pip) noex {
 #ifdef	COMMENT
 /* Set Default Program-Name */
 local int proginfo_setdefpn(PI *pip) noex {
+    	cnullptr	np{} ;
 	int		rs = SR_OK ;
-	if (pip->progname == nullptr) {
+	if (pip->progname == np) {
 	    if (ccp progename = pip->progename) {
 	        cchar	*cp ;
 	        if (int cl ; (cl = sfbasename(progename,-1,&cp)) > 0) {
@@ -664,8 +681,8 @@ local int proginfo_setdefpn(PI *pip) noex {
 	                cl = -1 ;
 	            }
 	        } /* end */
-	        if ((cp != nullptr) && (cl != 0)) {
-	            cchar	**vpp = &pip->progdname ;
+	        if ((cp != np) && (cl != 0)) {
+	            ccharpp vpp = &pip->progdname ;
 	            rs = pip->setent(vpp,cp,cl) ;
 	        } /* end */
 	    } /* end if */
@@ -691,7 +708,7 @@ proginfo_hwser::operator uint () noex {
 } /* end */
 
 proginfo::proginfo(int ac,con mainv av,con mainv ev) noex {
-    	DEBUGPRINTF("ent\n") ;
+    	DEBUGPRINTF("CTOR ent\n") ;
     	prs		= 0 ; /* previous-return-status */
 	argc		= ac ;
 	argv		= av ;
@@ -705,10 +722,15 @@ proginfo::proginfo(int ac,con mainv av,con mainv ev) noex {
 	pwdlen		= 0 ;
 	pm		= -1 ;
 	pid		= pid_t(-1) ;
+	ruid		= uidend ;
+	rgid		= gidend ;
+	euid		= uidend ;
+	egid		= gidend ;
 	eprint.init	(this,0) ;
 	start		(this) ;
 	hwserial	(this) ;
 	retpid		(this,proginfomem_retpid) ;
+	retxid		(this,proginfomem_retxid) ;
 	ncpu		(this,proginfomem_ncpu) ;
 	uinfo		(this,proginfomem_uinfo) ;
 	finish		(this,proginfomem_finish) ;
@@ -716,7 +738,7 @@ proginfo::proginfo(int ac,con mainv av,con mainv ev) noex {
 	progename	(this,proginfomem_progename) ;
 	progdname	(this,proginfomem_progdname) ;
 	rootdname	(this,proginfomem_rootdname) ;
-    	DEBUGPRINTF("ret\n") ;
+    	DEBUGPRINTF("CTOR ret\n") ;
 } /* end ctor (proginfo::proginfo) */
 
 void proginfo::args(int ac,mainv av,mainv ev) noex {
@@ -771,6 +793,9 @@ int proginfo_co::operator () (int) noex {
 	    case proginfomem_retpid:
 		rs = op->pretpid() ;
 		break ;
+	    case proginfomem_retxid:
+		rs = op->pretxid() ;
+		break ;
 	    case proginfomem_ncpu:
 		rs = op->pncpu() ;
 		break ;
@@ -784,86 +809,6 @@ int proginfo_co::operator () (int) noex {
 	} /* end if (non-null) */
 	return rs ;
 } /* end method (proginfo_co::operator) */
-
-proginfo_ccharp::operator ccharp () noex {
-    	ccharp	rp = nullptr ;
-	switch (w) {
-	case proginfomem_progname:
-	    rp = char_progname(op) ;
-	    break ;
-	case proginfomem_progename:
-	    rp = char_progename(op) ;
-	    break ;
-	case proginfomem_progdname:
-	    rp = char_progdname(op) ;
-	    break ;
-	case proginfomem_rootdname:
-	    rp = char_rootdname(op) ;
-	    break ;
-	} /* end switch */
-	return rp ;
-} /* end method (proginfo_ccharp::operator) */
-
-local int proginfo_hargz(PI *pip) noex {
-    	int		rs = SR_OK ;
-	if ((pip->argc > 0) && pip->argv) {
-	    pip->argz = pip->argv[0] ;
-	} /* end if */
-	return rs ;
-} /* end subroutine (proginfo_hargz) */
-
-local int proginfo_hver(PI *pip,cchar *v) noex {
-    	int		rs = SR_OK ;
-	if (v) ylikely {
-	    ccharpp vpp = &pip->version ;
-	    rs = pip->setent(vpp,v) ;
-	} /* end */
-	return rs ;
-} /* end subroutine (proginfo_hver) */
-
-local ccharp char_progname(PI *pip) noex {
-    	ccharp		rp ;
-	if ((rp = pip->progname.valp) == nullptr) {
-	    if (int rs = proginfo_progpname(pip) ; rs >= 0) {
-	        rp = pip->progname.valp ;
-	        pip->prs = rs ;
-	    } /* end if (proginfo_progpname) */
-	} /* end if (needed) */
-	return rp ;
-} /* end subroutine (char_progname) */
-
-local ccharp char_progename(PI *pip) noex {
-    	ccharp		rp ;
-	if ((rp = pip->progename.valp) == nullptr) {
-	    if (int rs = proginfo_progename(pip) ; rs >= 0) {
-	        rp = pip->progename.valp ;
-	        pip->prs = rs ;
-	    } /* end if (proginfo_progename) */
-	} /* end if (needed) */
-	return rp ;
-} /* end subroutine (char_progename) */
-
-local ccharp char_progdname(PI *pip) noex {
-    	ccharp		rp ;
-	if ((rp = pip->progdname.valp) == nullptr) {
-	    if (int rs = proginfo_progdname(pip) ; rs >= 0) {
-	        rp = pip->progdname.valp ;
-	        pip->prs = rs ;
-	    } /* end if (proginfo_progdname) */
-	} /* end if (needed) */
-	return rp ;
-} /* end subroutine (char_progdname) */
-
-local ccharp char_rootdname(PI *pip) noex {
-    	ccharp		rp ;
-	if ((rp = pip->rootdname.valp) == nullptr) {
-	    if (int rs = proginfo_rootdname(pip) ; rs >= 0) {
-	        rp = pip->rootdname.valp ;
-	        pip->prs = rs ;
-	    } /* end if (proginfo_rootdname) */
-	} /* end if (needed) */
-	return rp ;
-} /* end subroutine (char_rootdname) */
 
 local bool hasourbad(cchar *sp,int sl) noex {
 	bool		f = true ;
