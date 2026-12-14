@@ -42,7 +42,7 @@ struct hdrctype_head {
 typedef HDRCTYPE	hdrctype ;
 typedef	HDRCTYPE_T	hdrctype_t ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int hdrctype_decode(hdrctype *,cchar *,int) noex ;
 
