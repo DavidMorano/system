@@ -34,7 +34,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_lockfile(int,int,off_t,off_t,int) noex ;
 
