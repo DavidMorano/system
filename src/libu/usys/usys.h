@@ -36,10 +36,15 @@
 
 
 #include	<envstandards.h>	/* ordered first to configure */
+#include	<clanguage.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
 
+/* general */
 #include	<usys_typedefs.h>	/* should be ordered first */
 
-/* geneal particular OS decisions */
+/* general particular OS decisions */
 #include	<usys_xxx.h>
 #include	<usys_sunos.h>
 #include	<usys_darwin.h>
@@ -48,6 +53,7 @@
 /* utilities */
 #include	<usys_execname.hh>
 #include	<usys_hasx.h>
+#include	<usys_isnot.hh>
 #include	<usys_lenstr.hh>
 #include	<usys_umaxmsglen.h>
 #include	<usys_onc.hh>
