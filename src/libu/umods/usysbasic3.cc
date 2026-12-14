@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* get the Present-Working-Directory (PWD) of the process */
+/* |sncpy1| subroutine */
 /* version %I% last-modified %G% */
 
 
@@ -18,6 +18,7 @@
 /*******************************************************************************
 
 	Names:
+	sncpy1
 
 	Description:
 
@@ -73,6 +74,7 @@ int sncpy1(char *dp,int dl,cchar *sp) noex {
 		for (rl = 0 ; (rl < dl) && *sp ; rl += 1) {
 		    *dp++ = *sp++ ;
 		} /* end for */
+		*dp = eos ;
 		if ((rl == dl) && *sp) {
 		    rs = SR_OVERFLOW ;
 		} /* end if (error) */
