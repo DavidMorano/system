@@ -157,7 +157,7 @@ int proglog_intro(PI *pip,userinfo *uip) noex {
 	            if (uip) {
 		        custime	dt = pip->daytime ;
 		        cchar	*pn = pip->progname ;
-		        cchar	*ver = pip->version ;
+		        cchar	*ver = pip->progver ;
 	                rs = logfile_userinfo(lfp,uip,dt,pn,ver) ;
 		        wlen += rs ;
 	            } /* end if (non-null) */
