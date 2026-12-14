@@ -41,16 +41,16 @@
 module ;
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
-#include	<new>
-#include	<utility>		/* |pair(3c++)| */
-#include	<unordered_set>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usyscalls.h>
-#include	<ulogerror.h>
-#include	<localmisc.h>
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<new>			/* CSTD */
+#include	<utility>		/* C++STD |pair(3c++)| */
+#include	<unordered_set>		/* C++STD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<ulogerror.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
 module filerec ;
 
@@ -58,8 +58,6 @@ module filerec ;
 
 
 /* imported namespaces */
-
-using std::nothrow ;			/* constant */
 
 
 /* local typedefs */
@@ -88,14 +86,14 @@ using std::nothrow ;			/* constant */
 
 /* local subroutines (methods) */
 
-int filerec::curbegin(filerec_cur *curp) noex {
+int filerec::curbeg(filerec_cur *curp) noex {
 	int		rs = SR_NOTOPEN ;
 	if (setp && curp) ylikely {
 	    rs = SR_OK ;
 	    curp->it = setp->begin() ;
 	} /* end if (valid) */
 	return rs ;
-} /* end method (filerec::curbegin) */
+} /* end method (filerec::curbeg) */
 
 int filerec::curend(filerec_cur *curp) noex {
 	int		rs = SR_NOTOPEN ;
