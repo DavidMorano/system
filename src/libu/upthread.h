@@ -39,7 +39,7 @@
 
 #ifndef	TYPEDEF_VOIDF
 #define	TYPEDEF_VOIDF
-EXTERNC_begin
+EXTERNC_beg
 typedef void (*void_f)() noex ;
 EXTERNC_end
 #endif /* TYPEDEF_VOIDF */
