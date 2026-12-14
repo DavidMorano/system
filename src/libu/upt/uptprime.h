@@ -26,7 +26,7 @@
 #include	<pta.h>			/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef int (*uptsub_f)(void *) noex ;
 
