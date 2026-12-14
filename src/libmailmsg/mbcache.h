@@ -132,7 +132,7 @@ typedef	MBCACHE_FL	mbcache_fl ;
 typedef	MBCACHE_SCAN	mbcache_scan ;
 typedef	MBCACHE_INFO	mbcache_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mbcache_start(mbcache *,cchar *,int,mailbox *) noex ;
 extern int mbcache_mbfile(mbcache *,char *,int) noex ;
