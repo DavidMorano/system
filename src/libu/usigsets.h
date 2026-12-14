@@ -25,7 +25,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int u_sigsetempty	(mut sigset_t *) noex ;
     extern int u_sigsetfill	(mut sigset_t *) noex ;
     extern int u_sigsetadd	(mut sigset_t *,int) noex ;
