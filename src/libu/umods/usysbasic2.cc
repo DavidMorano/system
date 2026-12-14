@@ -39,7 +39,6 @@
 	>=0		length of returned string in user buffer
 	<0		error (system-return)
 
-
 *******************************************************************************/
 
 module ;
