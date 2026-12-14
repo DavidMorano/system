@@ -58,7 +58,7 @@
 
 #include	"usysargz.hh"		/* |usys:usysargz(3u)| */
 #include	"usys_darwin.h"
-#include	"usys_darwinargz.h"
+#include	"usys_darwinargz.hh"
 
 import libutil ;			/* |lenstr(3u)| */
 
@@ -74,7 +74,7 @@ namespace usys {
 	    if (alen > 0) ylikely {
 	        if (static cint	rsa = argz_data ; (rs = rsa) >= 0) {
 	            rs = argz_data.get(abuf,alen) ;
-	        }
+	        } /* end if (usysargz) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
@@ -83,11 +83,11 @@ namespace usys {
 	int		rs = SR_FAULT ;
 	if (rpp) ylikely {
 	    if (static cint rsa = argz_data ; (rs = rsa) >= 0) {
-	        *rpp = argz_data.name ;
-		rs = lenstr(argz_data.name) ;
+	        *rpp = argz_data.nbuf ;
+		rs = lenstr(argz_data.nbuf) ;
 	    } else {
 	        ulogerror("darwin_argzget",rs,"usysargz") ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
     } /* end subrouine (darwin_argzget) */
