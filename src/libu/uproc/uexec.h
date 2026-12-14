@@ -39,7 +39,7 @@
 #include	<usupport.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
 extern int u_execve	(cchar *,mainv,mainv) noex ;
 extern int u_execv	(cchar *,mainv) noex ;
 extern int u_execvp	(cchar *,mainv) noex ;
