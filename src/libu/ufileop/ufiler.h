@@ -39,7 +39,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_access(cchar *,int) noex ;
 extern int u_chdir(cchar *) noex ;
