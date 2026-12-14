@@ -22,6 +22,7 @@
   	Names:
 	u_timezone
 	u_tzname
+	u_tzabbr
 
 	Description:
 	These subroutines retrieve information about the current
