@@ -33,7 +33,7 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_connect(int,cvoid *,int) noex ;
 
