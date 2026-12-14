@@ -47,7 +47,7 @@ struct emainfo_head {
 
 typedef	EMAINFO		emainfo ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	emainfo_load(emainfo *,cchar *,int) noex ;
 extern int	emainfo_mktype(emainfo *,mailaddrtypes,char *,int) noex ;
