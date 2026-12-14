@@ -46,7 +46,7 @@ struct lkmail_head {
 typedef	LKMAIL		lkmail ;
 typedef	LKMAIL_IDS	lkmail_ids ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int lkmail_start(lkmail *,lkmail_ids *,cchar *) noex ;
 extern int lkmail_create(lkmail *) noex ;
