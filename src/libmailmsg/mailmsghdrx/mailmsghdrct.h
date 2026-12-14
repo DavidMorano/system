@@ -42,7 +42,7 @@ struct mailmsghdrct_head {
 typedef	MAILMSGHDRCT		mailmsghdrct ;
 typedef	MAILMSGHDRCT_PAR	mailmsghdrct_par ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsghdrct_start(mailmsghdrct *,cchar *,int) noex ;
 extern int mailmsghdrct_paramget(mailmsghdrct *,int,
