@@ -990,21 +990,15 @@ local int locinfo_finish(LOCINFO *lip)
 }
 /* end subroutine (locinfo_finish) */
 
-
-local int locinfo_outadd(LOCINFO *lip,cchar *vp,int vl)
-{
+local int locinfo_outadd(LOCINFO *lip,cchar *vp,int vl) noex {
 	PROGINFO	*pip = lip->pip ;
-	cint	nrs = SR_NOTFOUND ;
 	int		rs ;
-
 	if (pip == NULL) return SR_FAULT ;
-	if ((rs = hdbstr_fetch(&lip->addrs,vp,vl,NULL,NULL)) == nrs) {
+	if ((rs = hdbstr_have(&lip->addrs,vp,vl)) == 0) {
 	    rs = hdbstr_add(&lip->addrs,vp,vl,vp,0) ;
 	}
-
 	return rs ;
-}
-/* end subroutine (locinfo_outadd) */
+} /* end subroutine (locinfo_outadd) */
 
 local int locinfo_outprint(LOCINFO *lip,SHIO *ofp) noex {
 	PROGINFO	*pip = lip->pip ;
@@ -1014,7 +1008,7 @@ local int locinfo_outprint(LOCINFO *lip,SHIO *ofp) noex {
 
 	if (pip == NULL) return SR_FAULT ;
 	cnullptr	np{} ;
-	if ((rs = hdbstr_curbegin(&lip->addrs,&cur)) >= 0) {
+	if ((rs = hdbstr_curbeg(&lip->addrs,&cur)) >= 0) {
 	    int		kl ;
 	    cchar	*kp ;
 	    while ((kl = hdbstr_curenum(&lip->addrs,&cur,&kp,np,np)) >= 0) {
