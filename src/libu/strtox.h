@@ -27,22 +27,22 @@
 #include	<stdintx.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern sint		strtoxsi(cchar *,char **,int) noex ;	/* 32-bits */
     extern uint		strtoxui(cchar *,char **,int) noex ;	/* 32-bits */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern slong	strtoxsl(cchar *,char **,int) noex ;	/* 64-bits */
     extern ulong	strtoxul(cchar *,char **,int) noex ;	/* 64-bits */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern slonglong	strtoxsll(cchar *,char **,int) noex ;	/* 128-bits */
     extern ulonglong	strtoxull(cchar *,char **,int) noex ;	/* 128-bits */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     local inline int		strtoxi	(cchar *sp,char **endpp,int b) noex {
     	return strtoxsi(sp,endpp,b) ;
     } /* end subroutine */
