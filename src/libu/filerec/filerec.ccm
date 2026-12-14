@@ -69,29 +69,29 @@ export {
 	filerec_ent(dev_t d,ino_t i,nlink_t l,mode_t m) noex : dev(d), ino(i) {
 	    links = l ;
 	    fm = m ;
-	} ;
+	} ; /* end */
 	size_t hashval() const noex {
 	    return size_t(dev + ino) ;
-	} ;
+	} ; /* end */
 	bool equal_to(const filerec_ent &o) noex {
 	    return ((dev == o.dev) && (ino == o.ino)) ;
-	} ;
+	} ; /* end */
 	void load(time_t t,off_t s) noex {
 	    timod = t ;
 	    fsize = s ;
-	} ;
+	} ; /* end */
     } ; /* end struct (filerec_ent) */
     namespace std {
         template<> struct hash<filerec_ent> {
 	    size_t operator() (const filerec_ent &di) const noex {
 	        return di.hashval() ;
-	    } ;
+	    } ; /* end */
         } ; /* end struct-template (hash<filerec_ent>) */
         template<> struct equal_to<filerec_ent> {
 	    typedef const filerec_ent	cdi ;
 	    size_t operator() (cdi &lhs,cdi &rhs) const noex {
 	        return ((lhs.dev == rhs.dev) && (lhs.ino == rhs.ino)) ;
-	    } ;
+	    } ; /* end */
         } ; /* end struct-template (hash<filerec_ent>) */
     } /* end namespace) */
 } /* end export */
@@ -115,11 +115,11 @@ export {
 	constexpr void operator () (filerec *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	int operator () (int = 0) noex ;
 	operator int () noex {
 	    return operator () () ;
-	} ;
+	} ; /* end */
     } ; /* end struct (filerec_co) */
     struct filerec {
 	friend		filerec_co ;
@@ -143,16 +143,16 @@ export {
 	} ; /* end dtor */
 	int add		(cchar *,int = -1) noex ;
 	int checkin	(custat *,cchar *) noex ;
-	int curbegin	(filerec_cur *) noex ;
+	int curbeg	(filerec_cur *) noex ;
 	int curend	(filerec_cur *) noex ;
 	int curenum	(filerec_cur *,const filerec_ent **) noex ;
 	filerec_iter begin() noex ;
 	filerec_iter end() noex ;
     private:
-	int istart(int) noex ;
-	int ifinish() noex ;
-	int icount() noex ;
-	int finents() noex ;
+	int istart	(int) noex ;
+	int ifinish	() noex ;
+	int icount	() noex ;
+	int finents	() noex ;
     } ; /* end class (filerec) */
     struct filerec_cur {
 	filerec_base::iterator	it ;
