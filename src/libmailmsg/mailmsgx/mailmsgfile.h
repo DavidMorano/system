@@ -70,7 +70,7 @@ typedef MAILMSGFILE	mailmsgfile ;
 typedef MAILMSGFILE_FL	mailmsgfile_fl ;
 typedef MAILMSGFILE_MI	mailmsgfile_mi ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsgfile_start(mailmsgfile *,cchar *,int,int) noex ;
 extern int mailmsgfile_new(mailmsgfile *,int,cchar *,int,off_t,int) noex ;
