@@ -59,7 +59,7 @@ struct mailmsgviewer_head {
 typedef	MAILMSGVIEWER		mailmsgviewer ;
 typedef	MAILMSGVIEWER_FL	mailmsgviewer_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int mailmsgviewer_open(mailmsgviewer *,cchar *) noex ;
 extern int mailmsgviewer_getline(mailmsgviewer *,int,cchar **) noex ;
