@@ -43,7 +43,7 @@ struct mailmsg_envdata {
 typedef MAILMSG_ENVSTR		mailmsg_envstr ;
 typedef MAILMSG_ENVDAT		mailmsg_envdat ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	mailmsg_envget(mailmsg *,int,mailmsg_envdat *) noex ;
 
