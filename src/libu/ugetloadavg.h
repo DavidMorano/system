@@ -44,7 +44,7 @@
 #define LOADAVG_NSTATS		3	/* maximum load-averages available */
 #endif
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	u_getloadavg	(uint *,int) noex ;
     extern int	u_loadavgd	(double *,int) noex ;
 EXTERNC_end
