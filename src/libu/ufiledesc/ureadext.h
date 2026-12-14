@@ -34,7 +34,7 @@
 #include	<usysbase.h>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int u_readextdesc(int,int) noex ;
 extern int u_readextfile(int,cchar *) noex ;
