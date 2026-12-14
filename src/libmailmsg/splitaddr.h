@@ -39,7 +39,7 @@ struct splitaddr_head {
 
 typedef	SPLITADDR	splitaddr ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int splitaddr_start	(splitaddr *,cchar *) noex ;
 extern int splitaddr_prematch	(splitaddr *,splitaddr *) noex ;
