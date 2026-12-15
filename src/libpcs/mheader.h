@@ -15,7 +15,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	mheader(cchar *,cchar *) noex ;
 EXTERNC_end
 
