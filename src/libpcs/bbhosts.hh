@@ -29,7 +29,7 @@
 #define	BBHOSTS_MAGIC	0x86543267
 
 
-EXTERNC_begin
+EXTERNC_beg
 typedef int (*bbhosts_vcmp)	(cchar **,cchar **) noex ;
 typedef int (*bbhosts_f)	(cchar **,cchar **) noex ;
 EXTERNC_end
