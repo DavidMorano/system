@@ -21,7 +21,8 @@
 	usys_strx
 
   	Description:
-	I provide some missing system facilities in this module.
+	These are a part of a group of subroutines that hould have 
+	always been available in all POSIX-like systems.
 
 *******************************************************************************/
 
@@ -39,13 +40,21 @@
 
 
 char *strbrk	(cchar *sp,cchar *sc)		noex {
-    	return strpbrk(sp,sc) ;
-} /* end */
+    	char *rp = nullptr ;
+	if (sp) {
+    	    rp = strpbrk(sp,sc) ;
+	} /* end if (non-null) */
+    	return rp ;
+} /* end subroutine */
 
 char *strcpyn	(char *rbuf,ccharp sp,int n)	noex {
-    	csize nsz = size_t(n) ;
-    	return strncpy(rbuf,sp,nsz) ;
-} /* end */
+    	char *rp = nullptr ;
+	if (sp && (n > 0)) {
+    	    csize nsz = size_t(n) ;
+    	    rp = strncpy(rbuf,sp,nsz) ;
+	} /* end if (non-null) */
+    	return rp ;
+} /* end subroutine */
 
 char *strcpyw	(char *dp,cchar *sp,int sl) noex {
     	if (dp && sp) ylikely {
