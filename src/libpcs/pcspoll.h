@@ -62,7 +62,7 @@ typedef	PCSPOLL_INFO	pcspoll_info ;
 typedef	PCSPOLL_CA	pcspoll_ca ;
 typedef	PCSPOLL_FL	pcspoll_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
 struct pcspoll_calls {
 	int	(*start)(void *,pcsconf *,cchar *) noex ;
 	int	(*info)(void *,PCSPOLLS_INFO *) noex ;
@@ -71,7 +71,7 @@ struct pcspoll_calls {
 } ; /* end */
 EXTERNC_end
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	pcspoll_start(pcspoll *,pcsconf *,cchar *) noex ;
     extern int	pcspoll_info(pcspoll *,pcspoll_info *) noex ;
     extern int	pcspoll_cmd(pcspoll *,int) noex ;
