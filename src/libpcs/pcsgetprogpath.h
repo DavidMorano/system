@@ -25,7 +25,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	pcsgetprogpath(cchar *,char *,cchar *) noex ;
 EXTERNC_end
 
