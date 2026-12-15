@@ -64,7 +64,7 @@ typedef	PCSNSC_FL	pcsnsc_fl ;
 typedef	PCSNSC_OBJ	pcsnsc_obj ;
 typedef	PCSNSC_ST	pcsnsc_st ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsnsc_open(pcsnsc *,cchar *,int) noex ;
     extern int pcsnsc_getstat(pcsnsc *,pcsnsc_st *) noex ;
     extern int pcsnsc_help(pcsnsc *,char *,int,int) noex ;
