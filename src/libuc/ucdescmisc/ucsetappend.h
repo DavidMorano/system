@@ -39,10 +39,8 @@
 
 
 EXTERNC_beg
-
-extern int	uc_setappend	(int,int) noex ;
-extern int	uc_append	(int,int) noex ;
-
+    extern int	uc_setappend	(int,int) noex ;
+    extern int	uc_append	(int,int) noex ;
 EXTERNC_end
 
 
