@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsuserfile(cc *,cc *,cc *,cc *,cc *) noex ;
 EXTERNC_end
 
