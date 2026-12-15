@@ -63,7 +63,7 @@ struct artlist_entry {
 typedef ARTLIST		artlist ;
 typedef ARTLIST_ENT	artlist_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	artlist_start(artlist *,TIMEB *,cchar *) noex ;
     extern int	artlist_finish(artlist *) noex ;
     extern int	artlist_add(artlist *,cchar *,cchar *) noex ;
