@@ -102,13 +102,13 @@ local inline int fsdir_magic(fsdir *op,Args ... args) noex {
 		if (op->posixp) {
 		    rs = SR_OK ;
 		}
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (fsdir_magic) */
 
-local int	fsdir_begin(fsdir *,cchar *) noex ;
-local int	fsdir_end(fsdir *) noex ;
+local int	fsdir_beg	(fsdir *,cchar *) noex ;
+local int	fsdir_end	(fsdir *) noex ;
 
 
 /* local variables */
@@ -128,9 +128,9 @@ int fsdir_open(fsdir *op,cchar *dname) noex {
 	    op->fl = {} ;
 	    if (dname[0]) ylikely {
 		if ((rs = op->isdir(dname)) >= 0) ylikely {
-	            if ((rs = fsdir_begin(op,dname)) >= 0) ylikely {
+	            if ((rs = fsdir_beg(op,dname)) >= 0) ylikely {
 			op->magval = FSDIR_MAGIC ;
-		    } /* end if (fsdir_begin) */
+		    } /* end if (fsdir_beg) */
 		} /* end if (isdir) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -170,7 +170,7 @@ int fsdir_read(fsdir *op,fsdir_ent *dep,char *nbuf,int nlen) noex {
 		    dep->nlen = de.d_namlen ;
 		    dep->name = nbuf ;
 		    dep->type = de.d_type ;
-		}
+		} /* end */
 	    } /* end if (valid) */
 	} /* end if (magic) */
 	return rs ;
@@ -184,7 +184,7 @@ int fsdir_tell(fsdir *op,off_t *rp) noex {
 		csize fo = size_t(o) ;
 		if (rp) *rp = o ;
 		rs = intsat(fo) ;
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (fsdir_tell) */
@@ -218,7 +218,7 @@ int fsdir_audit(fsdir *op) noex {
 
 /* private subroutines */
 
-local int fsdir_begin(fsdir *op,cchar *dname) noex {
+local int fsdir_beg(fsdir *op,cchar *dname) noex {
 	cint		objl = szof(posixdir) ;
 	int		rs ;
 	if (void *vp ; (rs = umem.mall(objl,&vp)) >= 0) ylikely {
@@ -236,7 +236,7 @@ local int fsdir_begin(fsdir *op,cchar *dname) noex {
 	    } /* end if (error) */
 	} /* end if (memor-acquire) */
 	return rs ;
-} /* end subroutine (fsdir_begin) */
+} /* end subroutine (fsdir_beg) */
 
 local int fsdir_end(fsdir *op) noex {
 	int		rs = SR_BUGCHECK ;
@@ -247,10 +247,10 @@ local int fsdir_end(fsdir *op) noex {
 	    {
 	        rs1 = objp->close ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 	        destroy_at(objp) ;
-	    }
+	    } /* end */
 	    {
 		rs1 = umem.free(op->posixp) ;
 	        if (rs >= 0) rs = rs1 ;
