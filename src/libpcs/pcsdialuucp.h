@@ -25,7 +25,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	pcsdialuucp(cchar *,cchar *,cchar *) noex ;
 EXTERNC_end
 
