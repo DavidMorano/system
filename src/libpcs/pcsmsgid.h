@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsmsgid(cchar *,char *,int) noex ;
 EXTERNC_end
 
