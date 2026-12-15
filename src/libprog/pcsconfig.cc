@@ -31,20 +31,23 @@
 #include	<sys/param.h>
 #include	<sys/stat.h>
 #include	<unistd.h>
-#include	<climits>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>		/* |getenv(3c)| */
-#include	<cstring>
-#include	<usystem.h>
+#include	<climits>		/* CSTD */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<uclibsubs.h>		/* LIBUC */
 #include	<vecstr.h>
 #include	<paramfile.h>
 #include	<expcook.h>
 #include	<logfile.h>
 #include	<prmkfname.h>
-#include	<mkchar.h>
-#include	<localmisc.h>
+#include	<mkchar.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
 
-#include	"proginfo.h"
+#include	"proginfo.hh"
 #include	"pcsconfig.h"
 #include	"pcslocinfo.h"
 #include	"defs.h"
