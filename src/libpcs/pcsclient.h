@@ -72,7 +72,7 @@ typedef PCSCLIENT_FL	pcsclient_fl ;
 typedef PCSCLIENT_OBJ	pcsclient_obj ;
 typedef PCSCLIENT_DA	pcsclient_da ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	pcsclient_open(pcsclient *,cchar *) noex ;
     extern int	pcsclient_get(pcsclient *,time_t,int,pcsclient_da *) noex ;
     extern int	pcsclient_close(pcsclient *) noex ;
