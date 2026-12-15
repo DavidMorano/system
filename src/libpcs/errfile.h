@@ -26,7 +26,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int erropen	(cchar *,cchar *) noex ;
     extern int errclose	() noex ;
     extern int errprintf	(cchar *,...) noex ;
