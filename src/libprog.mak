@@ -2,7 +2,7 @@
 
 T= libprog
 
-ALL= $(T).o
+ALL= $(T).o $(T).so
 
 
 BINDIR		?= $(REPOROOT)/bin
@@ -37,12 +37,12 @@ INCS += libprog.h proginfo.hh
 
 MODS +=
 
-LIBS= -luo
+LIBS= -ldebug -lb -luo -lu -lf
 
 
-OBJ00= proginfo.o proglog.o proguserlist.o
-OBJ01=
-OBJ02= 
+OBJ00= proginfo.o 
+OBJ01= piprhelp.o
+OBJ02= logzone.o
 OBJ03= 
 
 OBJ04= 
@@ -102,17 +102,7 @@ OBJ53=
 OBJ54=
 OBJ55=
 
-#OBJA= $(OBJ00) $(OBJ01) $(OBJ02) $(OBJ03) $(OBJ04) $(OBJ05) $(OBJ06) $(OBJ07) 
-#OBJB= $(OBJ08) $(OBJ09) $(OBJ10) $(OBJ11) $(OBJ12) $(OBJ13) $(OBJ14) $(OBJ15)
-#OBJC= $(OBJ16) $(OBJ17) $(OBJ18) $(OBJ19) $(OBJ20) $(OBJ21) $(OBJ22) $(OBJ23)
-#OBJD= $(OBJ24) $(OBJ25) $(OBJ26) $(OBJ27) $(OBJ28) $(OBJ29) $(OBJ30) $(OBJ31)
-#OBJE= $(OBJ32) $(OBJ33) $(OBJ34) $(OBJ35) $(OBJ36) $(OBJ37) $(OBJ38) $(OBJ39)
-#OBJF= $(OBJ40) $(OBJ41) $(OBJ42) $(OBJ43) $(OBJ44) $(OBJ45) $(OBJ46) $(OBJ47)
-#OBJG= $(OBJ48) $(OBJ49) $(OBJ50) $(OBJ51) $(OBJ52) $(OBJ53) $(OBJ54) $(OBJ55)
-
-#OBJ= $(OBJA) $(OBJB) $(OBJC) $(OBJD) $(OBJE) $(OBJF) $(OBJG)
-
-OBJA= $(OBJ00) $(OBJ01) $(OBJ02) $(OBJ03)
+OBJA= obj00.o obj01.o obj02.o
 OBJB= 
 OBJC= 
 OBJD= 
@@ -179,7 +169,7 @@ $(T).o:			$(OBJ)
 	$(LD) -r -o $@ $(LDFLAGS) $^
 
 $(T).so:		$(OBJ)
-	$(LD) -o $@ $(SOFL) $(LDFLAGS) $^ $(LIBINFO)
+	$(LD) -shared -o $@ $(LDFLAGS) $(LDFLAGS) $^ $(LIBINFO)
 
 $(T).nm:		$(T).o
 	$(NM) $(NMFLAGS) $(T).o > $(T).nm
@@ -212,6 +202,31 @@ control:
 	(uname -n ; date) > Control
 
 
+obj00.o:		$(OBJ00)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj01.o:		$(OBJ01)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj02.o:		$(OBJ02)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj03.o:		$(OBJ03)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj04.o:		$(OBJ04)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj05.o:		$(OBJ05)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj06.o:		$(OBJ06)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj07.o:		$(OBJ07)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+
 obja.o:			$(OBJA)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
@@ -234,11 +249,15 @@ objg.o:			$(OBJG)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
+proginfo.o:		proginfo.dir
+proginfo.dir:
+	makesubdir $@
+
+piprhelp.o:		piprhelp.cc					$(INCS)
 
 progmsgid.o:		progmsgid.cc	progmsgid.h			$(INCS)
 proguserlist.o:		proguserlist.cc	proguserlist.h			$(INCS)
 progexpand.o:		progexpand.cc	progexpand.h			$(INCS)
 
-pimkrand.o:		pimkrand.cc	pimkrand.hh		$(INCS)
 
 
