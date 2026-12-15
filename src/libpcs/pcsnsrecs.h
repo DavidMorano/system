@@ -49,7 +49,7 @@ struct pcsnsrecs_head {
 typedef PCSNSRECS	pcsnsrecs ;
 typedef	PCSNSRECS_ST	pcsnsrecs_st ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsnsrecs_start		(pcsnsrecs *,int,int) noex ;
     extern int pcsnsrecs_store		(pcsnsrecs *,cchar *,int,cchar *,
 						int,int) noex ;
