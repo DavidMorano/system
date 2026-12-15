@@ -19,7 +19,7 @@
 #include	<proginfo.hh>		/* LIBPI */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int piwriteout(PI *,cchar *,cchar *) noex ;
 
