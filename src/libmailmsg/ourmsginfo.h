@@ -58,7 +58,7 @@ struct ourmsginfo_head {
 
 typedef	OURMSGINFO	ourmsginfo ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	ourmsginfo_start(ourmsginfo *,dater *) noex ;
 extern int	ourmsginfo_setefrom(ourmsginfo *,cchar *,int) noex ;
