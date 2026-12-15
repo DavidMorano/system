@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
-/* program library */
+/* program utility library */
 /* version %I% last-modified %G% */
 
 
@@ -17,7 +17,8 @@
 
 /*******************************************************************************
 
-	Manage program logging operations.
+  	Description:
+	Manage various common program operations.
 
 *******************************************************************************/
 
@@ -29,16 +30,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 
-#include	<progexpand.h>
-#include	<progfindprog.h>
 #include	<proginfo.hh>
-#include	<proglog.hh>
-#include	<proguserlist.hh>
-#include	<progmsgid.hh>
-#include	<progchecklock.h>
-#include	<proglogzone.h>
-#include	<progpeername.hh>
-#include	<pimkrand.hh>
 
 
 #endif /* LIBPROG_INCLUDE */
