@@ -17,7 +17,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	pcsngdir(cc *,char *,cc *,cc *) noex ;
 EXTERNC_end
 
