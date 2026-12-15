@@ -39,9 +39,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_fminmod(int,mode_t) noex ;
-
+    extern int	uc_fminmod(int,mode_t) noex ;
 EXTERNC_end
 
 
