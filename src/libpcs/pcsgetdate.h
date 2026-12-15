@@ -33,7 +33,7 @@ enum pcsdatetypes {
     pcsdatetype_overlast
 } ; /* end enum (pcsdatetypes) */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsgetdate(cc *,tmtime *,cc *,int,pcsdatetypes) noex ;
 EXTERNC_end
 
