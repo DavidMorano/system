@@ -158,7 +158,7 @@ enum pcsmsgrcs {
 	pcsmsgrc_overlast
 } ; /* end enum */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsmsg_getstatus(struct pcsmsg_getstatus *,int,char *,int) ;
     extern int pcsmsg_gethelp(struct pcsmsg_gethelp *,int,char *,int) ;
     extern int pcsmsg_getval(struct pcsmsg_getval *,int,char *,int) ;
