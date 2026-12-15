@@ -33,7 +33,7 @@
 typedef	DIRSHOWN	dirshown ;
 typedef	DIRSHOWN_ENT	dirshown_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int dirshown_start(dirshown *) noex ;
     extern int dirshown_finish(dirshown *) noex ;
     extern int dirshown_set(dirshown *,dirshown_ent *) noex ;
