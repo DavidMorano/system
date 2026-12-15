@@ -25,7 +25,7 @@
 #include	<proginfo.hh>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int progfindprog(proginfo *,char *,ccha *) noex ;
 
