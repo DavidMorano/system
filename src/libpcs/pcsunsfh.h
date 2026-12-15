@@ -52,7 +52,7 @@ struct pcsunsfh {
 	uchar		vetu[4] ;
 } ; /* end struct */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsunsfh(PCSUNSFH *,int,char *,int) noex ;
 EXTERNC_end
 
