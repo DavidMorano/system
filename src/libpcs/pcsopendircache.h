@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsopendircache(cchar *,cchar *,int,mode_t,int) noex ;
 EXTERNC_end
 
