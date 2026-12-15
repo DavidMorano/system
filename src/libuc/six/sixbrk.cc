@@ -135,8 +135,8 @@ int siobrk(cchar *sp,int sl,cchar *ss) noex {
 	            } /* end for */
 	        } /* end if_constexpr (f_strchr) */
 	    } else {
-	        f = ((i = xstrcspn(sp,ss)) , (sp[i] != '\0')) ;
-	    }
+	        f = ((i = xstrcspn(sp,ss)) , sp[i]) ;
+	    } /* end */
 	} /* end if (non-null) */
 	return (f) ? i : -1 ;
 } /* end subroutine (siobrk) */
