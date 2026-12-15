@@ -39,12 +39,10 @@
 
 
 EXTERNC_beg
-
-extern int	uc_fstat(int,ustat *)	noex ;
-extern int	uc_fsize(int)		noex ;
-extern int	uc_fuid(int)		noex ;
-extern int	uc_fgid(int)		noex ;
-
+    extern int	uc_fstat(int,ustat *)	noex ;
+    extern int	uc_fsize(int)		noex ;
+    extern int	uc_fuid(int)		noex ;
+    extern int	uc_fgid(int)		noex ;
 EXTERNC_end
 
 
