@@ -38,9 +38,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_closeonexec(int,int) noex ;
-
+    extern int	uc_closeonexec(int,int) noex ;
 EXTERNC_end
 
 
