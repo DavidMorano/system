@@ -104,10 +104,8 @@ int siochr(cchar *sp,int sl,int sch) noex {
 	if (sp) ylikely {
 	    if_constexpr (f_strchr) {
 	        if (sl > 0) {
-	            for (i = 0 ; sl-- && sp[i] ; i += 1) {
-	                cint ch = mkchar(sp[i]) ;
-	                if ((f = (ch == sch))) break ;
-	            } /* end for */
+		    f = true ;
+		    i = siochr_pos(sp,sl,sch) ;
 	        } else {
 		    if (cchar *tp = strchr(sp,sch)) {
 			f = true ;
@@ -115,9 +113,9 @@ int siochr(cchar *sp,int sl,int sch) noex {
 		    } /* end */
 	        } /* end if */
 	    } else {
-	        for (i = 0 ; sl-- && sp[i] ; i += 1) {
-	            cint ch = mkchar(sp[i]) ;
-	            if ((f = (ch == sch))) break ;
+		cucharp usp = cucharp(sp) ;
+	        for (i = 0 ; sl-- && usp[i] ; i += 1) {
+	            if ((f = (usp[i] == sch))) break ;
 	        } /* end for */
 	    } /* end if_constexpr (f_strchr) */
 	} /* end if (non-null) */
@@ -129,12 +127,16 @@ int sirchr(cchar *sp,int µsl,int sch) noex {
 	bool		f = false ;
 	sch &= UCHAR_MAX ;
 	if (int sl ; (sl = getlenstr(sp,µsl)) >= 0) {
+	    cucharp usp = cucharp(sp) ;
 	    for (i = (sl - 1) ; i >= 0 ; i -= 1) {
-	        cint ch = mkchar(sp[i]) ;
-	        if ((f = (ch == sch))) break ;
+	        if ((f = (usp[i] == sch))) break ;
 	    } /* end for */
 	} /* end if (getlenstr) */
 	return (f) ? i : -1 ;
 } /* end subroutine (sirchr) */
+
+
+/* local subroutines */
+
 
 
