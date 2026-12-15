@@ -77,7 +77,7 @@ typedef	PCSNSO_OBJ	pcsnso_obj ;
 typedef	PCSNSO_FL	pcsnso_fl ;
 typedef	PCSNSO_PWD	pcsnso_pwd ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsnso_open	(pcsnso *,cchar *) noex ;
     extern int pcsnso_setopts	(pcsnso *,int) noex ;
     extern int pcsnso_get	(pcsnso *,char *,int,cchar *,int) noex ;
