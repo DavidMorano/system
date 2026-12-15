@@ -43,7 +43,7 @@ struct whitelist_cursor {
 typedef	WHITELIST	whitelist ;
 typedef	WHITELIST_CUR	whitelist_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int whitelist_open	(whitelist *,cchar *) noex ;
 extern int whitelist_fileadd	(whitelist *,cchar *) noex ;
