@@ -68,7 +68,7 @@ typedef	PCSCONFS_FL	pcsconfs_fl ;
 typedef	PCSCONFS_CUR	pcsconfs_cur ;
 typedef	PCSCONFS_OBJ	pcsconfs_obj ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsconfs_start(pcsconfs *,cchar *,mainv,cchar *) noex ;
     extern int pcsconfs_curbegin(pcsconfs *,pcsconfs_cur *) noex ;
     extern int pcsconfs_fetch(pcsconfs *, cchar *,int,pcsconfs_cur *,
