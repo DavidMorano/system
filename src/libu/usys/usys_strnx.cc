@@ -1,0 +1,100 @@
+/* usys_strnx SUPPORT */
+/* charset=ISO8859-1 */
+/* lang=C++20 */
+
+/* C-language library-extension subroutines */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 1998-03-23, David A­D­ Morano
+	This code was originally written.
+
+*/
+
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
+
+/*******************************************************************************
+
+	Name:
+	strnochr_pos
+
+	Description:
+	Try to find a character in the given counted c-string and
+	return a pointer to that found character, if it is indeed
+	found.
+
+	Synopsis:
+	char *strnochr_pos(cchar *sp,int sl,int sch) noex
+
+	Arguments:
+	sp		test c-string pointer
+	sp		test c-string length
+	sch		search character
+
+	Returns:
+	-		pointer to found character
+	nullptr		character was not found
+
+*******************************************************************************/
+
+#include	<envstandards.h>	/* MUST be first to configure */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD |memchr(3c)| */
+#include	<clanguage.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+
+#include	"usys_strnx.h"
+
+#pragma		GCC dependency		"mod/libutil.ccm"
+
+import libutil ;			/* |lenstr(3u)| */
+
+/* local defines */
+
+
+/* imported namespaces */
+
+
+/* local typedefs */
+
+
+/* external subroutines */
+
+
+/* external variables */
+
+
+/* local structures */
+
+
+/* forward references */
+
+
+/* local variables */
+
+
+/* exported variables */
+
+
+/* exported subroutines */
+
+charp strnochr_pos(ccharp sp,int sl,int sch) noex {
+    	char *rsp = nullptr ;
+	if (sp) ylikely {
+	    csize msize = size_t(sl) ;
+	    if (cchar *tp = charp(memchr(sp,sch,msize))) {
+	        rsp = charp(tp) ;
+		if (cint rl = intconv(tp - sp) ; rl > 0) {
+		    if (lenstrx(sp,rl) < rl) rsp = nullptr ;
+		}
+	    } /* end if (hit) */
+	} /* end if (non-null) */
+	return rsp ;
+} /* end subroutine (strnochr) */
+
+
