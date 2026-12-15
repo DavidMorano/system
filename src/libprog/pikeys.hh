@@ -23,7 +23,7 @@
 #include	"proginfo.hh"
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int keys_begin(proginfo *,hdb *,int) noex ;
 extern int keys_add(proginfo *,hdb *,cchar *,int) noex ;
