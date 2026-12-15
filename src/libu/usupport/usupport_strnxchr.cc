@@ -109,10 +109,7 @@ namespace libu {
 	    sch &= UCHAR_MAX ;
 	    if (sl >= 0) {
 		if_constexpr (f_memchr) {
-		    csize msize = size_t(sl) ;
-		    if (cc *tp = charp(memchr(sp,sch,msize)) ; tp) {
-			rsp = charp(tp) ;
-		    }
+		    rsp = strnochr_pos(sp,sl,sch) ;
 		} else {
 	            cchar *lsp = (sp + sl) ;
 	            for (int ch ; (sp < lsp) && ((ch = mkchar(*sp))) ; ++sp) {
