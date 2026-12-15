@@ -29,7 +29,7 @@
 #include	<proginfo.hh>
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int progchecklock(proginfo *,bfile *,cc *,cc *,cc *,pid_t) noex ;
 
