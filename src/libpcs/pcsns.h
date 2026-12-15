@@ -42,7 +42,7 @@ struct pcsns_cursor {
 	uint		magval ;
 } ; /* end struct (pcsns_cursor) */
 
-EXTERNC_begin
+EXTERNC_beg
 struct pcsns_callsubs {
 	int	(*open)(void *,cchar *) noex ;
 	int	(*setopts)(void *,int) noex ;
@@ -68,7 +68,7 @@ typedef	PCSNS		pcsns ;
 typedef	PCSNS_CUR	pcsns_cur ;
 typedef	PCSNS_CALLS	pcsns_calls ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsns_open(pcsns *,cchar *) noex ;
     extern int pcsns_setopts(pcsns *,int) noex ;
     extern int pcsns_get(pcsns *,char *,int,cchar *,int) noex ;
