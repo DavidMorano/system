@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int uc_ttyname(int,char *,int) noex ;
-
+    extern int uc_ttyname(int,char *,int) noex ;
 EXTERNC_end
 
 
