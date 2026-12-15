@@ -33,6 +33,13 @@ module ;
 export module libutil:lenstr ;
 
 export {
+    constexpr inline int lenstrx(cchar *sp,int sl) noex {
+	csize ssz = size_t(sl) ;
+	return intconv(strnlen(sp,ssz)) ;
+    } /* end subroutine (lenstrx) */
+} /* end export */
+
+export {
     constexpr inline int clenstr(cchar *sp,int sl = -1) noex {
 	int len = -1 ; /* return-value */
 	if (sp) ylikely {
