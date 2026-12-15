@@ -54,7 +54,6 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<intsat.h>		/* LIBU */
 #include	<snwcpy.h>		/* LIBUC */
-#include	<cfdec.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"fsdir.h"
