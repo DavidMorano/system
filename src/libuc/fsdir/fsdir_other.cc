@@ -60,7 +60,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<intsat.h>		/* LIBU */
-#include	<snwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"fsdir.h"
@@ -81,6 +80,7 @@ using std::destroy_at ;			/* subroutine-template */
 using std::min ;			/* subroutine-template */
 using std::max ;			/* subroutine-template */
 using libu::cfdec ;			/* subroutine */
+using libu::snwcpy ;			/* subroutine */
 
 
 /* local typedefs */
@@ -107,26 +107,26 @@ namespace {
 	int		dfd ;
 	int		ei ;
 	othermgr(fsdir *p) noex : op(p) {
-	    bdata = nullptr ;
-	    blen = 0 ;
-	    bsz = 0 ;
-	    dfd = -1 ;
+	    bdata	= nullptr ;
+	    blen	= 0 ;
+	    bsz		= 0 ;
+	    dfd		= -1 ;
 	} ; /* end ctor */
 	destruct othermgr() {
-	    bdata = nullptr ;
-	    bsz = 0 ;
-	    blen = 0 ;
-	    dfd = -1 ;
+	    bdata	= nullptr ;
+	    bsz		= 0 ;
+	    blen	= 0 ;
+	    dfd		= -1 ;
 	} ; /* end dtor */
-	int open(cchar *) noex ;
-	int close() noex ;
-	int read(fsdir_ent *,char *,int) noex ;
-	int tell(off_t *) noex ;
-	int seek(off_t) noex ;
-	int rewind() noex ;
-	int audit() noex ;
-	int fdbegin(cchar *) noex ;
-	int fdend() noex ;
+	int open	(cchar *) noex ;
+	int close	() noex ;
+	int read	(fsdir_ent *,char *,int) noex ;
+	int tell	(off_t *) noex ;
+	int seek	(off_t) noex ;
+	int rewind	() noex ;
+	int audit	() noex ;
+	int fdend	(cchar *) noex ;
+	int fdend	() noex ;
     } ; /* end struct (othermgr) */
     typedef othermgr *	othermgrp ;
 } /* end namespace */
@@ -136,7 +136,6 @@ namespace {
 
 template<typename ... Args>
 local int fsdir_ctor(fsdir *op,Args ... args) noex {
-    	cnullptr	np{} ;
 	int		rs = SR_FAULT ;
 	if (op && (args && ...)) ylikely {
 	    cint	sz = szof(othermgr) ;
@@ -145,17 +144,17 @@ local int fsdir_ctor(fsdir *op,Args ... args) noex {
 	    if (void *vp ; (rs = lm_mall(sz,&vp)) >= 0) ylikely {
 		rs = SR_NOTCONN ;
 		memclear(vp,sz) ;
-	        if (othermgr *omp ; (omp = new(vp) othermgr(op)) != np) {
+	        if (othermgr *omp = new(vp) othermgr(op)) ylikely {
 		    omp->op = op ;
 	            op->posixp = omp ;
 		    rs = SR_OK ;
-		}
+		} /* end f (new-othermgr) */
 		if (rs < 0) {
 		    lm_free(op->posixp) ;
 		    op->posixp = nullptr ;
 		} /* end if (error) */
 	    } /* end if (memory-acquire) */
-	}
+	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (fsdir_ctor) */
 
@@ -169,12 +168,12 @@ local int fsdir_dtor(fsdir *op) noex {
 		rs = SR_OK ;
 		{
 		    destroy_at(omp) ;
-		}
+		} /* end */
 		{
 		    rs1 = lm_free(op->posixp) ;
 		    if (rs >= 0) rs = rs1 ;
 		    op->posixp = nullptr ;
-		}
+		} /* end */
 	    } /* end if (non-null) */
 	    op->magic = 0 ;
 	} /* end if (non-null) */
@@ -209,7 +208,7 @@ int fsdir_open(fsdir *op,cchar *dname) noex {
 	    } /* end if (valid) */
 	    if (rs < 0) {
 		fsdir_dtor(op) ;
-	    }
+	    } /* end if (error) */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (fsdir_open) */
@@ -225,11 +224,11 @@ int fsdir_close(fsdir *op) noex {
 		{
 		    rs1 = omp->close() ;
 	            if (rs >= 0) rs = rs1 ;
-	        }
+	        } /* end */
 	        {
 		    rs1 = fsdir_dtor(op) ;
 	            if (rs >= 0) rs = rs1 ;
-		}
+		} /* end */
 	    } /* end if (open) */
 	    op->magic = 0 ;
 	} /* end if (magic) */
@@ -248,7 +247,7 @@ typedef struct dirent {
 int fsdir_read(fsdir *op,fsdir_ent *dep,char *nbuf,int nlen) noex {
 	int		rs ;
 	if ((rs = fsdir_magic(op,dep,nbuf)) >= 0) ylikely {
-	    nbuf[0] = '\0' ;
+	    nbuf[0] = eos ;
 	    dep->name = nbuf ;
 	    rs = SR_NOTCONN ;
 	    if (op->posixp) ylikely {
@@ -312,7 +311,7 @@ int fsdir_audit(fsdir *op) noex {
 
 int othermgr::open(cchar *dname) noex {
     	int		rs ;
-	if ((rs = fdbegin(dname)) >= 0) ylikely {
+	if ((rs = fdend(dname)) >= 0) ylikely {
 	    if (ustat sb ; (rs = u_fstat(dfd,&sb)) >= 0) ylikely {
 		rs = SR_NOTDIR ;
 		if (S_ISDIR(sb.st_mode)) ylikely {
@@ -350,7 +349,7 @@ int othermgr::close() noex {
 	{
 	    rs1 = fdend() ;
 	    if (rs >= 0) rs = rs1 ;
-	}
+	} /* end */
 	return rs ;
 } /* end method (othermgr::close) */
 
@@ -363,7 +362,7 @@ int othermgr::read(fsdir_ent *dep,char *nbuf,int nlen) noex {
 	    blen = rs ;
 	    doff += rs ;
 	    ei = 0 ;
-	}
+	} /* end */
 	if ((rs >= 0) && (blen > 0)) { /* greater-than-zero */
 	    dirent_t	*dp = direntp(bufp + ei) ;
 	    int		ml ;
@@ -373,7 +372,7 @@ int othermgr::read(fsdir_ent *dep,char *nbuf,int nlen) noex {
 	    dep->type = 0 ;
 	    if ((rs = snwcpy(nbuf,nlen,dp->d_name,ml)) >= 0) {
 		ei += dp->d_reclen ;
-	    }
+	    } /* end */
 	} else {
 	    dep->ino = 0 ;
 	    dep->nlen = 0 ;
@@ -407,7 +406,7 @@ int othermgr::rewind() noex {
 	    blen = 0 ;
 	    doff = 0 ;
 	    rs = u_rewind(dfd) ;
-	}
+	} /* end */
 	eoff = 0 ;
 	ei = 0 ;
 	return rs ;
@@ -417,11 +416,11 @@ int othermgr::audit() noex {
 	int		rs ;
 	if (bdata || (bsz == 0)) {
 	    rs = SR_BADFMT ;
-	}
+	} /* end */
 	return rs ;
 } /* end method (othermgr::audit) */
 
-int othermgr::fdbegin(cchar *dname) noex {
+int othermgr::fdend(cchar *dname) noex {
 	int		rs ;
 	if (dname[0] == '*') {
 	    if (int v ; (rs = cfdec((dname+1),-1,&v)) >= 0) ylikely {
@@ -433,16 +432,16 @@ int othermgr::fdbegin(cchar *dname) noex {
 	} else {
 	    rs = uc_open(dname,O_RDONLY,0666) ;
 	    dfd = rs ;
-	}
+	} /* end */
 	if (rs >= 0) ylikely {
 	    rs = uc_closeonexec(dfd,true) ;
 	    if (rs < 0) {
 		u_close(dfd) ;
 		dfd = -1 ;
-	    }
+	    } /* end if (error) */
 	} /* end if (ok) */
 	return rs ;
-} /* end subroutine (othermgr::fdbegin) */
+} /* end subroutine (othermgr::fdend) */
 
 int othermgr::fdend() noex {
 	int		rs = SR_OK ;
@@ -451,7 +450,7 @@ int othermgr::fdend() noex {
 	    rs1 = u_close(dfd) ;
 	    if (rs >= 0) rs = rs1 ;
 	    dfd = -1 ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (othermgr::fdend) */
 
