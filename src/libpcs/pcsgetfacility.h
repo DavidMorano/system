@@ -24,7 +24,7 @@
 #include	<usysbase.h>		/* LIBU */
 
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	pcsgetfacility(cchar *,char *,int,cchar *) noex ;
 EXTERNC_end
 
