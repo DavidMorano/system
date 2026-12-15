@@ -41,7 +41,7 @@ struct pcsnsmgr_status {
 
 typedef	PCSNSMGR_STAT	pcsnsmgr_stat ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsnsmgr_init() noex ;
     extern int pcsnsmgr_set(cchar *,int,cchar *,int,int) noex ;
     extern int pcsnsmgr_get(char *,int,cchar *,int) noex ;
