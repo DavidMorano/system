@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_ndelay(int,int) noex ;
-
+    extern int	uc_ndelay(int,int) noex ;
 EXTERNC_end
 
 
