@@ -172,7 +172,7 @@ enum mcmsgrcs {
 	mcmsgrc_overlast
 } ; /* end enum */
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	mcmsg_request		(mcmsg_req *,int,char *,int) noex ;
 extern int	mcmsg_report		(mcmsg_rep *,int,char *,int) noex ;
