@@ -25,10 +25,8 @@
 
 
 EXTERNC_beg
-
-extern int	uc_fsync	(int) noex ;
-extern int	uc_fsyncdata	(int) noex ;
-
+    extern int	uc_fsync	(int) noex ;
+    extern int	uc_fsyncdata	(int) noex ;
 EXTERNC_end
 
 
