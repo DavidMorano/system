@@ -40,7 +40,7 @@ struct pcsunodes_head {
 typedef	PCSUNODES	pcsunodes ;
 typedef	PCSUNODES_CUR	pcsunodes_cur ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsunodes_start		(pcsunodes *,cchar *) noex ;
     extern int pcsunodes_get		(pcsunodes *,int,cchar **) noex ;
     extern int pcsunodes_mat		(pcsunodes *,cchar *,int) noex ;
