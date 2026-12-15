@@ -36,14 +36,14 @@
 
 
 EXTERNC_beg
+    extern int uc_duper(int,int) noex ;
+    extern int uc_moveup(int,int) noex ;
+EXTERNC_end
 
-extern int uc_duper(int,int) noex ;
-extern int uc_moveup(int,int) noex ;
-
-local inline int dupup(int fd,int min) noex {
+EXTERNC_beg
+    local inline int dupup(int fd,int min) noex {
 	return uc_duper(fd,min) ;
-}
-
+    } /* end */
 EXTERNC_end
 
 
