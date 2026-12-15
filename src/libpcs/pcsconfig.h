@@ -50,7 +50,7 @@ struct pcsconfig_head {
 typedef	PCSCONFIG	pcsconfig ;
 typedef	PCSCONFIG_FL	pcsconfig_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int	pcsconfig_start(pcsconfig *,proginfo *,cchar *,int) noex ;
     extern int	pcsconfig_check(pcsconfig *) noex ;
     extern int	pcsconfig_read(pcsconfig *) noex ;
