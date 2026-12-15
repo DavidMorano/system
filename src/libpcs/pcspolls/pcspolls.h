@@ -87,7 +87,7 @@ struct pcspolls_head {
 typedef	PCSPOLLS	pcspolls ;
 typedef	PCSPOLLS_INFO	pcspolls_info ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	pcspolls_start	(pcspolls *,pcsconf *,cchar *) noex ;
 extern int	pcspolls_info	(pcspolls *,pcspolls_info *) noex ;
