@@ -30,7 +30,7 @@
 #endif
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int progcheckpass(PI *,cc *,cc *,int) noex ;
 
