@@ -38,7 +38,7 @@ struct ng_entry {
 typedef	NG		ng ;
 typedef	NG_ENT		ng_ent ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int ng_start		(ng *) noex ;
     extern int ng_addparse	(ng *,cchar *,int) noex ;
     extern int ng_add		(ng *,cchar *,int,cchar *) noex ;
