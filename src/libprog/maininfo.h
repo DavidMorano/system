@@ -61,7 +61,7 @@ struct maininfo {
 
 typedef MAININFO	maininfo ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 typedef void		(*maininfohand_t)(int,siginfo_t *,void *) noex ;
 
