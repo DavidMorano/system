@@ -87,7 +87,7 @@ struct article_head {
 typedef ARTICLE		article ;
 typedef ARTICLE_FL	article_fl ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int article_start(article *) noex ;
     extern int article_addenvdate(article *,dater *) noex ;
     extern int article_addmsgdate(article *,dater *) noex ;
