@@ -43,7 +43,7 @@
 #define	PCSCONF_USER	"pcs"
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 struct pcsconf_calls {
 	int	(*start)(void *,cchar *,mainv,cchar *) ;
@@ -88,7 +88,7 @@ typedef	PCSCONF_FL	pcsconf_fl ;
 typedef	PCSCONF_CUR	pcsconf_cur ;
 typedef	PCSCONF_CA	pcsconf_ca ;
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsconf_start(pcsconf *,cchar *,mainv,cchar *) noex ;
     extern int pcsconf_curbegin(pcsconf *,pcsconf_cur *) noex ;
     extern int pcsconf_curfetch(pcsconf *,cc *,int,pcsconf_cur *,
