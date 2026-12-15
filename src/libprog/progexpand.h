@@ -19,7 +19,7 @@
 #include	"proginfo.hh"
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int progexpand(proginfo *,char *,int,cc *,int) noex ;
 
