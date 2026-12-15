@@ -38,9 +38,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_nonblock(int,int) noex ;
-
+    extern int	uc_nonblock(int,int) noex ;
 EXTERNC_end
 
 
