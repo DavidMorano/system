@@ -48,9 +48,7 @@
 #include	<cstdlib>		/* CSTD */
 #include	<cstring>		/* CSTD |strchr(3c)| + |strrchr(3c)| */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
@@ -110,10 +108,7 @@ char *strnochr(cchar *sp,int sl,int sch) noex {
 	    sch &= UCHAR_MAX ;
 	    if (sl >= 0) {
 		if_constexpr (f_memchr) {
-		    csize msize = size_t(sl) ;
-		    if (cchar *tp = charp(memchr(sp,sch,msize)) ; tp) {
-			rsp = charp(tp) ;
-		    }
+		    rsp = strnochr_pos(sp,sl,sch) ;
 		} else {
 	            for (cchar *lsp = (sp + sl) ; (sp < lsp) && *sp ; sp++) {
 			if ((f = (mkchar(*sp) == sch))) break ;
