@@ -85,7 +85,7 @@ int uc_ttyname(int fd,char *dbuf,int dlen) noex {
 	    	        len = lenstr(dbuf,dlen) ;
 		    } else {
 			rs = (neg rs) ; /* returned an ERRNO code */
-		    }
+		    } /* end if (error) */
 		} /* end if (valid) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
