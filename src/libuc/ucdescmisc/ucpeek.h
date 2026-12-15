@@ -41,9 +41,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_peek(int,void *,int) noex ;
-
+    extern int	uc_peek(int,void *,int) noex ;
 EXTERNC_end
 
 
