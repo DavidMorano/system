@@ -18,7 +18,7 @@
 #include	<proginfo.hh>		/* LIBPROG */
 
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	mailspooldir(proginfo *,char *,int) noex ;
 
