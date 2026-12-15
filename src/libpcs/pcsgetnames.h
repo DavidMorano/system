@@ -32,7 +32,7 @@ enum pcsnametypes {
 	pcsnametype_overlast
 } ; /* end enum (pcsnametypes) */
 
-EXTERNC_begin
+EXTERNC_beg
     extern int pcsgetnames(cchar *,char *,int,cchar *,int) noex ;
     extern int pcsgetname(cchar *,char *,int,cchar *) noex ;
     extern int pcsgetfullname(cchar *,char *,int,cchar *) noex ;
