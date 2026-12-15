@@ -38,7 +38,7 @@ struct stackaddr_head {
 
 typedef	STACKADDR	stackaddr ;
 
-EXTERNC_begin
+EXTERNC_beg
 
 extern int	stackaddr_start(stackaddr *,char *,int) noex ;
 extern int	stackaddr_finish(stackaddr *) noex ;
