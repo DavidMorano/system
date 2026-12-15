@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_fattach(int,cchar *) noex ;
-
+    extern int	uc_fattach(int,cchar *) noex ;
 EXTERNC_end
 
 
