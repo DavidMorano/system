@@ -72,8 +72,8 @@ OBJ22_USYS= usys_strbcpy.o usys_strsub.o
 OBJ23_USYS= usys_lenstr.o usys_hasx.o usys_isnot.o
 
 OBJ24_USYS= usys_cmp.o
-OBJ25_USYS= usys_strnstr.o
-OBJ26_USYS= usys_getxid.o
+OBJ25_USYS= usys_strnstr.o usys_memx.o usys_six.o
+OBJ26_USYS= usys_getxid.o usys_strnx.o
 OBJ27_USYS=
 
 OBJA= obj00_usys.o obj01_usys.o obj02_usys.o 
@@ -311,28 +311,33 @@ usys_strbcpy.o:		usys_strbcpy.cc		usys_strbcpy.hh		$(INCS)
 usys_strw.o:		usys_strw.cc		usys_strw.hh		$(INCS)
 
 # missing operating system calls or facilities
-usys_task.o:		usys_task.cc		usys_task.h		$(INCS)
+usys_atox.o:		usys_atox.cc		usys_atox.h		$(INCS)
+usys_cmp.o:		usys_cmp.cc		usys_cmp.h		$(INCS)
 usys_project.o:		usys_project.cc		usys_project.h		$(INCS)
 usys_shadow.o:		usys_shadow.cc		usys_shadow.h		$(INCS)
-usys_mqueue.o:		usys_mqueue.cc		usys_mqueue.h		$(INCS)
+usys_task.o:		usys_task.cc		usys_task.h		$(INCS)
+usys_getauid.o:		usys_getauid.cc		usys_getauid.h		$(INCS)
+usys_getexecname.o:	usys_getexecname.cc	usys_getexecname.h	$(INCS)
 usys_gethrtime.o:	usys_gethrtime.cc	usys_gethrtime.h	$(INCS)
 usys_getprocuid.o:	usys_getprocuid.cc	usys_getprocuid.h	$(INCS)
 usys_getrandom.o:	usys_getrandom.cc	usys_getrandom.h	$(INCS)
 usys_getxid.o:		usys_getxid.cc		usys_getxid.h		$(INCS)
 usys_ttynamerp.o:	usys_ttynamerp.cc	usys_ttynamerp.h	$(INCS)
 usys_resolvepath.o:	usys_resolvepath.cc	usys_resolvepath.h	$(INCS)
-usys_waitid.o:		usys_waitid.cc		usys_waitid.h		$(INCS)
-usys_sigx.o:		usys_sigx.cc		usys_sigx.h		$(INCS)
 usys_pipes.o:		usys_pipes.cc		usys_pipes.h		$(INCS)
 usys_lenstr.o:		usys_lenstr.cc		usys_lenstr.hh		$(INCS)
 usys_libstr.o:		usys_libstr.cc		usys_libstr.h		$(INCS)
-usys_getexecname.o:	usys_getexecname.cc	usys_getexecname.h	$(INCS)
+usys_memx.o:		usys_memx.cc		usys_memx.h		$(INCS)
+usys_mqueue.o:		usys_mqueue.cc		usys_mqueue.h		$(INCS)
+usys_sigx.o:		usys_sigx.cc		usys_sigx.h		$(INCS)
+usys_six.o:		usys_six.cc		usys_six.h		$(INCS)
 usys_stat.o:		usys_stat.cc		usys_stat.h		$(INCS)
 usys_stime.o:		usys_stime.cc		usys_stime.h		$(INCS)
 usys_stpcpy.o:		usys_stpcpy.cc		usys_stpcpy.h		$(INCS)
 usys_stpcpyn.o:		usys_stpcpyn.cc		usys_stpcpyn.h		$(INCS)
 usys_streams.o:		usys_streams.cc		usys_streams.h		$(INCS)
 usys_strnstr.o:		usys_strnstr.cc		usys_strnstr.h		$(INCS)
+usys_strnx.o:		usys_strnx.cc		usys_strnx.h		$(INCS)
 usys_strsub.o:		usys_strsub.cc		usys_strsub.hh		$(INCS)
 usys_strtox.o:		usys_strtox.cc		usys_strtox.h		$(INCS)
 usys_strx.o:		usys_strx.cc		usys_strx.h		$(INCS)
@@ -344,15 +349,12 @@ usys_eaccess.o:		usys_eaccess.cc		usys_eaccess.h		$(INCS)
 usys_xti.o:		usys_xti.cc		usys_xti.h		$(INCS)
 usys_environ.o:		usys_environ.cc		usys_environ.hh		$(INCS)
 usys_onc.o:		usys_onc.cc		usys_onc.hh		$(INCS)
-usys_getnetname.o:	usys_getnetname.cc	usys_getnetname.h	$(INCS)
-usys_getauid.o:		usys_getauid.cc		usys_getauid.h		$(INCS)
-usys_atox.o:		usys_atox.cc		usys_atox.h		$(INCS)
 usys_nprocs.o:		usys_nprocs.cc		usys_nprocs.h		$(INCS)
 usys_in4in6addr.o:	usys_in4in6addr.cc	usys_in4in6addr.h	$(INCS)
 usys_timezone.o:	usys_timezone.cc	usys_timezone.h		$(INCS)
 usys_sysctl.o:		usys_sysctl.cc		usys_sysctl.h		$(INCS)
 usys_termios.o:		usys_termios.cc		usys_termios.h		$(INCS)
-usys_cmp.o:		usys_cmp.cc		usys_cmp.h		$(INCS)
+usys_waitid.o:		usys_waitid.cc		usys_waitid.h		$(INCS)
 
 # special
 usysargz.o:		usysargz.cc		usysargz.hh		$(INCS)
