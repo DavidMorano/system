@@ -47,28 +47,31 @@
 	-		pointer to 'sp' if 'ss' is zero length
 
 	Notes:
-	1.  The "FreeBSD 4.5" finally included this subroutine in
-	there stadnard C-language library.  My version is identical
-	to theirs.  So not change was needed.  It (this subroutine) is
-	sort of based on the standard (C-lagnauage library) subroutine
-	|strstr(3c)| so it was not hard to guess what this subroutine
-	would do when someone else created one.
-	2. Note that very few systems have this subroutine now and
-	might not have it for years or decades (as things so), so
-	in some places my own (other subroutine |strsub(3u)| is
-	usually used instead of this.
-	3. Not really strictly related to this subroutine, but my
+	1. Note that very few systems have this subroutine now and
+	might not have it for years or decades (as things are), so
+	in some places my own subroutine (|strsubn(3u)|) is usually
+	used instead of this.  But I include (writing) this subroutine
+	here for commonality and compatibility reasons.
+	2. Not really strictly related to this subroutine, but my
 	own family of subroutines, like |strsub(3u)|, which pretty
 	much do what this and similar subroutines do (but w/ a
 	different API), have been used since the early 1980s in my
 	work -- and they were originally written in assembly language
 	(M68k).
+	3. [new note = 2002-11-12]  The "FreeBSD 4.5" finally
+	included this subroutine in there stadnard C-language
+	library.  My version is identical to theirs.  So not change
+	was needed.  It (this subroutine) is sort of based on the
+	standard (C-lagnauage library) subroutine |strstr(3c)| so
+	it was not hard to guess what this subroutine would do when
+	someone else created one.
 
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
@@ -88,15 +91,6 @@
 
 /* external subroutines */
 
-extern "C" {
-    extern size_t strlen	(ccharp) noex ;
-    extern size_t strnlen	(ccharp,size_t) noex ;
-} /* end extern (C) */
-
-extern "C" {
-    extern int	strncmp(ccharp,ccharp,size_t) noex ;
-} /* end extern (C) */
-
 
 /* external variables */
 
@@ -115,13 +109,13 @@ extern "C" {
 
 /* exported subroutines */
 
-#ifndef	SYSHAS_STRNSTR
+#if	defined(SYSHAS_STRNSTR) && (SYSHAS_STRNSTR > 0)
 /******************************************************************************/
 
 /* ** not needed ** */
 
 /******************************************************************************/
-#else /* SYSHAS_STRNSTR */
+#else /* defined(SYSHAS_STRNSTR) && (SYSHAS_STRNSTR > 0) */
 /******************************************************************************/
 
 char *strnstr(cchar *sp,cchar *ss,size_t n) noex {
@@ -148,6 +142,6 @@ char *strnstr(cchar *sp,cchar *ss,size_t n) noex {
 } /* end subroutine (strnstr) */
 
 /******************************************************************************/
-#endif /* USTSSYSHAS_STRNSTR */
+#endif /* defined(SYSHAS_STRNSTR) && (SYSHAS_STRNSTR > 0) */
 
 
