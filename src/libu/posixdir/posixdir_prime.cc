@@ -122,7 +122,7 @@ int posixdir::open(cchar *fn) noex {
 	    rs = SR_INVALID ;
 	    if (fn[0]) ylikely {
 		if (static cint rsv = var ; (rs = rsv) >= 0) ylikely {
-	            if ((rs = bufbegin(fn)) >= 0) ylikely {
+	            if ((rs = bufbeg(fn)) >= 0) ylikely {
 	                fname = fn ;
 	                if ((rs = callout(&posixdir::diropen)) >= 0) {
 			    magval = POSIXDIR_MAGIC ;
@@ -130,7 +130,7 @@ int posixdir::open(cchar *fn) noex {
 			if (rs < 0) {
 			    bufend() ;
 			} /* end if (error) */
-	            } /* end if (bufbegin) */
+	            } /* end if (bufbeg) */
 		} /* end if (vars) */
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -197,7 +197,7 @@ int posixdir::irewind() noex {
 
 /* local subroutines */
 
-int posixdir::bufbegin(cchar *fn) noex {
+int posixdir::bufbeg(cchar *fn) noex {
 	int		rs ;
 	if_constexpr (f_readdirr) {
 	    cint	req = _PC_NAME_MAX ;
@@ -212,7 +212,7 @@ int posixdir::bufbegin(cchar *fn) noex {
 	    rs = SR_OK ;
 	} /* end if_constexpr (f_readdirr) */
 	return rs ;
-} /* end method (posixdir::bufbegin) */
+} /* end method (posixdir::bufbeg) */
 
 int posixdir::bufend() noex {
     	int		rs = SR_OK ;
@@ -288,6 +288,7 @@ int posixdir::dirclose() noex {
 } /* end method (posixdir::dirclose) */
 
 int posixdir::dirread() noex {
+    	cnullptr	np{} ;
     	cint		desz = szof(dirent) ;
 	int		rs = SR_NOTOPEN ;
 	if (dirp) ylikely {
@@ -301,18 +302,18 @@ int posixdir::dirread() noex {
 	                rs = snwcpy(nbuf,nlen,p->d_name,nl) ;
 		    } else {
 	                rs = (neg errno) ;	/* <- EOF condition */
-		    }
+		    } /* end */
 	        } else {
-	            rs = (- ec) ;
-	        }
+	            rs = (neg ec) ;
+	        } /* end */
 	    } else {
-	        if ((p = readdir(dirp)) != nullptr) {
+	        if ((p = readdir(dirp)) != np) {
 	            cint	nl = int(p->d_namlen & INT_MAX) ;
 		    memcopy(dep,p,desz) ;
 	            rs = snwcpy(nbuf,nlen,p->d_name,nl) ;
 	        } else {
 	            rs = (neg errno) ;		/* <- EOF condition */
-	        }
+	        } /* end */
 	    } /* end if_constexpr (f_readdirr) */
 	} /* end if (open) */
 	return rs ;
@@ -330,7 +331,7 @@ int posixdir::dirtell() noex {
 	        rs = intsat(loff) ;	/* |off_t| is weird on Sarwin */
 	    } else {
 	        if (sop) *sop = 0z ;
-	    }
+	    } /* end */
 	} /* end if (open) */
 	return rs ;
 } /* end method (posixdir::dirtell) */
@@ -357,7 +358,7 @@ int posixdir::dirrewind() noex {
 } /* end method (posixdir::dirrewind) */
 
 void posixdir::dtor() noex {
-    	if (cint rs = close() ; rs < 0) {
+    	if (cint rs = close ; rs < 0) {
 	    ulogerror("posixdir",rs,"dtor-close") ;
 	} /* end */
 } /* end method */
