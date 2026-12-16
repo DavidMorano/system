@@ -18,7 +18,8 @@
 /*******************************************************************************
 
 	Name:
-	sisub{x}
+	sisub{x}co
+	sisub{x}cr
 
 	Description:
 	This subroutine determines if the parameter string (argument
@@ -28,13 +29,13 @@
 	starts.
 
 	Synopsis:
-	int sisubo(cchar *sp,int sl,cchar *ss) noex
-	int sisubr(cchar *sp,int sl,cchar *ss) noex
+	int sisub{x}co(cchar *sp,int sl,cchar *ss) noex
+	int sisub{x}cr(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	sp	string to be examined
-	sl	length of string to be examined
-	ss	null terminated substring to search for
+	sp	counted cstring to be examined pointer
+	sl	counted cstring to be examined length
+	ss	c-string to search for
 
 	Returns:
 	>=0	index of found substring
