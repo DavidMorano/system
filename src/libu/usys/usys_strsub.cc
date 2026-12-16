@@ -43,14 +43,22 @@
 
 namespace usys {
     extern char *strsub		(cchar *sp,cchar *ss)		noex {
-    	return strstr(sp,ss) ;
+	charp rp = nullptr ;
+    	if (sp && ss) ylikely {
+	    rp = strstr(sp,ss) ;
+	} /* end if (non-null) */
+    	return rp ;
     } /* end */
 } /* end namespace (usys) */
 
 namespace usys {
     extern char *strsubn	(cchar *sp,cchar *ss,int n)	noex {
-    	csize nsize = size_t(n) ;
-    	return strnstr(sp,ss,nsize) ;
+	charp rp = nullptr ;
+    	if (sp && ss) ylikely {
+    	    csize nsize = size_t(n) ;
+	    strnstr(sp,ss,nsize) ;
+	} /* end if (non-null) */
+    	return rp ;
     } /* end */
 } /* end namespace (usys) */
 
