@@ -49,7 +49,6 @@
 #include	<cstring>		/* CSTD |strchr(3c)| + |strrchr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"strnxchr.h"
@@ -104,49 +103,55 @@ cbool		f_memchr	= CF_MEMCHR ;
 char *strnochr(cchar *sp,int sl,int sch) noex {
 	char		*rsp = nullptr ;
 	if (sp) ylikely {
-	    bool	f = false ;
 	    sch &= UCHAR_MAX ;
 	    if (sl >= 0) {
-		if_constexpr (f_memchr) {
+		if_conex (f_memchr) {
 		    rsp = strnochr_pos(sp,sl,sch) ;
 		} else {
-	            for (cchar *lsp = (sp + sl) ; (sp < lsp) && *sp ; sp++) {
-			if ((f = (mkchar(*sp) == sch))) break ;
+	            cucharp lsp = cucharp(sp + sl) ;
+		    cucharp usp = cucharp(sp) ;
+	    	    bool f = false ;
+	            for ( ; (usp < lsp) && *usp ; usp++) {
+	                if ((f = (*usp == sch))) break ;
 	            } /* end for */
-		    if (f) rsp = charp(sp) ;
-		} /* end if_constexpr (f_memchr) */
+		    if (f) rsp = charp(usp) ;
+		} /* end if_conex (f_memchr) */
 	    } else {
-	        if_constexpr (f_strchr) {
+	        if_conex (f_strchr) {
 	            rsp = strchr(sp,sch) ;
 	        } else {
-		    for (int ch ; ((ch = mkchar(*sp))) ; sp += 1) {
-	                if ((f = (ch == sch))) break ;
+		    cucharp usp = cucharp(sp) ;
+	    	    bool f = false ;
+		    for ( ; *usp ; usp++) {
+	                if ((f = (*usp == sch))) break ;
 	            } /* end for */
-		    if (f) rsp = charp(sp) ;
-	        } /* end if_constexpr (f_strchr) */
+		    if (f) rsp = charp(usp) ;
+	        } /* end if_conex (f_strchr) */
 	    } /* end if */
 	} /* end if (non-null) */
 	return rsp ;
 } /* end subroutine (strnochr) */
 
 char *strnrchr(cchar *sp,int sl,int sch) noex {
+    	cnullptr	np{} ;
 	char		*rsp = nullptr ;
 	if (sp) ylikely {
 	    sch &= UCHAR_MAX ;
 	    if (sl >= 0) {
-	        for (cchar *csp = (sp + sl) ; (--csp >= sp) ; ) {
-	            if (mkchar(*csp) == sch) {
-			rsp = charp(csp) ;
-			break ;
-		    }
-	        } /* end for */
+	        cucharp bsp = cucharp(sp) ;
+	        cucharp usp = cucharp(sp + sl) ;
+		bool f = false ;
+	        while (--usp >= bsp) {
+	            if ((f = (*usp == sch))) break ;
+	        } /* end while */
+		if (f) rsp = charp(usp) ;
 	    } else {
-		if_constexpr (f_strrchr) {
+		if_conex (f_strrchr) {
 	            rsp = strrchr(sp,sch) ;
 		} else {
 	            sl = lenstr(sp) ;
 		    rsp = strnrchr(sp,sl,sch) ;
-		} /* end if_constexpr (f_strrchr) */
+		} /* end if_conex (f_strrchr) */
 	    } /* end if */
 	} /* end if (non-null) */
 	return rsp ;
