@@ -46,7 +46,7 @@ void *memochr	(void *sp,int sch,size_t nsz)	noex {
 	    rp = memchr(sp,sch,nsz) ;
 	} /* end if (non-null) */
     	return rp ;
-} /* end subroutine */
+} /* end subroutine (memochr) */
 
 void *memrchr	(void *sp,int sch,size_t nsz)	noex {
     	void *rp = nullptr ;
@@ -58,6 +58,6 @@ void *memrchr	(void *sp,int sch,size_t nsz)	noex {
 	    } /* end for */
 	} /* end if (non-null) */
     	return rp ;
-} /* end subroutine */
+} /* end subroutine (memrchr) */
 
 
