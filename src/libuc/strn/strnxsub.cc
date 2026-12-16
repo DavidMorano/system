@@ -41,7 +41,7 @@
 	char *strn{x}sub(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	{x}	base, case, fold
+	{x}	one of: base, case, fold
 	sp	string to be examined
 	sl	length of string to be examined
 	ss	null terminated substring to search for
@@ -64,7 +64,7 @@
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strstr(3c)| + |strnstr(3c)| */
+#include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
@@ -113,8 +113,8 @@ extern "C" {
 namespace {
     struct strner {
 	toxc_f		toxc ;
-    	comx_f	nleadxstr ;
-	strner(toxc_f t,comx_f n) noex : toxc(t), nleadxstr(n) { } ;
+    	comx_f		comx ;
+	strner(toxc_f t,comx_f n) noex : toxc(t), comx(n) { } ;
 	char *strnxsub(cchar *,int,cchar *,int) noex ;
     } ; /* end struct (strner) */
 } /* end namespace */
@@ -190,9 +190,8 @@ char *strner::strnxsub(cchar *sp,int µsl,cchar *ss,int sslen) noex {
                 int         i ; /* used-afterwards */
                 bool        f = false ;
                 for (i = 0 ; i <= (sl - sslen) ; i += 1) {
-		    ch = mkchar(sp[i]) ;
-                    if (toxc(ch) == chx_ss) {
-                        cint        m = nleadxstr((sp + i),ss,sslen) ;
+		    if (ch = mkchar(sp[i]) ; toxc(ch) == chx_ss) {
+                        cint m = comx((sp + i),ss,sslen) ;
                         f = (m == sslen) ;
                         if (f) break ;
                     } /* end if */
