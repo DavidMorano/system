@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* help interface to POSIX |dirent(3c)| facility */
+/* help interface to the POSIX® |dirent(3c)| facility */
 /* version %I% last-modified %G% */
 
 
@@ -105,7 +105,7 @@ export {
 	int dirtell	() noex ;
 	int dirseek	() noex ;
 	int dirrewind	() noex ;
-	int bufbegin	(cchar *) noex ;
+	int bufbeg	(cchar *) noex ;
 	int bufend	() noex ;
 	int callout	(posixdir_m) noex ;
 	int itell	(mut off_t *) noex ;
@@ -121,7 +121,7 @@ export {
 	    rewind	(this,posixdirmem_rewind) ;
 	    close	(this,posixdirmem_close) ;
 	    magic	(this,0) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	posixdir(const posixdir &) = delete ;
 	posixdir &operator = (const posixdir &) = delete ;
@@ -135,7 +135,7 @@ export {
     } ; /* end struct (posixdir) */
 } /* end export */
 
-    cuint		posixdir_magicval = POSIXDIR_MAGIC ;
+ cuint		posixdir_magicval = POSIXDIR_MAGIC ;
 
 export {
     template<typename ... Args> 
