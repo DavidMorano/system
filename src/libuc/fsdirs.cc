@@ -140,7 +140,7 @@ namespace {
 
 template<typename ... Args>
 local int fsdirs_ctor(fsdirs *op,Args ... args) noex {
-    	FSDIRS	*hop = op ;
+    	FSDIRS		*hop = op ;
 	cnullptr	np{} ;
 	cnothrow	nt{} ;
 	int		rs = SR_FAULT ;
@@ -191,20 +191,20 @@ local inline int fsdirs_magic(fsdirs *op,Args ... args) noex {
 	int		rs = SR_FAULT ;
 	if (op && (args && ...)) ylikely {
 	    rs = (op->magval == FSDIRS_MAGIC) ? SR_OK : SR_NOTOPEN ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (fsdirs_magic) */
 
 local int fsdirs_sel		(fsdirs *) noex ;
 local int fsdirs_trackbeg	(fsdirs *) noex ;
 local int fsdirs_trackend	(fsdirs *) noex ;
-local int fsdirs_dirbegin	(fsdirs *) noex ;
-local int fsdirs_diradd	(fsdirs *,dev_t,ino_t) noex ;
+local int fsdirs_dirbeg		(fsdirs *) noex ;
+local int fsdirs_diradd		(fsdirs *,dev_t,ino_t) noex ;
 local int fsdirs_dirhave	(fsdirs *,dev_t,ino_t,dirid **) noex ;
-local int fsdirs_dirend	(fsdirs *) noex ;
+local int fsdirs_dirend		(fsdirs *) noex ;
 
-local int dirid_start	(dirid *,dev_t,ino_t) noex ;
-local int dirid_finish	(dirid *) noex ;
+local int dirid_start		(dirid *,dev_t,ino_t) noex ;
+local int dirid_finish		(dirid *) noex ;
 
 local int	cmpdirid(dirid *,dirid *,int) noex ;
 local uint	hashdirid(cvoid *,int) noex ;
@@ -226,7 +226,7 @@ static vars		var ;
 
 /* exported variables */
 
-constexpr fsdirsms	fsdirsm ;	/* FSDIRS mask */
+const fsdirsms		fsdirsm ;	/* FSDIRS mask */
 
 
 /* exported subroutines */
@@ -283,10 +283,11 @@ int fsdirs_open(fsdirs *op,cchar *dname,int opts) noex {
 } /* end subroutine (fsdirs_open) */
 
 local int fsdirs_opener(fsdirs *op,cchar *dname) noex {
+    	cnullptr	np{} ;
     	cint		maxpath = var.maxpathlen ;
 	int             rs = SR_OK ;
         cchar		*bdp = dname ;
-        if ((bdp == nullptr) || (cmpstr(bdp,".") == 0)) {
+        if ((bdp == np) || (cmpstr(bdp,".") == 0)) {
 	    bdp = "" ;
 	} /* end if */
         if (bdp[0] != '/') {
@@ -298,7 +299,7 @@ local int fsdirs_opener(fsdirs *op,cchar *dname) noex {
             } /* end */
         } /* end if */
         if (rs >= 0) ylikely {
-            if (bdp[0] != '\0') {
+            if (bdp[0]) {
                 cint	cl = maxpath - op->bndlen ;
                 rs = sncpy((op->bnbuf + op->bndlen),cl,bdp) ;
                 op->bndlen += rs ;
@@ -502,7 +503,7 @@ reader::operator int () noex {
 	    } /* end if (directory-read) */
 	} /* end while (outer) */
 	rbuf[0] = eos ;
-	if ((rs >= 0) && (cdnp != nullptr) && (! op->fl.feof)) {
+	if ((rs >= 0) && cdnp && (! op->fl.feof)) {
 	    rs = mknpath1(rbuf,rlen,cdnp) ;
 	    len = rs ;
 	} /* end if */
@@ -551,7 +552,7 @@ local int fsdirs_sel(fsdirs *op) noex {
 local int fsdirs_trackbeg(fsdirs *op) noex {
     	int		rs = SR_OK ;
         if (op->opts & FSDIRS_MUNIQFILE) ylikely {
-            if ((rs = fsdirs_dirbegin(op)) >= 0) ylikely {
+            if ((rs = fsdirs_dirbeg(op)) >= 0) ylikely {
                 if (ustat sb ; (rs = uc_stat(op->bnbuf,&sb)) >= 0) ylikely {
                     dev_t   dev = sb.st_dev ;
                     ino_t   ino = sb.st_ino ;
@@ -575,7 +576,7 @@ local int fsdirs_trackend(fsdirs *op) noex {
 	return rs ;
 } /* end subroutine (fsdirs_trackend) */
 
-local int fsdirs_dirbegin(fsdirs *op) noex {
+local int fsdirs_dirbeg(fsdirs *op) noex {
 	hdb		*dbp = op->dip ;
 	cint		ne = FSDIRS_NENTS ;
 	cint		at = 1 ;	/* use |lookaside(3dam)| */
@@ -585,7 +586,7 @@ local int fsdirs_dirbegin(fsdirs *op) noex {
 	    op->fl.dirids = true ;
 	} /* end */
 	return rs ;
-} /* end subroutine (fsdirs_dirbegin) */
+} /* end subroutine (fsdirs_dirbeg) */
 
 local int fsdirs_dirend(fsdirs *op) noex {
 	int		rs = SR_OK ;
