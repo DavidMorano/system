@@ -48,7 +48,6 @@
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
 #include	<usys.h>		/* LIBU */
-#include	<strx.h>		/* LIBUC |strbrk(3u)| */
 #include	<baops.h>		/* LIBU |batst(3u)| */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
