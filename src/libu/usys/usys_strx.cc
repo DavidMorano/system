@@ -49,7 +49,7 @@ char *strbrk	(cchar *sp,cchar *sc)		noex {
 
 char *strcpyn	(char *rbuf,ccharp sp,int n)	noex {
     	char *rp = nullptr ;
-	if (sp && (n > 0)) {
+	if (rbuf && sp && (n > 0)) {
     	    csize nsz = size_t(n) ;
     	    rp = strncpy(rbuf,sp,nsz) ;
 	} /* end if (non-null) */
