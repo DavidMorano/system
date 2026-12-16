@@ -35,15 +35,15 @@ DEFS +=
 
 INCS += posixdir.hh
 
-MODS += posixdir0.o
+MODS +=
 
 LIBS +=
 
 
-DEPS= $(MODS)
+DEPS= posixdir0.o
 
 OBJ0= posixdir_prime.o
-OBJ1= $(MODS)
+OBJ1= posixdir0.o
 OBJ2=
 OBJ3=
 OBJ4=
