@@ -2,18 +2,18 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* UNIX® system emulated support */
+/* miscellaneous (XXX) operating system support */
 /* version %I% last-modified %G% */
 
 
 /* revision history:
 
-	= 2001-04-11, David A-D- Morano
+	= 1998-03-21, David A­D­ Morano
 	This subroutine was written for Rightcore Network Services.
 
 */
 
-/* Copyright © 2001 David A-D- Morano.  All rights reserved. */
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
 /*******************************************************************************
 
