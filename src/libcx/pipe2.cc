@@ -54,6 +54,11 @@
 
 /* external subroutines */
 
+extern "C" {
+    extern int uc_nonblock	(int,int) noex ;
+    extern int uc_closeonexec	(int,int) noex ;
+} /* end extern (C) */
+
 
 /* external variables */
 
@@ -84,8 +89,8 @@ int pipe2(int *pipes,int of) noex {
 		} /* end */
 	    } /* end */
 	    if (rs < 0) {
-		u_close(pippe[0]) ;
-		u_close(pippe[1]) ;
+		u_close(pipes[0]) ;
+		u_close(pipes[1]) ;
 	    } /* end if (error) */
 	} /* end if (u_pipe) */
 	if (rs < 0) errno = (-rs) ;
