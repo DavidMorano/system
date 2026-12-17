@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
-/* miscelllaneous (XXX) operating system support */
+/* miscellaneous (XXX) operating system support */
 /* version %I% last-modified %G% */
 
 
@@ -17,11 +17,16 @@
 
 /*******************************************************************************
 
-  	Name:
-	usys_strx
+  	Names:
+	strbrk
+	strcpyn
+	strcpyw
+	strsetn
+	strsetw
+	strcpyw
 
   	Description:
-	These are a part of a group of subroutines that hould have 
+	These are a part of a group of subroutines that should have 
 	always been available in all POSIX-like systems.
 
 *******************************************************************************/
