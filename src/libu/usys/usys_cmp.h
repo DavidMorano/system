@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
-/* miscelllaneous (CMP) operating system support */
+/* miscellaneous (CMP) operating system support */
 /* version %I% last-modified %G% */
 
 
