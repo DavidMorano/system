@@ -2,26 +2,31 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* UNIX® system emulated support */
+/* miscellaneous (XXX) operating system support */
 /* version %I% last-modified %G% */
 
 
 /* revision history:
 
-	= 2001-04-11, David A-D- Morano
+	= 1998-03-21, David A­D­ Morano
 	This subroutine was written for Rightcore Network Services.
 
 */
 
-/* Copyright © 2001 David A-D- Morano.  All rights reserved. */
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
 /*******************************************************************************
 
   	Name:
-	usys_strx
+	strbrk
+	strcpyn
+	strcpyw
+	strsetn
+	strsetw
+	strcpyw
 
   	Description:
-	These are a part of a group of subroutines that hould have 
+	These are a part of a group of subroutines that should have 
 	always been available in all POSIX-like systems.
 
 *******************************************************************************/
@@ -41,7 +46,7 @@
 
 char *strbrk	(cchar *sp,cchar *sc)		noex {
     	char *rp = nullptr ;
-	if (sp) {
+	if (sp) ylikely {
     	    rp = strpbrk(sp,sc) ;
 	} /* end if (non-null) */
     	return rp ;
@@ -49,7 +54,7 @@ char *strbrk	(cchar *sp,cchar *sc)		noex {
 
 char *strcpyn	(char *rbuf,ccharp sp,int n)	noex {
     	char *rp = nullptr ;
-	if (rbuf && sp && (n > 0)) {
+	if (rbuf && sp && (n >= 0)) ylikely {
     	    csize nsz = size_t(n) ;
     	    rp = strncpy(rbuf,sp,nsz) ;
 	} /* end if (non-null) */
@@ -71,8 +76,8 @@ char *strcpyw	(char *dp,cchar *sp,int sl) noex {
 } /* end subroutine (strcpyw) */
 
 char *strsetn(char *dp,int ch,int n) noex {
-	if (dp) {
-	    if (n > 0) {
+	if (dp) ylikely {
+	    if (n > 0) ylikely {
     	        csize nsz = size_t(n) ;
 	        memset(dp,ch,nsz) ;
 	        dp += n ;
@@ -82,7 +87,7 @@ char *strsetn(char *dp,int ch,int n) noex {
 } /* end subroutine (strsetn) */
 
 char *strsetw(char *dp,int ch,int n) noex {
-    	if (dp) {
+    	if (dp) ylikely {
 	    dp = strsetn(dp,ch,n) ;
 	    *dp = eos ;
 	} /* end if (non-null) */
