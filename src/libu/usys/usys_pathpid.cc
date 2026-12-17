@@ -61,9 +61,9 @@
 namespace usys {
     sysret_t usys_pathpid(char *obuf,int olen,pid_t pid) noex {
 	int		rs = SR_FAULT ;
-	if (obuf) {
+	if (obuf) ylikely {
 	    rs = SR_INVALID ;
-	    if (olen > 0) {
+	    if (olen > 0) ylikely {
 		if ((rs = proc_pidpath(pid,obuf,olen)) < 0) {
 		    rs = (neg errno) ;
 		} /* end if (error) */
@@ -73,9 +73,9 @@ namespace usys {
     } /* end subroutine (darwin_pathpid) */
     sysret_t usys_namepid(char *obuf,int olen,pid_t pid) noex {
 	int		rs = SR_FAULT ;
-	if (obuf) {
+	if (obuf) ylikely {
 	    rs = SR_INVALID ;
-	    if (olen > 0) {
+	    if (olen > 0) ylikely {
 		if ((rs = proc_name(pid,obuf,olen)) < 0) {
 		    rs = (neg errno) ;
 		} /* end if (error) */
@@ -90,9 +90,9 @@ namespace usys {
 namespace usys {
     sysret_t usys_pathpid(char *obuf,int olen,pid_t) noex {
 	int		rs = SR_FAULT ;
-	if (obuf) {
+	if (obuf) ylikely {
 	    rs = SR_INVALID ;
-	    if (olen > 0) {
+	    if (olen > 0) ylikely {
 		rs = SR_NOSYS ;
 	    } /* end if (valid) */
 	} /* end if (non-null) */
@@ -100,9 +100,9 @@ namespace usys {
     } /* end subroutine (darwin_pathpid) */
     sysret_t usys_namehpid(char *obuf,int olen,pid_t) noex {
 	int		rs = SR_FAULT ;
-	if (obuf) {
+	if (obuf) ylikely {
 	    rs = SR_INVALID ;
-	    if (olen > 0) {
+	    if (olen > 0) ylikely {
 		rs = SR_NOSYS ;
 	    } /* end if (valid) */
 	} /* end if (non-null) */
