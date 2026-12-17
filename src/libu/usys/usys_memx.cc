@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* UNIX® system emulated support */
+/* miscellaneous (XXX) operating system support */
 /* version %I% last-modified %G% */
 
 
@@ -17,11 +17,12 @@
 
 /*******************************************************************************
 
-  	Name:
-	usys_memx
+  	Names:
+	memochr
+	memrchr
 
   	Description:
-	These are a part of a group of subroutines that hould have 
+	These are a part of a group of subroutines that should have 
 	always been available in all POSIX-like systems.
 
 *******************************************************************************/
