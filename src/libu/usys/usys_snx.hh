@@ -2,13 +2,13 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* miscelllaneous (SNX) operating system support */
+/* miscellaneous (SNX) operating system support */
 /* version %I% last-modified %G% */
 
 
 /* revision history:
 
-	= 1998-03-21, David A­D­ Morano
+	= 1998-06-16, David A­D­ Morano
 	This module was originally written.
 
 */
@@ -17,8 +17,9 @@
 
 /*******************************************************************************
 
-  	Name:
-	usys_snx
+  	Names:
+	sncpy1
+	sncpy
 
   	Description:
 	This file contains the UNIX® system types that the brain-damaged
