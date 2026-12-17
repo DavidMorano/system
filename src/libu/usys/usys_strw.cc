@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* miscelllaneous (SNX) operating system support */
+/* miscellaneous (SNX) operating system support */
 /* version %I% last-modified %G% */
 
 
