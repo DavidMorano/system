@@ -8,12 +8,12 @@
 
 /* revision history:
 
-	= 1998-03-21, David A­D­ Morano
+	= 2001-04-11, David A-D- Morano
 	This module was originally written.
 
 */
 
-/* Copyright © 1998,2017 David A­D­ Morano.  All rights reserved. */
+/* Copyright © 2001 David A­D­ Morano.  All rights reserved. */
 
 /*******************************************************************************
 
