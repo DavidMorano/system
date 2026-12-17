@@ -47,11 +47,8 @@
 #include	<envstandards.h>	/* MUST be ordered first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
 #include	<strn.h>		/* LIBUC |strn{x}sub(3uc)| */
 #include	<localmisc.h>		/* LIBU */
 
@@ -82,7 +79,7 @@
 /* exported subroutines */
 
 char *strbasesub(cchar *sp,cchar *ss) noex {
-	return strstr(sp,ss) ;
+	return strsub(sp,ss) ;
 } /* end subroutine (strsub) */
 
 char *strcasesub(cchar *sp,cchar *ss) noex {
