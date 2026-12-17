@@ -9,7 +9,7 @@
 
 /* revision history:
 
-	= 1998-04-11, David A-D- Morano
+	= 1998-03-21, David A­D­ Morano
 	This subroutine was written for Rightcore Network Services.
 
 */
