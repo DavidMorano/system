@@ -8,7 +8,7 @@
 
 /* revision history:
 
-	= 1998-03-21, David A­D­ Morano
+	= 1998-06-16, David A­D­ Morano
 	This module was originally written.
 
 */
