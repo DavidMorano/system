@@ -97,7 +97,7 @@
 #include	<usys_streams.h>
 #include	<usys_strnstr.h>
 #include	<usys_strnx.h>
-#include	<usys_strsub.hh>
+#include	<usys_strsub.h>
 #include	<usys_strtox.h>
 #include	<usys_strx.h>
 #include	<usys_strxbrk.h>
