@@ -2,13 +2,13 @@
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
-/* miscelllaneous (XXX) operating system support */
+/* miscellaneous (XXX) operating system support */
 /* version %I% last-modified %G% */
 
 
 /* revision history:
 
-	= 1998-03-21, David A­D­ Morano
+	= 2001-04-11, David A-D- Morano
 	This module was originally written.
 
 */
@@ -17,11 +17,12 @@
 
 /*******************************************************************************
 
-  	Name:
-	usys_memx
+  	Names:
+	memochr
+	memrchr
 
   	Description:
-	These are a part of a group of subroutines that hould have 
+	These are a part of a group of subroutines that should have 
 	always been available in all POSIX-like systems.
 
 *******************************************************************************/
