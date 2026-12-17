@@ -120,19 +120,18 @@
 
 char *strnstr(cchar *sp,cchar *ss,size_t n) noex {
     	char		*rp = nullptr ;
-	if (sp && ss) ylikely {
+	if (sp && ss && (n >= 0)) ylikely {
 	    rp = cast_const<charp>(sp) ;
-	    if (csize sslen = strlen(ss) ; sslen > 0) {
-	        if (csize sl = strnlen(sp,n) ; sl >= sslen) {
-		    {
-		        char *ep = rp + (sl - sslen) ;
-		        bool f = false ;
-		        for ( ; rp < ep ; rp += 1) {
-			    f = (strncmp(rp,ss,sslen) == 0) ;
-			    if (f) break ;
-		        } /* end for */
-		        if (! f) rp = nullptr ;
-		    } /* end block */
+	    if (csize sslen = strlen(ss) ; sslen > 0) ylikely {
+		csize nsz = size_t(n) ;
+	        if (csize sl = strnlen(sp,nsz) ; sl >= sslen) ylikely {
+		    char *ep = rp + (sl - sslen) ;
+		    bool f = false ;
+		    for ( ; rp <= ep ; rp += 1) {
+			f = (strncmp(rp,ss,sslen) == 0) ;
+			if (f) break ;
+		    } /* end for */
+		    if (! f) rp = nullptr ;
 	        } else {
 	            rp = nullptr ;
 	        } /* end */
