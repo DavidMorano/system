@@ -77,8 +77,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* imported namespaces */
 
-using usys::strsub ;			/* subroutine */
-using usys::strsubn ;			/* subroutine */
 using libu::tobc ;			/* subroutine */
 using libu::touc ;			/* subroutine */
 using libu::tofc ;			/* subroutine */
