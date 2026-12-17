@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* miscelllaneous (STRBCPY) operating system support */
+/* miscellaneous (STRBCPY) operating system support */
 /* version %I% last-modified %G% */
 
 
