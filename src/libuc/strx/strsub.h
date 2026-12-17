@@ -32,12 +32,6 @@ EXTERNC_beg
     extern char	*strfoldsub(cchar *,cchar *) noex ;
 EXTERNC_end
 
-EXTERNC_beg
-    local inline char *strsub(cchar *sp,cchar *ss) noex {
-    	return strbasesub(sp,ss) ;
-    } /* end */
-EXTERNC_end
-
 
 #endif /* STRSUB_INCLUDE */
 
