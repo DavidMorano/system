@@ -65,11 +65,12 @@
 /* external subroutines */
 
 extern "C" {
-    extern size_t strlen(ccharp) noex ;
+    extern size_t strlen	(ccharp) noex ;
+    extern size_t strnlen	(ccharp,size_t) noex ;
 } /* end extern (C) */
 
 extern "C" {
-    extern int	strncmp(ccharp,ccharp,size_t) noex ;
+    extern int	strncmp		(ccharp,ccharp,size_t) noex ;
 } /* end extern (C) */
 
 
@@ -90,15 +91,16 @@ extern "C" {
 
 /* exported subroutines */
 
-char *strnstr(cchar *sp,cchar *ss,size_t n) {
+char *strnstr(cchar *sp,cchar *ss,size_t n) noex {
     	char		*rp = nullptr ;
-	if (sp && ss) ylikely {
+	if (sp && ss && (n >= 0)) ylikely {
 	    rp = cast_const<charp>(sp) ;
-	    if (csize s2len = strlen(ss) ; s2len > 0) {
-	        if (csize sl = strlen(sp) ; sl >= s2len) {
-		    char *ep = rp + (sl - s2len) ;
+	    if (csize sslen = strlen(ss) ; sslen > 0) ylikely {
+		csize nsz = size_t(n) ;
+	        if (csize sl = strnlen(sp,nsz) ; sl >= sslen) ylikely {
+		    char *ep = rp + (sl - sslen) ;
 		    bool f = false ;
-		    for ( ; rp < ep ; rp += 1) {
+		    for ( ; rp <= ep ; rp += 1) {
 			f = (strncmp(rp,ss,n) == 0) ;
 			if (f) break ;
 		    } /* end for */
