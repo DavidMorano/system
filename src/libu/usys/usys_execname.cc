@@ -19,17 +19,22 @@
 /*******************************************************************************
 
 	Name:
-	execname
+	usys_execname
 
 	Description:
 	This subroutine returns the name (file-path) by which the
 	current program was 'exec'ed.
 
 	Synopsis:
-	cchar *execname() noex
+    	sysret_t usys_execname(char *rbuf,int rlen) noex {
+
+	Arguments:
+	rbuf		result buffer pointer
+	rlen		result buffer length
 
 	Returns:
-	-		the exec-name pointer or NULL (if not found)
+	>=0		number of bytes in result buffer
+	<0		error (system-return)
 
 	Notes:
 	1. This subroutine (the subroutine that needs emulation by
