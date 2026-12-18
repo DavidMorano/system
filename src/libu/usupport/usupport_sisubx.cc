@@ -33,6 +33,7 @@
 	int sisub{x}cr(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
+	{x}	one of: b, i, f
 	sp	counted cstring to be examined pointer
 	sl	counted cstring to be examined length
 	ss	c-string to search for
@@ -108,7 +109,7 @@ local int sisubxco(cchar *sp,int µsl,cchar *ss) noex {
 	if (int sl ; ss && ((sl = getlenstr(sp,µsl)) > 0)) {
 	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
 	        cint chx_ss = toxc(ss[0]) ;
-	        for (i = 0 ; i < (sl - sslen) ; i += 1) {
+	        for (i = 0 ; i <= (sl - sslen) ; i += 1) {
 		    if (toxc(sp[i]) == chx_ss) {
 	                f = (cmpn((sp + i),ss,sslen) == 0) ;
 		    }
