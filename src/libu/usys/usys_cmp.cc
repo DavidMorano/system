@@ -18,8 +18,10 @@
 
 /*******************************************************************************
 
-	Name:
-	sn{x}
+	Names:
+	cmpmem
+	cmpstr
+	cmpstrn
 
 	Description:
 	These are string-copy operations.
