@@ -22,10 +22,8 @@
 	strsubn
 
   	Description:
-	This file contains the UNIX® system types that the brain-damaged
-	MacOS operating system does NOT have.  We are trying in a very
-	small way to make up for some of the immense brain-damage within
-	the Apple Darwin operating system.
+	These are a part of a group of subroutines that should have 
+	always been available in all POSIX-like systems.
 
 *******************************************************************************/
 
@@ -41,8 +39,12 @@
 
 
 EXTERNC_beg
+    extern char *strosub	(ccharp,ccharp)		noex ;
+    extern char *strrsub	(ccharp,ccharp)		noex ;
+EXTERNC_end
+
+EXTERNC_beg
     extern char *strsub		(ccharp,ccharp)		noex ;
-    extern char *strsubn	(ccharp,ccharp,int)	noex ;
 EXTERNC_end
 
 
