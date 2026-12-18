@@ -23,9 +23,8 @@
 	strsubn
 
 	Description:
-	This file contains the UNIX® system types that the brain-damaged
-	MacOS operating system does NOT have.  We are trying in a very
-	small way to make up for some of the immense brain-damage within
+	These are a part of a group of subroutines that should have 
+	always been available in all POSIX-like systems.
 
 *******************************************************************************/
 
@@ -43,21 +42,37 @@
 #include	"usys_strsub.h"
 
 
-    extern char *strsub		(cchar *sp,cchar *ss)		noex {
+char *strsub		(cchar *sp,cchar *ss)		noex {
 	charp rp = nullptr ;
     	if (sp && ss) ylikely {
 	    rp = strstr(sp,ss) ;
 	} /* end if (non-null) */
     	return rp ;
-    } /* end subroutine */
+} /* end subroutine */
 
-    extern char *strsubn	(cchar *sp,cchar *ss,int n)	noex {
+char *strosub		(cchar *sp,cchar *ss)		noex {
+	charp rp = nullptr ;
+    	if (sp && ss) ylikely {
+	    rp = strstr(sp,ss) ;
+	} /* end if (non-null) */
+    	return rp ;
+} /* end subroutine (strosub) */
+
+char *strrsub		(cchar *sp,cchar *ss)		noex {
+	charp rp = nullptr ;
+    	if (sp && ss) ylikely {
+	    rp = strstr(sp,ss) ;
+	} /* end if (non-null) */
+    	return rp ;
+} /* end subroutine (strrsub) */
+
+char *strsubn	(cchar *sp,cchar *ss,int n)	noex {
 	charp rp = nullptr ;
     	if (sp && ss && (n > 0)) ylikely {
     	    csize nsize = size_t(n) ;
 	    rp = strnstr(sp,ss,nsize) ;
 	} /* end if (non-null) */
     	return rp ;
-    } /* end subroutine */
+} /* end subroutine */
 
 
