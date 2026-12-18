@@ -101,7 +101,7 @@ char *strnstr(cchar *sp,cchar *ss,size_t n) noex {
 		    char *ep = rp + (sl - sslen) ;
 		    bool f = false ;
 		    for ( ; rp <= ep ; rp += 1) {
-			f = (strncmp(rp,ss,n) == 0) ;
+			f = (strncmp(rp,ss,sslen) == 0) ;
 			if (f) break ;
 		    } /* end for */
 		    if (! f) rp = nullptr ;
