@@ -57,7 +57,7 @@ namespace libu {
 namespace libu {
     template<conccharp ... Args>
     inline int snadd(char *dbuf,int dlen,int dl,Args ... args) noex {
-	cint		na = npack(Args) ;
+	cint na = npack(Args) ;
 	return snaddx(dbuf,dlen,dl,na,args ...) ;
     } /* end subroutine (snadd) */
 } /* end namespace (libu) */
