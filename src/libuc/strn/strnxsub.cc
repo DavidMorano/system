@@ -66,10 +66,7 @@
 #include	<cstdlib>		/* CSTD */
 #include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
-#include	<usys.h>		/* LIBU |strsubn(3u)| */
+#include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -85,7 +82,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* imported namespaces */
 
-using usys::strsubn ;			/* subroutine */
 using libu::tobc ;			/* subroutine */
 using libu::touc ;			/* subroutine */
 using libu::tofc ;			/* subroutine */
@@ -136,7 +132,7 @@ char *strnbasesub(cchar *sp,int sl,cchar *ss) noex {
 	if (sp && ss) ylikely {
 	    if (sl >= 0) {
 		if (syshas.strnstr) {
-		    rp = strsubn(sp,ss,sl) ;
+		    rp = strstrn(sp,ss,sl) ;
 		} else {
 		    if (cint sslen = lenstr(ss) ; sslen > 0) {
 		        strner	so(tobc,comstrbc) ;
