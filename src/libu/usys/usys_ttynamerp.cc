@@ -63,7 +63,8 @@
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<unistd.h>		/* POSIX® |ttyname_r(3c)| */
 #include	<cerrno>		/* CSTD */
-#include	<cstring>		/* CSTD |strncpy(3c)| */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
@@ -120,7 +121,7 @@ errno_t ttyname_rp(int fd,char *rbuf,int rlen) noex {
 #else /* defined(SYSHAS_TTYNAMER) && (SYSHAS_TTYNAMER > 0) */
 
 errno_t ttyname_rp(int fd,char *rbuf,int rlen) noex {
-    	using usys:sncpy ;
+    	using		usys:sncpy ;
 	errno_t		ec = EOK ; /* return-value */
 	if (fd >= 0) ylikely {
 	    if (rbuf) ylikely {
