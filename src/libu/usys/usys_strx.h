@@ -44,6 +44,7 @@
 
 EXTERNC_beg
     extern charp strbrk	(cchar *,cchar *)	noex ;
+    extern charp strstrn(ccharp,ccharp,int)	noex ;
 EXTERNC_end
 
 EXTERNC_beg
