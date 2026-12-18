@@ -32,8 +32,8 @@
 	int sisubr(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	sp	string to be examined
-	sl	length of string to be examined
+	sp	test c-string pointer
+	sl	test c-string length
 	ss	null terminated substring to search for
 
 	Returns:
@@ -59,9 +59,9 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<usys.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
 #include	<ucmpx.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -77,8 +77,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* imported namespaces */
 
-using usys::strsub ;			/* subroutine */
-using usys::strsubn ;			/* subroutine */
 using libu::tobc ;			/* subroutine */
 using libu::touc ;			/* subroutine */
 using libu::tofc ;			/* subroutine */
@@ -110,7 +108,7 @@ local int sisubxco(cchar *sp,int µsl,cchar *ss) noex {
 	if (int sl ; ss && ((sl = getlenstr(sp,µsl)) > 0)) {
 	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
 	        cint chx_ss = toxc(ss[0]) ;
-	        for (i = 0 ; i < (sl - sslen) ; i += 1) {
+	        for (i = 0 ; i <= (sl - sslen) ; i += 1) {
 		    if (toxc(sp[i]) == chx_ss) {
 	                f = (cmpn((sp + i),ss,sslen) == 0) ;
 		    }
@@ -155,14 +153,14 @@ int sisubbco(cchar *sp,int sl,cchar *ss) noex {
 	if (sp && ss) ylikely {
 	    if (sl >= 0) {
 	        if (syshas.strnstr) {
-	            if (cc *tp = strsubn(sp,ss,sl)) {
+	            if (cc *tp = strstrn(sp,ss,sl)) {
 		        si = intconv(tp - sp) ;
 	            } /* end */
 	        } else {
 	            si = sisubxco<tobc,cmpstrnbc>(sp,sl,ss) ;
 	        } /* end if_constexpr (f_strnstr) */
 	    } else {
-	        if (cc *tp = strsub(sp,ss)) {
+	        if (cc *tp = strstr(sp,ss)) {
 		    si = intconv(tp - sp) ;
 	        } /* end */
 	    } /* end if (length given or not) */
