@@ -34,7 +34,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
-#include	<usupport.h>		/* LIBU |strcpyw(3u)| */
+#include	<usupport.h>		/* LIBU |rmrchr(3u)| */
 #include	<ulogerror.h>		/* LIBU */
 #include	<shellunder.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
@@ -52,6 +52,7 @@ import ureserve ;			/* |sfbasename(3u)| */
 
 /* imported namespaces */
 
+using libu::rmrchr ;			/* subroutine */
 using libu::sirchr ;			/* subroutine */
 
 
@@ -81,7 +82,7 @@ typedef const mainv	cmv ;
 /* exported subroutines */
 
 prognamevar::prognamevar(int argc,cmv argv,cmv envv) noex {
-	buf[0] = '\0' ;
+	buf[0] = eos ;
 	if ((argc > 0) && argv[0]) {
 	    if (proc(argv[0]) == false) {
 		procenv(envv) ;
@@ -92,12 +93,12 @@ prognamevar::prognamevar(int argc,cmv argv,cmv envv) noex {
 } /* end ctor (prognamevar) */
 
 prognamevar::prognamevar(cchar *ap,int al) noex {
-	buf[0] = '\0' ;
+	buf[0] = eos ;
 	proc(ap,al) ;
 } /* end ctor (prognamevar) */
 
 prognamevar::prognamevar(strview &sv) noex {
-	buf[0] = '\0' ;
+	buf[0] = eos ;
 	{
 	    cchar *cp = sv.data() ;
 	    cint cl = (int) sv.length() ;
@@ -106,7 +107,7 @@ prognamevar::prognamevar(strview &sv) noex {
 } /* end ctor (prognamevar) */
 
 prognamevar &prognamevar::operator = (const strview &sv) noex {
-	buf[0] = '\0' ;
+	buf[0] = eos ;
 	{
 	    cchar *cp = sv.data() ;
 	    cint cl = (int) sv.length() ;
@@ -136,9 +137,9 @@ prognamevar::operator ccharp () noex {
 	cnothrow	nt{} ;
 	if (rp == nullptr) {
 	    rp = sp ;
-	    if ((sl >= 0) && (sp[sl] != '\0')) {
+	    if ((sl >= 0) && sp[sl]) {
 	        if (sl > STRNUL_SHORTLEN) {
-		    if ((as = new(nt) char[sl + 1]) != np) {
+		    if ((as = new(nt) char[sl + 1]) != np) ylikely {
 			strcpyw(as,sp,sl) ;
 			rp = as ;
 		    } else { /* (memory-acquire) */
@@ -179,7 +180,7 @@ bool prognamevar::proc(cchar *pp,int pl) noex {
 bool prognamevar::procenv(con mainv envv) noex {
     	bool		f = false ;
 	sp = buf ;
-	if (envv) {
+	if (envv) ylikely {
 	    if (cchar *valp = getourenv(envv,"_")) {
 		int rs{} ;
 		if (shellunder d ; (rs = shellunder_load(&d,valp)) >= 0) {
