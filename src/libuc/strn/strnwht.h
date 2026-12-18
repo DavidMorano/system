@@ -18,7 +18,7 @@
 /*******************************************************************************
 
   	Group:
-	siwht
+	strnwht
 
 	Description:
 	These subroutines search for a break-point that is either
