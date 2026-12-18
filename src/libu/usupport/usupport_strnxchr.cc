@@ -22,17 +22,18 @@
 /*******************************************************************************
 
 	Name:
-	strn{x}chr
+	strnochr
+	strnrchr
 
 	Description:
 	Yes, this is quite the same as |strchr(3c)| except that a
 	length of the test string (the first argument) can be given.
 
 	Synopsis:
-	char *strn{x}chr(cchar *sp,int sl,int ch) noex
+	char *strnochr(cchar *sp,int sl,int ch) noex
+	char *strnrchr(cchar *sp,int sl,int ch) noex
 
 	Arguments:
-	{x}		base, case, fold
 	sp		string to search through
 	sl		maximum number of character to search
 	ch		the character to search for
@@ -136,7 +137,6 @@ namespace libu {
 
 namespace libu {
     char *strnrchr(cchar *sp,int sl,int sch) noex {
-	cnullptr	np{} ;
 	char		*rsp = nullptr ;
 	if (sp) ylikely {
 	    sch &= UCHAR_MAX ;
