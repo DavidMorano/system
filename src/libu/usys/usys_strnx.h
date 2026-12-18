@@ -15,6 +15,18 @@
 
 /* Copyright (c) 1998 David A­D­ Morano.  All rights reserved. */
 
+/*******************************************************************************
+
+	Name:
+	strnochr_pos
+
+	Description:
+	Try to find a character in the given counted c-string and
+	return a pointer to that found character, if it is indeed
+	found.
+
+*******************************************************************************/
+
 #ifndef USYSSTRNX_INCLUDE
 #define	USYSSTRNX_INCLUDE
 
