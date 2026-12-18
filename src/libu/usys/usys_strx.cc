@@ -45,15 +45,24 @@
 
 
 char *strbrk	(cchar *sp,cchar *sc)		noex {
-    	char *rp = nullptr ;
+    	charp rp = nullptr ;
 	if (sp) ylikely {
     	    rp = strpbrk(sp,sc) ;
 	} /* end if (non-null) */
     	return rp ;
 } /* end subroutine */
 
+char *strstrn	(cchar *sp,cchar *ss,int n)	noex {
+	charp rp = nullptr ;
+    	if (sp && ss && (n > 0)) ylikely {
+    	    csize nsize = size_t(n) ;
+	    rp = strnstr(sp,ss,nsize) ;
+	} /* end if (non-null) */
+    	return rp ;
+} /* end subroutine strstrn) */
+
 char *strcpyn	(char *rbuf,ccharp sp,int n)	noex {
-    	char *rp = nullptr ;
+    	charp rp = nullptr ;
 	if (rbuf && sp && (n >= 0)) ylikely {
     	    csize nsz = size_t(n) ;
     	    rp = strncpy(rbuf,sp,nsz) ;
