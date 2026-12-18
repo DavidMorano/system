@@ -47,7 +47,7 @@ namespace libu {
 namespace libu {
     template<conccharp ... Args>
     inline char *strdcpy(char *dp,int dl,Args ... args) noex {
-	cint	na = npack(Args) ;
+	cint na = npack(Args) ;
 	return libu::strdcpyx(dp,dl,na,args ...) ;
     } /* end subroutine */
 } /* end namespace */
