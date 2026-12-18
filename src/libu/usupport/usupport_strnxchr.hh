@@ -34,7 +34,7 @@ namespace libu {
 
 namespace libu {
     inline char *strnchr(cchar *sp,int sl,int sch) noex {
-	return libu::strnochr(sp,sl,sch) ;
+	return strnochr(sp,sl,sch) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
