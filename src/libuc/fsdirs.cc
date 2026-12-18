@@ -1,4 +1,4 @@
-/* fsdirs SUPPORT */
+/* fsdirs SUPPORT (File-System-Directories) */
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
@@ -246,10 +246,10 @@ int fsdirs_open(fsdirs *op,cchar *dname,int opts) noex {
 			if (char *bp ; (rs = lm_mn(&bp)) >= 0) ylikely {
 			    op->nlen = rs ;
 			    op->nbuf = bp ;
-			    if ((rs = lm_mp(&bp)) >= 0) {
+			    if ((rs = lm_mp(&bp)) >= 0) ylikely {
 				op->bnbuf = bp ;
 				op->bnlen = rs ;
-			        if ((rs = fsdirs_sel(op)) >= 0) {
+			        if ((rs = fsdirs_sel(op)) >= 0) ylikely {
 			            rs = fsdirs_opener(op,dname) ;
 			        } /* end */
 				if (rs < 0) {
