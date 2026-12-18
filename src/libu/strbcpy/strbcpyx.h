@@ -24,6 +24,7 @@
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
 #include	<usysdefs.h>		/* LIBU */
+#include	<uconcepts.hh>		/* LIBU */
 #include	<strbcpyxw.h>		/* LIBU */
 
 
@@ -42,7 +43,7 @@ EXTERNC_beg
 EXTERNC_end
 
 #ifdef	__cplusplus
-    template<typename ... Args>
+    template<conccharp ... Args>
     inline char *strbcpy(char *dp,int dl,Args ... args) noex {
 	cint	na = npack(Args) ;
 	return strbcpyx(dp,dl,na,args ...) ;
