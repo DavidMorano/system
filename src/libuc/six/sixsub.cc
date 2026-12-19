@@ -1,4 +1,4 @@
-/* sixsub SUPPORT */
+/* usupport_sisubx SUPPORT */
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
@@ -18,22 +18,26 @@
 /*******************************************************************************
 
 	Name:
-	si{x}sub
+	si{x}sub{y}c
+	si{x}sub{y}c
 
 	Description:
-	This subroutine determines if the parameter string (argument
-	'ss') is or is not in the buffer specified by the first two
-	arguments.  This subroutine either returns (-1) or it returns
-	the character position in the buffer of where the string
-	starts.
+	These subroutines determine if the parameter string (argument
+	'ss') is or is not in the counted c-string specified by the
+	first two arguments.  This subroutine either returns (-1)
+	or it returns the character position in the buffer of where
+	the string starts.
 
 	Synopsis:
-	int si{x}sub(cchar *sp,int sl,cchar *ss) noex
+	int si{x}sub{y}c(cchar *sp,int sl,cchar *ss) noex
+	int si{x}sub{y}c(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	sp	test c-string pointer
-	sl	test c-string length
-	ss	null terminated substring to search for
+	{x}	one of: o, r
+	{t}	one of: b, i, f
+	sp	counted cstring to be examined pointer
+	sl	counted cstring to be examined length
+	ss	c-string to search for
 
 	Returns:
 	>=0	index of found substring
@@ -58,14 +62,13 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<ucmpx.h>		/* LIBU */
-#include	<toxc.h>		/* LIBUC |toxc(3u)| */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"sixsub.h"
+#include	"usupport_toxc.hh"
+#include	"sisubx.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -75,6 +78,10 @@ import libutil ;			/* |lenstr(3u)| */
 
 
 /* imported namespaces */
+
+using libu::tobc ;			/* subroutine */
+using libu::touc ;			/* subroutine */
+using libu::tofc ;			/* subroutine */
 
 
 /* local typedefs */
@@ -97,13 +104,12 @@ extern "C" {
 /* forward references */
 
 template<toxc_f toxc,cmpn_f cmpn>
-local int sixsub(cchar *sp,int 탎l,cchar *ss) noex {
+local int siosubxc(cchar *sp,int 탎l,cchar *ss) noex {
 	int		i{} ; /* used-afterwards */
 	bool		f = false ;
 	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
-	    cint	sslen = lenstr(ss) ;
-	    if (sslen <= sl) ylikely {
-	        cint	chx_ss = toxc(ss[0]) ;
+	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
+	        cint chx_ss = toxc(ss[0]) ;
 	        for (i = 0 ; i <= (sl - sslen) ; i += 1) {
 		    if (toxc(sp[i]) == chx_ss) {
 	                f = (cmpn((sp + i),ss,sslen) == 0) ;
@@ -113,7 +119,27 @@ local int sixsub(cchar *sp,int 탎l,cchar *ss) noex {
 	    } /* end if (possible) */
 	} /* end if (getlenstr) */
 	return (f) ? i : -1 ;
-} /* end subroutine-template (sixsub) */
+} /* end subroutine-template (siosubxc) */
+
+template<toxc_f toxc,cmpn_f cmpn>
+local int sirsubxc(cchar *sp,int 탎l,cchar *ss) noex {
+	int		i{} ; /* used-afterwards */
+	bool		f = false ;
+	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
+	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
+		if (cint n = (sl - sslen) ; n > 0) {
+	            cint chx_ss = toxc(ss[n - 1]) ;
+	            for (i = (n - 1) ; i >= 0 ; i -= 1) {
+		        if (toxc(sp[i]) == chx_ss) {
+	                    f = (cmpn((sp + i),ss,sslen) == 0) ;
+		        }
+	                if (f) break ;
+	            } /* end for */
+		} /* end block */
+	    } /* end if (possible) */
+	} /* end if (getlenstr) */
+	return (f) ? i : -1 ;
+} /* end subroutine-template (sirsubxc) */
 
 
 /* local variables */
@@ -124,40 +150,40 @@ local int sixsub(cchar *sp,int 탎l,cchar *ss) noex {
 
 /* exported subroutines */
 
-int sibasesub(cchar *sp,int sl,cchar *ss) noex {
+    int siosubxc(cchar *sp,int sl,cchar *ss) noex {
     	int		si = -1 ;
 	if (sp && ss) ylikely {
 	    if (sl >= 0) {
 	        if (syshas.strnstr) {
-	            if (cc *tp = strstrn(sp,ss,sl)) {
+	            if (cc *tp = strsubn(sp,ss,sl)) {
 		        si = intconv(tp - sp) ;
-	            }
+	            } /* end */
 	        } else {
-	            si = sixsub<tobc,cmpstrnbc>(sp,sl,ss) ;
+	            si = siosubxc<tobc,cmpstrnbc>(sp,sl,ss) ;
 	        } /* end if_constexpr (f_strnstr) */
 	    } else {
-	        if (cc *tp = strstr(sp,ss)) {
+	        if (cc *tp = strsub(sp,ss)) {
 		    si = intconv(tp - sp) ;
-	        }
+	        } /* end */
 	    } /* end if (length given or not) */
 	} /* end if (non-null) */
 	return si ;
-} /* end subroutine (sibasesub) */
+    } /* end subroutine (sisubbco) */
+    int siosubic(cchar *sp,int sl,cchar *ss) noex {
+    	return siosubxc<touc,cmpstrnic>(sp,sl,ss) ;
+    } /* end subroutine (sisubico) */
+    int siosubfc(cchar *sp,int sl,cchar *ss) noex {
+    	return siosubxc<tofc,cmpstrnfc>(sp,sl,ss) ;
+    } /* end subroutine (sisubfco) */
 
-int sicasesub(cchar *sp,int sl,cchar *ss) noex {
-    	int		si = -1 ;
-	if (sp && ss) ylikely {
-	    si = sixsub<touc,cmpstrnic>(sp,sl,ss) ;
-	} /* end if (non-null) */
-	return si ;
-} /* end subroutine (sicasesub) */
-
-int sifoldsub(cchar *sp,int sl,cchar *ss) noex {
-    	int		si = -1 ;
-	if (sp && ss) ylikely {
-	    si = sixsub<tofc,cmpstrnfc>(sp,sl,ss) ;
-	} /* end if (non-null) */
-	return si ;
-} /* end subroutine (sifoldsub) */
+    int sirsubbc(cchar *sp,int sl,cchar *ss) noex {
+    	return sirsubxc<touc,cmpstrnic>(sp,sl,ss) ;
+    } /* end subroutine (sisubbcr) */
+    int sirsubic(cchar *sp,int sl,cchar *ss) noex {
+    	return sirsubxc<touc,cmpstrnic>(sp,sl,ss) ;
+    } /* end subroutine (sisubicr) */
+    int sirsubfc(cchar *sp,int sl,cchar *ss) noex {
+    	return sirsubxc<tofc,cmpstrnfc>(sp,sl,ss) ;
+    } /* end subroutine (sisubfcr) */
 
 
