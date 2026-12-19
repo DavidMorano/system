@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
-/* find a character in a counted c-string */
+/* find a substring withint a given counted c-string */
 /* version %I% last-modified %G% */
 
 
@@ -27,15 +27,12 @@
 
 
 EXTERNC_beg
-    extern char *strnbasesub(cchar *,int,cchar *) noex ;
-    extern char *strncasesub(cchar *,int,cchar *) noex ;
-    extern char *strnfoldsub(cchar *,int,cchar *) noex ;
-EXTERNC_end
-
-EXTERNC_beg
-    local inline char *strnsub(cchar *sp,int sl,cchar *ss) noex {
-    	return strnbasesub(sp,sl,ss) ;
-    } /* end */
+    extern int strnosubbc(cchar *,int,cchar *) noex ;
+    extern int strnrsubbc(cchar *,int,cchar *) noex ;
+    extern int strnosubic(cchar *,int,cchar *) noex ;
+    extern int strnrsubic(cchar *,int,cchar *) noex ;
+    extern int strnosubfc(cchar *,int,cchar *) noex ;
+    extern int strnrsubfc(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
