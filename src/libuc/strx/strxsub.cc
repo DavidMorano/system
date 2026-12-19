@@ -42,12 +42,9 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD |strchr(3c)| + |strrchr(3c)| */
+#include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
-#include	<usys.h>		/* ILBU |strsub(3u)| */
+#include	<usysbase.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
@@ -95,17 +92,16 @@ char *strosub(cchar *sp,cchar *ss) noex {
 } /* end subroutine (strosub) */
 
 char *strrsub(cchar *sp,cchar *ss) noex {
-	bool		f = false ;
 	char		*rsp = nullptr ;
-	if (sp && ss) ylikely {
-	    cint n = lenstr(sp) ;
-	    rsp = charp(s + n) ;
-	    while (--rsp >= s) {
-	        cint ch = mkchar(*rsp) ;
-	        f = (strchr(ss,ch) != nullptr) ;
-	        if (f) break ;
-	    } /* end while */
-	} /* end if (non-null) */
+	bool		f = false ;
+	if (int sl ; ss && (sl = getlenstr(sp)) >= 0) ylikely {
+	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
+		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
+	            f = (cmpstrn(sp,ss,n) == 0) ;
+	            if (f) break ;
+	        } /* end for */
+	    } /* end if (lenstr) */
+	} /* end if (getlenstr) */
 	return (f) ? rsp : nullptr ;
 } /* end subroutine (strrsub) */
 
