@@ -36,6 +36,7 @@
 #include	<usysdefs.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
+#include	"usys_strnx.h"
 #include	"usys_six.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
@@ -52,5 +53,29 @@ int siochr_pos(cchar *sp,int sl,int sch) noex {
 	} /* end if (hit) */
 	return ri ;
 } /* end subroutine (siochr_pos) */
+
+int siosub	(ccharp sp,int sl,ccharp ss) noex {
+    	int	si = -1 ;
+	if (sp && ss) ylikely {
+	    if (ccp tp = strnosub(sp,sl,ss)) {
+	        si = intconv(tp - sp) ;
+	    }
+	} /* end if (non-null) */
+	return si ;
+} /* end subroutine */
+
+int sirsub	(ccharp sp,int sl,ccharp ss) noex {
+    	int	si = -1 ;
+	if (sp && ss) ylikely {
+	    if (ccp tp = strnrsub(sp,sl,ss)) {
+	        si = intconv(tp - sp) ;
+	    }
+	} /* end if (non-null) */
+	return si ;
+} /* end subroutine */
+
+int sisub	(ccharp sp,int sl,ccharp ss) noex {
+    	return siosub(sp,sl,ss) ;
+} /* end subroutine */
 
 
