@@ -50,22 +50,6 @@ char *strsub		(cchar *sp,cchar *ss)		noex {
     	return rp ;
 } /* end subroutine */
 
-char *strosub		(cchar *sp,cchar *ss)		noex {
-	charp rp = nullptr ;
-    	if (sp && ss) ylikely {
-	    rp = strstr(sp,ss) ;
-	} /* end if (non-null) */
-    	return rp ;
-} /* end subroutine (strosub) */
-
-char *strrsub		(cchar *sp,cchar *ss)		noex {
-	charp rp = nullptr ;
-    	if (sp && ss) ylikely {
-	    rp = strstr(sp,ss) ;
-	} /* end if (non-null) */
-    	return rp ;
-} /* end subroutine (strrsub) */
-
 char *strsubn	(cchar *sp,cchar *ss,int n)	noex {
 	charp rp = nullptr ;
     	if (sp && ss && (n > 0)) ylikely {
