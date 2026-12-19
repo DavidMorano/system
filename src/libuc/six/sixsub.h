@@ -1,6 +1,6 @@
 /* sixsub HEADER */
 /* charset=ISO8859-1 */
-/* lang=C20 */
+/* lang=C++20 */
 
 /* find a substring in a c-string */
 /* version %I% last-modified %G% */
@@ -15,28 +15,27 @@
 
 /* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
-#ifndef	SISUB_INCLUDE
-#define	SISUB_INCLUDE
+#ifndef	SIXSUB_INCLUDE
+#define	SIXSUB_INCLUDE
 
 
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<clanguage.h>		/* LIBU */
-#include	<usysbase.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
 
 
 EXTERNC_beg
-    extern int sibasesub(cchar *sp,int sl,cchar *ss) noex ;
-    extern int sicasesub(cchar *sp,int sl,cchar *ss) noex ;
-    extern int sifoldsub(cchar *sp,int sl,cchar *ss) noex ;
-EXTERNC_end
-
-EXTERNC_beg
-    local inline int sisub(cchar *sp,int sl,cchar *ss) noex {
-	return sibasesub(sp,sl,ss) ;
-    } /* end */
+    extern int siosubbc(ccharp,int,ccharp) noex ;
+    extern int sirsubbc(ccharp,int,ccharp) noex ;
+    extern int siosubic(ccharp,int,ccharp) noex ;
+    extern int sirsubic(ccharp,int,ccharp) noex ;
+    extern int siosubfc(ccharp,int,ccharp) noex ;
+    extern int sirsubfc(ccharp,int,ccharp) noex ;
 EXTERNC_end
 
 
-#endif /* SISUB_INCLUDE */
+#endif /* SIXSUB_INCLUDE */
 
 
