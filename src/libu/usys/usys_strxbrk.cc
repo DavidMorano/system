@@ -80,14 +80,15 @@ char *strobrk(cchar *s,cchar *ss) noex {
 } /* end subroutine (strobrk) */
 
 char *strrbrk(cchar *s,cchar *ss) noex {
-	bool		f = false ;
+    	cnullptr	np{} ;
 	char		*rsp = nullptr ;
+	bool		f = false ;
 	if (s && ss) ylikely {
 	    cint n = lenstr(s) ;
 	    rsp = charp(s + n) ;
 	    while (--rsp >= s) {
 	        cint ch = int(*rsp & UCHAR_MAX) ;
-	        f = (strchr(ss,ch) != nullptr) ;
+	        f = (strchr(ss,ch) != np) ;
 	        if (f) break ;
 	    } /* end while */
 	} /* end if (non-null) */
