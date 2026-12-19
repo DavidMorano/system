@@ -102,6 +102,7 @@
 #include	<usys_strx.h>
 #include	<usys_strxbrk.h>
 #include	<usys_strxchr.h>
+#include	<usys_strxsub.h>
 #include	<usys_sysctl.h>
 #include	<usys_task.h>
 #include	<usys_termios.h>
