@@ -39,12 +39,8 @@
 
 
 EXTERNC_beg
-    extern char *strosub	(ccharp,ccharp)		noex ;
-    extern char *strrsub	(ccharp,ccharp)		noex ;
-EXTERNC_end
-
-EXTERNC_beg
     extern char *strsub		(ccharp,ccharp)		noex ;
+    extern char *strsubn	(ccharp,ccharp,int)	noex ;
 EXTERNC_end
 
 
