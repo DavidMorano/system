@@ -48,6 +48,8 @@
 #include	<utypealiases.h>	/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
+#include	"usys_strx.h"		/* |strstrn(3usys)| */
+#include	"usys_cmp.h"		/* |cmpstrn(3usys)| */
 #include	"usys_strnx.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
@@ -96,5 +98,31 @@ charp strnochr_pos(ccharp sp,int sl,int sch) noex {
 	} /* end if (non-null) */
 	return rsp ;
 } /* end subroutine (strnochr) */
+
+char *strnosub(cchar *sp,int sl,cchar *ss) noex {
+    	char		*rsp = nullptr ;
+	if (sp && ss) ylikely {
+	    rsp = strstrn(sp,ss,sl) ;
+	} /* end if (non-null) */
+    	return rsp ;
+} /* end subroutine (strnosub) */
+
+char *strnrsub(cchar *sp,int µsl,cchar *ss) noex {
+	char		*rsp = nullptr ;
+	bool		f = false ;
+	if (int sl ; ss && (sl = getlenstr(sp,µsl)) >= 0) ylikely {
+	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
+		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
+	            f = (cmpstrn(rsp,ss,n) == 0) ;
+	            if (f) break ;
+	        } /* end for */
+	    } /* end if (lenstr) */
+	} /* end if (getlenstr) */
+	return (f) ? rsp : nullptr ;
+} /* end subroutine (strnrsub) */
+
+char *strnsub(cchar *sp,int sl,cchar *ss) noex {
+    	return strnosub(sp,sl,ss) ;
+} /* snd subroutine */
 
 
