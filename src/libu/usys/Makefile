@@ -74,7 +74,7 @@ OBJ23_USYS= usys_lenstr.o usys_hasx.o usys_isnot.o
 OBJ24_USYS= usys_cmp.o
 OBJ25_USYS= usys_strnstr.o usys_memx.o usys_six.o
 OBJ26_USYS= usys_getxid.o usys_strnx.o
-OBJ27_USYS=
+OBJ27_USYS= usys_strxsub.o
 
 OBJA= obj00_usys.o obj01_usys.o obj02_usys.o 
 OBJB= obj03_usys.o obj04_usys.o obj05_usys.o
@@ -85,10 +85,11 @@ OBJF= obj15_usys.o obj16_usys.o obj17_usys.o
 OBJG= obj18_usys.o obj19_usys.o obj20_usys.o
 OBJH= obj21_usys.o obj22_usys.o obj23_usys.o
 OBJI= obj24_usys.o obj25_usys.o obj26_usys.o
+OBJJ= obj27_usys.o
 
 OBJ_J0= obja.o objb.o objc.o objd.o 
 OBJ_J1= obje.o objf.o objg.o objh.o
-OBJ_J2= obji.o
+OBJ_J2= obji.o objj.o
 
 OBJ_USYS = obj_j0.o obj_j1.o obj_j2.o
 
@@ -272,6 +273,9 @@ objh.o:			$(OBJH)
 obji.o:			$(OBJI)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
+objj.o:			$(OBJJ)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
 
 obj_j0.o:		$(OBJ_J0)
 	$(LD) -r $(LDFLAGS) -o $@ $^
@@ -343,6 +347,7 @@ usys_strtox.o:		usys_strtox.cc		usys_strtox.h		$(INCS)
 usys_strx.o:		usys_strx.cc		usys_strx.h		$(INCS)
 usys_strxbrk.o:		usys_strxbrk.cc		usys_strxbrk.h		$(INCS)
 usys_strxchr.o:		usys_strxchr.cc		usys_strxchr.h		$(INCS)
+usys_strxsub.o:		usys_strxsub.cc		usys_strxsub.h		$(INCS)
 usys_isaexec.o:		usys_isaexec.cc		usys_isaexec.h		$(INCS)
 usys_fatasync.o:	usys_fdatasync.cc	usys_fdatasync.h	$(INCS)
 usys_eaccess.o:		usys_eaccess.cc		usys_eaccess.h		$(INCS)
