@@ -42,6 +42,15 @@ EXTERNC_beg
     extern charp	strnochr_pos(cchar *,int,int) noex ;
 EXTERNC_end
 
+EXTERNC_beg
+    extern charp	strnosub(ccharp,int,ccharp) noex ;
+    extern charp	strnrsub(ccharp,int,ccharp) noex ;
+EXTERNC_end
+
+EXTERNC_beg
+    extern charp	strnsub(ccharp,int,ccharp) noex ;
+EXTERNC_end
+
 
 #endif	/* USYSSTRNX_INCLUDE */
 
