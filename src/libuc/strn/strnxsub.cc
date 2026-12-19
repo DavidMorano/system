@@ -2,76 +2,56 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* find a substring within a larger string */
+/* find a substring withint a given counted c-string */
 /* version %I% last-modified %G% */
 
 
 /* revision history:
 
-	= 1998-03-23, David A­D­ Morano
-	This code was originally written.
-
-	= 2023-12-20, David A­D­ Morano
-	Everyone (!) has |strnstr(3c)| now.  After all of these
-	years, the world has caught up with me.  I must have actually
-	written this subroutine back in the 1980s or so when
-	|strnstr(3c)| did not yet exist.  So I am adding a checkable
-	option (see above in this file) to use the UNIX® C-lang
-	Standard-Library subroutine |strnstr(3c)| when calling our
-	own |strnsub(3uc)|.  Oops!  Note that the function signature
-	on the standard |strnstr(3c)| is NOT the same as our own
-	old |strnsub(3uc)|, so I adapt it to match.
+	= 1999-06-08, David A­D­ Morano
+	This code was originally written for some reason.
 
 */
 
-/* Copyright © 1998,2023 David A­D­ Morano.  All rights reserved. */
+/* Copyright © 1999 David A­D­ Morano.  All rights reserved. */
 
 /*******************************************************************************
 
 	Name:
-	strn{x}sub
+	strnosub
+	strnrsub
 
 	Description:
-	This subroutine determines if the parameter string (argument
-	'ss') is or is not a substring specified by the first two
-	arguments.  This subroutine either returns a pointer to the
-	the begining of the found substring or NULL if not found.
+	These subroutines search for a substring within a given c-string,
+	either searching forward or backwards.
 
 	Synopsis:
-	char *strn{x}sub(cchar *sp,int sl,cchar *ss) noex
+	char *strnosub(cchar *sp,int sl,cchar *ss) noex
+	char *strnrsub(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	{x}	one of: base, case, fold
-	sp	string to be examined
-	sl	length of string to be examined
-	ss	null terminated substring to search for
+	sp		test c-string pointer
+	sl		test c-string length
+	ss		sub-string to test for
 
 	Returns:
-	-	pointer to found substring
-	NULL	substring was not found
-
-	Notes:
-	1. An empty (zero-length) sub-string returns TRUE; that is,
-	a pointer to the first character of the c-string to be
-	searched is returned (as if a match occurred right there).
-	This (current) behavior mimics the function of both
-	|strstr(3c)|, |strnstr(3c)|, and |strcasestr(3c)|.
-	2. Note that the standard |strcasestr(3c)| subroutine cannot
-	be used since it fails to properly handle Latin(-1) characters.
+	-		pointer to the beginning of the found substring
+	nullptr		the substring was not found
 
 *******************************************************************************/
 
-#include	<envstandards.h>	/* ordered first to configure */
+#include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
-#include	<usysbase.h>		/* LIBU */
-#include	<usupport.h>		/* LIBU */
-#include	<mkchar.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+#include	<ucmpx.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"strnxsub.h"
+#include	"strnosubx.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -80,7 +60,7 @@ import libutil ;			/* |lenstr(3u)| */
 /* local defines */
 
 
-/* imported namespaces */
+/* local namespaces */
 
 using libu::tobc ;			/* subroutine */
 using libu::touc ;			/* subroutine */
@@ -107,12 +87,12 @@ extern "C" {
 /* local structures */
 
 namespace {
-    struct strner {
+    struct strnoer {
 	toxc_f		toxc ;
     	comx_f		comx ;
-	strner(toxc_f t,comx_f n) noex : toxc(t), comx(n) { } ;
-	char *strnxsub(cchar *,int,cchar *,int) noex ;
-    } ; /* end struct (strner) */
+	strnoer(toxc_f t,comx_f n) noex : toxc(t), comx(n) { } ;
+	char *strnosubx(cchar *,int,cchar *,int) noex ;
+    } ; /* end struct (strnoer) */
 } /* end namespace */
 
 
@@ -127,6 +107,29 @@ namespace {
 
 /* exported subroutines */
 
+char *strnosub(cchar *sp,int sl,cchar *ss) noex {
+    	char		*rsp = nullptr ;
+	if (sp && ss) ylikely {
+	    rsp = strstrn(sp,ss,sl) ;
+	} /* end if (non-null) */
+    	return rsp ;
+} /* end subroutine (strnosub) */
+
+char *strnrsub(cchar *sp,int sl,cchar *ss) noex {
+	char		*rsp = nullptr ;
+	bool		f = false ;
+	if (int sl ; ss && (sl = getlenstr(sp)) >= 0) ylikely {
+	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
+		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
+	            f = (cmpstrn(rsp,ss,n) == 0) ;
+	            if (f) break ;
+	        } /* end for */
+	    } /* end if (lenstr) */
+	} /* end if (getlenstr) */
+	return (f) ? rsp : nullptr ;
+} /* end subroutine (strnrsub) */
+
+
 char *strnbasesub(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
 	if (sp && ss) ylikely {
@@ -135,8 +138,8 @@ char *strnbasesub(cchar *sp,int sl,cchar *ss) noex {
 		    rp = strstrn(sp,ss,sl) ;
 		} else {
 		    if (cint sslen = lenstr(ss) ; sslen > 0) {
-		        strner	so(tobc,comstrbc) ;
-	                rp = so.strnxsub(sp,sl,ss,sslen) ;
+		        strnoer	so(tobc,comstrbc) ;
+	                rp = so.strnosubx(sp,sl,ss,sslen) ;
 		    } else {
 	    	        rp = charp(sp) ;
 	            } /* end if (positive) */
@@ -152,8 +155,8 @@ char *strncasesub(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
 	if (sp && ss) ylikely {
 	    if (cint sslen = lenstr(ss) ; sslen > 0) {
-		strner	so(touc,comstric) ;
-		rp = so.strnxsub(sp,sl,ss,sslen) ;
+		strnoer	so(touc,comstric) ;
+		rp = so.strnosubx(sp,sl,ss,sslen) ;
 	    } else {
 		rp = charp(sp) ;
 	    } /* end if (positive) */
@@ -165,8 +168,8 @@ char *strnfoldsub(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
 	if (sp && ss) ylikely {
 	    if (cint sslen = lenstr(ss) ; sslen > 0) {
-	        strner	so(tofc,comstrfc) ;
-	        rp = so.strnxsub(sp,sl,ss,sslen) ;
+	        strnoer	so(tofc,comstrfc) ;
+	        rp = so.strnosubx(sp,sl,ss,sslen) ;
 	    } else {
 		rp = charp(sp) ;
 	    } /* end if (positive) */
@@ -177,7 +180,7 @@ char *strnfoldsub(cchar *sp,int sl,cchar *ss) noex {
 
 /* local subroutines */
 
-char *strner::strnxsub(cchar *sp,int µsl,cchar *ss,int sslen) noex {
+char *strnoer::strnosubx(cchar *sp,int µsl,cchar *ss,int sslen) noex {
 	char		*rp = nullptr ;
 	if (cint sl = getlenstr(sp,µsl) ; sl >= sslen) ylikely {
 	    int ch = mkchar(ss[0]) ;
@@ -196,6 +199,6 @@ char *strner::strnxsub(cchar *sp,int µsl,cchar *ss,int sslen) noex {
 	    } /* end block */
         } /* end if (getlenstr) */
 	return rp ;
-} /* end method (strner::strnxsub) */
+} /* end method (strnoer::strnosubx) */
 
 
