@@ -41,6 +41,15 @@ EXTERNC_beg
     extern int siochr_pos(cchar *,int,int) noex ;
 EXTERNC_end
 
+EXTERNC_beg
+    extern int siosub	(ccharp,int,ccharp) noex ;
+    extern int sirsub	(ccharp,int,ccharp) noex ;
+EXTERNC_end
+
+EXTERNC_beg
+    extern int sisub	(ccharp,int,ccharp) noex ;
+EXTERNC_end
+
 
 #endif /* USYSSIX_INCLUDE */
 
