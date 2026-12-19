@@ -1,0 +1,47 @@
+/* strxchr HEADER */
+/* charset=ISO8859-1 */
+/* lang=C20 */
+
+/* miscellaneous (XXX) operating system support */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 1998-03-21, David A­D­ Morano
+	This module was originally written.
+
+*/
+
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
+
+/*******************************************************************************
+
+  	Name:
+	strochr
+
+	Description:
+	This subroutine searches for a character in a given
+	nul-terminated c-string going forward from the beginning.
+
+*******************************************************************************/
+
+#ifndef	STRXCHR_INCLUDE
+#define	STRXCHR_INCLUDE
+
+
+#include	<envstandards.h>	/* ordered first to configure */
+#include	<clanguage.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+
+
+EXTERNC_beg
+    extern char *strochr(cchar *,int) noex ;
+EXTERNC_end
+
+
+#endif /* STRXCHR_INCLUDE */
+
+
