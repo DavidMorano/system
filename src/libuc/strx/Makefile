@@ -152,6 +152,8 @@ objb.o:			$(OBJB)
 
 
 strxbrk.o:		strxbrk.cc	strxbrk.h		$(INCS)
+strxchr.o:		strxchr.cc	strxchr.h		$(INCS)
+strxsub.o:		strxsub.cc	strxsub.h		$(INCS)
 strwhite.o:		strwhite.cc	strwhite.h		$(INCS)
 strsub.o:		strsub.cc	strsub.h		$(INCS)
 strwoldsub.o:		strwildsub.cc	strwildsub.h		$(INCS)
