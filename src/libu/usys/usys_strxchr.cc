@@ -17,11 +17,13 @@
 
 /*******************************************************************************
 
+  	Name:
+	usys_strochr
+
+	Description:
+	This subroutine searches for a character in a given
+	nul-terminated c-string going forward from the beginning.
   	Description:
-	This file contains the UNIX® system types that the brain-damaged
-	MacOS operating system does NOT have.  We are trying in a very
-	small way to make up for some of the immense brain-damage within
-	the Apple Darwin operating system.
 
 *******************************************************************************/
 
