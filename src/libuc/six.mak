@@ -49,7 +49,7 @@ OBJ5= sidquote.o sixterm.o siext.o
 OBJ6= sixchr.o sixbrk.o sixsub.o siwht.o
 OBJ7= sileadzero.o sileadchr.o
 
-OBJ8= substring.o
+OBJ8= substring.o sixxxxsub.o
 
 OBJA= obj0.o obj1.o obj2.o obj3.o 
 OBJB= obj4.o obj5.o obj6.o obj7.o
@@ -179,8 +179,9 @@ sisubx.o:		sisubx.cc	sisubx.h	$(INCS)
 siext.o:		siext.cc	siext.h		$(INCS)
 sixchr.o:		sixchr.cc	sixchr.h	$(INCS)
 sixbrk.o:		sixbrk.cc	sixbrk.h	$(INCS)
-sixterm.o:		sixterm.cc	sixterm.h	$(INCS)
 sixsub.o:		sixsub.cc	sixsub.h	$(INCS)
+sixterm.o:		sixterm.cc	sixterm.h	$(INCS)
+sixxxxsub.o:		sixxxxsub.cc	sixxxxsub.h	$(INCS)
 sicasechr.o:		sicasechr.cc	sicasechr.h	$(INCS)
 sinon.o:		sinon.cc	sinon.h		$(INCS)
 sichar.o:		sichar.cc	sichar.h	$(INCS)
