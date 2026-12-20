@@ -47,6 +47,14 @@
 #endif
 #endif /* conex */
 
+#ifndef	over
+#ifdef	__cplusplus
+#define	over			override
+#else
+#define	over			/* override */
+#endif
+#endif /* over */
+
 #ifdef	__cplusplus
 #ifndef	typeof
 #define	typeof			decltype
