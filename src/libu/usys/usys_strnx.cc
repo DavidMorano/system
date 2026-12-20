@@ -49,7 +49,7 @@
 #include	<localmisc.h>		/* LIBU */
 
 #include	"usys_strx.h"		/* |strstrn(3usys)| */
-#include	"usys_cmp.h"		/* |cmpstrn(3usys)| */
+#include	"usys_cmpx.h"		/* |cmpstrn(3usys)| */
 #include	"usys_strnx.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
@@ -97,7 +97,7 @@ charp strnochr_pos(ccharp sp,int sl,int sch) noex {
 	    } /* end if (hit) */
 	} /* end if (non-null) */
 	return rsp ;
-} /* end subroutine (strnochr) */
+} /* end subroutine (strnochr_pos) */
 
 char *strnosub(cchar *sp,int sl,cchar *ss) noex {
     	char		*rsp = nullptr ;
