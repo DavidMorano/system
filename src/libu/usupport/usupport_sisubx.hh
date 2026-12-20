@@ -45,12 +45,6 @@ namespace libu {
     } /* end */
 } /* end namespace (libu) */
 
-namespace libu {
-    inline int sisub(cchar *sp,int sl,cchar *ss) noex {
-	return sisubo(sp,sl,ss) ;
-    } /* end */
-} /* end namespace (libu) */
-
 
 #endif /* __cplusplus */
 #endif /* USUPPORTSISUBX_INCLUDE */
