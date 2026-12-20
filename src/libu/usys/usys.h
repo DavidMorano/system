@@ -72,7 +72,7 @@
 /* missing operating system calls or facilities */
 #include	<usys_atox.h>
 #include	<usys_eaccess.h>
-#include	<usys_cmp.h>
+#include	<usys_cmpx.h>
 #include	<usys_environ.hh>
 #include	<usys_getauid.h>
 #include	<usys_getexecname.h>
