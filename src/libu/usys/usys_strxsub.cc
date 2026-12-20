@@ -49,7 +49,7 @@
 #include	<usysdefs.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"usys_cmp.h"
+#include	"usys_cmpx.h"
 #include	"usys_strxsub.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
