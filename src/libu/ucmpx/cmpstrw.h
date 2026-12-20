@@ -32,12 +32,6 @@ EXTERNC_beg
     extern int cmpstrwfc(cchar *,cchar *,int) noex ;	/* fold */
 EXTERNC_end
 
-EXTERNC_beg
-    local inline int cmpstrw(cchar *bs,cchar *sp,int sl) noex {
-	return cmpstrwbc(bs,sp,sl) ;
-    } /* end */
-EXTERNC_end
-
 
 #endif /* CMPSTRW_INCLUDE */
 
