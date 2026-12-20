@@ -36,6 +36,7 @@
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD |str{n}len(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
@@ -49,9 +50,15 @@
 namespace usys {
     int lenstr(cchar *sp,int sl) noex {
 	int rl = -1 ;
-	if (sp) {
-	    rl = 0 ;
-	    while (sl-- && *sp++) rl += 1 ;
+	if (sp) ylikely {
+	    size_t rsz = 0 ;
+	    if (sl > 0) {
+		csize ssz = size_t(sl) ;
+	        rsz = strnlen(sp,ssz) ;
+	    } else if (sl < 0) {
+	        rsz = strlen(sp) ;
+	    } /* end */
+	    rl = saturate<int>(rsz) ;
 	} /* end if */
 	return rl ;
     } /* end subroutine (lenstr) */
