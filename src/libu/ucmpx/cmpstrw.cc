@@ -86,26 +86,26 @@ namespace {
 	virtual int comx(cc *,cc *,int)		const noex = 0 ;
    } ; /* end struct (cmper) */
    struct cmpxb : cmper {
-	int tox(int ch)				const noex override final {
+	int tox(int ch)				const noex over final {
 	    return (ch & UCHAR_MAX) ;
 	} ; /* end */
-	int comx(cc *s1,cc *s2,int sl)		const noex override final {
+	int comx(cc *s1,cc *s2,int sl)		const noex over final {
 	    return comstrbc(s1,s2,sl) ;
 	} ; /* end */
    } ; /* end struct */
    struct cmpxi : cmper {
-	int tox(int ch)				const noex override final {
+	int tox(int ch)				const noex over final {
 	    return touc(ch & UCHAR_MAX) ;
 	} ; /* end */
-	int comx(cc *s1,cc *s2,int sl)		const noex override final {
+	int comx(cc *s1,cc *s2,int sl)		const noex over final {
 	    return comstric(s1,s2,sl) ;
 	} ; /* end */
    } ; /* end struct */
    struct cmpxf : cmper {
-	int tox(int ch)				const noex override final {
+	int tox(int ch)				const noex over final {
 	    return tofc(ch & UCHAR_MAX) ;
 	} ; /* end */
-	int comx(cc *s1,cc *s2,int sl)		const noex override final {
+	int comx(cc *s1,cc *s2,int sl)		const noex over final {
 	    return comstrfc(s1,s2,sl) ;
 	} ; /* end */
    } ; /* end struct */
