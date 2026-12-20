@@ -71,7 +71,7 @@ OBJ21_USYS= usys_stpcpy.o usys_stpcpyn.o
 OBJ22_USYS= usys_strbcpy.o usys_strsub.o
 OBJ23_USYS= usys_lenstr.o usys_hasx.o usys_isnot.o
 
-OBJ24_USYS= usys_cmp.o
+OBJ24_USYS= usys_cmpx.o
 OBJ25_USYS= usys_strnstr.o usys_memx.o usys_six.o
 OBJ26_USYS= usys_getxid.o usys_strnx.o
 OBJ27_USYS= usys_strxsub.o
@@ -316,7 +316,7 @@ usys_strw.o:		usys_strw.cc		usys_strw.hh		$(INCS)
 
 # missing operating system calls or facilities
 usys_atox.o:		usys_atox.cc		usys_atox.h		$(INCS)
-usys_cmp.o:		usys_cmp.cc		usys_cmp.h		$(INCS)
+usys_cmpx.o:		usys_cmpx.cc		usys_cmpx.h		$(INCS)
 usys_project.o:		usys_project.cc		usys_project.h		$(INCS)
 usys_shadow.o:		usys_shadow.cc		usys_shadow.h		$(INCS)
 usys_task.o:		usys_task.cc		usys_task.h		$(INCS)
