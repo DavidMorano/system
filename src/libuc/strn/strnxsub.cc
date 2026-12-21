@@ -5,6 +5,7 @@
 /* find a substring withint a given counted c-string */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	0		/* debugging */
 
 /* revision history:
 
@@ -41,23 +42,32 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
-#include	<utypedefs.h>		/* LIBU */
-#include	<utypealiases.h>	/* LIBU */
-#include	<usysdefs.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usupport.h>		/* LIBU */
+#include	<strnul.hh>		/* LIBU */
+#include	<ucomx.h>		/* LIBU */
 #include	<ucmpx.h>		/* LIBU */
+#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
+#include	<deb.hh>		/* LIBU */
 
-#include	"strnosubx.h"
+#include	"strnxsub.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
 import libutil ;			/* |lenstr(3u)| */
+import deb ;				/* debugging */
 
 /* local defines */
+
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 
 
 /* local namespaces */
@@ -65,9 +75,6 @@ import libutil ;			/* |lenstr(3u)| */
 using libu::tobc ;			/* subroutine */
 using libu::touc ;			/* subroutine */
 using libu::tofc ;			/* subroutine */
-using libu::comstrbc ;			/* subroutine */
-using libu::comstric ;			/* subroutine */
-using libu::comstrfc ;			/* subroutine */
 
 
 /* local typedefs */
@@ -75,6 +82,7 @@ using libu::comstrfc ;			/* subroutine */
 extern "C" {
     typedef int (*toxc_f)(int) noex ;
     typedef int (*comx_f)(cchar *,cchar *,int) noex ;
+    typedef int (*cmpx_f)(cchar *,cchar *,int) noex ;
 } /* end extern (C) */
 
 
@@ -87,12 +95,15 @@ extern "C" {
 /* local structures */
 
 namespace {
-    struct strnoer {
+    struct strnxer {
 	toxc_f		toxc ;
     	comx_f		comx ;
-	strnoer(toxc_f t,comx_f n) noex : toxc(t), comx(n) { } ;
-	char *strnosubx(cchar *,int,cchar *,int) noex ;
-    } ; /* end struct (strnoer) */
+    	cmpx_f		cmpx ;
+	strnxer(toxc_f t,comx_f c) noex : toxc(t), comx(c) { } ;
+	strnxer(cmpx_f c) noex : cmpx(c) { } ;
+	char *obverse(cchar *,int,cchar *,int) noex ;
+	char *reverse(cchar *,int,cchar *) noex ;
+    } ; /* end struct (strnxer) */
 } /* end namespace */
 
 
@@ -101,45 +112,29 @@ namespace {
 
 /* local variables */
 
+cbool			f_debug		= CF_DEBUG ;
+
 
 /* exported variables */
 
 
 /* exported subroutines */
 
-char *strnosub(cchar *sp,int sl,cchar *ss) noex {
-    	char		*rsp = nullptr ;
-	if (sp && ss) ylikely {
-	    rsp = strstrn(sp,ss,sl) ;
-	} /* end if (non-null) */
-    	return rsp ;
-} /* end subroutine (strnosub) */
-
-char *strnrsub(cchar *sp,int sl,cchar *ss) noex {
-	char		*rsp = nullptr ;
-	bool		f = false ;
-	if (int sl ; ss && (sl = getlenstr(sp)) >= 0) ylikely {
-	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
-		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
-	            f = (cmpstrn(rsp,ss,n) == 0) ;
-	            if (f) break ;
-	        } /* end for */
-	    } /* end if (lenstr) */
-	} /* end if (getlenstr) */
-	return (f) ? rsp : nullptr ;
-} /* end subroutine (strnrsub) */
-
-
-char *strnbasesub(cchar *sp,int sl,cchar *ss) noex {
+/* obverse - case-base */
+char *strnosubbc(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
+	{
+	    strnul ts(sp,sl) ;
+	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
+	}
 	if (sp && ss) ylikely {
 	    if (sl >= 0) {
 		if (syshas.strnstr) {
 		    rp = strstrn(sp,ss,sl) ;
 		} else {
 		    if (cint sslen = lenstr(ss) ; sslen > 0) {
-		        strnoer	so(tobc,comstrbc) ;
-	                rp = so.strnosubx(sp,sl,ss,sslen) ;
+		        strnxer	so(tobc,comstrbc) ;
+	                rp = so.obverse(sp,sl,ss,sslen) ;
 		    } else {
 	    	        rp = charp(sp) ;
 	            } /* end if (positive) */
@@ -148,57 +143,121 @@ char *strnbasesub(cchar *sp,int sl,cchar *ss) noex {
 	        rp = strstr(sp,ss) ;
 	    } /* end if */
 	} /* end if (non-null) */
+	if (rp) DEBPRINTF("rp=%s\n",rp) ;
+	DEBPRINTF("ret f=%u\n",(!rp)) ;
 	return rp ;
-} /* end subroutine (strnbasesub) */
+} /* end subroutine (strnosubbc) */
 
-char *strncasesub(cchar *sp,int sl,cchar *ss) noex {
+/* obverse - case-insensitive  */
+char *strnosubic(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
+	{
+	    strnul ts(sp,sl) ;
+	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
+	}
 	if (sp && ss) ylikely {
 	    if (cint sslen = lenstr(ss) ; sslen > 0) {
-		strnoer	so(touc,comstric) ;
-		rp = so.strnosubx(sp,sl,ss,sslen) ;
+		strnxer	so(touc,comstric) ;
+		rp = so.obverse(sp,sl,ss,sslen) ;
 	    } else {
 		rp = charp(sp) ;
 	    } /* end if (positive) */
 	} /* end if (non-null) */
+	if (rp) DEBPRINTF("rp=%s\n",rp) ;
+	DEBPRINTF("ret f=%u\n",(!rp)) ;
 	return rp ;
-} /* end subroutine (strncasesub) */
+} /* end subroutine (strnosubic) */
 
-char *strnfoldsub(cchar *sp,int sl,cchar *ss) noex {
+/* obverse - case-fold */
+char *strnosubfc(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
+	{
+	    strnul ts(sp,sl) ;
+	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
+	}
 	if (sp && ss) ylikely {
 	    if (cint sslen = lenstr(ss) ; sslen > 0) {
-	        strnoer	so(tofc,comstrfc) ;
-	        rp = so.strnosubx(sp,sl,ss,sslen) ;
+	        strnxer	so(tofc,comstrfc) ;
+	        rp = so.obverse(sp,sl,ss,sslen) ;
 	    } else {
 		rp = charp(sp) ;
 	    } /* end if (positive) */
 	} /* end if (non-null) */
+	if (rp) DEBPRINTF("rp=%s\n",rp) ;
+	DEBPRINTF("ret f=%u\n",(!rp)) ;
     	return rp ;
-} /* end subroutine (strnfoldsub) */
+} /* end subroutine (strnosubfc) */
+
+/* reverse - case-base */
+char *strnrsubbc(cchar *sp,int 탎l,cchar *ss) noex {
+	char		*rsp = nullptr ;
+	bool		f = false ;
+	DEBPRINTF("ent\n") ;
+	if (int sl ; ss && (sl = getlenstr(sp,탎l)) >= 0) ylikely {
+	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
+		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
+	            f = (cmpstrn(rsp,ss,n) == 0) ;
+	            if (f) break ;
+	        } /* end for */
+	    } /* end if (lenstr) */
+	} /* end if (getlenstr) */
+	if (f) DEBPRINTF("rp=%s\n",rsp) ;
+	DEBPRINTF("ret f=%u\n",f) ;
+	return (f) ? rsp : nullptr ;
+} /* end subroutine (strnrsubbc) */
+
+/* reverse - case-insensitive */
+char *strnrsubic(cchar *sp,int sl,cchar *ss) noex {
+	strnxer	so(cmpstrnic) ;
+	DEBPRINTF("ent\n") ;
+	return so.reverse(sp,sl,ss) ;
+} /* end subroutine (strnrsubic) */
+
+/* reverse - case-fold */
+char *strnrsubfc(cchar *sp,int sl,cchar *ss) noex {
+	strnxer	so(cmpstrnfc) ;
+	DEBPRINTF("ent\n") ;
+	return so.reverse(sp,sl,ss) ;
+} /* end subroutine (strnrsubfc) */
 
 
 /* local subroutines */
 
-char *strnoer::strnosubx(cchar *sp,int 탎l,cchar *ss,int sslen) noex {
+char *strnxer::obverse(cchar *sp,int 탎l,cchar *ss,int sslen) noex {
 	char		*rp = nullptr ;
 	if (cint sl = getlenstr(sp,탎l) ; sl >= sslen) ylikely {
-	    int ch = mkchar(ss[0]) ;
-	    {
-                cint        chx_ss = toxc(ch) ;
-                int         i ; /* used-afterwards */
-                bool        f = false ;
-                for (i = 0 ; i <= (sl - sslen) ; i += 1) {
-		    if (ch = mkchar(sp[i]) ; toxc(ch) == chx_ss) {
-                        cint m = comx((sp + i),ss,sslen) ;
-                        f = (m == sslen) ;
-                        if (f) break ;
-                    } /* end if */
-                } /* end for */
-	        if (f) rp = charp(sp + i) ;
-	    } /* end block */
+            cint        chx_ss = toxc(ss[0] & UCHAR_MAX) ;
+            int         i ; /* used-afterwards */
+            bool        f = false ;
+            for (i = 0 ; i <= (sl - sslen) ; i += 1) {
+		if (cint ch = mkchar(sp[i]) ; toxc(ch) == chx_ss) {
+                    cint m = comx((sp + i),ss,sslen) ;
+                    f = (m == sslen) ;
+                    if (f) break ;
+                } /* end if */
+            } /* end for */
+	    if (f) rp = charp(sp + i) ;
         } /* end if (getlenstr) */
 	return rp ;
-} /* end method (strnoer::strnosubx) */
+} /* end method (strnxer::obverse) */
+
+char *strnxer::reverse(cchar *sp,int 탎l,cchar *ss) noex {
+	char		*rsp = nullptr ;
+	bool		f = false ;
+	DEBPRINTF("ent ss=%s\n",ss) ;
+	if (int sl ; ss && (sl = getlenstr(sp,탎l)) >= 0) ylikely {
+	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
+		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
+	DEBPRINTF("for rsp=%s\n",rsp) ;
+	            f = (cmpx(rsp,ss,n) == 0) ;
+	DEBPRINTF("cmpx f=%u\n",f) ;
+	            if (f) break ;
+	        } /* end for */
+	    } /* end if (lenstr) */
+	} /* end if (getlenstr) */
+	DEBPRINTF("ret f=%u\n",f) ;
+	if (f) DEBPRINTF("rp=%s\n",rsp) ;
+	return (f) ? rsp : nullptr ;
+} /* end method (strnxer::reverse) */
 
 
