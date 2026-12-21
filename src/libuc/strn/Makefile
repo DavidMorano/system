@@ -42,7 +42,7 @@ LIBS +=
 
 OBJ0_STRN= strncpyxc.o strnwcpyx.o strnwcpyxc.o
 OBJ1_STRN= strnnlen.o strnset.o strnxxxxsub.o
-OBJ2_STRN= strnxchr.o strnxbrk.o
+OBJ2_STRN= strnxchr.o strnxbrk.o strnxsub.o
 OBJ3_STRN= strnxterm.o strnwht.o strnchar.o
 
 OBJA= obj0_strn.o obj1_strn.o
