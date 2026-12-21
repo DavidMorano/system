@@ -88,8 +88,8 @@ using libu::tofc ;			/* subroutine */
 
 extern "C" {
     typedef int (*toxc_f)	(int) noex ;
-    typedef int (*comx_f)	(cchar *,cchar *,int) noex ;
-    typedef int (*matx_f)	(con mainv,cchar *,int) noex ;
+    typedef int (*comx_f)	(cchar *,cchar *,int)	noex ;
+    typedef int (*matx_f)	(con mainv,cchar *,int)	noex ;
 } /* end extern (C) */
 
 
@@ -106,7 +106,7 @@ namespace {
 	toxc_f		toxc ;
 	comx_f		comx ;
 	matx_f		matx ;
-	int operator () (con mainv,int,cchar *,int) noex ;
+	int operator () (con mainv,int,cchar *,int) const noex ;
 	mater(toxc_f t,comx_f n,matx_f m) noex { 
 	    toxc = t ;
 	    comx = n ;
@@ -145,9 +145,9 @@ int matpfoldstr(con mainv a,int n,cchar *sp,int sl) noex {
 
 /* local subroutines */
 
-int mater::operator () (con mainv a,int n,cchar *sp,int 탎l) noex {
+int mater::operator () (con mainv a,int n,cchar *sp,int 탎l) const noex {
 	int		si = -1 ;
-	if (int sl ; a && ((sl = getlenstr(sp,탎l)) >= 0)) {
+	if (int sl ; a && ((sl = getlenstr(sp,탎l)) >= 0)) ylikely {
 	    if (n >= 0) {
 	        cint	lch = toxc(sp[0]) ;
 	        int	m_max = 0 ;
@@ -155,7 +155,7 @@ int mater::operator () (con mainv a,int n,cchar *sp,int 탎l) noex {
 		    if ((m = (lch == toxc(a[i][0]))) > 0) {
 		        m = comx(a[i],sp,sl) ;
 		    } /* end */
-		    if ((m == sl) && ((m >= n) || (a[i][m] == '\0'))) {
+		    if ((m == sl) && ((m >= n) || (a[i][m] == eos))) {
 		        if (m > m_max) {
 			    m_max = m ;
 			    si = i ;
