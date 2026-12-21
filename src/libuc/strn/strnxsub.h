@@ -27,12 +27,12 @@
 
 
 EXTERNC_beg
-    extern int strnosubbc(cchar *,int,cchar *) noex ;
-    extern int strnrsubbc(cchar *,int,cchar *) noex ;
-    extern int strnosubic(cchar *,int,cchar *) noex ;
-    extern int strnrsubic(cchar *,int,cchar *) noex ;
-    extern int strnosubfc(cchar *,int,cchar *) noex ;
-    extern int strnrsubfc(cchar *,int,cchar *) noex ;
+    extern charp strnosubbc(cchar *,int,cchar *) noex ;
+    extern charp strnrsubbc(cchar *,int,cchar *) noex ;
+    extern charp strnosubic(cchar *,int,cchar *) noex ;
+    extern charp strnrsubic(cchar *,int,cchar *) noex ;
+    extern charp strnosubfc(cchar *,int,cchar *) noex ;
+    extern charp strnrsubfc(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
