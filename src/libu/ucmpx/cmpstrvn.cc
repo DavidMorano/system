@@ -103,7 +103,7 @@ int cmpstrvn(cchar *sp,cchar *valp,int µvall) noex {
 	            while (*sp) {
 			if (cmpstrn(sp,valp,vall) == 0) {
 			    cint ch_end = sp[vall] ;
-			    if ((ch_end == '\0') || (ch_end == ':')) {
+			    if ((ch_end == eos) || (ch_end == ':')) {
 		               rc = 0 ;
 		            }
 			} /* end */
