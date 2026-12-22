@@ -62,6 +62,7 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* ordered first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstring>		/* CSTD |strstr(3c)| */
@@ -71,7 +72,7 @@
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
-#include	"strnxsub.h"
+#include	"strnxxxxsub.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -181,19 +182,17 @@ char *strner::strnxsub(cchar *sp,int µsl,cchar *ss,int sslen) noex {
 	char		*rp = nullptr ;
 	if (cint sl = getlenstr(sp,µsl) ; sl >= sslen) ylikely {
 	    int ch = mkchar(ss[0]) ;
-	    {
-                cint        chx_ss = toxc(ch) ;
-                int         i ; /* used-afterwards */
-                bool        f = false ;
-                for (i = 0 ; i <= (sl - sslen) ; i += 1) {
-		    if (ch = mkchar(sp[i]) ; toxc(ch) == chx_ss) {
-                        cint m = comx((sp + i),ss,sslen) ;
-                        f = (m == sslen) ;
-                        if (f) break ;
-                    } /* end if */
-                } /* end for */
-	        if (f) rp = charp(sp + i) ;
-	    } /* end block */
+            cint        chx_ss = toxc(ch & UCHAR_MAX) ;
+            int         i ; /* used-afterwards */
+            bool        f = false ;
+            for (i = 0 ; i <= (sl - sslen) ; i += 1) {
+		if (ch = mkchar(sp[i]) ; toxc(ch) == chx_ss) {
+                    cint m = comx((sp + i),ss,sslen) ;
+                    f = (m == sslen) ;
+                    if (f) break ;
+                } /* end if */
+            } /* end for */
+	    if (f) rp = charp(sp + i) ;
         } /* end if (getlenstr) */
 	return rp ;
 } /* end method (strner::strnxsub) */
