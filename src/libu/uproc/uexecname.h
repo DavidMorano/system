@@ -37,7 +37,7 @@
 
 
 EXTERNC_beg
-extern int u_execname(char *,int) noex ;
+    extern int u_execname(char *,int) noex ;
 EXTERNC_end
 
 
