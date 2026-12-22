@@ -42,7 +42,7 @@
 
 
 EXTERNC_beg
-extern int u_progname(char *,int) noex ;
+    extern int u_progname(char *,int) noex ;
 EXTERNC_end
 
 
