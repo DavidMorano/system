@@ -52,9 +52,13 @@ char *strsub		(cchar *sp,cchar *ss)		noex {
 
 char *strsubn	(cchar *sp,cchar *ss,int n)	noex {
 	charp rp = nullptr ;
-    	if (sp && ss && (n > 0)) ylikely {
-    	    csize nsize = size_t(n) ;
-	    rp = strnstr(sp,ss,nsize) ;
+    	if (sp && ss) ylikely {
+	    if (n >= 0) {
+    	        csize nsize = size_t(n) ;
+	        rp = strnstr(sp,ss,nsize) ;
+	    } else {
+	        rp = strstr(sp,ss) ;
+	    } /* end */
 	} /* end if (non-null) */
     	return rp ;
 } /* end subroutine */
