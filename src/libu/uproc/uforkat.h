@@ -19,15 +19,15 @@
 
 
 EXTERNC_beg
-extern int uforkat_init() noex ;
-extern int uforkat_fini() noex ;
-extern int uforkat_trackbeg() noex ;
-extern int uforkat_trackend() noex ;
+    extern int uforkat_init() noex ;
+    extern int uforkat_fini() noex ;
+    extern int uforkat_trackbeg() noex ;
+    extern int uforkat_trackend() noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int u_forkatrec(void_f,void_f,void_f) noex ;
-extern int u_forkatexp(void_f,void_f,void_f) noex ;
+    extern int u_forkatrec(void_f,void_f,void_f) noex ;
+    extern int u_forkatexp(void_f,void_f,void_f) noex ;
 EXTERNC_end
 
 
