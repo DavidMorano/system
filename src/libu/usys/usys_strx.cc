@@ -54,9 +54,13 @@ char *strbrk	(cchar *sp,cchar *sc)		noex {
 
 char *strstrn	(cchar *sp,cchar *ss,int n)	noex {
 	charp rp = nullptr ;
-    	if (sp && ss && (n > 0)) ylikely {
-    	    csize nsize = size_t(n) ;
-	    rp = strnstr(sp,ss,nsize) ;
+    	if (sp && ss) {
+	    if (n >= 0) {
+    	        csize nsize = size_t(n) ;
+	        rp = strnstr(sp,ss,nsize) ;
+	    } else {
+	        rp = strstr(sp,ss) ;
+	    } /* end */
 	} /* end if (non-null) */
     	return rp ;
 } /* end subroutine strstrn) */
