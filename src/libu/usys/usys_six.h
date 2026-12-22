@@ -50,6 +50,21 @@ EXTERNC_beg
     extern int sisub	(ccharp,int,ccharp) noex ;
 EXTERNC_end
 
+#ifdef	__cplusplus
+    inline int siosub	(ccharp ts,ccharp ss) noex {
+	return siosub(ts,-1,ss) ;
+    } /* end */
+    inline int sirsub	(ccharp ts,ccharp ss) noex {
+	return sirsub(ts,-1,ss) ;
+    } /* end */
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+    inline int sisub	(ccharp ts,ccharp ss) noex {
+	return sisub(ts,-1,ss) ;
+    } /* end */
+#endif /* __cplusplus */
+
 
 #endif /* USYSSIX_INCLUDE */
 
