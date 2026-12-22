@@ -1,4 +1,4 @@
-/* usupport_sisubx SUPPORT */
+/* sixsub SUPPORT */
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
@@ -34,7 +34,7 @@
 
 	Arguments:
 	{x}	one of: o, r
-	{t}	one of: b, i, f
+	{y}	one of: b, i, f
 	sp	counted cstring to be examined pointer
 	sl	counted cstring to be examined length
 	ss	c-string to search for
@@ -43,23 +43,10 @@
 	>=0	index of found substring
 	<0	substring not found
 
-	Notes:
-	1. Rationale for using templates rather than passing a 
-	function-pointer:
-	The thinking is that I want the template instantiation to
-	"see" any inlined subroutine and optimize it all out rather
-	than being forced to actually call a subroutine (if only a
-	pointer was supplied).  Anyway, that was the thinking, even
-	if misguided.  Also note that this goes against one of the
-	major coding standard rules which is: to optimize for space
-	rather than time (without the compiler doing that operation
-	itself).
-	2. Note that the standard |strcasestr(3c)| subroutine cannot
-	be used since it fails to properly handle Latin(-1) characters.
-
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
@@ -68,7 +55,7 @@
 #include	<localmisc.h>		/* LIBU */
 
 #include	"usupport_toxc.hh"
-#include	"sisubx.h"
+#include	"sixsub.h"
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -100,46 +87,18 @@ extern "C" {
 
 /* local structures */
 
+namespace {
+    struct sixer {
+        toxc_f		toxc ;
+        cmpn_f		cmpn ;
+	sixer(toxc_f t,cmpn_f c) noex : toxc(t), cmpn(c) { } ;
+        int obverse	(ccharp,int,ccharp) noex ;
+        int reverse	(ccharp,int,ccharp) noex ;
+    } ; /* end struct (sixer) */
+} /* end namespace */
+
 
 /* forward references */
-
-template<toxc_f toxc,cmpn_f cmpn>
-local int siosubxc(cchar *sp,int 탎l,cchar *ss) noex {
-	int		i{} ; /* used-afterwards */
-	bool		f = false ;
-	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
-	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
-	        cint chx_ss = toxc(ss[0]) ;
-	        for (i = 0 ; i <= (sl - sslen) ; i += 1) {
-		    if (toxc(sp[i]) == chx_ss) {
-	                f = (cmpn((sp + i),ss,sslen) == 0) ;
-		    }
-	            if (f) break ;
-	        } /* end for */
-	    } /* end if (possible) */
-	} /* end if (getlenstr) */
-	return (f) ? i : -1 ;
-} /* end subroutine-template (siosubxc) */
-
-template<toxc_f toxc,cmpn_f cmpn>
-local int sirsubxc(cchar *sp,int 탎l,cchar *ss) noex {
-	int		i{} ; /* used-afterwards */
-	bool		f = false ;
-	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
-	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
-		if (cint n = (sl - sslen) ; n > 0) {
-	            cint chx_ss = toxc(ss[n - 1]) ;
-	            for (i = (n - 1) ; i >= 0 ; i -= 1) {
-		        if (toxc(sp[i]) == chx_ss) {
-	                    f = (cmpn((sp + i),ss,sslen) == 0) ;
-		        }
-	                if (f) break ;
-	            } /* end for */
-		} /* end block */
-	    } /* end if (possible) */
-	} /* end if (getlenstr) */
-	return (f) ? i : -1 ;
-} /* end subroutine-template (sirsubxc) */
 
 
 /* local variables */
@@ -150,7 +109,7 @@ local int sirsubxc(cchar *sp,int 탎l,cchar *ss) noex {
 
 /* exported subroutines */
 
-    int siosubxc(cchar *sp,int sl,cchar *ss) noex {
+    int siosubbc(cchar *sp,int sl,cchar *ss) noex {
     	int		si = -1 ;
 	if (sp && ss) ylikely {
 	    if (sl >= 0) {
@@ -159,7 +118,8 @@ local int sirsubxc(cchar *sp,int 탎l,cchar *ss) noex {
 		        si = intconv(tp - sp) ;
 	            } /* end */
 	        } else {
-	            si = siosubxc<tobc,cmpstrnbc>(sp,sl,ss) ;
+		    sixer so(tobc,cmpstrnbc) ;
+	            si = so.obverse(sp,sl,ss) ;
 	        } /* end if_constexpr (f_strnstr) */
 	    } else {
 	        if (cc *tp = strsub(sp,ss)) {
@@ -168,22 +128,62 @@ local int sirsubxc(cchar *sp,int 탎l,cchar *ss) noex {
 	    } /* end if (length given or not) */
 	} /* end if (non-null) */
 	return si ;
-    } /* end subroutine (sisubbco) */
+    } /* end subroutine (siosubbc) */
     int siosubic(cchar *sp,int sl,cchar *ss) noex {
-    	return siosubxc<touc,cmpstrnic>(sp,sl,ss) ;
-    } /* end subroutine (sisubico) */
+    	sixer so(touc,cmpstrnic) ;
+	return so.obverse(sp,sl,ss) ;
+    } /* end subroutine (siosubic) */
     int siosubfc(cchar *sp,int sl,cchar *ss) noex {
-    	return siosubxc<tofc,cmpstrnfc>(sp,sl,ss) ;
-    } /* end subroutine (sisubfco) */
+    	sixer so(tofc,cmpstrnfc) ;
+	return so.obverse(sp,sl,ss) ;
+    } /* end subroutine (siosubfc) */
 
     int sirsubbc(cchar *sp,int sl,cchar *ss) noex {
-    	return sirsubxc<touc,cmpstrnic>(sp,sl,ss) ;
-    } /* end subroutine (sisubbcr) */
+    	sixer so(tobc,cmpstrnbc) ;
+	return so.reverse(sp,sl,ss) ;
+    } /* end subroutine (sirsubbc) */
     int sirsubic(cchar *sp,int sl,cchar *ss) noex {
-    	return sirsubxc<touc,cmpstrnic>(sp,sl,ss) ;
-    } /* end subroutine (sisubicr) */
+    	sixer so(touc,cmpstrnic) ;
+	return so.reverse(sp,sl,ss) ;
+    } /* end subroutine (sirsubic) */
     int sirsubfc(cchar *sp,int sl,cchar *ss) noex {
-    	return sirsubxc<tofc,cmpstrnfc>(sp,sl,ss) ;
-    } /* end subroutine (sisubfcr) */
+    	sixer so(tofc,cmpstrnfc) ;
+	return so.reverse(sp,sl,ss) ;
+    } /* end subroutine (sirsubfc) */
+
+
+/* local subroutines */
+
+int sixer::obverse(cchar *sp,int 탎l,cchar *ss) noex {
+	int		i{} ; /* used-afterwards */
+	bool		f = false ;
+	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
+	    if (cint n = lenstr(ss) ; n <= sl) ylikely {
+	        cint chx_ss = toxc(ss[0] & UCHAR_MAX) ;
+	        for (i = 0 ; i <= (sl - n) ; i += 1) {
+		    if (toxc(sp[i] & UCHAR_MAX) == chx_ss) {
+	                if ((f = (cmpn((sp + i),ss,n) == 0))) break ;
+		    }
+	        } /* end for */
+	    } /* end if (possible) */
+	} /* end if (getlenstr) */
+	return (f) ? i : -1 ;
+} /* end method (sixer::obverse) */
+
+int sixer::reverse(cchar *sp,int 탎l,cchar *ss) noex {
+	int		i{} ; /* used-afterwards */
+	bool		f = false ;
+	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
+	    if (cint n = lenstr(ss) ; n <= sl) ylikely {
+	        cint chx_ss = toxc(ss[0] & UCHAR_MAX) ;
+	        for (i = (sl - n) ; i >= 0 ; i -= 1) {
+		    if (toxc(sp[i] & UCHAR_MAX) == chx_ss) {
+	                if ((f = (cmpn((sp + i),ss,n) == 0))) break ;
+		    }
+	        } /* end for */
+	    } /* end if (possible) */
+	} /* end if (getlenstr) */
+	return (f) ? i : -1 ;
+} /* end method (sixer::reverse) */
 
 
