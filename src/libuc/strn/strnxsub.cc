@@ -24,7 +24,7 @@
 
 	Description:
 	These subroutines search for a substring within a given c-string,
-	either searching forward or backwards.
+	either searching forward (obverse) or backward (reverse).
 
 	Synopsis:
 	char *strnosub(cchar *sp,int sl,cchar *ss) noex
@@ -123,10 +123,10 @@ cbool			f_debug		= CF_DEBUG ;
 /* obverse - case-base */
 char *strnosubbc(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
-	{
+	if_conex (f_debug) {
 	    strnul ts(sp,sl) ;
 	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
-	}
+	} /* end if (debugging) */
 	if (sp && ss) ylikely {
 	    if (sl >= 0) {
 		if (syshas.strnstr) {
@@ -151,10 +151,10 @@ char *strnosubbc(cchar *sp,int sl,cchar *ss) noex {
 /* obverse - case-insensitive  */
 char *strnosubic(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
-	{
+	if_conex (f_debug) {
 	    strnul ts(sp,sl) ;
 	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
-	}
+	} /* end if (debugging) */
 	if (sp && ss) ylikely {
 	    if (cint sslen = lenstr(ss) ; sslen > 0) {
 		strnxer	so(touc,comstric) ;
@@ -171,10 +171,10 @@ char *strnosubic(cchar *sp,int sl,cchar *ss) noex {
 /* obverse - case-fold */
 char *strnosubfc(cchar *sp,int sl,cchar *ss) noex {
 	char		*rp = nullptr ;
-	{
+	if_conex (f_debug) {
 	    strnul ts(sp,sl) ;
 	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
-	}
+	} /* end if (debugging) */
 	if (sp && ss) ylikely {
 	    if (cint sslen = lenstr(ss) ; sslen > 0) {
 	        strnxer	so(tofc,comstrfc) ;
@@ -189,21 +189,10 @@ char *strnosubfc(cchar *sp,int sl,cchar *ss) noex {
 } /* end subroutine (strnosubfc) */
 
 /* reverse - case-base */
-char *strnrsubbc(cchar *sp,int 탎l,cchar *ss) noex {
-	char		*rsp = nullptr ;
-	bool		f = false ;
+char *strnrsubbc(cchar *sp,int sl,cchar *ss) noex {
+	strnxer	so(cmpstrnbc) ;
 	DEBPRINTF("ent\n") ;
-	if (int sl ; ss && (sl = getlenstr(sp,탎l)) >= 0) ylikely {
-	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
-		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
-	            f = (cmpstrn(rsp,ss,n) == 0) ;
-	            if (f) break ;
-	        } /* end for */
-	    } /* end if (lenstr) */
-	} /* end if (getlenstr) */
-	if (f) DEBPRINTF("rp=%s\n",rsp) ;
-	DEBPRINTF("ret f=%u\n",f) ;
-	return (f) ? rsp : nullptr ;
+	return so.reverse(sp,sl,ss) ;
 } /* end subroutine (strnrsubbc) */
 
 /* reverse - case-insensitive */
@@ -248,9 +237,7 @@ char *strnxer::reverse(cchar *sp,int 탎l,cchar *ss) noex {
 	if (int sl ; ss && (sl = getlenstr(sp,탎l)) >= 0) ylikely {
 	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
 		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
-	DEBPRINTF("for rsp=%s\n",rsp) ;
 	            f = (cmpx(rsp,ss,n) == 0) ;
-	DEBPRINTF("cmpx f=%u\n",f) ;
 	            if (f) break ;
 	        } /* end for */
 	    } /* end if (lenstr) */
