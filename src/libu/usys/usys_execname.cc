@@ -72,7 +72,7 @@
 
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
-#include	<cstdlib>		/* |getprogname(3c)| |execname(3c) */
+#include	<cstdlib>		/* |getprogname(3c)| + |execname(3c) */
 #include	<cstring>		/* CSTD |strncpy(3c)| */
 #include	<new>			/* C++STD placement-new */
 #include	<clanguage.h>		/* LIBU */
