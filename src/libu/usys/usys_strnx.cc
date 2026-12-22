@@ -19,19 +19,26 @@
 
 	Name:
 	strnochr_pos
+	strnosub
+	strnrsub
+	strnsub
 
 	Description:
-	Try to find a character in the given counted c-string and
-	return a pointer to that found character, if it is indeed
-	found.
+	Try to find a character (or a substring) in the given counted
+	c-string and return a pointer to that found character, if
+	it is indeed found.
 
 	Synopsis:
 	char *strnochr_pos(cchar *sp,int sl,int sch) noex
+	char *strnosub	(cchar *sp,int sl,cchar *ss) noex
+	char *strnrsub	(cchar *sp,int sl,cchar *ss) noex
+	char *strnsub	(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	sp		test c-string pointer
-	sp		test c-string length
-	sch		search character
+	sp		test counted c-string pointer
+	sl		test counted c-string length
+	sch		character to search for
+	ss		substring to search for
 
 	Returns:
 	-		pointer to found character
