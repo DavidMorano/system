@@ -34,12 +34,12 @@
 	source test string is returned (as it there was a match).
 
 	Synopsis:
-	char *strnstr(cchar *sp,cchar *ss,size_t n) noex
+	char *strnstr(cchar *sp,cchar *ss,size_t nsz) noex
 
 	Arguments:
 	sp		test c-string pointer
 	ss		null terminated substring to search for
-	n		maximum number of characters to conider
+	nsz		maximum number of characters to conider
 
 	Returns:
 	-		pointer to found substring
@@ -71,7 +71,7 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD */
+#include	<cstring>		/* CSTD (all the stuff) */
 #include	<clanguage.h>		/* LIBU */
 #include	<utypedefs.h>		/* LIBU */
 #include	<utypealiases.h>	/* LIBU */
@@ -118,12 +118,11 @@
 #else /* defined(SYSHAS_STRNSTR) && (SYSHAS_STRNSTR > 0) */
 /******************************************************************************/
 
-char *strnstr(cchar *sp,cchar *ss,size_t n) noex {
+char *strnstr(cchar *sp,cchar *ss,size_t nsz) noex {
     	char		*rp = nullptr ;
-	if (sp && ss && (n >= 0)) ylikely {
+	if (sp && ss && (nsz >= 0)) ylikely {
 	    rp = cast_const<charp>(sp) ;
 	    if (csize sslen = strlen(ss) ; sslen > 0) ylikely {
-		csize nsz = size_t(n) ;
 	        if (csize sl = strnlen(sp,nsz) ; sl >= sslen) ylikely {
 		    char *ep = rp + (sl - sslen) ;
 		    bool f = false ;
