@@ -37,9 +37,7 @@
 
 
 EXTERNC_beg
-
-extern int u_nanosleep(CTIMESPEC *,TIMESPEC *) noex ;
-
+    extern int u_nanosleep(CTIMESPEC *,TIMESPEC *) noex ;
 EXTERNC_end
 
 
