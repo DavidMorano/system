@@ -173,6 +173,10 @@
 #endif
 #endif /* __cplusplus */
 
+#ifndef	destruct_at
+#define	destruct_at		destroy_at
+#endif
+
 
 #endif /* CLANGUAGEKEYWORDS_INCLUDE */
 
