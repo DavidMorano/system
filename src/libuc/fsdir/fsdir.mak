@@ -43,6 +43,7 @@ LIBS +=
 OBJ0= fsdir_xx.o
 OBJ1= fsdir_other.o
 OBJ2= fsdir_darwin.o
+OBJ3=
 
 OBJ= obj0.o obj1.o obj2.o
 
