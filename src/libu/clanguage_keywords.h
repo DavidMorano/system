@@ -131,6 +131,10 @@
 #endif
 #endif /* __cplusplus */
 
+#ifndef	loc
+#define	loc			static
+#endif
+
 #ifndef	èxt
 #define	èxt			extern
 #endif
@@ -156,6 +160,18 @@
 #endif
 
 #ifdef	__cplusplus
+#ifndef	statcon
+#define	statcon			static const
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconst
+#define	statconst		static const
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
 #ifndef	statcexpr
 #define	statcexpr		static constexpr
 #endif
@@ -170,6 +186,24 @@
 #ifdef	__cplusplus
 #ifndef	statceval
 #define	statceval		static consteval
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconex
+#define	statconex		static constexpr
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconin
+#define	statconin		static constinit
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconev
+#define	statconev		static consteval
 #endif
 #endif /* __cplusplus */
 
