@@ -18,7 +18,7 @@
 /*******************************************************************************
 
 	Name:
-	strn{x}pbrk
+	strn{x}brk
 
 	Description:
 	This subroutine is, of course, like the standard |strpbrk(3c)|
@@ -27,10 +27,10 @@
 	acts just like |strpbrk(3c)|.
 
 	Synopsis:
-	char *str{x}npbrk(cchar *sp,int sl,cchar *ss) noex
+	char *strn{x}brk(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	{x}		base, case, fold
+	{x}		one of: o, r
 	sp		string to test
 	sl		length of string to test
 	ss		string of characters to compare against
@@ -62,19 +62,11 @@ import chrset ;
 
 /* local namespaces */
 
-using libu::strnobrk ;			/* subroutine */
-using libu::strnrbrk ;			/* subroutine */
-
 
 /* local typedefs */
 
 
 /* external subroutines */
-
-namespace libu {
-    extern char *strnobrk(cchar *,int,const chrset &) noex ;
-    extern char *strnrbrk(cchar *,int,const chrset &) noex ;
-} /* end extern */
 
 
 /* external variables */
