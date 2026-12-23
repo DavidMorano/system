@@ -157,7 +157,7 @@ namespace {
 int sixer::obverse(cchar *sp,int 탎l,cchar *ss) noex {
 	int		i{} ; /* used-afterwards */
 	bool		f = false ;
-	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
+	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) ylikely {
 	    if (cint n = lenstr(ss) ; n <= sl) ylikely {
 	        cint chx_ss = toxc(ss[0] & UCHAR_MAX) ;
 	        for (i = 0 ; i <= (sl - n) ; i += 1) {
@@ -173,7 +173,7 @@ int sixer::obverse(cchar *sp,int 탎l,cchar *ss) noex {
 int sixer::reverse(cchar *sp,int 탎l,cchar *ss) noex {
 	int		i{} ; /* used-afterwards */
 	bool		f = false ;
-	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
+	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) ylikely {
 	    if (cint n = lenstr(ss) ; n <= sl) ylikely {
 	        cint chx_ss = toxc(ss[0] & UCHAR_MAX) ;
 	        for (i = (sl - n) ; i >= 0 ; i -= 1) {
