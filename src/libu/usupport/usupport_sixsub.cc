@@ -163,12 +163,12 @@ namespace libu {
 int sixer::obverse(cchar *sp,int 탎l,cchar *ss) noex {
 	int		i{} ; /* used-afterwards */
 	bool		f = false ;
-	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
-	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
+	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) ylikely {
+	    if (cint n = lenstr(ss) ; n <= sl) ylikely {
 	        cint chx_ss = toxc(ss[0] & UCHAR_MAX) ;
-	        for (i = 0 ; i <= (sl - sslen) ; i += 1) {
+	        for (i = 0 ; i <= (sl - n) ; i += 1) {
 		    if (toxc(sp[i] & UCHAR_MAX) == chx_ss) {
-	                if ((f = (cmpn((sp + i),ss,sslen) == 0))) break ;
+	                if ((f = (cmpn((sp + i),ss,n) == 0))) break ;
 		    }
 	        } /* end for */
 	    } /* end if (possible) */
@@ -179,12 +179,12 @@ int sixer::obverse(cchar *sp,int 탎l,cchar *ss) noex {
 int sixer::reverse(cchar *sp,int 탎l,cchar *ss) noex {
 	int		i{} ; /* used-afterwards */
 	bool		f = false ;
-	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) {
-	    if (cint sslen = lenstr(ss) ; sslen <= sl) ylikely {
+	if (int sl ; ss && ((sl = getlenstr(sp,탎l)) > 0)) ylikely {
+	    if (cint n = lenstr(ss) ; n <= sl) ylikely {
 	        cint chx_ss = toxc(ss[0] & UCHAR_MAX) ;
-	        for (i = (sl - sslen) ; i >= 0 ; i -= 1) {
+	        for (i = (sl - n) ; i >= 0 ; i -= 1) {
 		    if (toxc(sp[i] & UCHAR_MAX) == chx_ss) {
-	                if ((f = (cmpn((sp + i),ss,sslen) == 0))) break ;
+	                if ((f = (cmpn((sp + i),ss,n) == 0))) break ;
 		    }
 	        } /* end for */
 	    } /* end if (possible) */
