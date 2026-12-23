@@ -18,7 +18,7 @@
 /*******************************************************************************
 
 	Name:
-	strn{x}pbrk
+	strn{x}brk
 
 	Description:
 	This subroutine is, of course, like the standard |strpbrk(3c)|
@@ -27,16 +27,19 @@
 	acts just like |strpbrk(3c)|.
 
 	Synopsis:
-	char *str{x}npbrk(cchar *sp,int sl,cchar *ss) noex
+	char *strn{x}brk(cchar *sp,int sl,cchar *ss) noex
 
 	Arguments:
-	{x}		base, case, fold
+	{x}		one of: o, r
 	sp		string to test
 	sl		length of string to test
 	ss		string of characters to compare against
 
 	Returns:
 	-		pointer to found character or nullptr if not found
+
+	Notes:
+	1. o=obverse, r=reverse
 
 *******************************************************************************/
 
@@ -70,11 +73,6 @@ import chrset ;
 
 /* external subroutines */
 
-extern "C++" {
-    extern char *strnobrk(cchar *,int,const chrset &) noex ;
-    extern char *strnrbrk(cchar *,int,const chrset &) noex ;
-} /* end extern (C) */
-
 
 /* external variables */
 
@@ -95,7 +93,7 @@ extern "C++" {
 
 char *strnobrk(cchar *sp,int 탎l,con chrset *setp) noex {
 	char		*rsp = nullptr ;
-	if (int sl ; (sl = getlenstr(sp,탎l)) > 0) ylikely {
+	if (int sl ; setp && (sl = getlenstr(sp,탎l)) > 0) ylikely {
 	    bool	f = false ;
 	    for (cchar *lsp = (sp + sl) ; (sp < lsp) && *sp ; sp += 1) {
 		cint	ch = mkchar(*sp) ;
@@ -122,7 +120,7 @@ char *strnobrk(cchar *sp,int sl,cchar *ss) noex {
 
 char *strnrbrk(cchar *sp,int 탎l,con chrset *setp) noex {
 	char		*rsp = nullptr ;
-	if (int sl ; (sl = getlenstr(sp,탎l)) > 0) ylikely {
+	if (int sl ; setp && (sl = getlenstr(sp,탎l)) > 0) ylikely {
 	    bool	f = false ;
 	    for (rsp = charp(sp + sl) ; --rsp >= sp ; ) {
 	        cint	ch = mkchar(*rsp) ;
