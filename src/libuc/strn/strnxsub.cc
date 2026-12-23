@@ -50,7 +50,6 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<usupport.h>		/* LIBU */
 #include	<strnul.hh>		/* LIBU */
-#include	<ucomx.h>		/* LIBU */
 #include	<ucmpx.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -81,7 +80,6 @@ using libu::tofc ;			/* subroutine */
 
 extern "C" {
     typedef int (*toxc_f)(int) noex ;
-    typedef int (*comx_f)(cchar *,cchar *,int) noex ;
     typedef int (*cmpx_f)(cchar *,cchar *,int) noex ;
 } /* end extern (C) */
 
@@ -97,10 +95,8 @@ extern "C" {
 namespace {
     struct strnxer {
 	toxc_f		toxc ;
-    	comx_f		comx ;
     	cmpx_f		cmpx ;
-	strnxer(toxc_f t,comx_f c) noex : toxc(t), comx(c) { } ;
-	strnxer(cmpx_f c) noex : cmpx(c) { } ;
+	strnxer(cmpx_f c,toxc_f t = nullptr) noex : cmpx(c), toxc(t) { } ;
 	char *obverse(cchar *,int,cchar *,int) noex ;
 	char *reverse(cchar *,int,cchar *) noex ;
     } ; /* end struct (strnxer) */
@@ -132,9 +128,9 @@ char *strnosubbc(cchar *sp,int sl,cchar *ss) noex {
 		if (syshas.strnstr) {
 		    rp = strstrn(sp,ss,sl) ;
 		} else {
-		    if (cint sslen = lenstr(ss) ; sslen > 0) {
-		        strnxer	so(tobc,comstrbc) ;
-	                rp = so.obverse(sp,sl,ss,sslen) ;
+		    if (cint n = lenstr(ss) ; n > 0) {
+		        strnxer	so(cmpstrnbc,tobc) ;
+	                rp = so.obverse(sp,sl,ss,n) ;
 		    } else {
 	    	        rp = charp(sp) ;
 	            } /* end if (positive) */
@@ -156,9 +152,9 @@ char *strnosubic(cchar *sp,int sl,cchar *ss) noex {
 	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
 	} /* end if (debugging) */
 	if (sp && ss) ylikely {
-	    if (cint sslen = lenstr(ss) ; sslen > 0) {
-		strnxer	so(touc,comstric) ;
-		rp = so.obverse(sp,sl,ss,sslen) ;
+	    if (cint n = lenstr(ss) ; n > 0) {
+		strnxer	so(cmpstrnic,touc) ;
+		rp = so.obverse(sp,sl,ss,n) ;
 	    } else {
 		rp = charp(sp) ;
 	    } /* end if (positive) */
@@ -176,9 +172,9 @@ char *strnosubfc(cchar *sp,int sl,cchar *ss) noex {
 	    DEBPRINTF("ent s=%s ss=%s\n",ccp(ts),ss) ;
 	} /* end if (debugging) */
 	if (sp && ss) ylikely {
-	    if (cint sslen = lenstr(ss) ; sslen > 0) {
-	        strnxer	so(tofc,comstrfc) ;
-	        rp = so.obverse(sp,sl,ss,sslen) ;
+	    if (cint n = lenstr(ss) ; n > 0) {
+	        strnxer	so(cmpstrnfc,tofc) ;
+	        rp = so.obverse(sp,sl,ss,n) ;
 	    } else {
 		rp = charp(sp) ;
 	    } /* end if (positive) */
@@ -212,16 +208,15 @@ char *strnrsubfc(cchar *sp,int sl,cchar *ss) noex {
 
 /* local subroutines */
 
-char *strnxer::obverse(cchar *sp,int 탎l,cchar *ss,int sslen) noex {
+char *strnxer::obverse(cchar *sp,int 탎l,cchar *ss,int n) noex {
 	char		*rp = nullptr ;
-	if (cint sl = getlenstr(sp,탎l) ; sl >= sslen) ylikely {
+	if (cint sl = getlenstr(sp,탎l) ; sl >= n) ylikely {
             cint        chx_ss = toxc(ss[0] & UCHAR_MAX) ;
             int         i ; /* used-afterwards */
             bool        f = false ;
-            for (i = 0 ; i <= (sl - sslen) ; i += 1) {
+            for (i = 0 ; i <= (sl - n) ; i += 1) {
 		if (cint ch = mkchar(sp[i]) ; toxc(ch) == chx_ss) {
-                    cint m = comx((sp + i),ss,sslen) ;
-                    f = (m == sslen) ;
+                    f = (cmpx((sp + i),ss,n) == 0) ;
                     if (f) break ;
                 } /* end if */
             } /* end for */
