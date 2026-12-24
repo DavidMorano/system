@@ -13,11 +13,7 @@
 
 	= 1998-09-01, David A­D­ Morano
 	This subroutine was modified to process the way MMCITE does
-	citation.  It used to use the old GNU 'lookbib' program in
-	addition to the (old) standard UNIX version.  But neither
-	of these are used now.  Straight out citeation keywrd lookup
-	is done directly in a BIB database (files of which are
-	suffixed 'rbd').
+	citation.
 
 */
 
@@ -78,10 +74,10 @@ int silbrace(cchar *sp,int sl) noex {
 	        sp += 1 ;
 	        sl -= 1 ;
 	        si += 1 ;
-	    }
+	    } /* end while */
 	    if ((sl == 0) || (sp[0] != CH_LBRACE)) {
 	        si = -1 ;
-	    }
+	    } /* end if */
 	} /* end if (non-null) */
 	return si ;
 } /* end subroutine (silbrace) */
