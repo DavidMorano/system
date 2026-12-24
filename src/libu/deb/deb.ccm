@@ -71,6 +71,7 @@ export {
     int debclose	() noex ;
     int debfd		(int) noex ;
     int debprint	(cchar *,cchar *,int) noex ;
+    [[gnu::format(printf,2,3)]]
     int debprintf	(cchar *,cchar *,...) noex ;
     int debprintstr	(cchar *,cchar *,cchar *,int) noex ;
     int debprinthex	(cchar *,int,cchar *,int) noex ;
