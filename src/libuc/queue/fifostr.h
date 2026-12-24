@@ -61,6 +61,7 @@ enum fifostrmems {
 	fifostrmem_start,
 	fifostrmem_headlen,
 	fifostrmem_count,
+	fifostrmem_delall,
 	fifostrmem_finish,
 	fifostrmem_overlast
 } ; /* end enum (fifostrmems) */
@@ -72,7 +73,7 @@ struct fifostr_co {
 	    op = p ;
 	    w = m ;
 	} ; /* end */
-	operator int () noex ;
+	operator int	() noex ;
 	int operator () () noex { 
 	    return operator int () ;
 	} ; /* end */
@@ -80,12 +81,14 @@ struct fifostr_co {
 struct fifostr : fifostr_head {
 	fifostr_co	start ;
 	fifostr_co	headlen ;
+	fifostr_co	delall ;
 	fifostr_co	count ;
 	fifostr_co	finish ;
 	fifostr() noex {
 	    start	(this,fifostrmem_start) ;
 	    headlen	(this,fifostrmem_headlen) ;
 	    count	(this,fifostrmem_count) ;
+	    delall	(this,fifostrmem_delall) ;
 	    finish	(this,fifostrmem_finish) ;
 	    magval = 0 ;
 	} ; /* end ctor */
@@ -96,7 +99,7 @@ struct fifostr : fifostr_head {
 	int entread	(char *,int,int) noex ;
 	int entlen	(int) noex ;
 	int rem		(char *,int) noex ;
-	int curbegin	(fifostr_cur *) noex ;
+	int curbeg	(fifostr_cur *) noex ;
 	int curend	(fifostr_cur *) noex ;
 	int curenum	(fifostr_cur *,char *,int) noex ;
 	int curdel	(fifostr_cur *) noex ;
@@ -110,23 +113,24 @@ typedef FIFOSTR		fifostr ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    typedef int (*fifostr_cmp)(cchar *,cchar *) noex ;
+EXTERNC_end
 
-typedef int (*fifostr_cmp)(cchar *,cchar *) noex ;
-
-extern int fifostr_start	(fifostr *) noex ;
-extern int fifostr_add		(fifostr *,cchar *,int) noex ;
-extern int fifostr_headread	(fifostr *,char *,int) noex ;
-extern int fifostr_headlen	(fifostr *) noex ;
-extern int fifostr_entread	(fifostr *,char *,int,int) noex ;
-extern int fifostr_entlen	(fifostr *,int) noex ;
-extern int fifostr_rem		(fifostr *,char *,int) noex ;
-extern int fifostr_count	(fifostr *) noex ;
-extern int fifostr_curbegin	(fifostr *,fifostr_cur *) noex ;
-extern int fifostr_curend	(fifostr *,fifostr_cur *) noex ;
-extern int fifostr_curenum	(fifostr *,fifostr_cur *,char *,int) noex ;
-extern int fifostr_curdel	(fifostr *,fifostr_cur *) noex ;
-extern int fifostr_finish	(fifostr *) noex ;
-
+EXTERNC_beg
+    extern int fifostr_start	(fifostr *) noex ;
+    extern int fifostr_add	(fifostr *,cchar *,int) noex ;
+    extern int fifostr_headread	(fifostr *,char *,int) noex ;
+    extern int fifostr_headlen	(fifostr *) noex ;
+    extern int fifostr_entread	(fifostr *,char *,int,int) noex ;
+    extern int fifostr_entlen	(fifostr *,int) noex ;
+    extern int fifostr_rem	(fifostr *,char *,int) noex ;
+    extern int fifostr_count	(fifostr *) noex ;
+    extern int fifostr_curbeg	(fifostr *,fifostr_cur *) noex ;
+    extern int fifostr_curend	(fifostr *,fifostr_cur *) noex ;
+    extern int fifostr_curenum	(fifostr *,fifostr_cur *,char *,int) noex ;
+    extern int fifostr_curdel	(fifostr *,fifostr_cur *) noex ;
+    extern int fifostr_delall	(fifostr *) noex ;
+    extern int fifostr_finish	(fifostr *) noex ;
 EXTERNC_end
 
 
