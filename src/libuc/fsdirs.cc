@@ -5,6 +5,7 @@
 /* file-system directory tree (traversing) */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	1		/* debugging */
 
 /* revision history:
 
@@ -73,6 +74,7 @@
 #include	<isch.h>		/* LIBUC */
 #include	<isnot.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
+#include	<deb.hh>		/* LIBU */
 
 #include	"fsdirs.h"
 
@@ -81,6 +83,7 @@
 
 import libutil ;			/* |memclear(3u)| */
 import umisc ;				/* |mknpath(3u)| */
+import deb ;				/* debugging LIBU */
 
 /* local defines */
 
@@ -95,6 +98,10 @@ import umisc ;				/* |mknpath(3u)| */
 #define	DI		dirid
 
 #define	MAXLINKLEN_MULT	4
+
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 
 
 /* imported namespaces */
@@ -222,6 +229,7 @@ local inline bool interested(ushort sel,mode_t m) noex {
 /* local variables */
 
 static vars		var ;
+cbool			f_debug		= CF_DEBUG ;
 
 
 /* exported variables */
@@ -326,43 +334,52 @@ local int fsdirs_opener(fsdirs *op,cchar *dname) noex {
 int fsdirs_close(fsdirs *op) noex {
 	int		rs ;
 	int		rs1 ;
+	DEBPRINTF("ent\n") ;
 	if ((rs = fsdirs_magic(op)) >= 0) ylikely {
 	    {
 	    	rs1 = fsdirs_trackend(op) ;
                 if (rs >= 0) rs = rs1 ;
 	    } /* end */
+	DEBPRINTF("mid1 rs=%d\n",rs) ;
             if (op->fl.dir) ylikely {
                 op->fl.dir = false ;
                 rs1 = fsdir_close(op->dirp) ;
                 if (rs >= 0) rs = rs1 ;
             } /* end */
+	DEBPRINTF("mid2 rs=%d\n",rs) ;
             if (op->bnbuf) ylikely {
                 rs1 = lm_free(op->bnbuf) ;
                 if (rs >= 0) rs = rs1 ;
                 op->bnbuf = nullptr ;
             } /* end if (memory-release) */
+	DEBPRINTF("mid3 rs=%d\n",rs) ;
             if (op->nbuf) ylikely {
                 rs1 = lm_free(op->nbuf) ;
                 if (rs >= 0) rs = rs1 ;
                 op->nbuf = nullptr ;
                 op->nlen = 0 ;
             } /* end if (memory-release) */
+	DEBPRINTF("mid4 rs=%d\n",rs) ;
             if (op->lbuf) ylikely {
                 rs1 = lm_free(op->lbuf) ;
                 if (rs >= 0) rs = rs1 ;
                 op->lbuf = nullptr ;
                 op->llen = 0 ;
             } /* end if (memory-release) */
+	DEBPRINTF("mid5 rs=%d\n",rs) ;
             if (op->dqp) ylikely {
                 rs1 = fifostr_finish(op->dqp) ;
                 if (rs >= 0) rs = rs1 ;
             } /* end */
+	DEBPRINTF("mid6 rs=%d\n",rs) ;
             {
                 rs1 = fsdirs_dtor(op) ;
                 if (rs >= 0) rs = rs1 ;
             } /* end */
+	DEBPRINTF("mid7 rs=%d\n",rs) ;
             op->magval = 0 ;
 	} /* end if (magic) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (fsdirs_close) */
 
@@ -371,150 +388,65 @@ namespace {
 	fsdirs		*op ;
 	ustat		*sbp ;
 	char		*rbuf ;
+	char		*cdnp = nullptr ;
 	int		rlen ;
+	int		ndir = 0 ;
 	reader(fsdirs *o,ustat *s,char *p,int l) noex : op(o) {
 	    sbp = s ;
 	    rbuf = p ;
 	    rlen = l ;
 	} ; /* end ctor */
 	operator int () noex ;
+	int procent	(fsdir_ent *,int) noex ;
+	int proceof	() noex ;
     } ; /* end struct (reader) */
 } /* end namespace */
 
 int fsdirs_read(fsdirs *op,ustat *sbp,char *rbuf,int rlen) noex {
 	int		rs ;
+	DEBPRINTF("ent\n") ;
 	if ((rs = fsdirs_magic(op,sbp,rbuf)) >= 0) ylikely {
 	    reader ro(op,sbp,rbuf,rlen) ;
 	    rs = ro ;
 	} /* end if (magic) */
+	if (rs >= 0) DEBPRINTF("rbuf=%s\n",rbuf) ;
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (fsdirs_read) */
 
 reader::operator int () noex {
-	ustat		se ;
-	int		mlen ;
-	int		clen ;
-	int		flen ;
-	int		ndir = 0 ;
 	int		rs = SR_OK ;
 	int		len = 0 ; /* return-value */
-	char		*fnp ;
-	char		*cdnp = nullptr ;
+	DEBPRINTF("ent\n") ;
 	if (rlen < 0) rlen = var.maxpathlen ;
 	while ((rs >= 0) && (! op->fl.feof)) {
 	    fsdir_ent	de ;
 	    cdnp = nullptr ;
+	DEBPRINTF("whi-top\n") ;
 	    if ((rs = fsdir_read(op->dirp,&de,op->nbuf,op->nlen)) > 0) {
-	        int	enl = rs ;
-	        cchar	*enp = op->nbuf ;
-	        bool	f_proc = true ;
-	        if (hasNotDots(enp,enl)) {
-		    if (op->prunearr) {
-			f_proc = (matstr(op->prunearr,enp,enl) < 0) ;
-		    } /* end */
-		    if (f_proc) {
-	            if ((op->cdnlen > 0) && 
-	                (op->bnbuf[op->cdnlen - 1] != '/')) {
-	                op->bnbuf[op->cdnlen++] = '/' ;
-		    }
-	            fnp = op->bnbuf + op->cdnlen ;
-	            mlen = var.maxpathlen - op->cdnlen ;
-	            flen = intconv(strcpyw(fnp,enp,mlen) - fnp) ;
-	            if ((rs = u_lstat(op->bnbuf,sbp)) >= 0) {
-	                if (S_ISLNK(sbp->st_mode)) {
-	                    if (op->opts & FSDIRS_MFOLLOW) {
-	                        cint	llen = op->llen ;
-	                        cchar	*fn = op->bnbuf ;
-	                        char	*lbuf = op->lbuf ;
-	                        if ((rs = uc_readlink(fn,lbuf,llen)) >= 0) {
-				    if (hasNotDots(lbuf,rs)) {
-	                                if ((rs = uc_stat(fn,&se)) >= 0) {
-	                                    *sbp = se ;
-	                                } else if (rs == SR_NOENT) {
-	                                    rs = SR_OK ;
-	                                }
-				    } /* end if (not-dots) */
-	                        } /* end */
-	                    } /* end if (follow-option specified) */
-	                } /* end if (is-link) */
-	            } /* end if (u_lstat) */
-		    } /* end if (not pruned) */
-	        } else {
-	            f_proc = false ;
-		} /* end if */
-	        if ((rs >= 0) && f_proc) {
-		    cbool	f_uniq = (op->opts & FSDIRS_MUNIQFILE) ;
-	            if (S_ISDIR(sbp->st_mode) && f_uniq) {
-	                dev_t	dev = sbp->st_dev ;
-	                ino_t	ino = sbp->st_ino ;
-	                int	rs1 = fsdirs_dirhave(op,dev,ino,nullptr) ;
-	                if (rs1 >= 0) {
-	                    f_proc = false ;
-	                } else if (rs1 == SR_NOTFOUND) {
-	                    rs = fsdirs_diradd(op,dev,ino) ;
-	                } else {
-	                    rs = rs1 ;
-			} /* end if */
-	            } /* end if (directory-uniqueness check) */
-	        } /* end if (directory-uniqueness check) */
-	        if ((rs >= 0) && f_proc) {
-	            cdnp = op->bnbuf + op->bndlen ;
-	            clen = op->cdnlen - op->bndlen + flen ;
-	            if (S_ISDIR(sbp->st_mode)) {
-	                ndir += 1 ;
-	                rs = fifostr_add(op->dqp,cdnp,clen) ;
-	                if (rs < 0) break ;
-	            } /* end if (special handling for directories) */
-	            if ((op->opts & FSDIRS_MTYPE) == 0) break ;
-	            if (interested(op->selset,sbp->st_mode)) break ;
-	        } else if ((rs == SR_NOENT) || (rs == SR_ACCESS)) {
-	            if (op->opts & FSDIRS_MNOENT) break ;
-	            rs = SR_OK ;
-	        } /* end if */
+		rs = procent(&de,rs) ;
 	    } else if (rs == 0) { /* EOF on directory read */
-	        len = 0 ;
-	        op->fl.dir = false ;
-	        rs = fsdir_close(op->dirp) ;
-	        if ((op->bndlen > 0) && (op->bnbuf[op->bndlen - 1] != '/')) {
-	            op->bnbuf[op->bndlen++] = '/' ;
-		} /* end if */
-	        while (rs >= 0) {
-	            cdnp = op->bnbuf + op->bndlen ;
-	            mlen = var.maxpathlen - op->bndlen ;
-	            rs = fifostr_rem(op->dqp,cdnp,mlen) ;
-	            len = rs ;
-	            if ((rs < 0) && (rs != SR_NOTFOUND)) break ;
-	            if (rs == SR_NOTFOUND) {
-	                cdnp = nullptr ;
-	                rs = SR_OK ;
-	                len = 0 ;
-	                op->fl.feof = true ;
-	                break ;
-	            } /* end if */
-	            cdnp[len] = '\0' ; /* not needed? */
-	            op->cdnlen = op->bndlen + len ;
-	            if ((rs = fsdir_open(op->dirp,op->bnbuf)) >= 0) {
-	                op->fl.dir = true ;
-	                break ;
-	            } else if (isNotPresent(rs)) {
-	                rs = SR_OK ;
-	            } /* end if */
-	        } /* end while */
+		rs = proceof() ;
 	    } /* end if (directory-read) */
+	DEBPRINTF("whi-bot rs=%d\n",rs) ;
+	    if (rs > 0) break ;
 	} /* end while (outer) */
 	rbuf[0] = eos ;
 	if ((rs >= 0) && cdnp && (! op->fl.feof)) {
 	    rs = mknpath1(rbuf,rlen,cdnp) ;
 	    len = rs ;
 	} /* end if */
+	DEBPRINTF("ret rs=%d len=%d\n",rs,len) ;
 	return (rs >= 0) ? len : rs ;
 } /* end method (reader::operator) */
 
 int fsdirs_prune(fsdirs *op,cchar **prune) noex {
     	int		rs ;
+	DEBPRINTF("ent\n") ;
 	if ((rs = fsdirs_magic(op,prune)) >= 0) ylikely {
 	    op->prunearr = prune ;
 	} /* end */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (fsdirs_prune) */
 
@@ -660,6 +592,120 @@ local int fsdirs_dirhave(fsdirs *op,dev_t d,ui ino,dirid **rpp) noex {
 	} /* end */
 	return rs ;
 } /* end subroutine (fsdirs_dirhave) */
+
+int reader::procent(fsdir_ent *dep,int enl) noex {
+    	cnullptr	np{} ;
+    	int		rs = SR_OK ;
+	int		flen = 0 ;
+	int		fbreak = false ; /* return-value */
+	DEBPRINTF("ent\n") ;
+        cchar   *enp = op->nbuf ;
+        bool    f_proc = true ;
+	(void) dep ;
+        if (hasNotDots(enp,enl)) {
+	    int mlen ;
+	    char *fnp ;
+            if (op->prunearr) {
+                f_proc = (matstr(op->prunearr,enp,enl) < 0) ;
+            } /* end */
+            if (f_proc) {
+                if ((op->cdnlen > 0) && (op->bnbuf[op->cdnlen - 1] != '/')) {
+                    op->bnbuf[op->cdnlen++] = '/' ;
+                }
+                fnp = op->bnbuf + op->cdnlen ;
+                mlen = var.maxpathlen - op->cdnlen ;
+                flen = intconv(strcpyw(fnp,enp,mlen) - fnp) ;
+                if ((rs = u_lstat(op->bnbuf,sbp)) >= 0) {
+                    if (S_ISLNK(sbp->st_mode)) {
+                        if (op->opts & FSDIRS_MFOLLOW) {
+                            cint    llen = op->llen ;
+                            cchar   *fn = op->bnbuf ;
+                            char    *lbuf = op->lbuf ;
+                            if ((rs = uc_readlink(fn,lbuf,llen)) >= 0) {
+                                if (hasNotDots(lbuf,rs)) {
+				    ustat se ;
+                                    if ((rs = uc_stat(fn,&se)) >= 0) {
+                                        *sbp = se ;
+                                    } else if (rs == SR_NOENT) {
+                                        rs = SR_OK ;
+                                    }
+                                } /* end if (not-dots) */
+                            } /* end */
+                        } /* end if (follow-option specified) */
+                    } /* end if (is-link) */
+                } /* end if (u_lstat) */
+            } /* end if (not pruned) */
+        } else {
+            f_proc = false ;
+        } /* end if */
+        if ((rs >= 0) && f_proc) {
+            cbool       f_uniq = (op->opts & FSDIRS_MUNIQFILE) ;
+            if (S_ISDIR(sbp->st_mode) && f_uniq) {
+                con dev_t   dev = sbp->st_dev ;
+                con ino_t   ino = sbp->st_ino ;
+                if ((rs = fsdirs_dirhave(op,dev,ino,np)) >= 0) {
+                    f_proc = false ;
+                } else if (rs == SR_NOTFOUND) {
+                    rs = fsdirs_diradd(op,dev,ino) ;
+                } /* end if */
+            } /* end if (directory-uniqueness check) */
+        } /* end if (directory-uniqueness check) */
+        if ((rs >= 0) && f_proc) {
+	    int clen ;
+            cdnp = op->bnbuf + op->bndlen ;
+            clen = op->cdnlen - op->bndlen + flen ;
+            if (S_ISDIR(sbp->st_mode)) {
+                ndir += 1 ;
+                rs = fifostr_add(op->dqp,cdnp,clen) ;
+            } /* end if (special handling for directories) */
+	    if (! fbreak) {
+                if ((op->opts & FSDIRS_MTYPE) == 0) fbreak = true ;
+	    }
+	    if (! fbreak) {
+                if (interested(op->selset,sbp->st_mode)) fbreak = true ;
+	    }
+        } else if ((rs == SR_NOENT) || (rs == SR_ACCESS)) {
+            if (op->opts & FSDIRS_MNOENT) fbreak = true ;
+            rs = SR_OK ;
+        } /* end if */
+	DEBPRINTF("ret rs=%d fbreak=%u\n",rs,fbreak) ;
+        return (rs >= 0) ? fbreak : rs ;
+} /* end method (reader::procent) */
+
+int reader::proceof() noex {
+    	int		rs = SR_OK ;
+	int		len = 0 ;
+	DEBPRINTF("ent\n") ;
+        op->fl.dir = false ;
+        rs = fsdir_close(op->dirp) ;
+        if ((op->bndlen > 0) && (op->bnbuf[op->bndlen - 1] != '/')) {
+            op->bnbuf[op->bndlen++] = '/' ;
+        } /* end if */
+        while (rs >= 0) {
+            cint mlen = var.maxpathlen - op->bndlen ;
+            cdnp = op->bnbuf + op->bndlen ;
+            rs = fifostr_rem(op->dqp,cdnp,mlen) ;
+            len = rs ;
+            if ((rs < 0) && (rs != SR_NOTFOUND)) break ;
+            if (rs == SR_NOTFOUND) {
+                cdnp = nullptr ;
+                rs = SR_OK ;
+                len = 0 ;
+                op->fl.feof = true ;
+                break ;
+            } /* end if */
+            cdnp[len] = eos ; /* not needed? */
+            op->cdnlen = op->bndlen + len ;
+            if ((rs = fsdir_open(op->dirp,op->bnbuf)) >= 0) {
+                op->fl.dir = true ;
+		break ;
+            } else if (isNotPresent(rs)) {
+                rs = SR_OK ;
+            } /* end if */
+        } /* end while */
+	DEBPRINTF("ret rs=%d\n",rs) ;
+	return (rs >= 0) ? SR_OK : rs ;
+} /* end method (reader::proceof) */
 
 local int dirid_start(dirid *dip,dev_t dev,ino_t ino) noex {
 	int		rs = SR_FAULT ;
