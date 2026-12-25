@@ -6,6 +6,13 @@
 /* version %I% last-modified %G% */
 
 
+/* revision history:
+
+	= 1998-11-01, David A­D­ Morano
+	This subroutine was written for Rightcore Network Services.
+
+*/
+
 /* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
 /*******************************************************************************
@@ -115,7 +122,7 @@ struct fsdir : fsdir_head {
 	    rewind	(this,fsdirmem_rewind) ;
 	    audit	(this,fsdirmem_audit) ;
 	    close	(this,fsdirmem_close) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	fsdir(const fsdir &) = delete ;
 	fsdir &operator = (const fsdir &) = delete ;
@@ -132,15 +139,13 @@ typedef FSDIR		fsdir ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	fsdir_open	(fsdir *,cchar *) noex ;
-extern int	fsdir_read	(fsdir *,fsdir_ent *,char *,int) noex ;
-extern int	fsdir_tell	(fsdir *,off_t *) noex ;
-extern int	fsdir_seek	(fsdir *,off_t) noex ;
-extern int	fsdir_rewind	(fsdir *) noex ;
-extern int	fsdir_audit	(fsdir *) noex ;
-extern int	fsdir_close	(fsdir *) noex ;
-
+    extern int	fsdir_open	(fsdir *,cchar *) noex ;
+    extern int	fsdir_read	(fsdir *,fsdir_ent *,char *,int) noex ;
+    extern int	fsdir_tell	(fsdir *,off_t *) noex ;
+    extern int	fsdir_seek	(fsdir *,off_t) noex ;
+    extern int	fsdir_rewind	(fsdir *) noex ;
+    extern int	fsdir_audit	(fsdir *) noex ;
+    extern int	fsdir_close	(fsdir *) noex ;
 EXTERNC_end
 
 
