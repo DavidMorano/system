@@ -41,9 +41,9 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 
 #if	defined(OSNAME_Darwin) && (OSNAME_Darwin > 0)
-#define	F_DARWIN		1
+#define	F_DARWIN	1
 #else /* defined(OSNAME_Darwin) && (OSNAME_Darwin > 0) */
-#define	F_DARWIN		0
+#define	F_DARWIN	0
 #endif /* defined(OSNAME_Darwin) && (OSNAME_Darwin > 0) */
 
 #if	F_DARWIN
