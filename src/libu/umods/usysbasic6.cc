@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* knock-off of the |is«oneof»{x}| subroutines */
+/* retrieve and store the working directory at load time */
 /* version %I% last-modified %G% */
 
 
@@ -18,30 +18,29 @@
 /*******************************************************************************
 
 	Name:
-	isoneof
-	isonebad
-	isOneOf
-	ifNotPresent
+	uloadwd
 
 	Description:
+	Retrieve and store the working directory at load time.
 
 	Synopsis:
-	bool isOneOf(cint *rarr,int rs) noex
-	bool isNotPresent(int rs) noex
+	int uloadwd(char *rbuf,int rlen) noex
 
 	Arguments:
-	rarr		return-status array
-	rs		return-status
+	rbuf		result buffer pointer
+	rlen		result buffer length
 
 	Returns:
-	false		not found
-	true		yes found
+	>=0		number-bytes in result buffer
+	<0		error (system-return)
 
 *******************************************************************************/
 
 module ;
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<sys/param.h>		/* POSIX® */
+#include	<climits>		/* CSTD */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
@@ -52,6 +51,8 @@ module ;
 module usysbasic ;
 
 /* local defines */
+
+#define	MAXPATH		MAX((4 * 1024),MAXPATHLEN)
 
 
 /* imported namespaces */
@@ -68,68 +69,31 @@ module usysbasic ;
 
 /* local structures */
 
+namespace {
+    struct storer {
+	charp		wdbuf ;
+	int		wdlen ;
+	int		prs ;
+	uint		fvoid:1 ;
+	storer() noex ;
+	int		start() noex ;
+	int		init() noex ;
+	void dtor	() noex ;
+	operator int	() noex ;
+	destruct storer() {
+	    if (wdbuf) dtor() ;
+	} ; /* end destruct */
+    } ; /* end struct (storer) */
+} /* end namespace */
+
 
 /* forward references */
 
 
 /* local variables */
 
-constexpr int	npresent[] = {
-	SR_NOENT,
-	SR_NETUNREACH,
-	SR_NETDOWN,
-	SR_HOSTUNREACH,
-	SR_HOSTDOWN,
-	SR_TIMEDOUT,
-	SR_CONNREFUSED,
-	SR_LIBACC,			/* libs can be "files" also! */
-	SR_STALE,
-	SR_PERM,			/* Apple-Darwin from |stat(2)| */
-	0	
-} ; /* end array */
-
-constexpr int	naccess[] = {
-	SR_ACCESS,
-	SR_PERM,			
-	0	
-} ; /* end array */
-
-constexpr int	nvalid[] = {
-	SR_INVALID,
-	SR_DOM,
-	SR_RANGE,
-	SR_NOENT,
-	SR_NOTSUP,
-	0	
-} ; /* end array */
-
-constexpr int	nlib[] = {
-	SR_NOENT,
-	SR_ACCESS,
-	SR_LIBACC,
-	SR_NOTDIR,
-	SR_STALE,
-	0	
-} ; /* end array */
-
-constexpr int	rnoterm[] = {
-	SR_BADF,
-	SR_BADFD,
-	SR_NOTTY,
-	SR_ACCESS,
-	0
-} ; /* end array */
-
-constexpr int	rnosupport[] = {
-	SR_NOSYS,
-	SR_NOTSUP,
-	SR_PROTONOSUPPORT,
-	SR_SOCKTNOSUPPORT,
-	SR_OPNOTSUPP,
-	SR_PFNOSUPPORT,
-	SR_AFNOSUPPORT,
-	0
-} ; /* end array */
+static storer		data ;
+cint			tlen = MAXPATH ;
 
 
 /* exported variables */
@@ -137,47 +101,66 @@ constexpr int	rnosupport[] = {
 
 /* exported subroutines */
 
-bool isoneof(cint *a,int rs) noex {
-	bool		f = false ;
-	for (int i = 0 ; a[i] != 0 ; i += 1) {
-	    if ((f = (rs == a[i]))) break ;
-	} /* end if */
-	return f ;
-} /* end subroutine (isoneof) */
+int uloadwd(charp wdbuf,int wdlen) noex {
+    	int		rs = SR_FAULT ;
+	if (wdbuf) ylikely {
+	    if ((rs = data) >= 0) {
+		rs = sncpy(wdbuf,wdlen,data.wdbuf) ;
+	    } /* end if (new-char) */
+	} /* end if (non-null) */
+	return rs ;
+} /* end subroutine (uloadwd) */
 
-bool isonebad(cint *a,int rs) noex {
-	bool		f = false ;
-	if (rs < 0) ylikely {
-	    f = isoneof(a,rs) ;
-	} /* end if (is-bad) */
-	return f ;
-} /* end subroutine (isonebad) */
 
-bool isNotPresent(int rs) noex {
-	return isonebad(npresent,rs) ;
-} /* end subroutine (isNotPresent) */
+/* local subroutines */
 
-bool isNotAccess(int rs) noex {
-	int	f = false ;
-	f = f || isonebad(naccess,rs) ;
-	f = f || isonebad(npresent,rs) ;
-	return f ;
-} /* end subroutine (isNotAccess) */
+storer::operator int () noex {
+	return init() ;
+} /* end method (storer::operator) */
 
-bool isNotValid(int rs) noex {
-	return isonebad(nvalid,rs) ;
-} /* end subroutine (isNotValid) */
+int storer::init() noex {
+    	int		rs ;
+	if (static cint rsi = start() ; (rs = rsi) >= 0) {
+	    rs = wdlen ;
+	} /* end if (valid) */
+	return rs ;
+} /* end method (storer::init) */
 
-bool isNotLib(int rs) noex {
-	return isonebad(nlib,rs) ;
-} /* end subroutine (isNotLib) */
+int storer::start() noex {
+    	cnullptr	np{} ;
+	cnothrow	nt{} ;
+	int		rs = SR_OK ;
+	if (wdbuf == np) {
+	    rs = SR_NOMEM ;
+	    if (charp tbuf = new(nt) char[tlen + 1]) ylikely {
+		if ((rs = ugetpwd(tbuf,tlen)) >= 0) {
+		    wdlen = rs ;
+		    rs = SR_NOMEM ;
+		    if (wdbuf = new(nt) char[wdlen + 1] ; wdbuf) {
+			strcpyw(wdbuf,tbuf,wdlen) ;
+			rs = SR_OK ;
+		    } /* end if (new-char) */
+		} /* end if (ugetpwd) */
+		delete [] tbuf ;
+	    } /* end if (m-a-f) */
+	} else {
+	    rs = wdlen ;
+	} /* end if (needed) */
+	return rs ;
+} /* end method (storer::init) */
 
-bool isNotTerm(int rs) noex {
-	return isonebad(rnoterm,rs) ;
-} /* end subroutine */
+storer::storer() noex {
+    	init() ;
+} /* end ctor */
 
-bool isNotSupport(int rs) noex {
-	return isonebad(rnosupport,rs) ;
-} /* end subroutine */
+void storer::dtor() noex {
+    	if (wdbuf) {
+	    delete [] wdbuf ;
+	    wdbuf	= nullptr ;
+	    wdlen	= 0 ;
+	    prs		= SR_NOTOPEN ;
+	    fvoid	= true ;
+	} /* end */
+} /* end method (stoter::dtor) */
 
 
