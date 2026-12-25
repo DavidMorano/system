@@ -27,6 +27,7 @@
 
 extern int dprint	(cc *,cc *,int = -1) noex ;
 extern int dprintln	(cc *,cc *,int = -1) noex ;
+[[gnu::format(printf,2,3)]]
 extern int dprintf	(cc *,cc *,...) noex ;
 extern int dprintstr	(cc *,cc *,cc *,int = -1) noex ;
 
