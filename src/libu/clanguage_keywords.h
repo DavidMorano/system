@@ -39,14 +39,6 @@
 #endif
 #endif /* noex */
 
-#ifndef	conex
-#ifdef	__cplusplus
-#define	conex			constexpr
-#else
-#define	conex			/* constexpr */
-#endif
-#endif /* conex */
-
 #ifndef	over
 #ifdef	__cplusplus
 #define	over			override
@@ -54,6 +46,14 @@
 #define	over			/* override */
 #endif
 #endif /* over */
+
+#ifndef	conex
+#ifdef	__cplusplus
+#define	conex			constexpr
+#else
+#define	conex			/* constexpr */
+#endif
+#endif /* conex */
 
 #ifdef	__cplusplus
 #ifndef	typeof
@@ -151,25 +151,27 @@
 #define	vol			volatile
 #endif
 
+#ifdef	__cplusplus
 #ifndef	conv
 #define	conv			static_cast
 #endif
+#endif /* __cplusplus */
 
 #ifndef	once_call
 #define	once_call		call_once
 #endif
 
-#ifdef	__cplusplus
 #ifndef	statcon
 #define	statcon			static const
 #endif
-#endif /* __cplusplus */
 
-#ifdef	__cplusplus
+#ifndef	statvol
+#define	statvol			static volatile
+#endif
+
 #ifndef	statconst
 #define	statconst		static const
 #endif
-#endif /* __cplusplus */
 
 #ifdef	__cplusplus
 #ifndef	statcexpr
