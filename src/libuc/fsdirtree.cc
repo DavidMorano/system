@@ -8,12 +8,12 @@
 
 /* revision history:
 
-	= 2000-04-27, David A­D­ Morano
+	= 1998-11-01, David A­D­ Morano
 	I wanted an interative enumeration.
 
 */
 
-/* Copyright © 2000 David A­D­ Morano.  All rights reserved. */
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
 /*******************************************************************************
 
