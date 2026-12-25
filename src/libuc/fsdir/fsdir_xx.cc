@@ -52,8 +52,6 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
-#include	<intsat.h>		/* LIBU */
-#include	<snwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"fsdir.h"
@@ -156,7 +154,7 @@ int fsdir::seek(off_t o) noex {
 void fsdir::dtor() noex {
 	if (cint rs = close ; rs < 0) {
 	    ulogerror("fsdir",rs,"dtor-close") ;
-	}
+	} /* end */
 } /* end method (fsdir::dtor) */
 
 
