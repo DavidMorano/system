@@ -164,12 +164,10 @@ typedef FSDIRTREE	fsdirtree ;
 typedef	FSDIRTREE_FL	fsdirtree_fl ;
 
 EXTERNC_beg
-
-extern int fsdirtree_open	(fsdirtree *,cchar *,int) noex ;
-extern int fsdirtree_prune	(fsdirtree *,con mainv) noex ;
-extern int fsdirtree_read	(fsdirtree *,ustat *,char *,int) noex ;
-extern int fsdirtree_close	(fsdirtree *) noex ;
-
+    extern int fsdirtree_open	(fsdirtree *,cchar *,int) noex ;
+    extern int fsdirtree_prune	(fsdirtree *,con mainv) noex ;
+    extern int fsdirtree_read	(fsdirtree *,ustat *,char *,int) noex ;
+    extern int fsdirtree_close	(fsdirtree *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
