@@ -46,7 +46,7 @@ LIBS +=
 
 USYSBASIC_OBJ += usysbasic0.o usysbasic1.o usysbasic2.o
 USYSBASIC_OBJ += usysbasic3.o usysbasic4.o usysbasic5.o
-USYSBASIC_OBJ += usysbasic6.o usysbasic7.o
+USYSBASIC_OBJ += usysbasic6.o
 
 OBJ00_UMODS = valuelims.o 
 OBJ01_UMODS = builtin.o
