@@ -55,6 +55,7 @@
 EXTERNC_begin
     extern int debugopen	(cchar *) noex ;
     extern int debugclose	(void) noex ;
+    [[gnu::format(printf,2,3)]]
     extern int debugprintxf	(cchar *,cchar *,...) noex ; /* special */
     extern int debugprintxs	(ccp,ccp,ccp,int) noex ; /* special */
 EXTERNC_end
@@ -62,6 +63,7 @@ EXTERNC_end
 EXTERNC_begin
     extern int debugwrite	(cchar *,int) noex ;
     extern int debugprint	(cchar *,int) noex ;
+    [[gnu::format(printf,1,2)]]
     extern int debugprintf	(cchar *,...) noex ;
     extern int debugvprintf	(cchar *,va_list) noex ;
     extern int debugprintfsz	(cchar *,int) noex ;
