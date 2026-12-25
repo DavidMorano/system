@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	u_rmdirs(cchar *) noex ;
-
+    extern int	u_rmdirs(cchar *) noex ;
 EXTERNC_end
 
 
