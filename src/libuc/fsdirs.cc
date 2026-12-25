@@ -9,12 +9,12 @@
 
 /* revision history:
 
-	= 2000-04-27, David A­D­ Morano
-	I wanted an interative enumeration.
+	= 1998-11-01, David A­D­ Morano
+	Originally written.
 
 */
 
-/* Copyright © 2000 David A­D­ Morano.  All rights reserved. */
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
 /*******************************************************************************
 
@@ -132,7 +132,7 @@ namespace {
     struct vars {
 	int		maxpathlen ;
 	int		maxlinklen ;
-	operator int () noex ;
+	operator int	() noex ;
     } ; /* end struct (vars) */
 } /* end namespace */
 
@@ -301,7 +301,7 @@ local int fsdirs_opener(fsdirs *op,cchar *dname) noex {
         if (bdp[0] != '/') {
             if ((rs = uc_getcwd(op->bnbuf,maxpath)) >= 0) {
                 op->bndlen = rs ;
-                if (bdp[0] != '\0') {
+                if (bdp[0] != eos) {
                     op->bnbuf[op->bndlen++] = '/' ;
 		}
             } /* end */
