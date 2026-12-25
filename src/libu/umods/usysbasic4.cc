@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* |snwcpy| subroutine */
+/* |strwcpy| subroutine */
 /* version %I% last-modified %G% */
 
 
@@ -18,7 +18,7 @@
 /*******************************************************************************
 
 	Names:
-	snwcpy
+	strwcpy
 
 	Description:
 
@@ -29,6 +29,7 @@ module ;
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD |stpcpy(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -64,25 +65,19 @@ module usysbasic ;
 
 /* exported subroutines */
 
-int snwcpy(char *dp,int dl,cchar *sp,int sl) noex {
-	int		rs = SR_FAULT ;
-	if (dp && sp) ylikely {
-	    if (dl >= 0) {
-	        if (sl >= 0) {
-	            if (sl > dl) {
-	                rs = sncpy1(dp,dl,sp) ;
-	            } else {
-	                rs = intconv(strcpyw(dp,sp,sl) - dp) ;
-		    }
-	        } else {
-	            rs = sncpy1(dp,dl,sp) ;
-	        }
+char *strwcpy(char *dp,cchar *sp,int sl) noex {
+    	if (dp && sp) ylikely {
+	    if (sl >= 0) {
+	        while (sl-- && *sp) *dp++ = *sp++ ;
+	        *dp = eos ;
 	    } else {
-	        rs = intconv(strcpyw(dp,sp,sl) - dp) ;
-	    }
+	        dp = stpcpy(dp,sp) ;
+	    } /* end if */
+	} else {
+	    dp = nullptr ;
 	} /* end if (non-null) */
-	return rs ;
-} /* end subroutine (snwcpy) */
+	return dp ;
+} /* end subroutine (strwcpy) */
 
 
 /* local subroutines */
