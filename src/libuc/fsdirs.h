@@ -105,7 +105,7 @@ struct fsdirs_flags {
 
 struct fsdirs_head {
 	cchar		**prunearr ;
-	char		*bnbuf ;
+	char		*bnbuf ;	/* base-name buffer */
 	char		*nbuf ;		/* "name" buffer */
 	char		*lbuf ;		/* "link" buffer */
 	void		*bsp ;		/* Bit-Set-Pointer */
