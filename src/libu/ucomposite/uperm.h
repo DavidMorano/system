@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	u_perm(cchar *,int) noex ;
-
+    extern int	u_perm(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
