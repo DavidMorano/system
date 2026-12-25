@@ -19,10 +19,23 @@
 /*******************************************************************************
 
 	Name:
-	sn{x}
+	snwcpy
 
 	Description:
 	These are string-copy operations.
+
+	Synopsis:
+	int snwcpy(char *dp,int dl,cchar *sp,int sl = -1) noex
+
+	Arguments:
+	dp		destination buffer pointer
+	dl		destination buffer length
+	sp		source c-string pointer
+	sl		source c-string length
+
+	Retunrs:
+	>=0		bytes written to destiantion buffer
+	<0		error (system-return)
 
 *******************************************************************************/
 
