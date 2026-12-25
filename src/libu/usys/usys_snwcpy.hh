@@ -18,7 +18,7 @@
 /*******************************************************************************
 
   	Name:
-	usys_snwcpy
+	snwcpy
 
   	Description:
 	This file contains the UNIX® system types that the brain-damaged
