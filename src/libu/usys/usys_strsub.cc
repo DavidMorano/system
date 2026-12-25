@@ -42,7 +42,7 @@
 #include	"usys_strsub.h"
 
 
-char *strsub		(cchar *sp,cchar *ss)		noex {
+char *strsub	(cchar *sp,cchar *ss)		noex {
 	charp rp = nullptr ;
     	if (sp && ss) ylikely {
 	    rp = strstr(sp,ss) ;
