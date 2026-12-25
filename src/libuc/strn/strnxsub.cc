@@ -215,7 +215,7 @@ char *strnxer::obverse(cchar *sp,int µsl,cchar *ss,int n) noex {
             int         i ; /* used-afterwards */
             bool        f = false ;
             for (i = 0 ; i <= (sl - n) ; i += 1) {
-		if (cint ch = mkchar(sp[i]) ; toxc(ch) == chx_ss) {
+		if (toxc(sp[i] & UCHAR_MAX) == chx_ss) {
                     f = (cmpx((sp + i),ss,n) == 0) ;
                     if (f) break ;
                 } /* end if */
