@@ -84,8 +84,6 @@ inline int sncpy(char *rb,int rl,cchar *sp) noex {
 	return sncpy1(rb,rl,sp) ;
 } /* end */
 
-int snwcpy(char *,int,cchar *,int = -1) noex ;
-
 bool isoneof	(cint *a,int rs) noex ;
 bool isonebad	(cint *a,int rs) noex ;
 
