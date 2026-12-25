@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	u_linkfile(cchar *,cchar *) noex ;
-
+    extern int	u_linkfile(cchar *,cchar *) noex ;
 EXTERNC_end
 
 
