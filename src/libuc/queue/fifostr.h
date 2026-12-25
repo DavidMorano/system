@@ -90,7 +90,7 @@ struct fifostr : fifostr_head {
 	    count	(this,fifostrmem_count) ;
 	    delall	(this,fifostrmem_delall) ;
 	    finish	(this,fifostrmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	fifostr(const fifostr &) = delete ;
 	fifostr &operator = (const fifostr &) = delete ;
