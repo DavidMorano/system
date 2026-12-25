@@ -377,7 +377,7 @@ int fifostr_delall(fifostr *op) noex {
 		rs1 = op->curend(&cur) ;
 		if (rs >= 0) rs = rs1 ;
 	    } /* end if (cursor) */
-	} /* end if (non-null) */
+	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (fifostr_delall) */
 
@@ -385,16 +385,17 @@ int fifostr_delall(fifostr *op) noex {
 /* search for a string in the FIFO string object */
 int fifostr_finder(fifostr *op,char *s,fifostr_cmp cmpfunc,char **rpp) noex {
 	int		rs ;
+	int		rs1 ;
 	if (cmpfunc == nullptr) cmpfunc = cmpdefault ;
 	if ((rs = fifostr_magic(op)) >= 0) ylikely {
-	    fifostr_cur	cur{} ;
-	    if ((rs = fifostr_curbeg(op,&cur)) >= 0) ylikely {
+	    if (fifostr_cur cur ; (rs = op->curbeg(&cur)) >= 0) ylikely {
 	        cchar	*rp{} ;
-	        while ((rs = fifostr_curenum(op,&cur,&rp)) >= 0) {
+	        while ((rs = op->curenum(&cur,&rp)) >= 0) {
 	            if ((*cmpfunc)(s,rp) == 0) break ;
 	        } /* end while */
 	        if (rpp) *rpp = (rs >= 0) ? rp : nullptr ;
-	        fifostr_curend(op,&cur) ;
+	        rs1 = op->curend(&cur) ;
+		if (rs >= 0) rs = rs1 ;
 	    } /* end if (fifostr-cur) */
 	} /* end if (magic) */
 	return rs ;
