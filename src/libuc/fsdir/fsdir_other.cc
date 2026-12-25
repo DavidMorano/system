@@ -14,7 +14,6 @@
 	file-system directory interface due to all of the changes
 	in the POSIX® standard and previous UNIX® standards.
 
-
 */
 
 /* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
