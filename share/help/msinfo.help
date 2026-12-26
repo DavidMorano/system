@@ -1,14 +1,11 @@
 MSINFO
 
-This program prints out information about the nodes in the current
-cluster.
+This program prints out information about the nodes in the current cluster.
 
 Synopsis:
-
 $ msinfo [<node(s)>] [-s <sortkey>] [-r] [-nh] [-<n>] [-db <file>] [-V]
 
-where:
-
+Arguments:
 <node(s)>	a node in the cluster to print information on
 				-	specifies the current node
 				+	specifies the best node

@@ -3,12 +3,11 @@ BABIES
 This little program prints out some information.
 
 Synopsis:
+$ babies <date(s)> [-af <afile>] [-db <bdb>] [-V]
 
-$ babies <date(s)> [-db <bdb>] [-V]
-
-where:
-
+Arguments:
 <date(s)>	date(s) ('[CC]YYMMDD') to use instead of current date
--db <bdb>	alternative database
--V		print program version to standard-error and then exit
+-af <afile>	argument-list file
+-db <bdb>	database
+-V		print command version to standard-error and then exit
 

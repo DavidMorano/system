@@ -27,15 +27,15 @@
 #include	<numeric>		/* C++STD */
 
 
-#ifndef	SAT_SUBROUTINE
-#define	SAT_SUBROUTINE
+#ifndef	SUBROUTINE_SAT
+#define	SUBROUTINE_SAT
 #ifndef	sat_add
 #define	sat_add			std::add_sat
 #define	sat_sub			std::sub_sat
 #define	sat_mul			std::mul_sat
 #define	sat_div			std::div_sat
 #endif /* sat_add */
-#endif /* SAT_SUBROUTINE */
+#endif /* SUBROUTINE_SAT */
 
 
 #endif /* __cplusplus */
