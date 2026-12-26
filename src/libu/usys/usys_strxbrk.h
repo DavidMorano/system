@@ -39,10 +39,15 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
+#ifndef	DECLARATION_STRXBRK
+#define	DECLARATION_STRXBRK
+
 EXTERNC_beg
     extern char	*strobrk(cchar *,cchar *) noex ;
     extern char	*strrbrk(cchar *,cchar *) noex ;
 EXTERNC_end
+
+#endif /* DECLARATION_STRXBRK */
 
 
 #endif /* USYSSTRXBRK_INCLUDE */
