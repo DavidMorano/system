@@ -51,12 +51,12 @@
 #else /* defined(SYSHAS_GETEXECNAME) && (SYSHAS_GETEXECNAME > 0) */
 /******************************************************************************/
 
-#ifndef	GETEXECNAME_DECLARATION
-#define	GETEXECNAME_DECLARATION
+#ifndef	DECLARATION_GETEXECNAME
+#define	DECLARATION_GETEXECNAME
 EXTERNC_beg
     extern cchar	*getexecname() noex ;
 EXTERNC_end
-#endif /* GETEXECNAME_DECLARATION */
+#endif /* DECLARATION_GETEXECNAME */
 
 /******************************************************************************/
 #endif /* defined(SYSHAS_GETEXECNAME) && (SYSHAS_GETEXECNAME > 0) */
