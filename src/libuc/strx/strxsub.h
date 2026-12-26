@@ -26,10 +26,15 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
+#ifndef	DECLARATION_STRXSUB
+#define	DECLARATION_STRXSUB
+
 EXTERNC_beg
     extern char	*strosub(cchar *,cchar *) noex ;
     extern char	*strrsub(cchar *,cchar *) noex ;
 EXTERNC_end
+
+#endif /* DECLARATION_STRXSUB */
 
 
 #endif /* STRXSUB_INCLUDE */
