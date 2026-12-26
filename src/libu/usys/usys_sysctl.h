@@ -63,13 +63,13 @@
 #else /* defined(OSNAME_Darwin) && (OSNAME_Darwin > 0) */
 /******************************************************************************/
 
-#ifndef	SYSCTL_DECLARATION
-#define	SYSCTL_DECLARATION
+#ifndef	DECLARATION_SYSCTL
+#define	DECLARATION_SYSCTL
 EXTERNC_beg
     extern int sysctl(int *,uint32_t,void *,size_t *,void *,size_t) noex ;
     extern int sysctlbyname(cchar *,void *,size_t *,void *,size_t) noex ;
 EXTERNC_end
-#endif /* SYSCTL_DECLARATION */
+#endif /* DECLARATION_SYSCTL */
 
 /******************************************************************************/
 #endif /* defined(OSNAME_Darwin) && (OSNAME_Darwin > 0) */
