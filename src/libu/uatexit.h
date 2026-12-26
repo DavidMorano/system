@@ -20,12 +20,12 @@
 #include	<usysrets.h>		/* LIBU */
 
 
-#ifndef	ATEXITF_SUBROUTINE
-#define	ATEXITF_SUBROUTINE
+#ifndef	SUBROUTINE_ATEXITF
+#define	SUBROUTINE_ATEXITF
 EXTERNC_beg
     typedef void (*atexit_f)(void) noex ;
 EXTERNC_end
-#endif /* ATEXITF_SUBROUTINE */
+#endif /* SUBROUTINE_ATEXITF */
 
 
 EXTERNC_beg
