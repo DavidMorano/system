@@ -1,4 +1,4 @@
-/* strxsub HEADER */
+/* usys_strxsub HEADER */
 /* charset=ISO8859-1 */
 /* lang=C20 */
 
@@ -15,8 +15,8 @@
 
 /* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
 
-#ifndef	STRXSUB_INCLUDE
-#define	STRXSUB_INCLUDE
+#ifndef	USYSSTRXSUB_INCLUDE
+#define	USYSSTRXSUB_INCLUDE
 
 
 #include	<envstandards.h>	/* ordered first to configure */
@@ -26,12 +26,17 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
+#ifndef	DECLARATION_STRXSUB
+#define	DECLARATION_STRXSUB
+
 EXTERNC_beg
     extern char	*strosub(cchar *,cchar *) noex ;
     extern char	*strrsub(cchar *,cchar *) noex ;
 EXTERNC_end
 
+#endif /* DECLARATION_STRXSUB */
 
-#endif /* STRXSUB_INCLUDE */
+
+#endif /* USYSSTRXSUB_INCLUDE */
 
 
