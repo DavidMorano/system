@@ -37,9 +37,14 @@
 #include	<usysdefs.h>		/* LIBU */
 
 
+#ifndef	DECLARATION_STRXCHR
+#define	DECLARATION_STRXCHR
+
 EXTERNC_beg
     extern char *strochr(cchar *,int) noex ;
 EXTERNC_end
+
+#endif /* DECLARATION_STRXCHR */
 
 
 #endif /* USYSSTRXCHR_INCLUDE */
