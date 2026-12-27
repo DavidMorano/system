@@ -51,7 +51,6 @@
 #include	<usupport.h>		/* LIBU */
 #include	<strnul.hh>		/* LIBU */
 #include	<ucmpx.h>		/* LIBU */
-#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<deb.hh>		/* LIBU */
 
@@ -186,21 +185,21 @@ char *strnosubfc(cchar *sp,int sl,cchar *ss) noex {
 
 /* reverse - case-base */
 char *strnrsubbc(cchar *sp,int sl,cchar *ss) noex {
-	strnxer	so(cmpstrnbc) ;
+	strnxer	so(cmpstrnbc,tobc) ;
 	DEBPRINTF("ent\n") ;
 	return so.reverse(sp,sl,ss) ;
 } /* end subroutine (strnrsubbc) */
 
 /* reverse - case-insensitive */
 char *strnrsubic(cchar *sp,int sl,cchar *ss) noex {
-	strnxer	so(cmpstrnic) ;
+	strnxer	so(cmpstrnic,touc) ;
 	DEBPRINTF("ent\n") ;
 	return so.reverse(sp,sl,ss) ;
 } /* end subroutine (strnrsubic) */
 
 /* reverse - case-fold */
 char *strnrsubfc(cchar *sp,int sl,cchar *ss) noex {
-	strnxer	so(cmpstrnfc) ;
+	strnxer	so(cmpstrnfc,tofc) ;
 	DEBPRINTF("ent\n") ;
 	return so.reverse(sp,sl,ss) ;
 } /* end subroutine (strnrsubfc) */
@@ -230,10 +229,13 @@ char *strnxer::reverse(cchar *sp,int µsl,cchar *ss) noex {
 	bool		f = false ;
 	DEBPRINTF("ent ss=%s\n",ss) ;
 	if (int sl ; ss && (sl = getlenstr(sp,µsl)) >= 0) ylikely {
-	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
+	    if (cint n = lenstr(ss) ; (n > 0) && (sl >= n)) ylikely {
+                cint chx_ss = toxc(ss[0] & UCHAR_MAX) ;
 		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
-	            f = (cmpx(rsp,ss,n) == 0) ;
-	            if (f) break ;
+		    if (toxc(*rsp & UCHAR_MAX) == chx_ss) {
+	                f = (cmpx(rsp,ss,n) == 0) ;
+	                if (f) break ;
+		    } /* end if (character match) */
 	        } /* end for */
 	    } /* end if (lenstr) */
 	} /* end if (getlenstr) */
