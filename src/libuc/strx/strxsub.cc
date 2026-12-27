@@ -40,12 +40,12 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* MUST be first to configure */
+#include	<climits>		/* CSTD |UCHAR_MAX| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstring>		/* CSTD |strstr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
-#include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
 #include	"strxsub.h"
@@ -95,10 +95,13 @@ char *strrsub(cchar *sp,cchar *ss) noex {
 	char		*rsp = nullptr ;
 	bool		f = false ;
 	if (int sl ; ss && (sl = getlenstr(sp)) >= 0) ylikely {
-	    if (cint n = lenstr(ss) ; sl >= n) ylikely {
+	    if (cint n = lenstr(ss) ; (n > 0) && (sl >= n)) ylikely {
+                cint chx_ss = (ss[0] & UCHAR_MAX) ;
 		for (rsp = charp((sp + sl) - n) ; rsp >= sp ; rsp -= 1) {
-	            f = (cmpstrn(sp,ss,n) == 0) ;
-	            if (f) break ;
+		    if ((*rsp & UCHAR_MAX) == chx_ss) {
+	                f = (cmpstrn(sp,ss,n) == 0) ;
+	                if (f) break ;
+		    } /* end if (character match) */
 	        } /* end for */
 	    } /* end if (lenstr) */
 	} /* end if (getlenstr) */
