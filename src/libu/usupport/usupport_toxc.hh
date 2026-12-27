@@ -41,17 +41,26 @@ namespace libu {
 } /* end namespace (libu) */
 
 namespace libu {
+    inline int toic	(int ch) noex {
+	return touc(ch) ;
+    } /* end subroutine */
+} /* end namespace (libu) */
+
+namespace libu {
     inline char chtobc	(int ch) noex {
-	return char(libu::tobc(ch)) ;
+	return char(tobc(ch)) ;
     } /* end subroutine */
     inline char chtolc	(int ch) noex {
-	return char(libu::tolc(ch)) ;
+	return char(tolc(ch)) ;
     } /* end subroutine */
     inline char chtouc	(int ch) noex {
-	return char(libu::touc(ch)) ;
+	return char(touc(ch)) ;
     } /* end subroutine */
     inline char chtofc	(int ch) noex {
-	return char(libu::tofc(ch)) ;
+	return char(tofc(ch)) ;
+    } /* end subroutine */
+    inline char chtoic	(int ch) noex {
+	return char(touc(ch)) ;
     } /* end subroutine */
 } /* end namespace (libu) */
 
