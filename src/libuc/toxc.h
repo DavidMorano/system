@@ -41,6 +41,9 @@ local inline int touc(int ch) noex {
 local inline int tofc(int ch) noex {
 	return CHAR_TOFC(ch) ;
 } /* end */
+local inline int toic(int ch) noex {
+	return CHAR_TOUC(ch) ;
+} /* end */
 EXTERNC_end
 
 EXTERNC_beg
@@ -55,6 +58,9 @@ local inline char chtouc(int ch) noex {
 } /* end */
 local inline char chtofc(int ch) noex {
 	return char(CHAR_TOFC(ch)) ;
+} /* end */
+local inline char chtoic(int ch) noex {
+	return char(CHAR_TOUC(ch)) ;
 } /* end */
 EXTERNC_end
 
