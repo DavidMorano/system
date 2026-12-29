@@ -13,7 +13,7 @@
 
 */
 
-/* Copyright (c) 1999 David A-D- Morano.  All rights reserved. */
+/* Copyright © 1999 David A-D- Morano.  All rights reserved. */
 
 /*******************************************************************************
 
