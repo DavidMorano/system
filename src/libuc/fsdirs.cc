@@ -399,6 +399,7 @@ namespace {
 	operator int () noex ;
 	int procent	(fsdir_ent *,int) noex ;
 	int proceof	() noex ;
+	bool selected	(mode_t) noex ;
     } ; /* end struct (reader) */
 } /* end namespace */
 
@@ -581,12 +582,12 @@ local int fsdirs_dirhave(fsdirs *op,dev_t d,ui ino,dirid **rpp) noex {
 	hdb		*dbp = op->dip ;
 	hdb_dat		key ;
 	hdb_dat		val ;
-	dirid		did ;
+	dirid		did{} ;
 	int		rs ;
 	did.ino = ino ;
 	did.dev = d ;
 	key.buf = &did ;
-	key.len = szof(ino_t) + szof(dev_t) ;
+	key.len = szof(dirid) ;
 	if ((rs = hdb_fetch(dbp,key,nullptr,&val)) >= 0) ylikely {
 	    if (rpp) *rpp = (dirid *) val.buf ;
 	} /* end */
@@ -598,9 +599,9 @@ int reader::procent(fsdir_ent *dep,int enl) noex {
     	int		rs = SR_OK ;
 	int		flen = 0 ;
 	int		fbreak = false ; /* return-value */
+        cchar   	*enp = op->nbuf ;
+        bool    	f_proc = true ;
 	DEBPRINTF("ent\n") ;
-        cchar   *enp = op->nbuf ;
-        bool    f_proc = true ;
 	(void) dep ;
         if (hasNotDots(enp,enl)) {
 	    int mlen ;
@@ -662,7 +663,7 @@ int reader::procent(fsdir_ent *dep,int enl) noex {
                 if ((op->opts & FSDIRS_MTYPE) == 0) fbreak = true ;
 	    }
 	    if (! fbreak) {
-                if (interested(op->selset,sbp->st_mode)) fbreak = true ;
+		fbreak = selected(sbp->st_mode) ;
 	    }
         } else if ((rs == SR_NOENT) || (rs == SR_ACCESS)) {
             if (op->opts & FSDIRS_MNOENT) fbreak = true ;
@@ -706,6 +707,10 @@ int reader::proceof() noex {
 	DEBPRINTF("ret rs=%d\n",rs) ;
 	return (rs >= 0) ? SR_OK : rs ;
 } /* end method (reader::proceof) */
+
+bool reader::selected(mode_t m) noex {
+    	return interested(op->selset,m) ;
+} /* end method */
 
 local int dirid_start(dirid *dip,dev_t dev,ino_t ino) noex {
 	int		rs = SR_FAULT ;
@@ -760,12 +765,12 @@ vars::operator int () noex {
 	if ((rs = bufsizeget(bufsize_mp)) >= 0) ylikely {
 	    maxpathlen = rs ;
 	    maxlinklen = (rs * MAXLINKLEN_MULT) ;
-	}
+	} /* end */
     	return rs ;
 } /* end method (vars::operator) */
 
 local uint hashdirid(cvoid *vp,int vl) noex {
-	uint		h = 0 ;
+	uint		h = 0 ; /* return-value */
 	ushort		*sa = (ushort *) vp ;
 	h = h ^ ((sa[1] << 16) | sa[0]) ;
 	h = h ^ ((sa[0] << 16) | sa[1]) ;
@@ -793,7 +798,7 @@ local int cmpdirid(dirid *e1p,dirid *e2p,int len) noex {
 	} /* end if */
 	{
 	    if (d > 0) {
-		rc = 1 ;
+		rc = +1 ;
 	    } else if (d < 0) {
 		rc = -1 ;
 	    }
