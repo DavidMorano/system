@@ -38,9 +38,7 @@
 
 
 EXTERNC_beg
-
-extern int	sigignores(cint *) noex ;
-
+    extern int	sigignores(cint *) noex ;
 EXTERNC_end
 
 
