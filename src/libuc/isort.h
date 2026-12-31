@@ -27,11 +27,11 @@
 
 
 EXTERNC_beg
+    typedef int	(*sortcmp_f)(cvoid *,cvoid *) noex ;
+EXTERNC_end
 
-typedef int	(*sortcmp_f)(cvoid *,cvoid *) noex ;
-
-extern int isort(void *,int,int,sortcmp_f) noex ;
-
+EXTERNC_beg
+    extern int isort(void *,int,int,sortcmp_f) noex ;
 EXTERNC_end
 
 
