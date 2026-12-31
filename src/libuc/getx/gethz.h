@@ -39,7 +39,6 @@ EXTERNC_beg
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace ucgetx {
     struct gethzer {
 	int operator () (gethzes = gethz_any) noex ;
@@ -48,9 +47,10 @@ namespace ucgetx {
 	} ; /* end */
     } ; /* end struct (gethzer) */
 } /* end namespace (ucgetx) */
+#endif /* __cplusplus */
 
-extern ucgetx::gethzer	syshz ;
-
+#ifdef	__cplusplus
+    extern ucgetx::gethzer	syshz ;
 #endif /* __cplusplus */
 
 
