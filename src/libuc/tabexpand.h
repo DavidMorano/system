@@ -28,9 +28,7 @@
 
 
 EXTERNC_beg
-
-extern int	tabexpand(char *,int,int,cchar *,int) noex ;
-
+    extern int	tabexpand(char *,int,int,cchar *,int) noex ;
 EXTERNC_end
 
 
