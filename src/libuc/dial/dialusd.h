@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int dialusd(cchar *,int,int) noex ;
-
+    extern int dialusd(cchar *,int,int) noex ;
 EXTERNC_end
 
 
