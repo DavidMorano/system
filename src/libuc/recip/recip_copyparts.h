@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	recip_copyparts(recip *,int,int) noex ;
-
+    extern int	recip_copyparts(recip *,int,int) noex ;
 EXTERNC_end
 
 
