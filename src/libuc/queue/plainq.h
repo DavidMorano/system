@@ -80,7 +80,7 @@ struct plainq : plainq_head {
 	    count	(this,plainqmem_count) ;
 	    audit	(this,plainqmem_audit) ;
 	    finish	(this,plainqmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	plainq(const plainq &) = delete ;
 	plainq &operator = (const plainq &) = delete ;
@@ -106,20 +106,18 @@ typedef PLAINQ		plainq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int plainq_start		(plainq *) noex ;
-extern int plainq_finish	(plainq *) noex ;
-extern int plainq_ins		(plainq *,plainq_ent *) noex ;
-extern int plainq_insgroup	(plainq *,plainq_ent *,int,int) noex ;
-extern int plainq_inshead	(plainq *,plainq_ent *) noex ;
-extern int plainq_gethead	(plainq *,plainq_ent **) noex ;
-extern int plainq_gettail	(plainq *,plainq_ent **) noex ;
-extern int plainq_rem		(plainq *,plainq_ent **) noex ;
-extern int plainq_remtail	(plainq *,plainq_ent **) noex ;
-extern int plainq_unlink	(plainq *,plainq_ent *) noex ;
-extern int plainq_count		(plainq *) noex ;
-extern int plainq_audit		(plainq *) noex ;
-
+    extern int plainq_start	(plainq *) noex ;
+    extern int plainq_finish	(plainq *) noex ;
+    extern int plainq_ins	(plainq *,plainq_ent *) noex ;
+    extern int plainq_insgroup	(plainq *,plainq_ent *,int,int) noex ;
+    extern int plainq_inshead	(plainq *,plainq_ent *) noex ;
+    extern int plainq_gethead	(plainq *,plainq_ent **) noex ;
+    extern int plainq_gettail	(plainq *,plainq_ent **) noex ;
+    extern int plainq_rem	(plainq *,plainq_ent **) noex ;
+    extern int plainq_remtail	(plainq *,plainq_ent **) noex ;
+    extern int plainq_unlink	(plainq *,plainq_ent *) noex ;
+    extern int plainq_count	(plainq *) noex ;
+    extern int plainq_audit	(plainq *) noex ;
 EXTERNC_end
 
 
