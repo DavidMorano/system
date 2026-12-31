@@ -25,13 +25,13 @@
 
 
 EXTERNC_beg
+    extern int	removes(cchar *) noex ;
+EXTERNC_end
 
-extern int	removes(cchar *) noex ;
-
-local inline int rmdirs(cchar *dn) noex {
+EXTERNC_beg
+    local inline int rmdirs(cchar *dn) noex {
 	return removes(dn) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 EXTERNC_end
 
 
