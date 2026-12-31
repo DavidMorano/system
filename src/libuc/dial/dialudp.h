@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int dialudp(cchar *,cchar *,int,int,int) noex ;
-
+    extern int dialudp(cchar *,cchar *,int,int,int) noex ;
 EXTERNC_end
 
 
