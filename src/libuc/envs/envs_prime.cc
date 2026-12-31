@@ -67,7 +67,6 @@ import libutil ;			/* |emclear(3u)| + |lenstr(3u)| */
 /* imported namespaces */
 
 using libuc::libmem ;			/* variable */
-using std::nothrow ;			/* constant */
 
 
 /* local typedefs */
@@ -93,11 +92,12 @@ typedef envs_ent	*entp ;
 /* forward references */
 
 local int envs_ctor(envs *op) noex {
+    	cnothrow	nt{} ;
 	int		rs = SR_FAULT ;
 	if (op) ylikely {
 	    rs = SR_NOMEM ;
 	    op->magval = 0 ;
-	    if (hdb *p ; (p = new(nothrow) hdb) != nullptr) ylikely {
+	    if (hdb *p = new(nt) hdb) ylikely {
 		op->varp = p ;
 		rs = SR_OK ;
 	    } /* end if (new-hdb) */
@@ -112,7 +112,7 @@ local int envs_dtor(envs *op) noex {
 	    if (op->varp) ylikely {
 		delete op->varp ;
 		op->varp = nullptr ;
-	    }
+	    } /* end if (delete) */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (envs_dtor) */
@@ -122,7 +122,7 @@ local inline int envs_magic(envs *op,Args ... args) noex {
 	int		rs = SR_FAULT ;
 	if (op && (args && ...)) ylikely {
 	    rs = (op->magval == ENVS_MAGIC) ? SR_OK : SR_NOTOPEN ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (envs_magic) */
 
@@ -149,7 +149,7 @@ int envs_start(envs *op,int ne) noex {
 	if ((rs = envs_ctor(op)) >= 0) ylikely {
 	    if ((rs = ENVS_DBSTART(op->varp,ne,np,np)) >= 0) ylikely {
 		op->magval = ENVS_MAGIC ;
-	    }
+	    } /* end */
 	    if (rs < 0) {
 		envs_dtor(op) ;
 	    } /* end if (error) */
@@ -171,7 +171,7 @@ int envs_finish(envs *op) noex {
 		    {
 			rs1 = entry_finish(ep) ;
 			if (rs >= 0) rs = rs1 ;
-		    }
+		    } /* end */
 		    {
 			rs1 = libmem.free(ep) ;
 			if (rs >= 0) rs = rs1 ;
@@ -181,15 +181,15 @@ int envs_finish(envs *op) noex {
 	    {
 	        rs1 = ENVS_DBCUREND(op->varp,&cur) ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    if (op->varp) {
 		rs1 = ENVS_DBFINISH(op->varp) ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 		rs1 = envs_dtor(op) ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    op->magval = 0 ;
 	} /* end if (magic) */
 	return rs ;
@@ -211,7 +211,7 @@ int envs_store(envs *op,cchar *kp,int fa,cchar *vp,int vl) noex {
 		    rs = entry_append(ep,vp,vl) ;
 	        } else {
 		    rs = entry_set(ep,vp,vl) ;
-	        }
+	        } /* end */
 	    } else if (rs == SR_NOTFOUND) {
 	        cint	esz = szof(ENVS_ENT) ;
 	        if ((rs = libmem.mall(esz,&ep)) >= 0) ylikely {
@@ -241,7 +241,7 @@ int envs_count(envs *op) noex {
 	int		rs ;
 	if ((rs = envs_magic(op)) >= 0) ylikely {
 	    rs = ENVS_DBCOUNT(op->varp) ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (envs_count) */
 
@@ -257,7 +257,7 @@ int envs_present(envs *op,cchar *kp,int kl) noex {
 	    if ((rs = ENVS_DBFETCH(op->varp,key,np,&val)) >= 0) ylikely {
 	        ENVS_ENT	*ep = (ENVS_ENT *) val.buf ;
 	        rs = entry_count(ep) ;
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (envs_present) */
@@ -276,7 +276,7 @@ int envs_substr(envs *op,cchar *kp,int kl,cchar *sp,int sl) noex {
 	    if ((rs = ENVS_DBFETCH(vlp,key,np,&val)) >= 0) ylikely {
 	        ENVS_ENT	*ep = (ENVS_ENT *) val.buf ;
 	        rs = entry_substr(ep,sp,sl) ;
-	    }
+	    } /* end */
 	} /* end if (magic) */
 	return rs ;
 } /* end subroutine (envs_substr) */
@@ -465,7 +465,7 @@ local int entry_finish(ENVS_ENT *ep) noex {
 	    if (elp) ylikely {
 		rs1 = elp->finish ;
 		if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (entry_finish) */
@@ -480,7 +480,7 @@ local int entry_set(ENVS_ENT *ep,cchar *vp,int vl) noex {
 	int		rs ;
 	if ((rs = elp->delall) >= 0) ylikely {
 	    rs = elp->add(vp,vl) ;
-	}
+	} /* end */
 	return rs ;
 } /* end subroutine (entry_set) */
 
@@ -495,12 +495,13 @@ local int entry_get(ENVS_ENT *ep,int i,cchar **rpp) noex {
 	if (cchar *rp ; (rs = elp->get(i,&rp)) >= 0) ylikely {
 	    vl = lenstr(rp) ;
 	    if (*rpp) *rpp = rp ;
-	}
+	} /* end */
 	return (rs >= 0) ? vl : rs ;
 } /* end subroutine (entry_get) */
 
 local int entry_substr(ENVS_ENT *ep,cchar *sp,int sl) noex {
 	vecstr		*elp = &ep->elist ;
+	cnullptr	np{} ;
 	int		rs ;
 	int		rs1 ;
 	int		f = false ;
@@ -509,13 +510,13 @@ local int entry_substr(ENVS_ENT *ep,cchar *sp,int sl) noex {
 	    cchar	*cp{} ;
 	    for (int i = 0 ; (rs = elp->get(i,&cp)) >= 0 ; i += 1) {
 		if (cp) {
-		    f = (strstr(cp,ss) != nullptr) ;
+		    f = (strsub(cp,ss) != np) ;
 		    if (f) break ;
 		}
 	    } /* end for */
 	    if (rs == SR_NOTFOUND) {
 		rs = SR_OK ;
-	    }
+	    } /* end if */
 	    rs1 = ns.finish ;
 	    if (rs >= 0) rs = rs1 ;
 	} /* end if (nulstr) */
