@@ -57,7 +57,7 @@ struct csem_co {
 	    w = m ;
 	} ; /* end */
 	int operator () (int = 1) noex ;
-	operator int () noex {
+	operator int	() noex {
 	    return operator () () ;
 	} ; /* end */
 } ; /* end struct (csem_co) */
@@ -68,12 +68,12 @@ struct csem : csem_head {
 	csem_co		waiters ;
 	csem_co		destroy ;
 	csem() noex {
-	    incr(this,csemmem_incr) ;
-	    post(this,csemmem_post) ;
-	    count(this,csemmem_count) ;
-	    waiters(this,csemmem_waiters) ;
-	    destroy(this,csemmem_destroy) ;
-	    mxp = nullptr ;
+	    incr	(this,csemmem_incr) ;
+	    post	(this,csemmem_post) ;
+	    count	(this,csemmem_count) ;
+	    waiters	(this,csemmem_waiters) ;
+	    destroy	(this,csemmem_destroy) ;
+	    mxp		= nullptr ;
 	} ; /* end ctor */
 	csem(const csem &) = delete ;
 	csem &operator = (const csem &) = delete ;
@@ -90,15 +90,13 @@ typedef CSEM		csem ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	csem_create	(csem *,int,int) noex ;
-extern int	csem_decr	(csem *,int,int) noex ;
-extern int	csem_incr	(csem *,int) noex ;
-extern int	csem_post	(csem *) noex ;
-extern int	csem_count	(csem *) noex ;
-extern int	csem_waiters	(csem *) noex ;
-extern int	csem_destroy	(csem *) noex ;
-
+    extern int	csem_create	(csem *,int,int) noex ;
+    extern int	csem_decr	(csem *,int,int) noex ;
+    extern int	csem_incr	(csem *,int) noex ;
+    extern int	csem_post	(csem *) noex ;
+    extern int	csem_count	(csem *) noex ;
+    extern int	csem_waiters	(csem *) noex ;
+    extern int	csem_destroy	(csem *) noex ;
 EXTERNC_end
 
 
