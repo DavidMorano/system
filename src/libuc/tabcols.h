@@ -30,9 +30,7 @@
 
 
 EXTERNC_beg
-
-extern int	tabcols(int,int) noex ;
-
+    extern int	tabcols(int,int) noex ;
 EXTERNC_end
 
 
