@@ -62,16 +62,16 @@ EXTERNC_beg
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace libdam {
     struct ostyper {
         operator int () noex ;
         int operator () () noex ;
     } ; /* end struct (ostyper) */
 } /* end namespace (libdam) */
+#endif /* __cplusplus */
 
-extern libdam::ostyper	ostype ;
-
+#ifdef	__cplusplus
+    extern libdam::ostyper	ostype ;
 #endif /* __cplusplus */
 
 extern ccharp		ostypenames[ostype_overlast + 1] ;
