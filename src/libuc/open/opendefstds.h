@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int opendial(int,int,cc *,cc *,cc *,mainv,mainv,int,int) noex ;
-
+    extern int opendial(int,int,cc *,cc *,cc *,mainv,mainv,int,int) noex ;
 EXTERNC_end
 
 
