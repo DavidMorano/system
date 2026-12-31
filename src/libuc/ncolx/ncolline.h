@@ -28,9 +28,7 @@
 
 
 EXTERNC_beg
-
-extern int	ncolline(int,int,cchar *,int) noex ;
-
+    extern int	ncolline(int,int,cchar *,int) noex ;
 EXTERNC_end
 
 
