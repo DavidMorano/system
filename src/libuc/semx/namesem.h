@@ -71,7 +71,7 @@ struct namesem : namesem_head {
 	    post	(this,namesemmem_post) ;
 	    unlink	(this,namesemmem_unlink) ;
 	    count	(this,namesemmem_count) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	namesem(const namesem &) = delete ;
 	namesem &operator = (const namesem &) = delete ;
@@ -87,20 +87,20 @@ typedef NAMESEM		namesem ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int	namesem_open	(namesem *,cchar *,int,mode_t,uint) noex ;
+    extern int	namesem_close	(namesem *) noex ;
+    extern int	namesem_wait	(namesem *) noex ;
+    extern int	namesem_waiti	(namesem *) noex ;
+    extern int	namesem_waiter	(namesem *,int) noex ;
+    extern int	namesem_trywait	(namesem *) noex ;
+    extern int	namesem_post	(namesem *) noex ;
+    extern int	namesem_unlink	(namesem *) noex ;
+    extern int	namesem_count	(namesem *) noex ;
+EXTERNC_end
 
-extern int	namesem_open	(namesem *,cchar *,int,mode_t,uint) noex ;
-extern int	namesem_close	(namesem *) noex ;
-extern int	namesem_wait	(namesem *) noex ;
-extern int	namesem_waiti	(namesem *) noex ;
-extern int	namesem_waiter	(namesem *,int) noex ;
-extern int	namesem_trywait	(namesem *) noex ;
-extern int	namesem_post	(namesem *) noex ;
-extern int	namesem_unlink	(namesem *) noex ;
-extern int	namesem_count	(namesem *) noex ;
-
-extern int	namesemunlink(cchar *) noex ;
-extern int	unlinknamesem(cchar *) noex ;
-
+EXTERNC_beg
+    extern int	namesemunlink(cchar *) noex ;
+    extern int	unlinknamesem(cchar *) noex ;
 EXTERNC_end
 
 
