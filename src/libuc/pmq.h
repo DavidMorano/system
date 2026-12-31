@@ -40,18 +40,18 @@ typedef PMQ		pmq ;
 typedef PMQ_ATTR	pmq_attr ;
 
 EXTERNC_beg
+    extern int pmq_open		(pmq *,cchar *,int,mode_t,con pmq_attr *) noex ;
+    extern int pmq_close	(pmq *) noex ;
+    extern int pmq_send		(pmq *,cchar *,int,uint) noex ;
+    extern int pmq_recv		(pmq *,char *,int,uint *) noex ;
+    extern int pmq_attrset	(pmq *,con pmq_attr *,pmq_attr *) noex ;
+    extern int pmq_attrget	(pmq *,pmq_attr *) noex ;
+    extern int pmq_notify	(pmq *,SIGEVENT *) noex ;
+    extern int pmq_unlink	(pmq *) noex ;
+EXTERNC_end
 
-extern int pmq_open	(pmq *,cchar *,int,mode_t,const pmq_attr *) noex ;
-extern int pmq_close	(pmq *) noex ;
-extern int pmq_send	(pmq *,cchar *,int,uint) noex ;
-extern int pmq_recv	(pmq *,char *,int,uint *) noex ;
-extern int pmq_attrset	(pmq *,const pmq_attr *,pmq_attr *) noex ;
-extern int pmq_attrget	(pmq *,pmq_attr *) noex ;
-extern int pmq_notify	(pmq *,SIGEVENT *) noex ;
-extern int pmq_unlink	(pmq *) noex ;
-
-extern int	uc_unlinkpmq(cchar *) noex ;
-
+EXTERNC_beg
+    extern int	uc_unlinkpmq(cchar *) noex ;
 EXTERNC_end
 
 
