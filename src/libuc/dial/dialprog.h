@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int dialprog(cchar *,int,mainv,mainv,int *) noex ;
-
+    extern int dialprog(cchar *,int,mainv,mainv,int *) noex ;
 EXTERNC_end
 
 
