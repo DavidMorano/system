@@ -135,18 +135,16 @@ typedef EMA		ema ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int ema_start		(ema *) noex ;
-extern int ema_parse		(ema *,cchar *,int) noex ;
-extern int ema_addent		(ema *,ema_ent *) noex ;
-extern int ema_addents		(ema *,ema *) noex ;
-extern int ema_get		(ema *,int,ema_ent **) noex ;
-extern int ema_getbestaddr	(ema *,int,cchar **) noex ;
-extern int ema_count		(ema *) noex ;
-extern int ema_haveaddr		(ema *,cchar *,int) noex ;
-extern int ema_first		(ema *,cchar **) noex ;
-extern int ema_finish		(ema *) noex ;
-
+    extern int ema_start	(ema *) noex ;
+    extern int ema_parse	(ema *,cchar *,int) noex ;
+    extern int ema_addent	(ema *,ema_ent *) noex ;
+    extern int ema_addents	(ema *,ema *) noex ;
+    extern int ema_get		(ema *,int,ema_ent **) noex ;
+    extern int ema_getbestaddr	(ema *,int,cchar **) noex ;
+    extern int ema_count	(ema *) noex ;
+    extern int ema_haveaddr	(ema *,cchar *,int) noex ;
+    extern int ema_first	(ema *,cchar **) noex ;
+    extern int ema_finish	(ema *) noex ;
 EXTERNC_end
 
 
