@@ -32,22 +32,20 @@ enum opendialopts {
 } ; /* end enum (opendialopts) */
 
 #ifdef	__cplusplus
-struct opendialoptms {
+    struct opendialoptms {
     	static constexpr int	mlong		= (1 << opendialopt_long) ;
-} ; /* end struct (opendialoptms) */
+    } ; /* end struct (opendialoptms) */
 #endif /* __cplusplus */
 
 /* options */
 #define	OPENDIAL_OLONG		(1 << opendialopt_long)	/* FINGER "long" */
 
 EXTERNC_beg
-
-extern int opendial(int,int,cc *,cc *,cc *,con mainv,con mainv,int,int) noex ;
-
+    extern int opendial(int,int,cc *,cc *,cc *,mainv,mainv,int,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const opendialoptms	optdialoptm ;
+    extern const opendialoptms	optdialoptm ;
 #endif /* __cplusplus */
 
 
