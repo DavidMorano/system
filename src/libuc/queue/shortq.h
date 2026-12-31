@@ -52,7 +52,7 @@ struct shortq_co {
 	    w = m ;
 	} ; /* end */
 	int operator () (int = 0) noex ;
-	operator int () noex {
+	operator int	() noex {
 	    return operator () (0) ;
 	} ; /* end */
 } ; /* end struct (shortq_co) */
@@ -70,7 +70,7 @@ struct shortq : shortq_head {
 	    count	(this,shortqmem_count) ;
 	    len		(this,shortqmem_len) ;
 	    finish	(this,shortqmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	shortq(const shortq &) = delete ;
 	shortq &operator = (const shortq &) = delete ;
@@ -97,25 +97,25 @@ typedef SHORTQ		shortq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int	shortq_start	(shortq *,int) noex ;
-extern int	shortq_load	(shortq *,short *,int) noex ;
-extern int	shortq_ins	(shortq *,short) noex ;
-extern int	shortq_rem	(shortq *,short *) noex ;
-extern int	shortq_remread	(shortq *,short *,int) noex ;
-extern int	shortq_remall	(shortq *) noex ;
-extern int	shortq_get	(shortq *,int) noex ;
-extern int	shortq_readat	(shortq *,int,short *,int) noex ;
-extern int	shortq_read	(shortq *,short *,int) noex ;
-extern int	shortq_adv	(shortq *,int) noex ;
-extern int	shortq_size	(shortq *) noex ;
-extern int	shortq_count	(shortq *) noex ;
-extern int	shortq_finish	(shortq *) noex ;
+    extern int	shortq_start	(shortq *,int) noex ;
+    extern int	shortq_load	(shortq *,short *,int) noex ;
+    extern int	shortq_ins	(shortq *,short) noex ;
+    extern int	shortq_rem	(shortq *,short *) noex ;
+    extern int	shortq_remread	(shortq *,short *,int) noex ;
+    extern int	shortq_remall	(shortq *) noex ;
+    extern int	shortq_get	(shortq *,int) noex ;
+    extern int	shortq_readat	(shortq *,int,short *,int) noex ;
+    extern int	shortq_read	(shortq *,short *,int) noex ;
+    extern int	shortq_adv	(shortq *,int) noex ;
+    extern int	shortq_size	(shortq *) noex ;
+    extern int	shortq_count	(shortq *) noex ;
+    extern int	shortq_finish	(shortq *) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int shortq_len(shortq *op) noex {
+    local inline int shortq_len(shortq *op) noex {
     	return shortq_count(op) ;
-} /* end subroutine */
+    } /* end subroutine */
 EXTERNC_end
 
 
