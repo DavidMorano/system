@@ -41,9 +41,7 @@
 
 
 EXTERNC_beg
-
-typedef int (*itcontrol_f)(void *objp,int timid,int arg) noex ;
-
+    typedef int (*itcontrol_f)(void *objp,int timid,int arg) noex ;
 EXTERNC_end
 
 struct itcontrol_head {
@@ -58,9 +56,7 @@ struct itcontrol_head {
 typedef ITCONTROL	itcontrol ;
 
 EXTERNC_beg
-
-extern int itcontrol_load(itcontrol *,void *,psem *,itcontrol_f,int) noex ;
-
+    extern int itcontrol_load(itcontrol *,void *,psem *,itcontrol_f,int) noex ;
 EXTERNC_end
 
 
