@@ -83,7 +83,7 @@ struct sintq : sintq_head {
 	    count	(this,sintqmem_count) ;
 	    len		(this,sintqmem_len) ;
 	    finish	(this,sintqmem_finish) ;
-	    qbuf = nullptr ;
+	    qbuf	= nullptr ;
 	} ; /* end ctor */
 	sintq(const sintq &) = delete ;
 	sintq &operator = (const sintq &) = delete ;
@@ -101,20 +101,20 @@ typedef SINTQ		sintq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int	sintq_start	(sintq *,int) noex ;
+    extern int	sintq_ins	(sintq *,int) noex ;
+    extern int	sintq_rem	(sintq *,short *) noex ;
+    extern int	sintq_remread	(sintq *,short *,int) noex ;
+    extern int	sintq_remall	(sintq *) noex ;
+    extern int	sintq_size	(sintq *) noex ;
+    extern int	sintq_count	(sintq *) noex ;
+    extern int	sintq_finish	(sintq *) noex ;
+EXTERNC_end
 
-extern int	sintq_start	(sintq *,int) noex ;
-extern int	sintq_ins	(sintq *,int) noex ;
-extern int	sintq_rem	(sintq *,short *) noex ;
-extern int	sintq_remread	(sintq *,short *,int) noex ;
-extern int	sintq_remall	(sintq *) noex ;
-extern int	sintq_size	(sintq *) noex ;
-extern int	sintq_count	(sintq *) noex ;
-extern int	sintq_finish	(sintq *) noex ;
-
-local inline int sintq_len(sintq *op) noex {
+EXTERNC_beg
+    local inline int sintq_len(sintq *op) noex {
     	return sintq_count(op) ;
-} /* end subroutine */
-
+    } /* end subroutine */
 EXTERNC_end
 
 
