@@ -23,9 +23,7 @@
 
 
 EXTERNC_beg
-
-extern int	openport(int,int,int,sockaddress *) noex ;
-
+    extern int	openport(int,int,int,sockaddress *) noex ;
 EXTERNC_end
 
 
