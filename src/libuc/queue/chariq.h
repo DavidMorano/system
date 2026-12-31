@@ -75,7 +75,7 @@ struct chariq : chariq_head {
 	    count	(this,chariqmem_count) ;
 	    len		(this,chariqmem_len) ;
 	    finish	(this,chariqmem_finish) ;
-	    cqp = nullptr ;
+	    cqp		= nullptr ;
 	} ; /* end ctor */
 	chariq(con chariq &) = delete ;
 	chariq &operator = (con chariq &) = delete ;
@@ -83,7 +83,7 @@ struct chariq : chariq_head {
 	int ins		(int) noex ;
 	int rem		(char *) noex ;
 	void dtor	() noex ;
-	operator int () noex ;
+	operator int	() noex ;
 	destruct chariq() {
 	    if (cqp) dtor() ;
 	} ; /* end dtor (chariq) */
@@ -93,15 +93,13 @@ typedef CHARIQ		chariq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	chariq_start	(chariq *,int) noex ;
-extern int	chariq_ins	(chariq *,int) noex ;
-extern int	chariq_rem	(chariq *,char *) noex ;
-extern int	chariq_remall	(chariq *) noex ;
-extern int	chariq_size	(chariq *) noex ;
-extern int	chariq_count	(chariq *) noex ;
-extern int	chariq_finish	(chariq *) noex ;
-
+    extern int	chariq_start	(chariq *,int) noex ;
+    extern int	chariq_ins	(chariq *,int) noex ;
+    extern int	chariq_rem	(chariq *,char *) noex ;
+    extern int	chariq_remall	(chariq *) noex ;
+    extern int	chariq_size	(chariq *) noex ;
+    extern int	chariq_count	(chariq *) noex ;
+    extern int	chariq_finish	(chariq *) noex ;
 EXTERNC_end
 
 
