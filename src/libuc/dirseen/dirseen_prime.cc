@@ -33,7 +33,7 @@
 #include	<sys/stat.h>		/* POSIX |ustat| */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<new>			/* C++STD |nothrow(3c++)| */
+#include	<new>			/* C++STD */
 #include	<algorithm>		/* C++STD |min(3c++)| + |max(3c++)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
@@ -354,8 +354,8 @@ local int cmpname(const entp e1p,const entp e2p) noex {
         cint    ch2 = mkchar(e2p->namep[0]) ;
         int     rc ;
         if ((rc = (ch1 - ch2)) == 0) {
-            rc = strncmp(e1p->namep,e2p->namep,ml) ;
-        }
+            rc = cmpstrn(e1p->namep,e2p->namep,ml) ;
+        } /* end */
         return rc ;
 } /* end subroutine (cmpname) */
 
