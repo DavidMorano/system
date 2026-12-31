@@ -27,9 +27,7 @@
 
 
 EXTERNC_beg
-
-extern int	nextpowtwo(int) noex ;
-
+    extern int	nextpowtwo(int) noex ;
 EXTERNC_end
 
 
