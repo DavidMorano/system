@@ -79,7 +79,7 @@ struct slist : slist_head {
 	    count	(this,slistmem_count) ;
 	    audit	(this,slistmem_audit) ;
 	    finish	(this,slistmem_finish) ;
-	    head = nullptr ;
+	    head	= nullptr ;
 	} ; /* end */
 	slist(const slist &) = delete ;
 	slist &operator = (const slist &) = delete ;
@@ -90,7 +90,7 @@ struct slist : slist_head {
 	int gettail	(slist_ent **) noex ;
 	int rem		(slist_ent **) noex ;
 	int unlink	(slist_ent *) noex ;
-	int curbegin	(slist_cur *) noex ;
+	int curbeg	(slist_cur *) noex ;
 	int curenum	(slist_cur *,slist_ent **) noex ;
 	int curend	(slist_cur *) noex ;
 	void dtor	() noex ;
@@ -103,22 +103,20 @@ typedef SLIST		slist ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int slist_start		(slist *) noex ;
-extern int slist_ins		(slist *,slist_ent *) noex ;
-extern int slist_insgroup	(slist *,slist_ent *,int,int) noex ;
-extern int slist_present	(slist *,slist_ent *) noex ;
-extern int slist_gethead	(slist *,slist_ent **) noex ;
-extern int slist_gettail	(slist *,slist_ent **) noex ;
-extern int slist_rem		(slist *,slist_ent **) noex ;
-extern int slist_unlink		(slist *,slist_ent *) noex ;
-extern int slist_curbegin	(slist *,slist_cur *) noex ;
-extern int slist_curend		(slist *,slist_cur *) noex ;
-extern int slist_curenum	(slist *,slist_cur *,slist_ent **) noex ;
-extern int slist_count		(slist *) noex ;
-extern int slist_audit		(slist *) noex ;
-extern int slist_finish		(slist *) noex ;
-
+    extern int slist_start	(slist *) noex ;
+    extern int slist_ins	(slist *,slist_ent *) noex ;
+    extern int slist_insgroup	(slist *,slist_ent *,int,int) noex ;
+    extern int slist_present	(slist *,slist_ent *) noex ;
+    extern int slist_gethead	(slist *,slist_ent **) noex ;
+    extern int slist_gettail	(slist *,slist_ent **) noex ;
+    extern int slist_rem	(slist *,slist_ent **) noex ;
+    extern int slist_unlink	(slist *,slist_ent *) noex ;
+    extern int slist_curbeg	(slist *,slist_cur *) noex ;
+    extern int slist_curend	(slist *,slist_cur *) noex ;
+    extern int slist_curenum	(slist *,slist_cur *,slist_ent **) noex ;
+    extern int slist_count	(slist *) noex ;
+    extern int slist_audit	(slist *) noex ;
+    extern int slist_finish	(slist *) noex ;
 EXTERNC_end
 
 
