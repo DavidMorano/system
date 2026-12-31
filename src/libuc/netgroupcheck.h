@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int netgroupcheck(cchar *,vecstr *,vecstr *) noex ;
-
+    extern int netgroupcheck(cchar *,vecstr *,vecstr *) noex ;
 EXTERNC_end
 
 
