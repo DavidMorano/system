@@ -121,13 +121,11 @@ struct spawnproc_control {
 typedef SPAWNPROC_CON	spawnproc_con ;
 
 EXTERNC_beg
-
-extern int spawnproc(spawnproc_con *,cchar *,mainv,mainv) noex ;
-
+    extern int spawnproc(spawnproc_con *,cchar *,mainv,mainv) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const spawnprocms	spawnprocm ;
+    extern const spawnprocms	spawnprocm ;
 #endif /* __cplusplus */
 
 
