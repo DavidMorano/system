@@ -28,29 +28,27 @@
 
 
 EXTERNC_beg
+    extern int		ipow	(int,int) noex ;
+    extern long		lpow	(long,int) noex ;
+    extern longlong	llpow	(longlong,int) noex ;
+EXTERNC_end
 
-extern int	ipow	(int,int) noex ;
-extern long	lpow	(long,int) noex ;
-extern longlong	llpow	(longlong,int) noex ;
-
-local inline int ipowell(int b,int e) noex {
+EXTERNC_beg
+    local inline int ipowell(int b,int e) noex {
 	return ipow(b,e) ;
-}
-
+    } /* end */
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-local inline int	pow(int b,int e) noex {
+    local inline int	pow(int b,int e) noex {
 	return ipow(b,e) ;
-}
-local inline long	pow(long b,int e) noex {
+    } /* end */
+    local inline long	pow(long b,int e) noex {
 	return lpow(b,e) ;
-}
-local inline longlong	pow(longlong b,int e) noex {
+    } /* end */
+    local inline longlong	pow(longlong b,int e) noex {
 	return llpow(b,e) ;
-}
-
+    } /* end */
 #endif /* __cplusplus */
 
 
