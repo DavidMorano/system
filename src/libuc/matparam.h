@@ -28,9 +28,7 @@
 
 
 EXTERNC_beg
-
-extern bool	matparam(cshort *,int,int) noex ;
-
+    extern bool	matparam(cshort *,int,int) noex ;
 EXTERNC_end
 
 
