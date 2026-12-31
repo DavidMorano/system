@@ -28,9 +28,7 @@
 
 
 EXTERNC_beg
-
-extern int	rsfree(int,cvoid *) noex ;
-
+    extern int	rsfree(int,cvoid *) noex ;
 EXTERNC_end
 
 
