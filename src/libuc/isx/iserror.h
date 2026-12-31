@@ -27,18 +27,18 @@
 
 
 EXTERNC_beg
+    extern bool isFailOpen	(int) noex ;
+    extern bool isFailConn	(int) noex ;
+    extern bool isBadSend	(int) noex ;
+    extern bool isBadRecv	(int) noex ;
+    extern bool isBadMsg	(int) noex ;
+    extern bool isIOError	(int) noex ;
+EXTERNC_end
 
-extern bool isFailOpen	(int) noex ;
-extern bool isFailConn	(int) noex ;
-extern bool isBadSend	(int) noex ;
-extern bool isBadRecv	(int) noex ;
-extern bool isBadMsg	(int) noex ;
-extern bool isIOError	(int) noex ;
-
-local inline bool isFailIO(int rs) noex {
+EXTERNC_beg
+    local inline bool isFailIO(int rs) noex {
     	return isIOError(rs) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
