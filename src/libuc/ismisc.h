@@ -32,22 +32,21 @@
 
 
 EXTERNC_beg
+    extern bool	isprime		(uint) noex ;
+    extern bool	isleapyear	(int) noex ;
+    extern bool	isdotdir	(cchar *) noex ;
+    extern bool	isobjspecial	(void *) noex ;
+    extern bool	isfnamespecial	(cchar *,int) noex ;
+    extern bool	issamehostname	(cchar *,cchar *,cchar *) noex ;
+EXTERNC_end
 
-extern bool	isprime		(uint) noex ;
-extern bool	isleapyear	(int) noex ;
-extern bool	isdotdir	(cchar *) noex ;
-extern bool	isobjspecial	(void *) noex ;
-extern bool	isfnamespecial	(cchar *,int) noex ;
-
-extern bool	issamehostname	(cchar *,cchar *,cchar *) noex ;
-
-local inline bool isDotDir(cchar *dp) noex {
+EXTERNC_beg
+    local inline bool isDotDir(cchar *dp) noex {
 	return isdotdir(dp) ;
-} /* end */
-local inline bool isSpecialObject(void *op) noex {
+    } /* end */
+    local inline bool isSpecialObject(void *op) noex {
 	return isobjspecial(op) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
