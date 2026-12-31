@@ -33,26 +33,26 @@ typedef	MAPSTRINT	mapstrint ;
 typedef	MAPSTRINT_CUR	mapstrint_cur ;
 
 EXTERNC_beg
-
-extern int mapstrint_start(mapstrint *,int) noex ;
-extern int mapstrint_count(mapstrint *) noex ;
-extern int mapstrint_add(mapstrint *,cchar *,int,int) noex ;
-extern int mapstrint_already(mapstrint *,cchar *,int) noex ;
-extern int mapstrint_fetch(mapstrint *,cchar *,int,
+    extern int mapstrint_start(mapstrint *,int) noex ;
+    extern int mapstrint_count(mapstrint *) noex ;
+    extern int mapstrint_add(mapstrint *,cchar *,int,int) noex ;
+    extern int mapstrint_already(mapstrint *,cchar *,int) noex ;
+    extern int mapstrint_fetch(mapstrint *,cchar *,int,
 		mapstrint_cur *,int *) noex ;
-extern int mapstrint_fetchrec(mapstrint *,cchar *,int,
+    extern int mapstrint_fetchrec(mapstrint *,cchar *,int,
 		mapstrint_cur *,cchar **,int *) noex ;
-extern int mapstrint_curget(mapstrint *,mapstrint_cur *,cchar **,int *) noex ;
-extern int mapstrint_curenum(mapstrint *,mapstrint_cur *,cchar **,int *) noex ;
-extern int mapstrint_delkey(mapstrint *,cchar *,int) noex ;
-extern int mapstrint_curdel(mapstrint *,mapstrint_cur *,int) noex ;
-extern int mapstrint_curnext(mapstrint *,mapstrint_cur *) noex ;
-extern int mapstrint_nextkey(mapstrint *,cchar *,int,mapstrint_cur *) noex ;
-extern int mapstrint_curbegin(mapstrint *,mapstrint_cur *) noex ;
-extern int mapstrint_curend(mapstrint *,mapstrint_cur *) noex ;
-extern int mapstrint_cursetval(mapstrint *,mapstrint_cur *,int) noex ;
-extern int mapstrint_finish(mapstrint *) noex ;
-
+    extern int mapstrint_curget(mapstrint *,mapstrint_cur *,
+	    		cchar **,int *) noex ;
+    extern int mapstrint_curenum(mapstrint *,mapstrint_cur *,
+	    		cchar **,int *) noex ;
+    extern int mapstrint_delkey(mapstrint *,cchar *,int) noex ;
+    extern int mapstrint_curdel(mapstrint *,mapstrint_cur *,int) noex ;
+    extern int mapstrint_curnext(mapstrint *,mapstrint_cur *) noex ;
+    extern int mapstrint_nextkey(mapstrint *,cchar *,int,mapstrint_cur *) noex ;
+    extern int mapstrint_curbegin(mapstrint *,mapstrint_cur *) noex ;
+    extern int mapstrint_curend(mapstrint *,mapstrint_cur *) noex ;
+    extern int mapstrint_cursetval(mapstrint *,mapstrint_cur *,int) noex ;
+    extern int mapstrint_finish(mapstrint *) noex ;
 EXTERNC_end
 
 
