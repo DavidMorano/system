@@ -35,12 +35,10 @@ struct envmk_head {
 typedef ENVMK		envmk ;
 
 EXTERNC_beg
-
-extern int envmk_start	(envmk *,mainv) noex ;
-extern int envmk_envset	(envmk *,cchar *,cchar *,int) noex ;
-extern int envmk_getvec	(envmk *,mainv *) noex ;
-extern int envmk_finish	(envmk *) noex ;
-
+    extern int envmk_start	(envmk *,mainv) noex ;
+    extern int envmk_envset	(envmk *,cchar *,cchar *,int) noex ;
+    extern int envmk_getvec	(envmk *,mainv *) noex ;
+    extern int envmk_finish	(envmk *) noex ;
 EXTERNC_end
 
 
