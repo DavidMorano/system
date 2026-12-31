@@ -47,11 +47,11 @@ struct serialbuf_co {
 	void operator () (serialbuf *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
-	operator int () noex ;
+	} ; /* end */
+	operator int	() noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (serialbuf_co) */
 struct serialbuf : serialbuf_head {
 	serialbuf_co	getlen ;
@@ -61,7 +61,7 @@ struct serialbuf : serialbuf_head {
 	    getlen	(this,serialbufmem_getlen) ;
 	    reset	(this,serialbufmem_reset) ;
 	    finish	(this,serialbufmem_finish) ;
-	    sbuf = nullptr ;
+	    sbuf	= nullptr ;
 	} ; /* end ctor */
 	serialbuf(const serialbuf &) = delete ;
 	serialbuf &operator = (const serialbuf &) = delete ;
@@ -116,125 +116,130 @@ struct serialbuf : serialbuf_head {
 	serialbuf &operator += (int incr) noex {
 	    adv(incr) ;
 	    return *this ;
-	} ;
+	} ; /* end */
 	template<typename T> int r(T *) noex {
 	    i = SR_NOTSUP ;
 	    return i ;
-	} ;
+	} ; /* end */
 	serialbuf &operator >> (auto *p) noex {
 	    r(p) ;
 	    return *this ;
-	} ;
+	} ; /* end */
 	serialbuf &operator >> (auto &v) noex {
 	    r(&v) ;
 	    return *this ;
-	} ;
+	} ; /* end */
 	template<typename T> int w(T) noex {
 	    i = SR_NOTSUP ;
 	    return i ;
-	} ;
+	} ; /* end */
 	serialbuf &operator << (auto v) noex {
 	    w(v) ;
 	    return *this ;
-	} ;
+	} ; /* end */
 	void dtor() noex ;
 	destruct serialbuf() {
 	    if (sbuf) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (serialbuf) */
 template<> inline int serialbuf::r(char *p) noex {
     return rc(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(short *p) noex {
     return rs(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(int *p) noex {
     return ri(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(long *p) noex {
     return rl(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(longlong *p) noex {
     return rll(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(uchar *p) noex {
     return ruc(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(ushort *p) noex {
     return rus(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(uint *p) noex {
     return rui(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(ulong *p) noex {
     return rul(p) ;
-}
+} /* end */
 template<> inline int serialbuf::r(ulonglong *p) noex {
     return rull(p) ;
-}
+} /* end */
 template<> inline int serialbuf::w(char v) noex {
     return wc(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(short v) noex {
     return ws(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(int v) noex {
     return wi(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(long v) noex {
     return wl(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(longlong v) noex {
     return wll(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(uchar v) noex {
     return wuc(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(ushort v) noex {
     return wus(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(uint v) noex {
     return wui(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(ulong v) noex {
     return wul(v) ;
-}
+} /* end */
 template<> inline int serialbuf::w(ulonglong v) noex {
     return wull(v) ;
-}
+} /* end */
 #else	/* __cplusplus */
 typedef SERIALBUF	serialbuf ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int serialbuf_start	(serialbuf *,char *,int) noex ;
+EXTERNC_end
 
-extern int serialbuf_start	(serialbuf *,char *,int) noex ;
+EXTERNC_beg
+    extern int serialbuf_robj	(serialbuf *,void *,int) noex ;
+    extern int serialbuf_rc	(serialbuf *,char *) noex ;
+    extern int serialbuf_rs	(serialbuf *,short *) noex ;
+    extern int serialbuf_ri	(serialbuf *,int *) noex ;
+    extern int serialbuf_rl	(serialbuf *,long *) noex ;
+    extern int serialbuf_rll	(serialbuf *,longlong *) noex ;
+    extern int serialbuf_ria	(serialbuf *,int *,int) noex ;
+    extern int serialbuf_rla	(serialbuf *,long *,int) noex ;
+    extern int serialbuf_rlla	(serialbuf *,longlong *,int) noex ;
+    extern int serialbuf_rstrw	(serialbuf *,char *,int) noex ;
+    extern int serialbuf_rstrn	(serialbuf *,char *,int) noex ;
+    extern int serialbuf_rbuf	(serialbuf *,char *,int) noex ;
+EXTERNC_end
 
-extern int serialbuf_robj	(serialbuf *,void *,int) noex ;
-extern int serialbuf_rc		(serialbuf *,char *) noex ;
-extern int serialbuf_rs		(serialbuf *,short *) noex ;
-extern int serialbuf_ri		(serialbuf *,int *) noex ;
-extern int serialbuf_rl		(serialbuf *,long *) noex ;
-extern int serialbuf_rll	(serialbuf *,longlong *) noex ;
-extern int serialbuf_ria	(serialbuf *,int *,int) noex ;
-extern int serialbuf_rla	(serialbuf *,long *,int) noex ;
-extern int serialbuf_rlla	(serialbuf *,longlong *,int) noex ;
-extern int serialbuf_rstrw	(serialbuf *,char *,int) noex ;
-extern int serialbuf_rstrn	(serialbuf *,char *,int) noex ;
-extern int serialbuf_rbuf	(serialbuf *,char *,int) noex ;
+EXTERNC_beg
+    extern int serialbuf_ruc	(serialbuf *,uchar *) noex ;
+    extern int serialbuf_rus	(serialbuf *,ushort *) noex ;
+    extern int serialbuf_rui	(serialbuf *,uint *) noex ;
+    extern int serialbuf_rul	(serialbuf *,ulong *) noex ;
+    extern int serialbuf_rull	(serialbuf *,ulonglong *) noex ;
+    extern int serialbuf_ruia	(serialbuf *,uint *,int) noex ;
+    extern int serialbuf_rula	(serialbuf *,ulong *,int) noex ;
+    extern int serialbuf_rulla	(serialbuf *,ulonglong *,int) noex ;
+    extern int serialbuf_rustrw	(serialbuf *,uchar *,int) noex ;
+    extern int serialbuf_rustrn	(serialbuf *,uchar *,int) noex ;
+    extern int serialbuf_rubuf	(serialbuf *,uchar *,int) noex ;
+EXTERNC_end
 
-extern int serialbuf_ruc	(serialbuf *,uchar *) noex ;
-extern int serialbuf_rus	(serialbuf *,ushort *) noex ;
-extern int serialbuf_rui	(serialbuf *,uint *) noex ;
-extern int serialbuf_rul	(serialbuf *,ulong *) noex ;
-extern int serialbuf_rull	(serialbuf *,ulonglong *) noex ;
-extern int serialbuf_ruia	(serialbuf *,uint *,int) noex ;
-extern int serialbuf_rula	(serialbuf *,ulong *,int) noex ;
-extern int serialbuf_rulla	(serialbuf *,ulonglong *,int) noex ;
-extern int serialbuf_rustrw	(serialbuf *,uchar *,int) noex ;
-extern int serialbuf_rustrn	(serialbuf *,uchar *,int) noex ;
-extern int serialbuf_rubuf	(serialbuf *,uchar *,int) noex ;
-
+EXTERNC_beg
 extern int serialbuf_wobj	(serialbuf *,cvoid *,int) noex ;
 extern int serialbuf_wc		(serialbuf *,char) noex ;
 extern int serialbuf_ws		(serialbuf *,short) noex ;
@@ -247,24 +252,27 @@ extern int serialbuf_wlla	(serialbuf *,const longlong *,int) noex ;
 extern int serialbuf_wstrw	(serialbuf *,cchar *,int) noex ;
 extern int serialbuf_wstrn	(serialbuf *,cchar *,int) noex ;
 extern int serialbuf_wbuf	(serialbuf *,cchar *,int) noex ;
+EXTERNC_end
 
-extern int serialbuf_wuc	(serialbuf *,uchar) noex ;
-extern int serialbuf_wus	(serialbuf *,ushort) noex ;
-extern int serialbuf_wui	(serialbuf *,uint) noex ;
-extern int serialbuf_wul	(serialbuf *,ulong) noex ;
-extern int serialbuf_wull	(serialbuf *,ulonglong) noex ;
-extern int serialbuf_wuia	(serialbuf *,cuint *,int) noex ;
-extern int serialbuf_wula	(serialbuf *,culong *,int) noex ;
-extern int serialbuf_wulla	(serialbuf *,const ulonglong *,int) noex ;
-extern int serialbuf_wustrw	(serialbuf *,const uchar *,int) noex ;
-extern int serialbuf_wustrn	(serialbuf *,const uchar *,int) noex ;
-extern int serialbuf_wubuf	(serialbuf *,const uchar *,int) noex ;
+EXTERNC_beg
+    extern int serialbuf_wuc	(serialbuf *,uchar) noex ;
+    extern int serialbuf_wus	(serialbuf *,ushort) noex ;
+    extern int serialbuf_wui	(serialbuf *,uint) noex ;
+    extern int serialbuf_wul	(serialbuf *,ulong) noex ;
+    extern int serialbuf_wull	(serialbuf *,ulonglong) noex ;
+    extern int serialbuf_wuia	(serialbuf *,cuint *,int) noex ;
+    extern int serialbuf_wula	(serialbuf *,culong *,int) noex ;
+    extern int serialbuf_wulla	(serialbuf *,const ulonglong *,int) noex ;
+    extern int serialbuf_wustrw	(serialbuf *,const uchar *,int) noex ;
+    extern int serialbuf_wustrn	(serialbuf *,const uchar *,int) noex ;
+    extern int serialbuf_wubuf	(serialbuf *,const uchar *,int) noex ;
+EXTERNC_end
 
-extern int serialbuf_adv	(serialbuf *,int) noex ;
-extern int serialbuf_getlen	(serialbuf *) noex ;
-extern int serialbuf_reset	(serialbuf *) noex ;
-extern int serialbuf_finish	(serialbuf *) noex ;
-
+EXTERNC_beg
+    extern int serialbuf_adv	(serialbuf *,int) noex ;
+    extern int serialbuf_getlen	(serialbuf *) noex ;
+    extern int serialbuf_reset	(serialbuf *) noex ;
+    extern int serialbuf_finish	(serialbuf *) noex ;
 EXTERNC_end
 
 
