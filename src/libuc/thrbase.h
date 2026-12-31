@@ -38,9 +38,7 @@ enum thrbasecmds {
 } ; /* end struct */
 
 EXTERNC_beg
-
-typedef int (*thrbase_f)(THRBASE *,void *) noex ;
-
+    typedef int (*thrbase_f)(THRBASE *,void *) noex ;
 EXTERNC_end
 
 struct thrbase_info {
@@ -67,18 +65,18 @@ typedef	THRBASE_SI	thrbase_si;
 typedef THRBASE_INFO	thrbase_info ;
 
 EXTERNC_beg
+    typedef int (*thrbase_sub)(thrbase *,void *) noex ;
+EXTERNC_end
 
-typedef int (*thrbase_sub)(thrbase *,void *) noex ;
-
-extern int	thrbase_start	(thrbase *,thrbase_sub,void *) noex ;
-extern int	thrbase_cmdsend	(thrbase *,int,int) noex ;
-extern int	thrbase_cmdexit	(thrbase *) noex ;
-extern int	thrbase_cmdrecv	(thrbase *,int) noex ;
-extern int	thrbase_exiting	(thrbase *) noex ;
-extern int	thrbase_waitexit(thrbase *) noex ;
-extern int	thrbase_infoget	(thrbase *,thrbase_info *) noex ;
-extern int	thrbase_finish	(thrbase *) noex ;
-
+EXTERNC_beg
+    extern int	thrbase_start	(thrbase *,thrbase_sub,void *) noex ;
+    extern int	thrbase_cmdsend	(thrbase *,int,int) noex ;
+    extern int	thrbase_cmdexit	(thrbase *) noex ;
+    extern int	thrbase_cmdrecv	(thrbase *,int) noex ;
+    extern int	thrbase_exiting	(thrbase *) noex ;
+    extern int	thrbase_waitexit(thrbase *) noex ;
+    extern int	thrbase_infoget	(thrbase *,thrbase_info *) noex ;
+    extern int	thrbase_finish	(thrbase *) noex ;
 EXTERNC_end
 
 
