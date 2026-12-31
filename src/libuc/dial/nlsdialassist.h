@@ -41,10 +41,8 @@
 
 
 EXTERNC_beg
-
-extern int	mknlsreq	(char *,int,cchar *,int) noex ;
-extern int	readnlsresp	(int,char *,int,int) noex ;
-
+    extern int	mknlsreq	(char *,int,cchar *,int) noex ;
+    extern int	readnlsresp	(int,char *,int,int) noex ;
 EXTERNC_end
 
 
