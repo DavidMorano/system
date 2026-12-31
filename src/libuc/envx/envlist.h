@@ -48,11 +48,11 @@ struct envlist_co {
 	void operator () (envlist *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	int operator () (int = 0) noex ;
 	operator int () noex {
 	    return operator () () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (envlist_co) */
 struct envlist : envlist_head {
 	envlist_co	start ;
@@ -80,14 +80,12 @@ typedef ENVLIST		envlist ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int envlist_start	(envlist *,int) noex ;
-extern int envlist_addkeyval	(envlist *,cchar *,cchar *,int) noex ;
-extern int envlist_add		(envlist *,cchar *,int) noex ;
-extern int envlist_present	(envlist *,cchar *,int,cchar **) noex ;
-extern int envlist_count	(envlist *) noex ;
-extern int envlist_finish	(envlist *) noex ;
-
+    extern int envlist_start	(envlist *,int) noex ;
+    extern int envlist_addkeyval(envlist *,cchar *,cchar *,int) noex ;
+    extern int envlist_add	(envlist *,cchar *,int) noex ;
+    extern int envlist_present	(envlist *,cchar *,int,cchar **) noex ;
+    extern int envlist_count	(envlist *) noex ;
+    extern int envlist_finish	(envlist *) noex ;
 EXTERNC_end
 
 
