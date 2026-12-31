@@ -49,11 +49,11 @@ struct envhelp_co {
 	void operator () (envhelp *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (envhelp_co) */
 struct envhelp : envhelp_head {
 	envhelp_co	sort ;
@@ -74,22 +74,20 @@ struct envhelp : envhelp_head {
 	void dtor	() noex ;
 	destruct envhelp() {
 	    if (elp) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (envhelp) */
 #else	/* __cplusplus */
 typedef ENVHELP		envhelp ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int envhelp_start	(envhelp *,mainv,mainv) noex ;
-extern int envhelp_present	(envhelp *,cchar *,int,cchar **) noex ;
-extern int envhelp_envset	(envhelp *,cchar *,cchar *,int) noex ;
-extern int envhelp_sort		(envhelp *) noex ;
-extern int envhelp_count	(envhelp *) noex ;
-extern int envhelp_getvec	(envhelp *,mainv *) noex ;
-extern int envhelp_finish	(envhelp *) noex ;
-
+    extern int envhelp_start	(envhelp *,mainv,mainv) noex ;
+    extern int envhelp_present	(envhelp *,cchar *,int,cchar **) noex ;
+    extern int envhelp_envset	(envhelp *,cchar *,cchar *,int) noex ;
+    extern int envhelp_sort	(envhelp *) noex ;
+    extern int envhelp_count	(envhelp *) noex ;
+    extern int envhelp_getvec	(envhelp *,mainv *) noex ;
+    extern int envhelp_finish	(envhelp *) noex ;
 EXTERNC_end
 
 
