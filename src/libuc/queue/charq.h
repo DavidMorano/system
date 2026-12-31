@@ -82,7 +82,7 @@ struct charq : charq_head {
 	    count	(this,charqmem_count) ;
 	    len		(this,charqmem_len) ;
 	    finish	(this,charqmem_finish) ;
-	    qbuf = nullptr ;
+	    qbuf	= nullptr ;
 	} ; /* end ctor */
 	charq(con charq &) = delete ;
 	charq &operator = (con charq &) = delete ;
@@ -99,19 +99,19 @@ typedef CHARQ		charq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int	charq_start	(charq *,int) noex ;
+    extern int	charq_ins	(charq *,int) noex ;
+    extern int	charq_rem	(charq *,char *) noex ;
+    extern int	charq_remall	(charq *) noex ;
+    extern int	charq_size	(charq *) noex ;
+    extern int	charq_count	(charq *) noex ;
+    extern int	charq_finish	(charq *) noex ;
+EXTERNC_end
 
-extern int	charq_start	(charq *,int) noex ;
-extern int	charq_ins	(charq *,int) noex ;
-extern int	charq_rem	(charq *,char *) noex ;
-extern int	charq_remall	(charq *) noex ;
-extern int	charq_size	(charq *) noex ;
-extern int	charq_count	(charq *) noex ;
-extern int	charq_finish	(charq *) noex ;
-
-local inline int charq_len(charq *op) noex {
+EXTERNC_beg
+    local inline int charq_len(charq *op) noex {
     	return charq_count(op) ;
-}
-
+    } /* end */
 EXTERNC_end
 
 
