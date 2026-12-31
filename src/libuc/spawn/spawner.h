@@ -107,32 +107,30 @@ struct spawner_head {
 typedef SPAWNER		spawner ;
 
 EXTERNC_beg
-
-extern int spawner_start	(spawner *,cchar *,mainv,mainv) noex ;
-extern int spawner_setsid	(spawner *) noex ;
-extern int spawner_setpgrp	(spawner *,pid_t) noex ;
-extern int spawner_setctty	(spawner *,int,pid_t) noex ;
-extern int spawner_seteuid	(spawner *,uid_t) noex ;
-extern int spawner_setegid	(spawner *,gid_t) noex ;
-extern int spawner_sigignores	(spawner *) noex ;
-extern int spawner_sigignore	(spawner *,int) noex ;
-extern int spawner_sigdefault	(spawner *,int) noex ;
-extern int spawner_sighold	(spawner *,int) noex ;
-extern int spawner_sigrelease	(spawner *,int) noex ;
-extern int spawner_fdclose	(spawner *,int) noex ;
-extern int spawner_fdnull	(spawner *,int) noex ;
-extern int spawner_fddup	(spawner *,int) noex ;
-extern int spawner_fddupover	(spawner *,int,int) noex ;
-extern int spawner_fddupto	(spawner *,int,int) noex ;
-extern int spawner_envset	(spawner *,cchar *,cchar *,int) noex ;
-extern int spawner_run		(spawner *) noex ;
-extern int spawner_wait		(spawner *,int *,int) noex ;
-extern int spawner_finish	(spawner *) noex ;
-
+    extern int spawner_start		(spawner *,cchar *,mainv,mainv) noex ;
+    extern int spawner_setsid		(spawner *) noex ;
+    extern int spawner_setpgrp		(spawner *,pid_t) noex ;
+    extern int spawner_setctty		(spawner *,int,pid_t) noex ;
+    extern int spawner_seteuid		(spawner *,uid_t) noex ;
+    extern int spawner_setegid		(spawner *,gid_t) noex ;
+    extern int spawner_sigignores	(spawner *) noex ;
+    extern int spawner_sigignore	(spawner *,int) noex ;
+    extern int spawner_sigdefault	(spawner *,int) noex ;
+    extern int spawner_sighold		(spawner *,int) noex ;
+    extern int spawner_sigrelease	(spawner *,int) noex ;
+    extern int spawner_fdclose		(spawner *,int) noex ;
+    extern int spawner_fdnull		(spawner *,int) noex ;
+    extern int spawner_fddup		(spawner *,int) noex ;
+    extern int spawner_fddupover	(spawner *,int,int) noex ;
+    extern int spawner_fddupto		(spawner *,int,int) noex ;
+    extern int spawner_envset		(spawner *,cchar *,cchar *,int) noex ;
+    extern int spawner_run		(spawner *) noex ;
+    extern int spawner_wait		(spawner *,int *,int) noex ;
+    extern int spawner_finish		(spawner *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const spawnerms		spawnerm ;
+    extern const spawnerms		spawnerm ;
 #endif /* __cplusplus */
 
 
