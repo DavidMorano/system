@@ -28,39 +28,39 @@
 
 
 EXTERNC_beg
+    extern int ndigiti		(int,int)		noex ;
+    extern int ndigitl		(long,int)		noex ;
+    extern int ndigitll		(longlong,int)		noex ;
+EXTERNC_end
 
-extern int ndigiti	(int,int)		noex ;
-extern int ndigitl	(long,int)		noex ;
-extern int ndigitll	(longlong,int)		noex ;
-
-extern int ndigitui	(uint,int)		noex ;
-extern int ndigitul	(ulong,int)		noex ;
-extern int ndigitull	(ulonglong,int)		noex ;
-
+EXTERNC_beg
+    extern int ndigitui		(uint,int)		noex ;
+    extern int ndigitul		(ulong,int)		noex ;
+    extern int ndigitull	(ulonglong,int)		noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline int ndigit(int v,int b)			noex {
+    inline int ndigit(int v,int b)		noex {
 	return ndigiti(v,b) ;
-} /* end */
-inline int ndigit(long v,int b)			noex {
+    } /* end */
+    inline int ndigit(long v,int b)		noex {
 	return ndigitl(v,b) ;
-} /* end */
-inline int ndigit(longlong v,int b)		noex {
+    } /* end */
+    inline int ndigit(longlong v,int b)		noex {
 	return ndigitll(v,b) ;
-} /* end */
+    } /* end */
+#endif /* __cplusplus */
 
-inline int ndigit(uint v,int b)			noex {
+#ifdef	__cplusplus
+    inline int ndigit(uint v,int b)		noex {
 	return ndigitui(v,b) ;
-} /* end */
-inline int ndigit(ulong v,int b)		noex {
+    } /* end */
+    inline int ndigit(ulong v,int b)		noex {
 	return ndigitul(v,b) ;
-} /* end */
-inline int ndigit(ulonglong v,int b)		noex {
+    } /* end */
+    inline int ndigit(ulonglong v,int b)	noex {
 	return ndigitull(v,b) ;
-} /* end */
-
+    } /* end */
 #endif /* __cplusplus */
 
 
