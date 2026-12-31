@@ -25,29 +25,27 @@
 
 
 EXTERNC_beg
-
-extern int	mklogid(char *,int,cchar *,int,int) noex ;
-extern int	mklogidpre(char *,int,cchar *,int) noex ;
-extern int	mklogidsub(char *,int,cchar *,int) noex ;
-
+    extern int	mklogid		(char *,int,cchar *,int,int)	noex ;
+    extern int	mklogidpre	(char *,int,cchar *,int)	noex ;
+    extern int	mklogidsub	(char *,int,cchar *,int)	noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace libuc {
     struct logdigmaxer {
 	int mkdigmax() noex ;
 	operator int () noex {
 	    return mkdigmax() ;
-	} ;
+	} ; /* end */
 	int operator () () noex {
 	    return mkdigmax() ;
-	} ;
+	} ; /* end */
     } ; /* end struct (logdigmaxer) */
 } /* end namespace */
+#endif /* __cplusplus */
 
-extern libuc::logdigmaxer	logdigmax ;
-
+#ifdef	__cplusplus
+    extern libuc::logdigmaxer	logdigmax ;
 #endif /* __cplusplus */
 
 
