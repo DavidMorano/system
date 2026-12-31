@@ -33,16 +33,16 @@ struct hostent_cursor {
 typedef HOSTENT_CUR	hostent_cur ;
 
 EXTERNC_beg
-extern int hostent_getofficial(HOSTENT *,cchar **) noex ;
-extern int hostent_getcanonical(HOSTENT *,cchar **) noex ;
-extern int hostent_getaf(HOSTENT *) noex ;
-extern int hostent_getalen(HOSTENT *) noex ;
-extern int hostent_curbegin(HOSTENT *,hostent_cur *) noex ;
-extern int hostent_curend(HOSTENT *,hostent_cur *) noex ;
-extern int hostent_curenumname(HOSTENT *,hostent_cur *,cchar **) noex ;
-extern int hostent_curenumaddr(HOSTENT *,hostent_cur *,const uchar **) noex ;
-extern int hostent_size(HOSTENT *) noex ;
-extern int hostent_load(HOSTENT *,char *,int,const HOSTENT *) noex ;
+    extern int hostent_getofficial(HOSTENT *,cchar **) noex ;
+    extern int hostent_getcanonical(HOSTENT *,cchar **) noex ;
+    extern int hostent_getaf(HOSTENT *) noex ;
+    extern int hostent_getalen(HOSTENT *) noex ;
+    extern int hostent_curbegin(HOSTENT *,hostent_cur *) noex ;
+    extern int hostent_curend(HOSTENT *,hostent_cur *) noex ;
+    extern int hostent_curenumname(HOSTENT *,hostent_cur *,cchar **) noex ;
+    extern int hostent_curenumaddr(HOSTENT *,hostent_cur *,con uchar **) noex ;
+    extern int hostent_size(HOSTENT *) noex ;
+    extern int hostent_load(HOSTENT *,char *,int,const HOSTENT *) noex ;
 EXTERNC_end
 
 
