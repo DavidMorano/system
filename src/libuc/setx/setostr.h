@@ -81,7 +81,7 @@ struct setostr : setostr_head {
 	    count	(this,setostrmem_count) ;
 	    finish	(this,setostrmem_finish) ;
 	    magic	(this,0) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	setostr(const setostr &) = delete ;
 	setostr &operator = (const setostr &) = delete ;
@@ -91,8 +91,8 @@ struct setostr : setostr_head {
 	int curbegin	(setostr_cur *) noex ;
 	int curenum	(setostr_cur *,cchar **) noex ;
 	int curend	(setostr_cur *) noex ;
-	void dtor() noex ;
-	operator int () noex ;
+	void dtor	() noex ;
+	operator int	() noex ;
 	destruct setostr() {
 	    if (magval) dtor() ;
 	} ; /* end */
@@ -102,20 +102,20 @@ typedef SETOSTR		setostr ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int setostr_start	(setostr *,int) noex ;
+    extern int setostr_already	(setostr *,cchar *,int) noex ;
+    extern int setostr_add	(setostr *,cchar *,int) noex ;
+    extern int setostr_del	(setostr *,cchar *,int) noex ;
+    extern int setostr_delall	(setostr *) noex ;
+    extern int setostr_count	(setostr *) noex ;
+    extern int setostr_curbegin	(setostr *,setostr_cur *) noex ;
+    extern int setostr_curenum	(setostr *,setostr_cur *,cchar **) noex ;
+    extern int setostr_curend	(setostr *,setostr_cur *) noex ;
+    extern int setostr_finish	(setostr *) noex ;
+EXTERNC_end
 
-extern int setostr_start	(setostr *,int) noex ;
-extern int setostr_already	(setostr *,cchar *,int) noex ;
-extern int setostr_add		(setostr *,cchar *,int) noex ;
-extern int setostr_del		(setostr *,cchar *,int) noex ;
-extern int setostr_delall	(setostr *) noex ;
-extern int setostr_count	(setostr *) noex ;
-extern int setostr_curbegin	(setostr *,setostr_cur *) noex ;
-extern int setostr_curenum	(setostr *,setostr_cur *,cchar **) noex ;
-extern int setostr_curend	(setostr *,setostr_cur *) noex ;
-extern int setostr_finish	(setostr *) noex ;
-
-extern int setostr_loadfile	(setostr *,int,cchar *) noex ;
-
+EXTERNC_beg
+    extern int setostr_loadfile	(setostr *,int,cchar *) noex ;
 EXTERNC_end
 
 
