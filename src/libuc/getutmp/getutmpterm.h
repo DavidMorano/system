@@ -33,9 +33,7 @@
 
 
 EXTERNC_beg
-
-extern int	getutmpterm(char *,int,pid_t) noex ;
-
+    extern int	getutmpterm(char *,int,pid_t) noex ;
 EXTERNC_end
 
 
