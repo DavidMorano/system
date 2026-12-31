@@ -101,23 +101,25 @@ typedef FIELD		field ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int	field_start	(field *,cchar *,int) noex ;
+    extern int	field_get	(field *,cchar *,cchar **) noex ;
+    extern int	field_getterm	(field *,cchar *,cchar **) noex ;
+    extern int	field_sharg	(field *,cchar *,char *,int) noex ;
+    extern int	field_remaining	(field *,cchar **) noex ;
+    extern int	field_finish	(field *) noex ;
+EXTERNC_end
 
-extern int	field_start	(field *,cchar *,int) noex ;
-extern int	field_get	(field *,cchar *,cchar **) noex ;
-extern int	field_getterm	(field *,cchar *,cchar **) noex ;
-extern int	field_sharg	(field *,cchar *,char *,int) noex ;
-extern int	field_remaining	(field *,cchar **) noex ;
-extern int	field_finish	(field *) noex ;
+EXTERNC_beg
+    extern int	field_word	(field *,cchar *,cchar **) noex ;
+    extern int	field_wordphrase(field *,cchar *,char *,int) noex ;
+    extern int	field_srvarg	(field *,cchar *,char *,int) noex ;
+    extern int	field_svcargs	(field *,vecstr *) noex ;
+EXTERNC_end
 
-extern int	field_word	(field *,cchar *,cchar **) noex ;
-extern int	field_wordphrase(field *,cchar *,char *,int) noex ;
-extern int	field_srvarg	(field *,cchar *,char *,int) noex ;
-extern int	field_svcargs	(field *,vecstr *) noex ;
-
-local inline int field_term	(field *op,cchar *tp,cchar **rpp) noex {
+EXTERNC_beg
+    local inline int field_term	(field *op,cchar *tp,cchar **rpp) noex {
 	return field_getterm(op,tp,rpp) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
