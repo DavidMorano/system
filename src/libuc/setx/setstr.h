@@ -47,11 +47,11 @@ struct setstr_co {
 	void operator () (setstr *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	int operator () (int = 0) noex ;
 	operator int () noex {
 	    return operator () () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (setstr_co) */
 struct setstr : setstr_head {
 	setstr_co	start ;
@@ -77,25 +77,23 @@ struct setstr : setstr_head {
 	operator int () noex ;
 	destruct setstr() {
 	    if (fopen) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (setstr) */
 #else	/* __cplusplus */
 typedef SETSTR		setstr ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int setstr_start		(setstr *,int) noex ;
-extern int setstr_already	(setstr *,cchar *,int) noex ;
-extern int setstr_add		(setstr *,cchar *,int) noex ;
-extern int setstr_del		(setstr *,cchar *,int) noex ;
-extern int setstr_delall	(setstr *) noex ;
-extern int setstr_count		(setstr *) noex ;
-extern int setstr_curbegin	(setstr *,setstr_cur *) noex ;
-extern int setstr_curenum	(setstr *,setstr_cur *,cchar **) noex ;
-extern int setstr_curend	(setstr *,setstr_cur *) noex ;
-extern int setstr_finish	(setstr *) noex ;
-
+    extern int setstr_start	(setstr *,int) noex ;
+    extern int setstr_already	(setstr *,cchar *,int) noex ;
+    extern int setstr_add	(setstr *,cchar *,int) noex ;
+    extern int setstr_del	(setstr *,cchar *,int) noex ;
+    extern int setstr_delall	(setstr *) noex ;
+    extern int setstr_count	(setstr *) noex ;
+    extern int setstr_curbegin	(setstr *,setstr_cur *) noex ;
+    extern int setstr_curenum	(setstr *,setstr_cur *,cchar **) noex ;
+    extern int setstr_curend	(setstr *,setstr_cur *) noex ;
+    extern int setstr_finish	(setstr *) noex ;
 EXTERNC_end
 
 
