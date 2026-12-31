@@ -62,7 +62,7 @@ struct sigman_co {
 	void operator () (sigman *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 } ; /* end struct (sigman_co) */
 struct sigman : sigman_head {
@@ -83,10 +83,9 @@ typedef	SIGMAN		sigman ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	sigman_start(sigman *,cint *,cint *,cint *,sigmanhand_f) noex ;
-extern int	sigman_finish(sigman *) noex ;
-
+    extern int	sigman_start(sigman *,cint *,cint *,cint *,
+			sigmanhand_f) noex ;
+    extern int	sigman_finish(sigman *) noex ;
 EXTERNC_end
 
 
