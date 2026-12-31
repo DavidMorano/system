@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	getheaddr(ucentho *,char *,int,cchar *) noex ;
-
+    extern int	getheaddr(ucentho *,char *,int,cchar *) noex ;
 EXTERNC_end
 
 
