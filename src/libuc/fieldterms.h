@@ -44,22 +44,20 @@
 
 
 EXTERNC_beg
-
-extern int	fieldterms	(char *,int,cchar *) noex ;
-extern int	fieldtermsx	(char *,int,int,...) noex ;
-
+    extern int	fieldterms	(char *,int,cchar *) noex ;
+    extern int	fieldtermsx	(char *,int,int,...) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
+    constexpr int	fieldterms_termsize = ((UCHAR_MAX + 1) / CHAR_BIT) ;
+#endif /* __cplusplus */
 
-constexpr int	fieldterms_termsize = ((UCHAR_MAX + 1) / CHAR_BIT) ;
-
-template<typename ... Args>
-local inline int fieldterms(char *t,int f,Args ... args) noex {
+#ifdef	__cplusplus
+    template<typename ... Args>
+    local inline int fieldterms(char *t,int f,Args ... args) noex {
 	cint na = npack(Args) ;
 	return fieldtermsx(t,f,na,args ...) ;
-} /* end subroutine-template */
-
+    } /* end subroutine-template */
 #endif /* __cplusplus */
 
 
