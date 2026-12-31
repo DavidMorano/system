@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	getheour(ucentho *,char *,int,char *,cc *) noex ;
-
+    extern int	getheour(ucentho *,char *,int,char *,cc *) noex ;
 EXTERNC_end
 
 
