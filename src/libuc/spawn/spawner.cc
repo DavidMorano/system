@@ -935,10 +935,10 @@ local int findprog(char *pwd,char *pbuf,cchar *fname) noex {
 	int		rs1 ;
 	int		pl = 0 ;
 	if (ids id ; (rs = id.load) >= 0) ylikely {
-	    if (strchr(fname,'/') != nullptr) {
-	        if (pwd[0] == '\0') {
+	    if (strochr(fname,'/') != nullptr) {
+	        if (pwd[0] == eos) {
 	            rs = getpwd(pwd,var.maxpathlen) ;
-	        }
+	        } /* end */
 	        if (rs >= 0) ylikely {
 	            if ((rs = mkpath2(pbuf,pwd,fname)) >= 0) ylikely {
 	                pl = rs ;
