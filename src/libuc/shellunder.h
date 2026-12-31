@@ -29,10 +29,13 @@ struct shellunder_data {
 typedef	SHELLUNDER	shellunder ;
 
 EXTERNC_beg
-extern int shellunder_load(shellunder *,cchar *) noex ;
-local inline int shellunder_wr(shellunder *sup,cchar *sp) noex {
+    extern int shellunder_load(shellunder *,cchar *) noex ;
+EXTERNC_end
+
+EXTERNC_beg
+    local inline int shellunder_wr(shellunder *sup,cchar *sp) noex {
 	return shellunder_load(sup,sp) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
