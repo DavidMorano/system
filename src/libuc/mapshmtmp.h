@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	mapshmtmp(char *,int,mode_t,int,char **) noex ;
-
+    extern int	mapshmtmp(char *,int,mode_t,int,char **) noex ;
 EXTERNC_end
 
 
