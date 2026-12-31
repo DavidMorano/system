@@ -27,17 +27,17 @@
 
 
 EXTERNC_beg
+    extern bool isoneof		(cint *,int) noex ;
+    extern bool isonebad	(cint *,int) noex ;
+EXTERNC_end
 
-extern bool isoneof	(cint *,int) noex ;
-extern bool isonebad	(cint *,int) noex ;
-
-local inline bool isOneOf(cint *rsa,int rs) noex {
+EXTERNC_beg
+    local inline bool isOneOf(cint *rsa,int rs) noex {
 	return isoneof(rsa,rs) ;
-} /* end */
-local inline bool isOneBad(cint *rsa,int rs) noex {
+    } /* end */
+    local inline bool isOneBad(cint *rsa,int rs) noex {
 	return isonebad(rsa,rs) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
