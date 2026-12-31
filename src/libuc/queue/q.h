@@ -64,7 +64,7 @@ struct q_co {
             w = m ;
         } ; /* end */
 	int operator () (int = 0) noex ;
-        operator int () noex {
+        operator int 	() noex {
 	    return operator () (0) ;
 	} ; /* end */
 } ; /* end struct (q_co) */
@@ -76,7 +76,7 @@ struct q : q_head {
 	    start	(this,qmem_start) ;
 	    count	(this,qmem_count) ;
 	    finish	(this,qmem_finish) ;
-	    mxp = nullptr ;
+	    mxp		= nullptr ;
 	} ; /* end ctor */
 	q(const q &) = delete ;
 	q &operator = (const q &) = delete ;
@@ -95,15 +95,13 @@ typedef Q		q ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int q_start	(q *,int) noex ;
-extern int q_finish	(q *) noex ;
-extern int q_ins	(q *,q_ent *) noex ;
-extern int q_inshead	(q *,q_ent *) noex ;
-extern int q_rem	(q *,q_ent **) noex ;
-extern int q_remtail	(q *,q_ent **) noex ;
-extern int q_count	(q *) noex ;
-
+    extern int q_start	(q *,int) noex ;
+    extern int q_finish	(q *) noex ;
+    extern int q_ins	(q *,q_ent *) noex ;
+    extern int q_inshead(q *,q_ent *) noex ;
+    extern int q_rem	(q *,q_ent **) noex ;
+    extern int q_remtail(q *,q_ent **) noex ;
+    extern int q_count	(q *) noex ;
 EXTERNC_end
 
 
