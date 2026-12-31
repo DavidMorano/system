@@ -81,7 +81,7 @@ struct rpsem : rpsem_head {
 	    post	(this,rpsemmem_post) ;
 	    count	(this,rpsemmem_count) ;
 	    destroy	(this,rpsemmem_destroy) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	rpsem(const rpsem &) = delete ;
 	rpsem &operator = (const rpsem &) = delete ;
@@ -97,15 +97,13 @@ typedef RPSEM		rpsem ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	rpsem_create	(rpsem *,int,int) noex ;
-extern int	rpsem_destroy	(rpsem *) noex ;
-extern int	rpsem_wait	(rpsem *) noex ;
-extern int	rpsem_waiter	(rpsem *,int) noex ;
-extern int	rpsem_trywait	(rpsem *) noex ;
-extern int	rpsem_post	(rpsem *) noex ;
-extern int	rpsem_count	(rpsem *) noex ;
-
+    extern int	rpsem_create	(rpsem *,int,int) noex ;
+    extern int	rpsem_destroy	(rpsem *) noex ;
+    extern int	rpsem_wait	(rpsem *) noex ;
+    extern int	rpsem_waiter	(rpsem *,int) noex ;
+    extern int	rpsem_trywait	(rpsem *) noex ;
+    extern int	rpsem_post	(rpsem *) noex ;
+    extern int	rpsem_count	(rpsem *) noex ;
 EXTERNC_end
 
 
