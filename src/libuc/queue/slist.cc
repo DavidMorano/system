@@ -80,7 +80,7 @@ int slist_start(slist *qhp) noex {
 	    qhp->head = nullptr ;
 	    qhp->tail = nullptr ;
 	    qhp->cnt = 0 ;
-	} /* end if */
+	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (slist_start) */
 
@@ -91,7 +91,7 @@ int slist_finish(slist *qhp) noex {
 	    qhp->head = nullptr ;
 	    qhp->tail = nullptr ;
 	    qhp->cnt = 0 ;
-	} /* end if */
+	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (slist_finish) */
 
@@ -297,7 +297,7 @@ int slist_audit(slist *qhp) noex {
 void slist::dtor() noex {
 	if (cint rs = finish ; rs < 0) {
 	    ulogerror("slist",rs,"fini-finish") ;
-	}
+	} /* end */
 } /* end subroutine (slist::dtor) */
 
 slist_co::operator int () noex {
