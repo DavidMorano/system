@@ -18,9 +18,7 @@
 
 
 EXTERNC_beg
-
-extern int opensockaddr(int,int,int,SOCKADDR *,int) noex ;
-
+    extern int opensockaddr(int,int,int,SOCKADDR *,int) noex ;
 EXTERNC_end
 
 
