@@ -55,7 +55,6 @@ EXTERNC_beg
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 namespace libuc {
     struct maxpider {
     	operator int () noex {
@@ -66,9 +65,10 @@ namespace libuc {
 	} ; /* end */
     } ; /* end struct (maxpider) */
 } /* end namespace */
+#endif /* __cplusplus */
 
-extern libuc::maxpider		maxpid ;
-
+#ifdef	__cplusplus
+    extern libuc::maxpider	maxpid ;
 #endif /* __cplusplus */
 
 
