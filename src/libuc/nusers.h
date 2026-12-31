@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	nusers() noex ;
-
+    extern int	nusers() noex ;
 EXTERNC_end
 
 
