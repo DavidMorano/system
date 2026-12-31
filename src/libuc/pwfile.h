@@ -61,16 +61,15 @@ typedef PWFILE_CUR	pwfile_cur ;
 typedef	PWFILE_ENT	pwfile_ent ;
 
 EXTERNC_beg
-
-extern int pwfile_open(pwfile *,cchar *) noex ;
-extern int pwfile_curbegin(pwfile *,pwfile_cur *) noex ;
-extern int pwfile_curend(pwfile *,pwfile_cur *) noex ;
-extern int pwfile_curenum(pwfile *,pwfile_cur *,pwfile_ent *,char *,int) noex ;
-extern int pwfile_fetchuser(pwfile *,cchar *,pwfile_cur *,
+    extern int pwfile_open(pwfile *,cchar *) noex ;
+    extern int pwfile_curbegin(pwfile *,pwfile_cur *) noex ;
+    extern int pwfile_curend(pwfile *,pwfile_cur *) noex ;
+    extern int pwfile_curenum(pwfile *,pwfile_cur *,pwfile_ent *,
+		char *,int) noex ;
+    extern int pwfile_fetchuser(pwfile *,cchar *,pwfile_cur *,
 		pwfile_ent *,char *,int) noex ;
-extern int pwfile_lock(pwfile *,int,int) noex ;
-extern int pwfile_close(pwfile *) noex ;
-
+    extern int pwfile_lock(pwfile *,int,int) noex ;
+    extern int pwfile_close(pwfile *) noex ;
 EXTERNC_end
 
 
