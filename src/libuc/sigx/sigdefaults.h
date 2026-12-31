@@ -36,9 +36,7 @@
 
 
 EXTERNC_beg
-
-extern int	sigdefaults(int *) noex ;
-
+    extern int	sigdefaults(int *) noex ;
 EXTERNC_end
 
 
