@@ -53,9 +53,7 @@
 
 
 EXTERNC_beg
-
-extern int	ourmjd(cchar *,int) noex ;
-
+    extern int	ourmjd(cchar *,int) noex ;
 EXTERNC_end
 
 
