@@ -66,17 +66,16 @@ typedef NODEDB_CUR	nodedb_cur ;
 typedef NODEDB_ENT	nodedb_ent ;
 
 EXTERNC_beg
-
-extern int nodedb_open(nodedb *,cchar *) noex ;
-extern int nodedb_fileadd(nodedb *,cchar *) noex ;
-extern int nodedb_curbegin(nodedb *,nodedb_cur *) noex ;
-extern int nodedb_curend(nodedb *,nodedb_cur *) noex ;
-extern int nodedb_curenum(nodedb *,nodedb_cur *,nodedb_ent *,char *,int) noex ;
-extern int nodedb_fetch(nodedb *,cchar *,nodedb_cur *,
+    extern int nodedb_open(nodedb *,cchar *) noex ;
+    extern int nodedb_fileadd(nodedb *,cchar *) noex ;
+    extern int nodedb_curbegin(nodedb *,nodedb_cur *) noex ;
+    extern int nodedb_curend(nodedb *,nodedb_cur *) noex ;
+    extern int nodedb_curenum(nodedb *,nodedb_cur *,nodedb_ent *,
+		char *,int) noex ;
+    extern int nodedb_fetch(nodedb *,cchar *,nodedb_cur *,
 		nodedb_ent *,char *,int) noex ;
-extern int nodedb_check(nodedb *,time_t) noex ;
-extern int nodedb_close(nodedb *) noex ;
-
+    extern int nodedb_check(nodedb *,time_t) noex ;
+    extern int nodedb_close(nodedb *) noex ;
 EXTERNC_end
 
 
