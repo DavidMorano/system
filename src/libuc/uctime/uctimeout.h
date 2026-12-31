@@ -40,9 +40,7 @@
 
 
 EXTERNC_beg
-
-typedef int (*timeout_f)(void *,uint,int) noex ;
-
+    typedef int (*timeout_f)(void *,uint,int) noex ;
 EXTERNC_end
 
 enum timeoutcmds {
@@ -63,11 +61,11 @@ struct timeout_entry {
 typedef TIMEOUT		timeout ;
 
 EXTERNC_beg
-
 extern int timeout_load(timeout *,time_t,void *,timeout_f,uint,int) noex ;
+EXTERNC_end
 
+EXTERNC_beg
 extern int uc_timeout(int,timeout *) noex ;
-
 EXTERNC_end
 
 
