@@ -37,11 +37,11 @@ struct cvtdater_co {
 	void operator () (cvtdater *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (cvtdater_co) */
 struct cvtdater : cvtdater_head {
 	cvtdater_co	finish ;
@@ -56,18 +56,16 @@ struct cvtdater : cvtdater_head {
 	void dtor	() noex ;
 	destruct cvtdater() {
 	    if (daytime) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (cvtdater) */
 #else	/* __cplusplus */
 typedef CVTDATER	cvtdater ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	cvtdater_start	(cvtdater *,time_t) noex ;
-extern int	cvtdater_load	(cvtdater *,time_t *,cchar *,int) noex ;
-extern int	cvtdater_finish	(cvtdater *) noex ;
-
+    extern int	cvtdater_start	(cvtdater *,time_t) noex ;
+    extern int	cvtdater_load	(cvtdater *,time_t *,cchar *,int) noex ;
+    extern int	cvtdater_finish	(cvtdater *) noex ;
 EXTERNC_end
 
 
