@@ -43,9 +43,7 @@ EXTERNC_end
 #endif
 
 EXTERNC_beg
-
-extern int sigaction_load(SIGACTION *,sigset_t *,int,siginfohand_f) noex ;
-
+    extern int sigaction_load(SIGACTION *,sigset_t *,int,siginfohand_f) noex ;
 EXTERNC_end
 
 
