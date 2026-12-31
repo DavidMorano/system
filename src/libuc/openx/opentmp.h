@@ -38,12 +38,10 @@ enum opentmps {
 
 
 EXTERNC_beg
-
-extern int opentmpfile	(cchar *,int,mode_t,char *)	noex ;
-extern int opentmpusd	(cchar *,int,mode_t,char *)	noex ;
-extern int opentmpuss	(cchar *,int,mode_t,char *)	noex ;
-extern int opentmp	(cchar *,int,mode_t)		noex ;
-
+    extern int opentmpfile	(cchar *,int,mode_t,char *)	noex ;
+    extern int opentmpusd	(cchar *,int,mode_t,char *)	noex ;
+    extern int opentmpuss	(cchar *,int,mode_t,char *)	noex ;
+    extern int opentmp		(cchar *,int,mode_t)		noex ;
 EXTERNC_end
 
 
