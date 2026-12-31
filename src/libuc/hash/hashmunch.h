@@ -29,25 +29,21 @@
 
 
 EXTERNC_beg
-
-extern int	hashmunchui	(cvoid *,int,uint *)		noex ;
-extern int	hashmunchul	(cvoid *,int,ulong *)		noex ;
-extern int	hashmunchull	(cvoid *,int,ulonglong *)	noex ;
-
+    extern int	hashmunchui	(cvoid *,int,uint *)		noex ;
+    extern int	hashmunchul	(cvoid *,int,ulong *)		noex ;
+    extern int	hashmunchull	(cvoid *,int,ulonglong *)	noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline int	hashmunch	(cvoid *bp,int bl,uint *rp)		noex {
+    inline int	hashmunch	(cvoid *bp,int bl,uint *rp)		noex {
     	return hashmunchui(bp,bl,rp) ;
-}
-inline int	hashmunch	(cvoid *bp,int bl,ulong *rp)		noex {
+    } /* end */
+    inline int	hashmunch	(cvoid *bp,int bl,ulong *rp)		noex {
     	return hashmunchul(bp,bl,rp) ;
-}
-inline int	hashmunch	(cvoid *bp,int bl,ulonglong *rp)	noex {
+    } /* end */
+    inline int	hashmunch	(cvoid *bp,int bl,ulonglong *rp)	noex {
     	return hashmunchull(bp,bl,rp) ;
-}
-
+    } /* end */
 #endif /* __cplusplus */
 
 
