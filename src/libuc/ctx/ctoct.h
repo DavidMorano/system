@@ -26,51 +26,51 @@
 
 
 EXTERNC_beg
-extern int ctoctsi	(char *,int,sint)		noex ;
-extern int ctoctsl	(char *,int,slong)		noex ;
-extern int ctoctsll	(char *,int,slonglong)		noex ;
+    extern int ctoctsi	(char *,int,sint)		noex ;
+    extern int ctoctsl	(char *,int,slong)		noex ;
+    extern int ctoctsll	(char *,int,slonglong)		noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int ctoctui	(char *,int,uint)		noex ;
-extern int ctoctul	(char *,int,ulong)		noex ;
-extern int ctoctull	(char *,int,ulonglong)		noex ;
+    extern int ctoctui	(char *,int,uint)			noex ;
+    extern int ctoctul	(char *,int,ulong)			noex ;
+    extern int ctoctull	(char *,int,ulonglong)			noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int ctocti(char *bp,int bl,int v)		noex {
+    local inline int ctocti(char *bp,int bl,int v)		noex {
 	return ctoctsi(bp,bl,v) ;
-} /* end */
-local inline int ctoctl(char *bp,int bl,long v)		noex {
+    } /* end */
+    local inline int ctoctl(char *bp,int bl,long v)		noex {
 	return ctoctsl(bp,bl,v) ;
-} /* end */
-local inline int ctoctll(char *bp,int bl,longlong v)	noex {
+    } /* end */
+    local inline int ctoctll(char *bp,int bl,longlong v)	noex {
 	return ctoctsll(bp,bl,v) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int ctoct(char *bp,int bl,int v)			noex {
+    inline int ctoct(char *bp,int bl,int v)			noex {
 	return ctocti(bp,bl,v) ;
-} /* end */
-inline int ctoct(char *bp,int bl,long v)		noex {
+    } /* end */
+    inline int ctoct(char *bp,int bl,long v)			noex {
 	return ctoctl(bp,bl,v) ;
-} /* end */
-inline int ctoct(char *bp,int bl,longlong v)		noex {
+    } /* end */
+    inline int ctoct(char *bp,int bl,longlong v)		noex {
 	return ctoctll(bp,bl,v) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
-inline int ctoct(char *bp,int bl,uint v)		noex {
+    inline int ctoct(char *bp,int bl,uint v)			noex {
 	return ctoctui(bp,bl,v) ;
-} /* end */
-inline int ctoct(char *bp,int bl,ulong v)		noex {
+    } /* end */
+    inline int ctoct(char *bp,int bl,ulong v)			noex {
 	return ctoctul(bp,bl,v) ;
-} /* end */
-inline int ctoct(char *bp,int bl,ulonglong v)		noex {
+    } /* end */
+    inline int ctoct(char *bp,int bl,ulonglong v)		noex {
 	return ctoctull(bp,bl,v) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
