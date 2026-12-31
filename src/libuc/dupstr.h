@@ -45,11 +45,11 @@ struct dupstr_co {
 	void operator () (dupstr *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (dupstr_co) */
 struct dupstr : dupstr_head {
 	dupstr_co	finish ;
@@ -70,10 +70,8 @@ typedef DUPSTR		dupstr ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	dupstr_start(dupstr *,cchar *,int,char **) noex ;
-extern int	dupstr_finish(dupstr *) noex ;
-
+    extern int	dupstr_start(dupstr *,cchar *,int,char **) noex ;
+    extern int	dupstr_finish(dupstr *) noex ;
 EXTERNC_end
 
 
