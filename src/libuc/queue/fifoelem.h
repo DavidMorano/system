@@ -67,7 +67,7 @@ struct fifoelem_co {
 	    op = p ;
 	    w = m ;
 	} ; /* end */
-	operator int () noex ;
+	operator int 	() noex ;
 	int operator () () noex {
 	    return operator int () ;
 	} ; /* end */
@@ -80,7 +80,7 @@ struct fifoelem : fifoelem_head {
 	    del		(this,fifoelemmem_del) ;
 	    count	(this,fifoelemmem_count) ;
 	    finish	(this,fifoelemmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	fifoelem(const fifoelem &) = delete ;
 	fifoelem &operator = (const fifoelem &) = delete ;
@@ -104,27 +104,26 @@ typedef FIFOSTR		fifoelem ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int fifoelem_start    (fifoelem *,int) noex ;
+    extern int fifoelem_finish   (fifoelem *) noex ;
+    extern int fifoelem_ins	     (fifoelem *,void *) noex ;
+    extern int fifoelem_get	     (fifoelem *,fifoelem_ent **) noex ;
+    extern int fifoelem_rem	     (fifoelem *,void *,int) noex ;
+    extern int fifoelem_del	     (fifoelem *) noex ;
+    extern int fifoelem_count    (fifoelem *) noex ;
+    extern int fifoelem_present  (fifoelem *,cvoid *,int,fifoelem_cmp) noex ;
+    extern int fifoelem_curbegin (fifoelem *,fifoelem_cur *) noex ;
+    extern int fifoelem_curend   (fifoelem *,fifoelem_cur *) noex ;
+    extern int fifoelem_curdel   (fifoelem *,fifoelem_cur *) noex ;
+    extern int fifoelem_curenum  (fifoelem *,fifoelem_cur *,
+				fifoelem_ent **) noex ;
+EXTERNC_end
 
-extern int fifoelem_start    (fifoelem *,int) noex ;
-extern int fifoelem_finish   (fifoelem *) noex ;
-extern int fifoelem_ins	     (fifoelem *,void *) noex ;
-extern int fifoelem_get	     (fifoelem *,fifoelem_ent **) noex ;
-extern int fifoelem_rem	     (fifoelem *,void *,int) noex ;
-extern int fifoelem_del	     (fifoelem *) noex ;
-extern int fifoelem_count    (fifoelem *) noex ;
-extern int fifoelem_present  (fifoelem *,cvoid *,int,fifoelem_cmp) noex ;
-extern int fifoelem_curbegin (fifoelem *,fifoelem_cur *) noex ;
-extern int fifoelem_curend   (fifoelem *,fifoelem_cur *) noex ;
-extern int fifoelem_curdel   (fifoelem *,fifoelem_cur *) noex ;
-extern int fifoelem_curenum  (fifoelem *,fifoelem_cur *,fifoelem_ent **) noex ;
-
-/*
+/****
 extern int fifoelem_curenum(fifoelem *,fifoelem_cur *,void *) noex ;
 extern int fifoelem_search(fifoelem *,char *,int (*)(),char **) noex ;
 extern int fifoelem_find(fifoelem *,void *) noex ;
-*/
-
-EXTERNC_end
+****/
 
 
 #endif /* FIFOELEM_INCLUDE */
