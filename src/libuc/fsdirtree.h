@@ -171,7 +171,7 @@ EXTERNC_beg
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const fsdirtreems	fsdirtreem ;
+    extern const fsdirtreems	fsdirtreem ;
 #endif /* __cplusplus */
 
 
