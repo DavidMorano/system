@@ -59,7 +59,7 @@ struct sigign_co {
 	void operator () (sigign *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () (const int * = nullptr) noex ;
 } ; /* end struct (sigign_co) */
@@ -69,7 +69,7 @@ struct sigign : sigign_head {
 	sigign() noex {
 	    start	(this,sigignmem_start) ;
 	    finish	(this,sigignmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	void dtor() noex ;
 	destruct sigign() {
@@ -81,12 +81,9 @@ struct sigign : sigign_head {
 typedef	SIGIGN		sigign ;
 #endif /* __cplusplus */
 
-
 EXTERNC_beg
-
-extern int	sigign_start(sigign *,cint *) noex ;
-extern int	sigign_finish(sigign *) noex ;
-
+    extern int	sigign_start(sigign *,cint *) noex ;
+    extern int	sigign_finish(sigign *) noex ;
 EXTERNC_end
 
 
