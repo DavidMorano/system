@@ -26,11 +26,9 @@
 
 
 EXTERNC_beg
-
-extern int dialuss	(cchar *,int,int) noex ;
-extern int dialussnls	(cc *,cc *,int,int) noex ;
-extern int dialussmux	(cc *,cc *,mainv,int,int) noex ;
-
+    extern int dialuss		(cchar *,int,int)		noex ;
+    extern int dialussnls	(cc *,cc *,int,int)		noex ;
+    extern int dialussmux	(cc *,cc *,mainv,int,int)	 noex ;
 EXTERNC_end
 
 
