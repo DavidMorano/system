@@ -49,9 +49,7 @@
 
 
 EXTERNC_beg
-
-extern int rmdirfiles(cchar *,cchar *,int) noex ;
-
+    extern int rmdirfiles(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
 
