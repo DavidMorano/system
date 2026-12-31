@@ -41,9 +41,7 @@
 
 
 EXTERNC_beg
-
-extern int	openaddrinfo(ADDRINFO *,int) noex ;
-
+    extern int	openaddrinfo(ADDRINFO *,int) noex ;
 EXTERNC_end
 
 
