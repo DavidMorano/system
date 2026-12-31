@@ -68,7 +68,7 @@ struct nlsaddrs {
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
-extern const nlsaddrs	nlsaddr ;
+    extern const nlsaddrs	nlsaddr ;
 #endif /* __cplusplus */
 
 
