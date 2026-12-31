@@ -26,14 +26,14 @@
 
 
 EXTERNC_beg
-extern int	cthexstr(char *,int,int,cchar *,int) noex ;
+    extern int	cthexstr(char *,int,int,cchar *,int) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int cthexstring(char *dp,int dl,cchar *sp,int sl) noex {
+    local inline int cthexstring(char *dp,int dl,cchar *sp,int sl) noex {
 	cint	f = true ;
 	return cthexstr(dp,dl,f,sp,sl) ;
-} /* end subroutine */
+    } /* end subroutine */
 EXTERNC_end
 
 
