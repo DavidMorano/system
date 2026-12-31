@@ -27,12 +27,10 @@
 
 
 EXTERNC_beg
-
-extern char	*mallocbuf	(void *,int) noex ;
-extern char	*mallocstr	(cchar *) noex ;
-extern char	*mallocstrw	(cchar *,int) noex ;
-extern char	*malloctest	(int) noex ;
-
+    extern char	*mallocbuf	(void *,int) noex ;
+    extern char	*mallocstr	(cchar *) noex ;
+    extern char	*mallocstrw	(cchar *,int) noex ;
+    extern char	*malloctest	(int) noex ;
 EXTERNC_end
 
 
