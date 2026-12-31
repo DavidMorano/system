@@ -45,15 +45,13 @@ struct memfile_head {
 typedef MEMFILE		memfile ;
 
 EXTERNC_beg
-
-extern int	memfile_open	(memfile *,cchar *,int,mode_t) noex ;
-extern int	memfile_write	(memfile *,cvoid *,int) noex ;
-extern int	memfile_len	(memfile *) noex ;
-extern int	memfile_alloc	(memfile *) noex ;
-extern int	memfile_tell	(memfile *,off_t *) noex ;
-extern int	memfile_getbuf	(memfile *,void *) noex ;
-extern int	memfile_close	(memfile *) noex ;
-
+    extern int	memfile_open	(memfile *,cchar *,int,mode_t) noex ;
+    extern int	memfile_write	(memfile *,cvoid *,int) noex ;
+    extern int	memfile_len	(memfile *) noex ;
+    extern int	memfile_alloc	(memfile *) noex ;
+    extern int	memfile_tell	(memfile *,off_t *) noex ;
+    extern int	memfile_getbuf	(memfile *,void *) noex ;
+    extern int	memfile_close	(memfile *) noex ;
 EXTERNC_end
 
 
