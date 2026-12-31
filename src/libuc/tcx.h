@@ -27,16 +27,14 @@
 
 
 EXTERNC_beg
-
-extern int tcsetown(int,cchar *,uid_t,gid_t,mode_t) noex ;
-extern int tcsetlines(int,int) noex ;
-extern int tcgetlines(int) noex ;
-extern int tcsetws(int,WINSIZE *) noex ;
-extern int tcsetws(int,WINSIZE *) noex ;
-extern int tcsetmesg(int,int) noex ;
-extern int tcsetbiff(int,int) noex ;
-extern int tcpeek(int,char *,int) noex ;
-
+    extern int tcsetown(int,cchar *,uid_t,gid_t,mode_t) noex ;
+    extern int tcsetlines(int,int) noex ;
+    extern int tcgetlines(int) noex ;
+    extern int tcsetws(int,WINSIZE *) noex ;
+    extern int tcsetws(int,WINSIZE *) noex ;
+    extern int tcsetmesg(int,int) noex ;
+    extern int tcsetbiff(int,int) noex ;
+    extern int tcpeek(int,char *,int) noex ;
 EXTERNC_end
 
 
