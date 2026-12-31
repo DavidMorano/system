@@ -27,9 +27,7 @@
 
 
 EXTERNC_beg
-
-extern bool isindomain(cchar *,cchar *) noex ;
-
+    extern bool isindomain(cchar *,cchar *) noex ;
 EXTERNC_end
 
 
