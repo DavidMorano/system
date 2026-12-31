@@ -75,7 +75,7 @@ struct piq : piq_head {
 	    count	(this,piqmem_count) ;
 	    audit	(this,piqmem_audit) ;
 	    finish	(this,piqmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	piq(const piq &) = delete ;
 	piq &operator = (const piq &) = delete ;
@@ -94,14 +94,12 @@ typedef PIQ		piq ;
 typedef PIQ_ENT		piq_ent ;
 
 EXTERNC_beg
-
-extern int piq_start	(piq *) noex ;
-extern int piq_ins	(piq *,void *) noex ;
-extern int piq_rem	(piq *,void *) noex ;
-extern int piq_count	(piq *) noex ;
-extern int piq_audit	(piq *) noex ;
-extern int piq_finish	(piq *) noex ;
-
+    extern int piq_start	(piq *) noex ;
+    extern int piq_ins		(piq *,void *) noex ;
+    extern int piq_rem		(piq *,void *) noex ;
+    extern int piq_count	(piq *) noex ;
+    extern int piq_audit	(piq *) noex ;
+    extern int piq_finish	(piq *) noex ;
 EXTERNC_end
 
 
