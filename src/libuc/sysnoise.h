@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	sysnoise(uchar *,int) noex ;
-
+    extern int	sysnoise(uchar *,int) noex ;
 EXTERNC_end
 
 
