@@ -45,14 +45,12 @@ struct lookaside_head {
 typedef LOOKASIDE	lookaside ;
 
 EXTERNC_beg
-
-extern int lookaside_start	(lookaside *,int,int) noex ;
-extern int lookaside_get	(lookaside *,void *) noex ;
-extern int lookaside_release	(lookaside *,void *) noex ;
-extern int lookaside_count	(lookaside *) noex ;
-extern int lookaside_finish	(lookaside *) noex ;
-extern int lookaside_audit	(lookaside *) noex ;
-
+    extern int lookaside_start	(lookaside *,int,int) noex ;
+    extern int lookaside_get	(lookaside *,void *) noex ;
+    extern int lookaside_release(lookaside *,void *) noex ;
+    extern int lookaside_count	(lookaside *) noex ;
+    extern int lookaside_finish	(lookaside *) noex ;
+    extern int lookaside_audit	(lookaside *) noex ;
 EXTERNC_end
 
 
