@@ -89,13 +89,11 @@ struct dialoptms {
 
 
 EXTERNC_beg
-
-extern int	dialopts(int,int) noex ;
-
+    extern int	dialopts(int,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const dialoptms 		dialoptm ;
+    extern const dialoptms 	dialoptm ;
 #endif /* _cplusplus */
 
 
