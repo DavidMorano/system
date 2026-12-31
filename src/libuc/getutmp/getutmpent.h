@@ -67,20 +67,20 @@ struct utmpentx_head {
 struct utmpentx : utmpentx_head {
     	int get(pid_t) noex ;
 	int operator () (pid_t) noex ;
-} ;
+} ; /* end struct */
 #else
 typedef	UTMPENTX	utmpentx ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int getutmpent	(utmpentx *,pid_t) noex ;
+EXTERNC_end
 
-extern int getutmpent	(utmpentx *,pid_t) noex ;
-
-extern int getutmpid	(char *,int,pid_t) noex ;
-extern int getutmpname	(char *,int,pid_t) noex ;
-extern int getutmpline	(char *,int,pid_t) noex ;
-extern int getutmphost	(char *,int,pid_t) noex ;
-
+EXTERNC_beg
+    extern int getutmpid	(char *,int,pid_t) noex ;
+    extern int getutmpname	(char *,int,pid_t) noex ;
+    extern int getutmpline	(char *,int,pid_t) noex ;
+    extern int getutmphost	(char *,int,pid_t) noex ;
 EXTERNC_end
 
 
