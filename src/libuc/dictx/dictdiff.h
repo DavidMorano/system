@@ -20,7 +20,7 @@
 
 
 EXTERNC_beg
-extern int	dictdiff(int,int) noex ;
+    extern int	dictdiff(int,int) noex ;
 EXTERNC_end
 
 
