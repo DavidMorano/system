@@ -27,9 +27,7 @@
 
 
 EXTERNC_beg
-
-extern bool	isinetaddr(cchar *) noex ;
-
+    extern bool	isinetaddr(cchar *) noex ;
 EXTERNC_end
 
 
