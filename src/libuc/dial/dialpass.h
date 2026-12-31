@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int dialpass(cchar *,int,int) noex ;
-
+    extern int dialpass(cchar *,int,int) noex ;
 EXTERNC_end
 
 
