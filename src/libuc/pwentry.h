@@ -77,45 +77,45 @@ struct pwentry_co {
 	void operator () (pwentry *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
-	operator int () noex ;
+	} ; /* end */
+	operator int	() noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (pwentry_co) */
 struct pwentry : pwentry_head {
 	pwentry_co	start ;
 	pwentry_co	mkextras ;
 	pwentry_co	finish ;
 	pwentry() noex {
-	    start(this,pwentrymem_start) ;
-	    mkextras(this,pwentrymem_mkextras) ;
-	    finish(this,pwentrymem_finish) ;
-	    username = nullptr ;
-	} ;
+	    start	(this,pwentrymem_start) ;
+	    mkextras	(this,pwentrymem_mkextras) ;
+	    finish	(this,pwentrymem_finish) ;
+	    username	= nullptr ;
+	} ; /* end */
 	pwentry(const pwentry &) = delete ;
 	pwentry &operator = (const pwentry &) = delete ;
-	int fieldpw(int,cchar *,int = -1) noex ;
-	int mkcopy(pwentry *,char *,int) noex ;
-	void dtor() noex ;
+	int fieldpw	(int,cchar *,int = -1) noex ;
+	int mkcopy	(pwentry *,char *,int) noex ;
+	void dtor	() noex ;
 	destruct pwentry() {
 	    if (username) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (pwentry) */
 #else	/* __cplusplus */
 typedef PWENTRY		pwentry ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int	pwentry_start	(pwentry *) noex ;
+    extern int	pwentry_finish	(pwentry *) noex ;
+    extern int	pwentry_fieldpw	(pwentry *,int,cchar *,int) noex ;
+    extern int	pwentry_mkextras(pwentry *) noex ;
+    extern int	pwentry_mkcopy	(pwentry *,pwentry *,char *,int) noex ;
+EXTERNC_end
 
-extern int	pwentry_start	(pwentry *) noex ;
-extern int	pwentry_finish	(pwentry *) noex ;
-extern int	pwentry_fieldpw	(pwentry *,int,cchar *,int) noex ;
-extern int	pwentry_mkextras(pwentry *) noex ;
-extern int	pwentry_mkcopy	(pwentry *,pwentry *,char *,int) noex ;
-
-extern int	pwentrybufsize(void) noex ;
-
+EXTERNC_beg
+    extern int	pwentrybufsize(void) noex ;
 EXTERNC_end
 
 
