@@ -28,11 +28,9 @@
 
 
 EXTERNC_beg
-
-extern int	isfdterminal	(int) noex ;
-extern int	isfdsocket	(int) noex ;
-extern int	isfdfsremote	(int) noex ;
-
+    extern int	isfdterminal	(int) noex ;
+    extern int	isfdsocket	(int) noex ;
+    extern int	isfdfsremote	(int) noex ;
 EXTERNC_end
 
 
