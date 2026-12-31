@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	prqotd_open(cchar *,int,int,int) noex ;
-
+    extern int	prqotd_open(cchar *,int,int,int) noex ;
 EXTERNC_end
 
 
