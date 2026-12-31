@@ -73,7 +73,7 @@ struct cq : cq_head {
 	    start	(this,cqmem_start) ;
 	    count	(this,cqmem_count) ;
 	    finish	(this,cqmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	cq(const cq &) = delete ;
 	cq &operator = (const cq &) = delete ;
@@ -94,17 +94,15 @@ typedef CQ		cq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int cq_start	(cq *) noex ;
-extern int cq_finish	(cq *) noex ;
-extern int cq_ins	(cq *,void *) noex ;
-extern int cq_rem	(cq *,void *) noex ;
-extern int cq_unlink	(cq *,void *) noex ;
-extern int cq_count	(cq *) noex ;
-extern int cq_curbegin	(cq *,cq_cur *) noex ;
-extern int cq_curend	(cq *,cq_cur *) noex ;
-extern int cq_curenum	(cq *,cq_cur *,void *) noex ;
-
+    extern int cq_start		(cq *) noex ;
+    extern int cq_finish	(cq *) noex ;
+    extern int cq_ins		(cq *,void *) noex ;
+    extern int cq_rem		(cq *,void *) noex ;
+    extern int cq_unlink	(cq *,void *) noex ;
+    extern int cq_count		(cq *) noex ;
+    extern int cq_curbegin	(cq *,cq_cur *) noex ;
+    extern int cq_curend	(cq *,cq_cur *) noex ;
+    extern int cq_curenum	(cq *,cq_cur *,void *) noex ;
 EXTERNC_end
 
 
