@@ -24,7 +24,7 @@
 
 	Description:
 	This subroutine counts the occurences of a specified character
-	in a string.
+	in a counted c-string.
 
 	Synopsis:
 	int nchr(cchar *sp,int sl,int sch) noex
@@ -102,7 +102,7 @@ int nchr(cchar *sp,int sl,int sch) noex {
 	            n += 1 ;
 	            sl -= intconv((tp + 1) - sp) ;
 	            sp = (tp + 1) ;
-	        } /* end while */
+	        } /* end for */
 	    } else {
 	        while (sl-- && sp[0]) {
 	           cint	ch = mkchar(sp[0]) ;
