@@ -35,9 +35,7 @@
 
 
 EXTERNC_beg
-
-extern int	opendefstds(int) noex ;
-
+    extern int	opendefstds(int) noex ;
 EXTERNC_end
 
 
