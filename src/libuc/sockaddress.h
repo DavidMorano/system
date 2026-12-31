@@ -122,22 +122,21 @@ typedef SOCKADDRESS	sockaddress ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int sockaddress_start	(sockaddress *,int,cvoid *,int,uint) noex ;
-extern int sockaddress_getlen	(sockaddress *) noex ;
-extern int sockaddress_getaddrlen(sockaddress *) noex ;
-extern int sockaddress_gethex	(sockaddress *,char *,int) noex ;
-extern int sockaddress_getaf	(sockaddress *) noex ;
-extern int sockaddress_getport	(sockaddress *) noex ;
-extern int sockaddress_getflow	(sockaddress *,uint *) noex ;
-extern int sockaddress_getaddr	(sockaddress *,void *,int) noex ;
-extern int sockaddress_getscope	(sockaddress *,uint *) noex ;
-extern int sockaddress_getextra	(sockaddress *,uint *) noex ;
-extern int sockaddress_putaf	(sockaddress *,int) noex ;
-extern int sockaddress_putport	(sockaddress *,int) noex ;
-extern int sockaddress_putaddr	(sockaddress *,cvoid *) noex ;
-extern int sockaddress_finish	(sockaddress *) noex ;
-
+    extern int sockaddress_start	(sockaddress *,int,cvoid *,
+	    					int,uint) noex ;
+    extern int sockaddress_getlen	(sockaddress *) noex ;
+    extern int sockaddress_getaddrlen	(sockaddress *) noex ;
+    extern int sockaddress_gethex	(sockaddress *,char *,int) noex ;
+    extern int sockaddress_getaf	(sockaddress *) noex ;
+    extern int sockaddress_getport	(sockaddress *) noex ;
+    extern int sockaddress_getflow	(sockaddress *,uint *) noex ;
+    extern int sockaddress_getaddr	(sockaddress *,void *,int) noex ;
+    extern int sockaddress_getscope	(sockaddress *,uint *) noex ;
+    extern int sockaddress_getextra	(sockaddress *,uint *) noex ;
+    extern int sockaddress_putaf	(sockaddress *,int) noex ;
+    extern int sockaddress_putport	(sockaddress *,int) noex ;
+    extern int sockaddress_putaddr	(sockaddress *,cvoid *) noex ;
+    extern int sockaddress_finish	(sockaddress *) noex ;
 EXTERNC_end
 
 
