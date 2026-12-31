@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	opensys_banner(cchar *,int,mode_t) noex ;
-
+    extern int	opensys_banner(cchar *,int,mode_t) noex ;
 EXTERNC_end
 
 
