@@ -64,11 +64,11 @@ struct gecos_co {
 	void operator () (gecos *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (gecos_co) */
 struct gecos : gecos_head {
 	gecos_co	finish ;
@@ -86,19 +86,17 @@ struct gecos : gecos_head {
 	destruct gecos() {
 	    cchar *p = vals[gecosval_realname].vp ;
 	    if (p) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (gecos) */
 #else	/* __cplusplus */
 typedef GECOS		gecos ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	gecos_start	(gecos *,cchar *,int) noex ;
-extern int	gecos_compose	(gecos *,char *,int) noex ;
-extern int	gecos_getval	(gecos *,int,cchar **) noex ;
-extern int	gecos_finish	(gecos *) noex ;
-
+    extern int	gecos_start	(gecos *,cchar *,int) noex ;
+    extern int	gecos_compose	(gecos *,char *,int) noex ;
+    extern int	gecos_getval	(gecos *,int,cchar **) noex ;
+    extern int	gecos_finish	(gecos *) noex ;
 EXTERNC_end
 
 
