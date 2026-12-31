@@ -28,10 +28,8 @@
 
 
 EXTERNC_beg
-
-extern int ndig		(double *,int)		noex ;
-extern int ndigmax	(double *,int,int)	noex ;
-
+    extern int ndig	(double *,int)		noex ;
+    extern int ndigmax	(double *,int,int)	noex ;
 EXTERNC_end
 
 
