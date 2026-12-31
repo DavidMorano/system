@@ -94,13 +94,11 @@ typedef FBLINER		fbliner ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int fbliner_start	(fbliner *,filer *,off_t,int) noex ;
-extern int fbliner_getln	(fbliner *,cchar **) noex ;
-extern int fbliner_done		(fbliner *) noex ;
-extern int fbliner_adv		(fbliner *,int) noex ;
-extern int fbliner_finish	(fbliner *) noex ;
-
+    extern int fbliner_start	(fbliner *,filer *,off_t,int) noex ;
+    extern int fbliner_getln	(fbliner *,cchar **) noex ;
+    extern int fbliner_done	(fbliner *) noex ;
+    extern int fbliner_adv	(fbliner *,int) noex ;
+    extern int fbliner_finish	(fbliner *) noex ;
 EXTERNC_end
 
 
