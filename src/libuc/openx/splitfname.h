@@ -46,9 +46,7 @@ typedef SPLITFNAME	splitfname ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	splitfname_split(splitfname *,cchar *,int) noex ;
-
+    extern int	splitfname_split(splitfname *,cchar *,int) noex ;
 EXTERNC_end
 
 
