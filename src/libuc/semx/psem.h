@@ -98,7 +98,7 @@ struct psem : psem_head {
 	    post	(this,psemmem_post) ;
 	    count	(this,psemmem_count) ;
 	    destroy	(this,psemmem_destroy) ;
-	    subobj = nullptr ;
+	    subobj	= nullptr ;
 	} ; /* end ctor */
 	psem(const psem &) = delete ;
 	psem &operator = (const psem &) = delete ;
@@ -113,15 +113,13 @@ typedef PSEM		psem ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	psem_create	(psem *,int,int) noex ;
-extern int	psem_destroy	(psem *) noex ;
-extern int	psem_wait	(psem *) noex ;
-extern int	psem_waiter	(psem *,int) noex ;
-extern int	psem_trywait	(psem *) noex ;
-extern int	psem_post	(psem *) noex ;
-extern int	psem_count	(psem *) noex ;
-
+    extern int	psem_create	(psem *,int,int) noex ;
+    extern int	psem_destroy	(psem *) noex ;
+    extern int	psem_wait	(psem *) noex ;
+    extern int	psem_waiter	(psem *,int) noex ;
+    extern int	psem_trywait	(psem *) noex ;
+    extern int	psem_post	(psem *) noex ;
+    extern int	psem_count	(psem *) noex ;
 EXTERNC_end
 
 
