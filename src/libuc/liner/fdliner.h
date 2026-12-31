@@ -73,11 +73,11 @@ struct fdliner_co {
 	void operator () (fdliner *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	int operator () (int = 0) noex ;
 	operator int () noex {
 	    return operator () () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (fdliner_co) */
 struct fdliner : fdliner_head {
 	fdliner_co	done ;
@@ -96,7 +96,7 @@ struct fdliner : fdliner_head {
 	void dtor() noex ;
 	destruct fdliner() {
 	    if (fbp) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (fdliner) */
 #else	/* __cplusplus */
 typedef FDLINER		fdliner ;
@@ -105,13 +105,11 @@ typedef FDLINER		fdliner ;
 typedef FDLINER_FL	fdliner_fl ;
 
 EXTERNC_beg
-
-extern int fdliner_start	(fdliner *,int,off_t,int) noex ;
-extern int fdliner_getln	(fdliner *,cchar **) noex ;
-extern int fdliner_done		(fdliner *) noex ;
-extern int fdliner_adv		(fdliner *,int) noex ;
-extern int fdliner_finish	(fdliner *) noex ;
-
+    extern int fdliner_start	(fdliner *,int,off_t,int) noex ;
+    extern int fdliner_getln	(fdliner *,cchar **) noex ;
+    extern int fdliner_done	(fdliner *) noex ;
+    extern int fdliner_adv	(fdliner *,int) noex ;
+    extern int fdliner_finish	(fdliner *) noex ;
 EXTERNC_end
 
 
