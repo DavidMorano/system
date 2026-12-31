@@ -82,7 +82,7 @@ struct epsem : csem {
 	    post	(this,epsemmem_post) ;
 	    count	(this,epsemmem_count) ;
 	    destroy	(this,epsemmem_destroy) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	epsem(const epsem &) = delete ;
 	epsem &operator = (const epsem &) = delete ;
@@ -98,15 +98,13 @@ typedef EPSEM		epsem ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	epsem_create	(epsem *,int,int) noex ;
-extern int	epsem_destroy	(epsem *) noex ;
-extern int	epsem_wait	(epsem *) noex ;
-extern int	epsem_waiter	(epsem *,int) noex ;
-extern int	epsem_trywait	(epsem *) noex ;
-extern int	epsem_post	(epsem *) noex ;
-extern int	epsem_count	(epsem *) noex ;
-
+    extern int	epsem_create	(epsem *,int,int) noex ;
+    extern int	epsem_destroy	(epsem *) noex ;
+    extern int	epsem_wait	(epsem *) noex ;
+    extern int	epsem_waiter	(epsem *,int) noex ;
+    extern int	epsem_trywait	(epsem *) noex ;
+    extern int	epsem_post	(epsem *) noex ;
+    extern int	epsem_count	(epsem *) noex ;
 EXTERNC_end
 
 
