@@ -39,11 +39,9 @@
 
 
 EXTERNC_beg
-
-extern bool	ismmclass_7bit	(int) noex ;
-extern bool	ismmclass_8bit	(int) noex ;
-extern bool	ismmclass_binary(int) noex ;
-
+    extern bool	ismmclass_7bit	(int) noex ;
+    extern bool	ismmclass_8bit	(int) noex ;
+    extern bool	ismmclass_binary(int) noex ;
 EXTERNC_end
 
 
