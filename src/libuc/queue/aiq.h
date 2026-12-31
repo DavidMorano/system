@@ -74,7 +74,7 @@ struct aiq : aiq_head {
 	    start	(this,aiqmem_start) ;
 	    count	(this,aiqmem_count) ;
 	    finish	(this,aiqmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	aiq(const aiq &) = delete ;
 	aiq &operator = (const aiq &) = delete ;
@@ -82,8 +82,8 @@ struct aiq : aiq_head {
 	int inshead	(aiq_ent *) noex ;
 	int rem		(aiq_ent **) noex ;
 	int remtail	(aiq_ent **) noex ;
-	void dtor() noex ;
-	operator int () noex ;
+	void dtor	() noex ;
+	operator int	() noex ;
 	destruct aiq() {
 	    if (magval) dtor() ;
 	} ; /* end dtor (aiq) */
@@ -93,15 +93,13 @@ typedef AIQ		aiq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int aiq_start	(aiq *,int) noex ;
-extern int aiq_finish	(aiq *) noex ;
-extern int aiq_ins	(aiq *,aiq_ent *) noex ;
-extern int aiq_inshead	(aiq *,aiq_ent *) noex ;
-extern int aiq_rem	(aiq *,aiq_ent **) noex ;
-extern int aiq_remtail	(aiq *,aiq_ent **) noex ;
-extern int aiq_count	(aiq *) noex ;
-
+    extern int aiq_start	(aiq *,int) noex ;
+    extern int aiq_finish	(aiq *) noex ;
+    extern int aiq_ins		(aiq *,aiq_ent *) noex ;
+    extern int aiq_inshead	(aiq *,aiq_ent *) noex ;
+    extern int aiq_rem		(aiq *,aiq_ent **) noex ;
+    extern int aiq_remtail	(aiq *,aiq_ent **) noex ;
+    extern int aiq_count	(aiq *) noex ;
 EXTERNC_end
 
 
