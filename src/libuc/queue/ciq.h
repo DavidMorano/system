@@ -67,7 +67,7 @@ struct ciq : ciq_head {
 	    count	(this,ciqmem_count) ;
 	    audit	(this,ciqmem_audit) ;
 	    finish	(this,ciqmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	ciq(const ciq &) = delete ;
 	ciq &operator = (const ciq &) = delete ;
@@ -87,17 +87,15 @@ typedef CIQ		ciq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int ciq_start	(ciq *) noex ;
-extern int ciq_ins	(ciq *,void *) noex ;
-extern int ciq_rem	(ciq *,void *) noex ;
-extern int ciq_gettail	(ciq *,void *) noex ;
-extern int ciq_remtail	(ciq *,void *) noex ;
-extern int ciq_rement	(ciq *,void *) noex ;
-extern int ciq_count	(ciq *) noex ;
-extern int ciq_audit	(ciq *) noex ;
-extern int ciq_finish	(ciq *) noex ;
-
+    extern int ciq_start	(ciq *) noex ;
+    extern int ciq_ins		(ciq *,void *) noex ;
+    extern int ciq_rem		(ciq *,void *) noex ;
+    extern int ciq_gettail	(ciq *,void *) noex ;
+    extern int ciq_remtail	(ciq *,void *) noex ;
+    extern int ciq_rement	(ciq *,void *) noex ;
+    extern int ciq_count	(ciq *) noex ;
+    extern int ciq_audit	(ciq *) noex ;
+    extern int ciq_finish	(ciq *) noex ;
 EXTERNC_end
 
 
