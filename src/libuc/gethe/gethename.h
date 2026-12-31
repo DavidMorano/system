@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	gethename(ucentho *,char *,int,cchar *) noex ;
-
+    extern int	gethename(ucentho *,char *,int,cchar *) noex ;
 EXTERNC_end
 
 
