@@ -60,11 +60,11 @@ struct dirlist_co {
 	void operator () (dirlist *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (dirlist_co) */
 struct dirlist : dirlist_head {
 	dirlist_co	start ;
@@ -95,7 +95,7 @@ struct dirlist : dirlist_head {
 	operator int () noex ;
 	destruct dirlist() {
 	    if (magval) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (dirlist) */
 #else	/* __cplusplus */
 typedef DIRLIST		dirlist ;
@@ -103,22 +103,20 @@ typedef DIRLIST		dirlist ;
 
 
 EXTERNC_beg
-
-extern int dirlist_start	(dirlist *) noex ;
-extern int dirlist_semi		(dirlist *) noex ;
-extern int dirlist_add		(dirlist *,cchar *,int) noex ;
-extern int dirlist_adds		(dirlist *,cchar *,int) noex ;
-extern int dirlist_count	(dirlist *) noex ;
-extern int dirlist_strsize	(dirlist *) noex ;
-extern int dirlist_curbegin	(dirlist *,dirlist_cur *) noex ;
-extern int dirlist_curend	(dirlist *,dirlist_cur *) noex ;
-extern int dirlist_curenum	(dirlist *,dirlist_cur *,char *,int) noex ;
-extern int dirlist_curget	(dirlist *,dirlist_cur *,cchar **) noex ;
-extern int dirlist_join		(dirlist *) noex ;
-extern int dirlist_joinsize	(dirlist *) noex ;
-extern int dirlist_joinmk	(dirlist *,char *,int) noex ;
-extern int dirlist_finish	(dirlist *) noex ;
-
+    extern int dirlist_start	(dirlist *) noex ;
+    extern int dirlist_semi	(dirlist *) noex ;
+    extern int dirlist_add	(dirlist *,cchar *,int) noex ;
+    extern int dirlist_adds	(dirlist *,cchar *,int) noex ;
+    extern int dirlist_count	(dirlist *) noex ;
+    extern int dirlist_strsize	(dirlist *) noex ;
+    extern int dirlist_curbegin	(dirlist *,dirlist_cur *) noex ;
+    extern int dirlist_curend	(dirlist *,dirlist_cur *) noex ;
+    extern int dirlist_curenum	(dirlist *,dirlist_cur *,char *,int) noex ;
+    extern int dirlist_curget	(dirlist *,dirlist_cur *,cchar **) noex ;
+    extern int dirlist_join	(dirlist *) noex ;
+    extern int dirlist_joinsize	(dirlist *) noex ;
+    extern int dirlist_joinmk	(dirlist *,char *,int) noex ;
+    extern int dirlist_finish	(dirlist *) noex ;
 EXTERNC_end
 
 
