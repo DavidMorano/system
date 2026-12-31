@@ -29,9 +29,7 @@
 
 
 EXTERNC_beg
-
-extern bool	iswcwhite(wchar_t) noex ;
-
+    extern bool	iswcwhite(wchar_t) noex ;
 EXTERNC_end
 
 
