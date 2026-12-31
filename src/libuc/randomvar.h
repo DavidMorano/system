@@ -86,7 +86,7 @@ struct randomvar_co {
 	    op = p ;
 	    w = m ;
 	} ; /* end */
-	operator int () noex ;
+	operator int	() noex ;
 	int operator () () noex { 
 	    return operator int () ;
 	} ; /* end */
@@ -126,36 +126,32 @@ typedef RANDOMVAR	randomvar ;
 typedef RANDOMVAR_FL	randomvar_fl ;
 
 EXTERNC_beg
-
-extern int randomvar_start	(randomvar *,int,uint) noex ;
-extern int randomvar_stateload	(randomvar *,cchar *,int) noex ;
-extern int randomvar_statesave	(randomvar *,char *,int) noex ;
-extern int randomvar_setpoly	(randomvar *,int,int) noex ;
-extern int randomvar_addnoise	(randomvar *,cvoid *,int) noex ;
-extern int randomvar_getlong	(randomvar *,long *) noex ;
-extern int randomvar_getulong	(randomvar *,ulong *) noex ;
-extern int randomvar_getint	(randomvar *,int *) noex ;
-extern int randomvar_getuint	(randomvar *,uint *) noex ;
-extern int randomvar_get	(randomvar *,void *,int) noex ;
-extern int randomvar_finish	(randomvar *) noex ;
-
+    extern int randomvar_start		(randomvar *,int,uint) noex ;
+    extern int randomvar_stateload	(randomvar *,cchar *,int) noex ;
+    extern int randomvar_statesave	(randomvar *,char *,int) noex ;
+    extern int randomvar_setpoly	(randomvar *,int,int) noex ;
+    extern int randomvar_addnoise	(randomvar *,cvoid *,int) noex ;
+    extern int randomvar_getlong	(randomvar *,long *) noex ;
+    extern int randomvar_getulong	(randomvar *,ulong *) noex ;
+    extern int randomvar_getint		(randomvar *,int *) noex ;
+    extern int randomvar_getuint	(randomvar *,uint *) noex ;
+    extern int randomvar_get		(randomvar *,void *,int) noex ;
+    extern int randomvar_finish		(randomvar *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline int randomvar_get(randomvar *op,int *p) noex {
+    inline int randomvar_get(randomvar *op,int *p) noex {
 	return randomvar_getint(op,p) ;
-} /* end */
-inline int randomvar_get(randomvar *op,long *p) noex {
+    } /* end */
+    inline int randomvar_get(randomvar *op,long *p) noex {
 	return randomvar_getlong(op,p) ;
-} /* end */
-inline int randomvar_get(randomvar *op,uint *p) noex {
+    } /* end */
+    inline int randomvar_get(randomvar *op,uint *p) noex {
 	return randomvar_getuint(op,p) ;
-} /* end */
-inline int randomvar_get(randomvar *op,ulong *p) noex {
+    } /* end */
+    inline int randomvar_get(randomvar *op,ulong *p) noex {
 	return randomvar_getulong(op,p) ;
-} /* end */
-
+    } /* end */
 #endif /* __cplusplus */
 
 
