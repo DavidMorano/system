@@ -35,9 +35,7 @@
 
 
 EXTERNC_beg
-
-extern int sigevent_load(SIGEVENT *,int,int,int) noex ;
-
+    extern int sigevent_load(SIGEVENT *,int,int,int) noex ;
 EXTERNC_end
 
 
