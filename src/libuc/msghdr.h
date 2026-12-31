@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	msghdr_sz(MSGHDR *) noex ;
-
+    extern int	msghdr_sz(MSGHDR *) noex ;
 EXTERNC_end
 
 
