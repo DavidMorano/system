@@ -59,25 +59,23 @@ typedef RECIP_FL	recip_fl ;
 typedef RECIP_ENT	recip_ent ;
 
 EXTERNC_beg
-
-extern int	recip_start		(recip *,cchar *,int) noex ;
-extern int	recip_get		(recip *,cchar **) noex ;
-extern int	recip_setuser		(recip *,uid_t) noex ;
-extern int	recip_setname		(recip *,cchar *,int) noex ;
-extern int	recip_setmailspool	(recip *,cchar *,int) noex ;
-extern int	recip_mbo		(recip *,int) noex ;
-extern int	recip_ds		(recip *,int) noex ;
-extern int	recip_mo		(recip *,int,int) noex ;
-extern int	recip_match		(recip *,cchar *,int) noex ;
-extern int	recip_getmbo		(recip *) noex ;
-extern int	recip_getmo		(recip *,int,int *) noex ;
-extern int	recip_getname		(recip *,cchar **) noex ;
-extern int	recip_getmailspool	(recip *,cchar **) noex ;
-extern int	recip_getuser		(recip *,uid_t *) noex ;
-extern int	recip_isuser		(recip *) noex ;
-extern int	recip_copyparts		(recip *,int,int) noex ;
-extern int	recip_finish		(recip *) noex ;
-
+    extern int	recip_start		(recip *,cchar *,int) noex ;
+    extern int	recip_get		(recip *,cchar **) noex ;
+    extern int	recip_setuser		(recip *,uid_t) noex ;
+    extern int	recip_setname		(recip *,cchar *,int) noex ;
+    extern int	recip_setmailspool	(recip *,cchar *,int) noex ;
+    extern int	recip_mbo		(recip *,int) noex ;
+    extern int	recip_ds		(recip *,int) noex ;
+    extern int	recip_mo		(recip *,int,int) noex ;
+    extern int	recip_match		(recip *,cchar *,int) noex ;
+    extern int	recip_getmbo		(recip *) noex ;
+    extern int	recip_getmo		(recip *,int,int *) noex ;
+    extern int	recip_getname		(recip *,cchar **) noex ;
+    extern int	recip_getmailspool	(recip *,cchar **) noex ;
+    extern int	recip_getuser		(recip *,uid_t *) noex ;
+    extern int	recip_isuser		(recip *) noex ;
+    extern int	recip_copyparts		(recip *,int,int) noex ;
+    extern int	recip_finish		(recip *) noex ;
 EXTERNC_end
 
 
