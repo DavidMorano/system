@@ -38,39 +38,37 @@ struct outbuf_co {
 	void operator () (outbuf *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
-	operator int () noex ;
+	} ; /* end */
+	operator int	() noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (outbuf_co) */
 struct outbuf : outbuf_head {
 	outbuf_co	finish ;
 	outbuf() noex {
 	    finish	(this,outbufmem_finish) ;
-	    obuf = nullptr ;
-	    falloc = false ;
+	    obuf	= nullptr ;
+	    falloc	= false ;
 	} ; /* end ctor */
 	outbuf(const outbuf &) = delete ;
 	outbuf &operator = (const outbuf &) = delete ;
-	int start(char *,int = -1) noex ;
-	int get(cchar **) noex ;
-	void dtor() noex ;
-	operator int () noex ;
+	int start	(char *,int = -1) noex ;
+	int get		(cchar **) noex ;
+	void dtor	() noex ;
+	operator int 	() noex ;
 	destruct outbuf() {
 	    if (obuf || falloc) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (outbuf) */
 #else	/* __cplusplus */
 typedef OUTBUF		outbuf ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	outbuf_start	(outbuf *,char *,int) noex ;
-extern int	outbuf_get	(outbuf *,cchar **) noex ;
-extern int	outbuf_finish	(outbuf *) noex ;
-
+    extern int	outbuf_start	(outbuf *,char *,int) noex ;
+    extern int	outbuf_get	(outbuf *,cchar **) noex ;
+    extern int	outbuf_finish	(outbuf *) noex ;
 EXTERNC_end
 
 
