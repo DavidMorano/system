@@ -25,10 +25,8 @@
 
 
 EXTERNC_beg
-
-extern int openshmtmpx	(mode_t) noex ;
-extern int openshmtmp	(char *,int,mode_t) noex ;
-
+    extern int openshmtmpx	(mode_t) noex ;
+    extern int openshmtmp	(char *,int,mode_t) noex ;
 EXTERNC_end
 
 
