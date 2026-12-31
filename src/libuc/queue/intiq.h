@@ -73,7 +73,7 @@ struct intiq : intiq_head {
 	    start	(this,intiqmem_start) ;
 	    count	(this,intiqmem_count) ;
 	    finish	(this,intiqmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	} ; /* end ctor */
 	intiq(const intiq &) = delete ;
 	intiq &operator = (const intiq &) = delete ;
@@ -90,13 +90,11 @@ typedef INTIQ		intiq ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	intiq_start	(intiq *) noex ;
-extern int	intiq_ins	(intiq *,int) noex ;
-extern int	intiq_rem	(intiq *,int *) noex ;
-extern int	intiq_count	(intiq *) noex ;
-extern int	intiq_finish	(intiq *) noex ;
-
+    extern int	intiq_start	(intiq *) noex ;
+    extern int	intiq_ins	(intiq *,int) noex ;
+    extern int	intiq_rem	(intiq *,int *) noex ;
+    extern int	intiq_count	(intiq *) noex ;
+    extern int	intiq_finish	(intiq *) noex ;
 EXTERNC_end
 
 
