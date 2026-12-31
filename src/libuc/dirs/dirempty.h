@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int dirempty(cchar *) noex ;
-
+    extern int dirempty(cchar *) noex ;
 EXTERNC_end
 
 
