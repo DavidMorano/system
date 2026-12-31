@@ -47,14 +47,14 @@
 
 
 EXTERNC_beg
-extern int	digval(int) noex ;	/* <- base 64 */
+    extern int	digval(int) noex ;	/* <- base 64 */
 EXTERNC_end
 
 EXTERNC_beg
-extern int	digvalbin(int) noex ;	/* <- base 2 */
-extern int	digvaloct(int) noex ;	/* <- base 8 */
-extern int	digvaldec(int) noex ;	/* <- base 10 */
-extern int	digvalhex(int) noex ;	/* <- base 16 */
+    extern int	digvalbin(int) noex ;	/* <- base 2 */
+    extern int	digvaloct(int) noex ;	/* <- base 8 */
+    extern int	digvaldec(int) noex ;	/* <- base 10 */
+    extern int	digvalhex(int) noex ;	/* <- base 16 */
 EXTERNC_end
 
 
