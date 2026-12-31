@@ -27,9 +27,7 @@
 
 
 EXTERNC_beg
-
-extern int	randlc(int) noex ;
-
+    extern int	randlc(int) noex ;
 EXTERNC_end
 
 
