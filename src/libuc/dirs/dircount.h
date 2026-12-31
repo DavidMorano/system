@@ -18,9 +18,7 @@
 
 
 EXTERNC_beg
-
-extern int	dircount(cchar *) noex ;
-
+    extern int	dircount(cchar *) noex ;
 EXTERNC_end
 
 
