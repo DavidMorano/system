@@ -36,15 +36,13 @@ struct thrcomm_head {
 typedef THRCOMM		thrcomm ;
 
 EXTERNC_beg
-
-extern int	thrcomm_start(thrcomm *,int) noex ;
-extern int	thrcomm_cmdsend(thrcomm *,int,int) noex ;
-extern int	thrcomm_cmdrecv(thrcomm *,int) noex ;
-extern int	thrcomm_rspsend(thrcomm *,int,int) noex ;
-extern int	thrcomm_rsprecv(thrcomm *,int) noex ;
-extern int	thrcomm_exiting(thrcomm *) noex ;
-extern int	thrcomm_finish(thrcomm *) noex ;
-
+    extern int	thrcomm_start(thrcomm *,int) noex ;
+    extern int	thrcomm_cmdsend(thrcomm *,int,int) noex ;
+    extern int	thrcomm_cmdrecv(thrcomm *,int) noex ;
+    extern int	thrcomm_rspsend(thrcomm *,int,int) noex ;
+    extern int	thrcomm_rsprecv(thrcomm *,int) noex ;
+    extern int	thrcomm_exiting(thrcomm *) noex ;
+    extern int	thrcomm_finish(thrcomm *) noex ;
 EXTERNC_end
 
 
