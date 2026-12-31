@@ -27,17 +27,18 @@
 
 
 EXTERNC_beg
+    extern bool isNotPresent	(int) noex ;
+    extern bool isNotAccess	(int) noex ;
+    extern bool isNotValid	(int) noex ;
+    extern bool isNotLib	(int) noex ;
+    extern bool isNotTerm	(int) noex ;
+    extern bool isNotSupport	(int) noex ;
+EXTERNC_end
 
-extern bool isNotPresent	(int) noex ;
-extern bool isNotAccess		(int) noex ;
-extern bool isNotValid		(int) noex ;
-extern bool isNotLib		(int) noex ;
-extern bool isNotTerm		(int) noex ;
-extern bool isNotSupport	(int) noex ;
-local inline bool isInvalid	(int rs) noex {
+EXTERNC_beg
+    local inline bool isInvalid	(int rs) noex {
 	return isNotValid(rs) ;
-} /* end */
-
+    } /* end */
 EXTERNC_end
 
 
