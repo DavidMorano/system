@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	mkdirs(cchar *,mode_t) noex ;
-
+    extern int	mkdirs(cchar *,mode_t) noex ;
 EXTERNC_end
 
 
