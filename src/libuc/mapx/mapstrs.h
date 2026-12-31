@@ -34,14 +34,12 @@ struct mapstrs_head {
 typedef MAPSTRS		mapstrs ;
 
 EXTERNC_beg
-
-extern int mapstrs_start	(mapstrs *,int) noex ;
-extern int mapstrs_add		(mapstrs *,cchar *,int,cchar *,int) noex ;
-extern int mapstrs_delkey	(mapstrs *,cchar *,int) noex ;
-extern int mapstrs_present	(mapstrs *,cchar *,int,cchar **) noex ;
-extern int mapstrs_count	(mapstrs *) noex ;
-extern int mapstrs_finish	(mapstrs *) noex ;
-
+    extern int mapstrs_start	(mapstrs *,int) noex ;
+    extern int mapstrs_add	(mapstrs *,cchar *,int,cchar *,int) noex ;
+    extern int mapstrs_delkey	(mapstrs *,cchar *,int) noex ;
+    extern int mapstrs_present	(mapstrs *,cchar *,int,cchar **) noex ;
+    extern int mapstrs_count	(mapstrs *) noex ;
+    extern int mapstrs_finish	(mapstrs *) noex ;
 EXTERNC_end
 
 
