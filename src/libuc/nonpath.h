@@ -36,9 +36,7 @@ enum nonpaths {
 
 
 EXTERNC_beg
-
-extern int	nonpath(cchar *,int) noex ;
-
+    extern int	nonpath(cchar *,int) noex ;
 EXTERNC_end
 
 extern cchar	nonpathchs[nonpath_overlast + 1] ;
