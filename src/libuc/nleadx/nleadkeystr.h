@@ -27,7 +27,7 @@
 
 
 EXTERNC_beg
-extern int nleadkeystr(cchar *,cchar *,int) noex ;
+    extern int nleadkeystr(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
 
