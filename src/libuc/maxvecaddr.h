@@ -28,9 +28,7 @@
 
 
 EXTERNC_beg
-
-extern cchar	*maxvecaddr(mainv) noex ;
-
+    extern cchar	*maxvecaddr(mainv) noex ;
 EXTERNC_end
 
 
