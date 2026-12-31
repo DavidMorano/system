@@ -57,34 +57,33 @@ struct posname_co {
 	void operator () (posname *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (posname_co) */
 struct posname : posname_head {
 	posname_co	finish ;
 	posname() noex {
-	    finish(this,posnamemem_finish) ;
-	} ;
+	    finish	(this,posnamemem_finish) ;
+	    as		= nullptr ;
+	} ; /* end */
 	posname(const posname &) = delete ;
 	posname &operator = (const posname &) = delete ;
-	int start(cchar *sp,int sl,cchar **) noex ;
-	void dtor() noex ;
+	int start	(cchar *sp,int sl,cchar **) noex ;
+	void dtor	() noex ;
 	destruct posname() {
 	    if (as) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (posname) */
 #else /* __cplusplus */
 typedef POSNAME		posname ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	posname_start(posname *,cchar *,int,cchar **) noex ;
-extern int	posname_finish(posname *) noex ;
-
+    extern int	posname_start(posname *,cchar *,int,cchar **) noex ;
+    extern int	posname_finish(posname *) noex ;
 EXTERNC_end
 
 
