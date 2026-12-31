@@ -32,15 +32,15 @@ enum fmtopts {
 } ; /* end enum (fmtopts) */
 
 #ifdef	__cplusplus
-
-struct fmtoptms {
+    struct fmtoptms {
 	static constexpr int	clean	= (1 << fmtopt_clean) ;
 	static constexpr int	nooverr	= (1 << fmtopt_nooverr) ;
 	static constexpr int	minfill	= (1 << fmtopt_minfill) ;
-} ; /* end struct (fmtoptms) */
+    } ; /* end struct (fmtoptms) */
+#endif /* __cplusplus */
 
-extern const fmtoptms	fmtoptm ;
-
+#ifdef	__cplusplus
+    extern const fmtoptms	fmtoptm ;
 #endif /* __cplusplus */
 
 #define	FMTOPT_OCLEAN		(1 << fmtopt_clean)
