@@ -203,25 +203,23 @@ struct arginfo {
 } ; /* end struct */
 
 EXTERNC_beg
-
-extern int proginfo_start(PROGINFO *,cchar **,cchar *,cchar *) noex ;
-extern int proginfo_setentry(PROGINFO *,cchar **,cchar *,int) noex ;
-extern int proginfo_setversion(PROGINFO *,cchar *) noex ;
-extern int proginfo_setbanner(PROGINFO *,cchar *) noex ;
-extern int proginfo_setsearchname(PROGINFO *,cchar *,cchar *) noex ;
-extern int proginfo_setprogname(PROGINFO *,cchar *) noex ;
-extern int proginfo_setexecname(PROGINFO *,cchar *) noex ;
-extern int proginfo_setprogroot(PROGINFO *,cchar *,int) noex ;
-extern int proginfo_pwd(PROGINFO *) noex ;
-extern int proginfo_rootname(PROGINFO *) noex ;
-extern int proginfo_progdname(PROGINFO *) noex ;
-extern int proginfo_progename(PROGINFO *) noex ;
-extern int proginfo_nodename(PROGINFO *) noex ;
-extern int proginfo_getpwd(PROGINFO *,char *,int) noex ;
-extern int proginfo_getename(PROGINFO *,char *,int) noex ;
-extern int proginfo_getenv(PROGINFO *,cchar *,int,cchar **) noex ;
-extern int proginfo_finish(PROGINFO *) noex ;
-
+    extern int proginfo_start(PROGINFO *,cchar **,cchar *,cchar *) noex ;
+    extern int proginfo_setentry(PROGINFO *,cchar **,cchar *,int) noex ;
+    extern int proginfo_setversion(PROGINFO *,cchar *) noex ;
+    extern int proginfo_setbanner(PROGINFO *,cchar *) noex ;
+    extern int proginfo_setsearchname(PROGINFO *,cchar *,cchar *) noex ;
+    extern int proginfo_setprogname(PROGINFO *,cchar *) noex ;
+    extern int proginfo_setexecname(PROGINFO *,cchar *) noex ;
+    extern int proginfo_setprogroot(PROGINFO *,cchar *,int) noex ;
+    extern int proginfo_pwd(PROGINFO *) noex ;
+    extern int proginfo_rootname(PROGINFO *) noex ;
+    extern int proginfo_progdname(PROGINFO *) noex ;
+    extern int proginfo_progename(PROGINFO *) noex ;
+    extern int proginfo_nodename(PROGINFO *) noex ;
+    extern int proginfo_getpwd(PROGINFO *,char *,int) noex ;
+    extern int proginfo_getename(PROGINFO *,char *,int) noex ;
+    extern int proginfo_getenv(PROGINFO *,cchar *,int,cchar **) noex ;
+    extern int proginfo_finish(PROGINFO *) noex ;
 EXTERNC_end
 
 
