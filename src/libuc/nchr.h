@@ -28,9 +28,7 @@
 
 
 EXTERNC_beg
-
-extern int	nchr(cchar *,int,int) noex ;
-
+    extern int	nchr(cchar *,int,int) noex ;
 EXTERNC_end
 
 
