@@ -34,14 +34,12 @@ struct isaccmoder {
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern bool	isaccmode_readable(int) noex ;
-extern bool	isaccmode_writable(int) noex ;
-
+    extern bool	isaccmode_readable(int) noex ;
+    extern bool	isaccmode_writable(int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern isaccmoder	isaccmode ;
+    extern isaccmoder	isaccmode ;
 #endif /* __cplusplus */
 
 
