@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	lockfile(int,int,off_t,off_t,int) noex ;
-
+    extern int	lockfile(int,int,off_t,off_t,int) noex ;
 EXTERNC_end
 
 
