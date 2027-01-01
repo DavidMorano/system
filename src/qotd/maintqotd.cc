@@ -1355,7 +1355,7 @@ local int config_reader(CONFIG *csp,char *ebuf,int elen) noex {
 	        DEBUGPRINTF("cparam=%s\n",cparam) ;
 #endif
 
-	        if ((rs = paramfile_curbegin(pfp,&cur)) >= 0) {
+	        if ((rs = paramfile_curbeg(pfp,&cur)) >= 0) {
 
 	            while (rs >= 0) {
 	                vl = paramfile_fetch(pfp,cparam,&cur,vbuf,vlen) ;
