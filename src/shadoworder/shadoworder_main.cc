@@ -786,7 +786,7 @@ int main(int argc,mainv argv,mainv envv) {
 	if ((rs = paramopt_havekey(&aparams,PO_OPTION)) > 0) {
 	    paramopt_cur	cur ;
 	    cchar		*po = PO_OPTION ;
-	    if ((rs = paramopt_curbegin(&aparams,&cur)) >= 0) {
+	    if ((rs = paramopt_curbeg(&aparams,&cur)) >= 0) {
 	    while (paramopt_curenumval(&aparams,po,&cur,&cp) >= 0) {
 	        if (cp == nullptr) continue ;
 	        if ((kwi = matostr(progopts,2,cp,-1)) >= 0) {
