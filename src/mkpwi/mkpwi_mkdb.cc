@@ -264,7 +264,7 @@ local int procpwfile(PI *pip,STRTAB *stp,RECORDER *rtp) noex {
 #endif
 
 	if ((rs = pwfile_open(&pf,pip->pwfname)) >= 0) {
-	    if ((rs = pwfile_curbegin(&pf,&cur)) >= 0) {
+	    if ((rs = pwfile_curbeg(&pf,&cur)) >= 0) {
 	        cint	pwlen = bufsizeget(bufsize_pw) ;
 	        char	*pwbuf ;
 	        if ((rs = uc_malloc((pwlen+1),&pwbuf)) >= 0) {
@@ -939,7 +939,7 @@ local int progdb_debugfile(PI *pip,cchar *dbname) noex {
 	    char	nbuf[REALNAMELEN+1] ;
 	    rs1 = ipasswd_open(&pwi,dbname) ;
 	    debugprintf("progdb: ipasswd_open() rs=%d\n",rs1) ;
-	    if ((rs2 = ipasswd_curbegin(&pwi,&cur)) >= 0) {
+	    if ((rs2 = ipasswd_curbeg(&pwi,&cur)) >= 0) {
 	        while (TRUE) {
 	            rs2 = ipasswd_curenum(&pwi,&cur,
 	                ubuf,sa,rbuf,rlen) ;
