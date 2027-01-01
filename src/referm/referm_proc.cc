@@ -154,7 +154,7 @@ int process(PI *gp,bibdb *bdbp,bfile *ofp,cchar *fname) noex {
 	if (gp->debuglevel > 1) {
 	    bibdb_cur	cur ;
 
-	    bdbcurbegin(bdbp,&cur) ;
+	    bdbcurbeg(bdbp,&cur) ;
 	    while (bdbgetname(bdbp,&cur,&cp) >= 0) {
 	        if (cp == nullptr) continue ;
 	        debugprintf("process: db=%s\n",cp) ;
