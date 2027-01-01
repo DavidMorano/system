@@ -735,7 +735,7 @@ cchar	*envv[] ;
 	if (DEBUGLEVEL(2)) {
 	    keyopt_cur	cur ;
 	    debugprintf("main: progopts specified:\n") ;
-	    keyopt_curbegin(&akopts,&cur) ;
+	    keyopt_curbeg(&akopts,&cur) ;
 	    while ((rs = keyopt_curenumkeys(&akopts,&cur,&cp)) >= 0) {
 	        if (cp == NULL) continue ;
 	        debugprintf("main: | optkey=%s\n",cp) ;
@@ -752,7 +752,7 @@ cchar	*envv[] ;
 	        debugprintf("main: optkey=%s\n",progopts[ki]) ;
 #endif
 
-	    keyopt_curbegin(&akopts,&cur) ;
+	    keyopt_curbeg(&akopts,&cur) ;
 
 	    while (rs >= 0) {
 
