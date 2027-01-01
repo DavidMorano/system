@@ -214,7 +214,7 @@ struct veclong : veclong_head {
 	int getval	(int,VECLONG_TYPE *) noex ;
 	int getvec	(VECLONG_TYPE **) noex ;
 	int mkvec	(VECLONG_TYPE *) noex ;
-	int curbegin	(veclong_cur *) noex ;
+	int curbeg	(veclong_cur *) noex ;
 	int curend	(veclong_cur *) noex ;
 	int curenum	(veclong_cur *,VECLONG_TYPE *) noex ;
 	veclong_iter begin() noex {
@@ -235,32 +235,32 @@ typedef VECLONG		veclong ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int veclong_start	(veclong *,int,int) noex ;
-extern int veclong_finish	(veclong *) noex ;
-extern int veclong_add		(veclong *,VECLONG_TYPE) noex ;
-extern int veclong_addlist	(veclong *,const VECLONG_TYPE *,int) noex ;
-extern int veclong_adduniq	(veclong *,VECLONG_TYPE) noex ;
-extern int veclong_insert	(veclong *,int,VECLONG_TYPE) noex ;
-extern int veclong_assign	(veclong *,int,VECLONG_TYPE) noex ;
-extern int veclong_resize	(veclong *,int) noex ;
-extern int veclong_del		(veclong *,int) noex ;
-extern int veclong_count	(veclong *) noex ;
-extern int veclong_sort		(veclong *) noex ;
-extern int veclong_setsorted	(veclong *) noex ;
-extern int veclong_find		(veclong *,VECLONG_TYPE) noex ;
-extern int veclong_match	(veclong *,VECLONG_TYPE) noex ;
-extern int veclong_search	(veclong *,VECLONG_TYPE) noex ;
-extern int veclong_getval	(veclong *,int,VECLONG_TYPE *) noex ;
-extern int veclong_getvec	(veclong *,VECLONG_TYPE **) noex ;
-extern int veclong_mkvec	(veclong *,VECLONG_TYPE *) noex ;
-extern int veclong_curbegin	(veclong *,veclong_cur *) noex ;
-extern int veclong_curenum	(veclong *,veclong_cur *,VECLONG_TYPE *) noex ;
-extern int veclong_curend	(veclong *,veclong_cur *) noex ;
-extern int veclong_audit	(veclong *) noex ;
+    extern int veclong_start	(veclong *,int,int) noex ;
+    extern int veclong_finish	(veclong *) noex ;
+    extern int veclong_add	(veclong *,VECLONG_TYPE) noex ;
+    extern int veclong_addlist	(veclong *,const VECLONG_TYPE *,int) noex ;
+    extern int veclong_adduniq	(veclong *,VECLONG_TYPE) noex ;
+    extern int veclong_insert	(veclong *,int,VECLONG_TYPE) noex ;
+    extern int veclong_assign	(veclong *,int,VECLONG_TYPE) noex ;
+    extern int veclong_resize	(veclong *,int) noex ;
+    extern int veclong_del	(veclong *,int) noex ;
+    extern int veclong_count	(veclong *) noex ;
+    extern int veclong_sort	(veclong *) noex ;
+    extern int veclong_setsorted(veclong *) noex ;
+    extern int veclong_find	(veclong *,VECLONG_TYPE) noex ;
+    extern int veclong_match	(veclong *,VECLONG_TYPE) noex ;
+    extern int veclong_search	(veclong *,VECLONG_TYPE) noex ;
+    extern int veclong_getval	(veclong *,int,VECLONG_TYPE *) noex ;
+    extern int veclong_getvec	(veclong *,VECLONG_TYPE **) noex ;
+    extern int veclong_mkvec	(veclong *,VECLONG_TYPE *) noex ;
+    extern int veclong_curbeg	(veclong *,veclong_cur *) noex ;
+    extern int veclong_curenum	(veclong *,veclong_cur *,VECLONG_TYPE *) noex ;
+    extern int veclong_curend	(veclong *,veclong_cur *) noex ;
+    extern int veclong_audit	(veclong *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const veclongms	veclongm ;
+    extern const veclongms	veclongm ;
 #endif /* __cplusplus */
 
 
