@@ -177,11 +177,11 @@ local int	locinfo_finish(LI *) ;
 local int	locinfo_mboxadd(LI *,cchar *,int) ;
 local int	locinfo_mboxcount(LI *) ;
 local int	locinfo_mboxget(LI *,int,cchar **) ;
-int		locinfo_rncurbegin(LOCINFO *,LOCINFO_RNCUR *) ;
+int		locinfo_rncurbeg(LOCINFO *,LOCINFO_RNCUR *) ;
 int		locinfo_rncurend(LOCINFO *,LOCINFO_RNCUR *) ;
 int		locinfo_rnlook(LOCINFO *,LOCINFO_RNCUR *,cchar *,int) ;
 int		locinfo_rnread(LOCINFO *,LOCINFO_RNCUR *,char *,int) ;
-int		locinfo_gmcurbegin(LOCINFO *,LOCINFO_GMCUR *) ;
+int		locinfo_gmcurbeg(LOCINFO *,LOCINFO_GMCUR *) ;
 int		locinfo_gmcurend(LOCINFO *,LOCINFO_GMCUR *) ;
 int		locinfo_gmlook(LOCINFO *,LOCINFO_GMCUR *,cchar *,int) ;
 int		locinfo_gmread(LOCINFO *,LOCINFO_GMCUR *,char *,int) ;
@@ -2398,7 +2398,7 @@ badprogstart:
 	        debugprintf("main: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("main: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("main: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("main: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("main: MIreg.size=%u\n",reg.size) ;
@@ -2552,7 +2552,7 @@ local int procopts(PI *pip,keyopt *kop) noex {
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int		oi, v ;
 	        int		kl, vl ;
 	        cchar	*kp, *vp ;
@@ -2976,7 +2976,7 @@ int		nl ;
 
 	    if (strnchr(np,nl,'.') != nullptr) {
 	        LOCINFO_RNCUR	rnc ;
-	        if ((rs = locinfo_rncurbegin(lip,&rnc)) >= 0) {
+	        if ((rs = locinfo_rncurbeg(lip,&rnc)) >= 0) {
 	            if ((rs = locinfo_rnlook(lip,&rnc,np,nl)) >= 0) {
 	                cint	ul = USERNAMELEN ;
 	                char		ub[USERNAMELEN+1] ;
@@ -3013,7 +3013,7 @@ int		nl ;
 	        LOCINFO_GMCUR	gc ;
 	        cchar	*gnp = (np+1) ;
 	        cint	gnl = (nl-1) ;
-	        if ((rs = locinfo_gmcurbegin(lip,&gc)) >= 0) {
+	        if ((rs = locinfo_gmcurbeg(lip,&gc)) >= 0) {
 	            if ((rs = locinfo_gmlook(lip,&gc,gnp,gnl)) >= 0) {
 	                cint	ul = USERNAMELEN ;
 	                char		ub[USERNAMELEN+1] ;
@@ -3944,7 +3944,7 @@ int		vl ;
 #endif /* CF_LOCSETENT */
 
 
-int locinfo_gmcurbegin(lip,curp)
+int locinfo_gmcurbeg(lip,curp)
 LOCINFO		*lip ;
 LOCINFO_GMCUR	*curp ;
 {
@@ -3960,11 +3960,11 @@ LOCINFO_GMCUR	*curp ;
 	}
 
 	if (rs >= 0) {
-	    rs = grmems_curbegin(&lip->gm,&curp->gmcur) ;
+	    rs = grmems_curbeg(&lip->gm,&curp->gmcur) ;
 	}
 
 	return rs ;
-} /* end subroutine (locinfo_gmcurbegin) */
+} /* end subroutine (locinfo_gmcurbeg) */
 
 
 int locinfo_gmcurend(lip,curp)
@@ -4017,7 +4017,7 @@ int		ulen ;
 } /* end subroutine (locinfo_gmread) */
 
 
-int locinfo_rncurbegin(lip,curp)
+int locinfo_rncurbeg(lip,curp)
 LOCINFO		*lip ;
 LOCINFO_RNCUR	*curp ;
 {
@@ -4031,11 +4031,11 @@ LOCINFO_RNCUR	*curp ;
 	}
 
 	if (rs >= 0) {
-	    rs = sysrealname_curbegin(&lip->rn,&curp->rncur) ;
+	    rs = sysrealname_curbeg(&lip->rn,&curp->rncur) ;
 	}
 
 	return rs ;
-} /* end subroutine (locinfo_rncurbegin) */
+} /* end subroutine (locinfo_rncurbeg) */
 
 
 int locinfo_rncurend(lip,curp)
