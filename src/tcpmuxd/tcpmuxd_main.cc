@@ -2083,7 +2083,7 @@ badprogstart:
 	        debugprintf("main: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("main: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("main: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("main: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("main: MIreg.size=%u\n",reg.size) ;
@@ -2166,7 +2166,7 @@ local int procopts(proginfo *pip,keyopt *kop) noex {
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -2498,7 +2498,7 @@ local int procenvsysvar(proginfo *pip,cchar sysvardb[])
 #endif
 
 #if	CF_SYSVARENUM
-	    if ((rs = sysvar_curbegin(&sv,&cur)) >= 0) {
+	    if ((rs = sysvar_curbeg(&sv,&cur)) >= 0) {
 
 	        while (rs >= 0) {
 	            vl = sysvar_curenum(&sv,&cur,kbuf,KBUFLEN,vbuf,vlen) ;
@@ -3253,7 +3253,7 @@ local int debugcooks(proginfo *pip,cchar s[]) noex {
 	char		*cp ;
 	if (s != nullptr)
 	    debugprintf("main/debugcooks: s=%s\n",s) ;
-	expcook_curbegin(&pip->cooks,&cur) ;
+	expcook_curbeg(&pip->cooks,&cur) ;
 	while (expcook_curenum(&pip->cooks,&cur,buf,BUFLEN) >= 0) {
 	    debugprintf("main: cook=>%s<\n",buf) ;
 	}
