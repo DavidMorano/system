@@ -264,7 +264,7 @@ int progsvcopen(proginfo *pip) noex {
 	        int	c = 0 ;
 	        char	nbuf[SVCNAMELEN + 1] ;
 	        debugprintf("progsvcopen: svcfile_open() rs=%d\n",rs) ;
-	        svcfile_curbegin(&pip->stab,&cur) ;
+	        svcfile_curbeg(&pip->stab,&cur) ;
 	        while (rs >= 0) {
 	            nlen = svcfile_curenumsvc(&pip->stab,&cur,nbuf,SVCNAMELEN) ;
 	            if (nlen < 0)
@@ -307,7 +307,7 @@ int progsvcopen(proginfo *pip) noex {
 	    int		c = 0 ;
 	    char	kbuf[KBUFLEN + 1] ;
 	    debugprintf("progsvcopen: svcs start\n") ;
-	    svcfile_curbegin(&pip->stab,&cur) ;
+	    svcfile_curbeg(&pip->stab,&cur) ;
 /* CONSTCOND */
 	    while (TRUE) {
 	        kl = svcfile_curenumsvc(&pip->stab,&cur,kbuf,KBUFLEN) ;
@@ -435,7 +435,7 @@ cchar	*s ;
 
 	if (s == NULL) s = "" ;
 
-	if ((rs = svcfile_curbegin(svcp,&cur)) >= 0) {
+	if ((rs = svcfile_curbeg(svcp,&cur)) >= 0) {
 
 	    while (rs >= 0) {
 	        rs1 = svcfile_curenumsvc(svcp,&cur,svcbuf,svclen) ;
