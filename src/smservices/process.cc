@@ -149,7 +149,7 @@ char		sshfname[] ;
 /* loop, reading all instructions and figuring things out */
 
 #ifdef	COMMENT
-	lmapprog_segcurbegin(pmp,&cur) ;
+	lmapprog_segcurbeg(pmp,&cur) ;
 
 	while ((rs = lmapprog_enumseg(pmp,&cur,&si)) >= 0) {
 
