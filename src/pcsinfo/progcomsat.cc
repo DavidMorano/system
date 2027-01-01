@@ -417,7 +417,7 @@ vecstr		*nlp ;
 
 	if ((rs = kvsfile_open(&info,50,RMTABFNAME)) >= 0) {
 
-	    if ((rs = kvsfile_curbegin(&info,&cur)) >= 0) {
+	    if ((rs = kvsfile_curbeg(&info,&cur)) >= 0) {
 
 	        while (rs >= 0) {
 
