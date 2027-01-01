@@ -2286,7 +2286,7 @@ local intt getprogopts(PI *pip,keyopt *kop,vecstr *setsp) noex {
 
 /* process all of the options that we have so far */
 
-	keyopt_curbegin(kop,&kcur) ;
+	keyopt_curbeg(kop,&kcur) ;
 
 	while ((rs = keyopt_curenumkeys(kop,&kcur,&kp)) >= 0) {
 	    keyopt_cur	vcur ;
@@ -2297,7 +2297,7 @@ local intt getprogopts(PI *pip,keyopt *kop,vecstr *setsp) noex {
 /* get the first (non-zero length) value for this key */
 
 	    vlen = -1 ;
-	    keyopt_curbegin(kop,&vcur) ;
+	    keyopt_curbeg(kop,&vcur) ;
 
 /* use only the first of any option with the same key */
 
