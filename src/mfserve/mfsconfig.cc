@@ -367,7 +367,7 @@ int config_reader(CONFIG *cfp,MFSLISTEN_ACQ *acp,
 #endif
 
 	lip = pip->lip ;
-	if ((rs = paramfile_curbegin(pfp,&cur)) >= 0) {
+	if ((rs = paramfile_curbeg(pfp,&cur)) >= 0) {
 	    EXPCOOK	*ecp = &lip->cooks ;
 	    cint	elen = EBUFLEN ;
 	    cint	plen = PBUFLEN ;
