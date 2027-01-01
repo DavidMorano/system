@@ -713,7 +713,7 @@ local int subinfo_eigendefs(SUBINFO *sip) noex {
 	    if (nkeys < 10) nkeys = 10 ;
 	    if ((rs = progeigen_begin(pip)) >= 0) {
 		PROGEIGEN_CUR	ecur ;
-	        if ((rs = progeigen_curbegin(pip,&ecur)) >= 0) {
+	        if ((rs = progeigen_curbeg(pip,&ecur)) >= 0) {
 		    int		wl ;
 		    cchar	*wp ;
 		    while ((wl = progeigen_curenum(pip,&ecur,&wp)) >= 0) {
