@@ -1326,7 +1326,7 @@ local int procopts(proginfo *pip,keyopt *kop) noex {
 	}
 
 	if (rs >= 0) {
-	    if (keyopt_cur cur ; (rs = keyopt_curbegin(kop,&cur)) >= 0) {
+	    if (keyopt_cur cur ; (rs = keyopt_curbeg(kop,&cur)) >= 0) {
 	        uint	uv ;
 	        int	oi ;
 	        int	kl, vl ;
