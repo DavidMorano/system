@@ -535,7 +535,7 @@ local int subinfo_opts(SUBINFO *sip)
 	    rs = keyopt_loads(kop,cp,-1) ;
 
 	if (rs >= 0) {
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int		oi ;
 	        int		kl, vl ;
 	        cchar	*kp, *vp ;
