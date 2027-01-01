@@ -136,7 +136,7 @@ cchar	name[] ;
 		LINEINDEX_CUR	cur ;
 		off_t		off ;
 			debugprintf("progname: fname=%s\n",fname) ;
-		lineindex_curbegin(&li,&cur) ;
+		lineindex_curbeg(&li,&cur) ;
 		line = 0 ;
 		while (lineindex_curenum(&li,&cur,&off) >= 0) {
 			debugprintf("progname: line=%u off=%lu\n",
