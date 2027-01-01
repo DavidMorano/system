@@ -2166,7 +2166,7 @@ keyopt		*kop ;
 
 /* process program options */
 
-	keyopt_curbegin(kop,&kcur) ;
+	keyopt_curbeg(kop,&kcur) ;
 
 	while ((kl = keyopt_curenumkeys(kop,&kcur,&kp)) >= 0) {
 
