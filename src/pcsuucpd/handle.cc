@@ -329,7 +329,7 @@ struct clientinfo	*cip ;
 	    char	pwentrybuf[PWENTRY_RECLEN + 1] ;
 
 
-	    pwfile_curbegin(&pip->passwd,&cur) ;
+	    pwfile_curbeg(&pip->passwd,&cur) ;
 
 #if	CF_DEBUG
 	    if (DEBUGLEVEL(5)) {
