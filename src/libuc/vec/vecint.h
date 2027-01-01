@@ -214,7 +214,7 @@ struct vecint : vecint_head {
 	int getval	(int,VECINT_TYPE *) noex ;
 	int getvec	(VECINT_TYPE **) noex ;
 	int mkvec	(VECINT_TYPE *) noex ;
-	int curbegin	(vecint_cur *) noex ;
+	int curbeg	(vecint_cur *) noex ;
 	int curend	(vecint_cur *) noex ;
 	int curenum	(vecint_cur *,VECINT_TYPE *) noex ;
 	vecint_iter begin() noex {
@@ -235,32 +235,32 @@ typedef VECINT		vecint ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int vecint_start		(vecint *,int,int) noex ;
-extern int vecint_finish	(vecint *) noex ;
-extern int vecint_add		(vecint *,VECINT_TYPE) noex ;
-extern int vecint_addlist	(vecint *,const VECINT_TYPE *,int) noex ;
-extern int vecint_adduniq	(vecint *,VECINT_TYPE) noex ;
-extern int vecint_insert	(vecint *,int,VECINT_TYPE) noex ;
-extern int vecint_assign	(vecint *,int,VECINT_TYPE) noex ;
-extern int vecint_resize	(vecint *,int) noex ;
-extern int vecint_del		(vecint *,int) noex ;
-extern int vecint_count		(vecint *) noex ;
-extern int vecint_extent	(vecint *) noex ;
-extern int vecint_sort		(vecint *) noex ;
-extern int vecint_setsorted	(vecint *) noex ;
-extern int vecint_find		(vecint *,VECINT_TYPE) noex ;
-extern int vecint_match		(vecint *,VECINT_TYPE) noex ;
-extern int vecint_getval	(vecint *,int,VECINT_TYPE *) noex ;
-extern int vecint_getvec	(vecint *,VECINT_TYPE **) noex ;
-extern int vecint_mkvec		(vecint *,VECINT_TYPE *) noex ;
-extern int vecint_curbegin	(vecint *,vecint_cur *) noex ;
-extern int vecint_curenum	(vecint *,vecint_cur *,VECINT_TYPE *) noex ;
-extern int vecint_curend	(vecint *,vecint_cur *) noex ;
-extern int vecint_audit		(vecint *) noex ;
+    extern int vecint_start	(vecint *,int,int) noex ;
+    extern int vecint_finish	(vecint *) noex ;
+    extern int vecint_add	(vecint *,VECINT_TYPE) noex ;
+    extern int vecint_addlist	(vecint *,const VECINT_TYPE *,int) noex ;
+    extern int vecint_adduniq	(vecint *,VECINT_TYPE) noex ;
+    extern int vecint_insert	(vecint *,int,VECINT_TYPE) noex ;
+    extern int vecint_assign	(vecint *,int,VECINT_TYPE) noex ;
+    extern int vecint_resize	(vecint *,int) noex ;
+    extern int vecint_del	(vecint *,int) noex ;
+    extern int vecint_count	(vecint *) noex ;
+    extern int vecint_extent	(vecint *) noex ;
+    extern int vecint_sort	(vecint *) noex ;
+    extern int vecint_setsorted	(vecint *) noex ;
+    extern int vecint_find	(vecint *,VECINT_TYPE) noex ;
+    extern int vecint_match	(vecint *,VECINT_TYPE) noex ;
+    extern int vecint_getval	(vecint *,int,VECINT_TYPE *) noex ;
+    extern int vecint_getvec	(vecint *,VECINT_TYPE **) noex ;
+    extern int vecint_mkvec	(vecint *,VECINT_TYPE *) noex ;
+    extern int vecint_curbeg	(vecint *,vecint_cur *) noex ;
+    extern int vecint_curenum	(vecint *,vecint_cur *,VECINT_TYPE *) noex ;
+    extern int vecint_curend	(vecint *,vecint_cur *) noex ;
+    extern int vecint_audit	(vecint *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const vecintms	vecintm ;
+    extern const vecintms	vecintm ;
 #endif /* __cplusplus */
 
 
