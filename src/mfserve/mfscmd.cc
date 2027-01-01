@@ -232,7 +232,7 @@ local int mfscmder(PROGINFO *pip,MFSC *pcp,SHIO *ofp)
 	int		c = 0 ;
 
 	kop = &lip->cmds ;
-	if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	    int		ci ;
 	    int		kl ;
 	    cchar	*kp ;
