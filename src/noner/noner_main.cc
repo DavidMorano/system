@@ -864,7 +864,7 @@ char	*envv[] ;
 	    int			vl ;
 	    cchar		*vp ;
 
-	    paramopt_curbegin(&aparams,&cur) ;
+	    paramopt_curbeg(&aparams,&cur) ;
 
 	    while (rs >= 0) {
 	        vl = paramopt_curenumval(&aparams,PO_SUFFIX,&cur,&vp) ;
@@ -901,7 +901,7 @@ char	*envv[] ;
 	    int			vl ;
 	    cchar		*vp ;
 
-	    paramopt_curbegin(&aparams,&cur) ;
+	    paramopt_curbeg(&aparams,&cur) ;
 
 	    while (rs >= 0) {
 	        vl = paramopt_curenumval(&aparams,PO_OPTION,&cur,&vp) ;
@@ -1178,7 +1178,7 @@ keyopt		*kop ;
 
 /* process program options */
 
-	keyopt_curbegin(kop,&kcur) ;
+	keyopt_curbeg(kop,&kcur) ;
 
 	while ((kl = keyopt_curenumkeys(kop,&kcur,&kp)) >= 0) {
 
