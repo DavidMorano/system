@@ -1422,7 +1422,7 @@ local int procopts(PI *pip,keyopt *kop) noex {
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -1658,7 +1658,7 @@ local int procpcsconf_begin(PI *pip) noex {
 #if	CF_DEBUG
 	    if (DEBUGLEVEL(3)) {
 	        PCSCONF_CUR	cur ;
-	        if ((rs = pcsconf_curbegin(pcp,&cur)) >= 0) {
+	        if ((rs = pcsconf_curbeg(pcp,&cur)) >= 0) {
 	            cint	klen = KBUFLEN ;
 	            cint	vlen = VBUFLEN ;
 	            int		vl ;
@@ -2225,7 +2225,7 @@ local int procmime_begin(PI *pip,MIMETYPES *mtp) noex {
 	    char	ext[MIMETYPES_TYPELEN + 1] ;
 	    char	typespec[MIMETYPES_TYPELEN + 1] ;
 	    debugprintf("main: mimetypes enumed\n") ;
-	    mimetypes_curbegin(mtp,&cur) ;
+	    mimetypes_curbeg(mtp,&cur) ;
 	    while (mimetypes_curenum(mtp,&cur,ext,typespec) >= 0) {
 	        debugprintf("main: ext=%s typespec=%s\n",
 	            ext,typespec) ;
