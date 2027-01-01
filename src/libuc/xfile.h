@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	xfile(ids *,cchar *) noex ;
-
+    extern int	xfile(ids *,cchar *) noex ;
 EXTERNC_end
 
 
