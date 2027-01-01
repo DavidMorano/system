@@ -294,13 +294,13 @@ int userports_query(UP *op,uid_t uid,cc *protoname,int port) noex {
 	return rs ;
 } /* end subroutine (userports_query) */
 
-int userports_curbegin(UP *op,UP_CUR *curp) noex {
+int userports_curbeg(UP *op,UP_CUR *curp) noex {
 	int		rs ;
 	if ((rs = userports_magic(op,curp)) >= 0) ylikely {
 	    curp->i = -1 ;
 	}
 	return rs ;
-} /* end subroutine (userports_curbegin) */
+} /* end subroutine (userports_curbeg) */
 
 int userports_curend(UP *op,UP_CUR *curp) noex {
 	int		rs ;
