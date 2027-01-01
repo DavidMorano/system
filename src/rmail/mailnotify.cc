@@ -283,7 +283,7 @@ RECIP		*rp ;
 
 /* loop through target machines for this mailuser (recipient) */
 
-	if ((rs = paramfile_curbegin(mbp,&cur)) >= 0) {
+	if ((rs = paramfile_curbeg(mbp,&cur)) >= 0) {
 	    cint	nslen = NSBUFLEN ;
 	    cint	rsn = SR_NOTFOUND ;
 	    int		port ;
