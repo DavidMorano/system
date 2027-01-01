@@ -247,7 +247,7 @@ int		sal ;
 	cchar		*pn = pip->progname ;
 	cchar		*fmt ;
 
-	if ((rs = keyopt_curbegin(&pip->cmds,&kcur)) >= 0) {
+	if ((rs = keyopt_curbeg(&pip->cmds,&kcur)) >= 0) {
 	    int		ci ;
 	    int		kl ;
 	    cchar	*kp ;
