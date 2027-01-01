@@ -441,7 +441,7 @@ bfile		*ofp ;
 	llen += rs ;
 	if (rs >= 0) {
 
-	    eigendb_curbegin(edbp,&ecur) ;
+	    eigendb_curbeg(edbp,&ecur) ;
 
 	    while (rs >= 0) {
 
