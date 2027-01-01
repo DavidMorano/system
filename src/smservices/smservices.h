@@ -45,7 +45,7 @@ EXTERNC_begin
 
 extern int smservices_open(SMSERVICES *,char *) noex ;
 extern int smservices_close(SMSERVICES *) noex ;
-extern int smservices_curbegin(SMSERVICES *,SMSERVICES_CUR *) noex ;
+extern int smservices_curbeg(SMSERVICES *,SMSERVICES_CUR *) noex ;
 extern int smservices_curend(SMSERVICES *,SMSERVICES_CUR *) noex ;
 extern int smservices_fetch(SMSERVICES *,SMSERVICES_CUR *,
 		SMSERVICES_ENT *) noex ;
