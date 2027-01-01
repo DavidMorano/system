@@ -590,7 +590,7 @@ local int progbuildmsgothers(PROGINFO *pip,paramopt *hlp,int f_date)
 	    debugprintf("progbuildmsgothers: f_date=%u\n",f_date) ;
 #endif
 
-	if ((rs = paramopt_curbegin(hlp,&kcur)) >= 0) {
+	if ((rs = paramopt_curbeg(hlp,&kcur)) >= 0) {
 	    int		kl ;
 	    int		vl ;
 	    cchar	*kp, *vp ;
@@ -606,7 +606,7 @@ local int progbuildmsgothers(PROGINFO *pip,paramopt *hlp,int f_date)
 	            debugprintf("progbuildmsgothers: k=>%r<\n",kp,kl) ;
 #endif
 
-	        if ((rs = paramopt_curbegin(hlp,&vcur)) >= 0) {
+	        if ((rs = paramopt_curbeg(hlp,&vcur)) >= 0) {
 
 	            while (rs >= 0) {
 	                vl = paramopt_curenumval(hlp,kp,&vcur,&vp) ;
