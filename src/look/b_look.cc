@@ -1029,7 +1029,7 @@ local int procsearch(PI *pip,void *ofp,cchar *dfname,cchar *string) noex {
 	if (lip->fl.w) lo |= LOOKWORD_OWORD ;
 	if ((rs = lookword_open(&lw,dfname,lo)) >= 0) {
 	    LOOKWORD_CUR	cur ;
-	    if ((rs = lookword_curbegin(&lw,&cur)) >= 0) {
+	    if ((rs = lookword_curbeg(&lw,&cur)) >= 0) {
 		if ((rs = lookword_lookup(&lw,&cur,string)) > 0) {
 		    cint	rlen = NATURALWORDLEN ;
 		    char	rbuf[NATURALWORDLEN+1] ;
