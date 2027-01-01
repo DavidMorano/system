@@ -376,7 +376,7 @@ local int subinfo_sendparamseigens(SUBINFO *sip,bfile *ofp)
 	            cchar		*wp ;
 	            wlen += rs ;
 	            llen += rs ;
-	            if ((rs = progeigen_curbegin(pip,&ecur)) >= 0) {
+	            if ((rs = progeigen_curbeg(pip,&ecur)) >= 0) {
 
 	        while (rs >= 0) {
 	            wl = progeigen_curenum(pip,&ecur,&wp) ;
