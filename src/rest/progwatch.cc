@@ -826,7 +826,7 @@ local int procwatchpoll(PI *pip,SUBINFO *wip)
 	if (DEBUGLEVEL(4)) {
 	    POLLER_CUR	cur ;
 	    debugprintf("procwatchpoll: mintpoll=%u\n",wip->mintpoll) ;
-		poller_curbegin(&wip->pm,&cur) ;
+		poller_curbeg(&wip->pm,&cur) ;
 		while (poller_curenum(&wip->pm,&cur,&ps) >= 0) {
 	        debugprintf("procwatchpoll: fd=%d e=%08b\n",
 			ps.fd,ps.events) ;
