@@ -854,7 +854,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 	        txid = rs ;
 #endif /* COMMENT */
 
-	        msgid_curbegin(&db,&cur) ;
+	        msgid_curbeg(&db,&cur) ;
 
 	        c = 0 ;
 	        while (msgid_curenum(&db,&cur,&e) >= 0) {
