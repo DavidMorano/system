@@ -419,7 +419,7 @@ vecstr		*qsp ;
 	    }
 #endif /* CF_DEBUG */
 
-	    if ((rs = textlook_curbegin(tlp,&cur)) >= 0) {
+	    if ((rs = textlook_curbeg(tlp,&cur)) >= 0) {
 
 	        rs = textlook_lookup(tlp,&cur,qopts,qkeya) ;
 	        ntags = rs ;
