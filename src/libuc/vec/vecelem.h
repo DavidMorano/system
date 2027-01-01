@@ -99,7 +99,7 @@ struct vecelem_head {
 } ; /* end struct (vecelem_head) */
 
 EXTERNC_beg
-typedef int (*vecelem_vcmp)(cvoid **,cvoid **) noex ;
+    typedef int (*vecelem_vcmp)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
@@ -136,7 +136,7 @@ struct vecelem : vecelem_head {
 	    extent	(this,vecelemmem_extent) ;
 	    audit	(this,vecelemmem_audit) ;
 	    finish	(this,vecelemmem_finish) ;
-	    magval = 0 ;
+	    magval	= 0 ;
 	    va = nullptr ;
 	} ; /* end tcor */
 	vecelem(const vecelem &) = delete ;
@@ -152,8 +152,8 @@ struct vecelem : vecelem_head {
 	int search	(cvoid *,vecelem_vcmp,void **) noex ;
 	int del		(int = -1) noex ;
 	int sort	(vecelem_vcmp) noex ;
-	void dtor() noex ;
-	operator int () noex ;
+	void dtor	() noex ;
+	operator int	() noex ;
 	destruct vecelem() {
 	    if (magval && va) dtor() ;
 	} ; /* end */
@@ -165,26 +165,26 @@ typedef VECELEM		vecelem ;
 typedef VECELEM_FL	vecelem_fl ;
 
 EXTERNC_beg
-extern int vecelem_start	(vecelem *,int,int,int) noex ;
-extern int vecelem_finish	(vecelem *) noex ;
-extern int vecelem_add		(vecelem *,cvoid *) noex ;
-extern int vecelem_addlist	(vecelem *,cvoid *,int) noex ;
-extern int vecelem_adduniq	(vecelem *,cvoid *) noex ;
-extern int vecelem_sort		(vecelem *,vecelem_vcmp) noex ;
-extern int vecelem_setsorted	(vecelem *) noex ;
-extern int vecelem_search	(vecelem *,vecelem_vcmp) noex ;
-extern int vecelem_get		(vecelem *,int,void *) noex ;	/* pointer */
-extern int vecelem_getval	(vecelem *,int,void *) noex ;	/* value */
-extern int vecelem_getvec	(vecelem *,void **) noex ;
-extern int vecelem_count	(vecelem *) noex ;
-extern int vecelem_extent	(vecelem *) noex ;
-extern int vecelem_del		(vecelem *,int) noex ;
-extern int vecelem_delall	(vecelem *) noex ;
-extern int vecelem_audit	(vecelem *) noex ;
+    extern int vecelem_start	(vecelem *,int,int,int) noex ;
+    extern int vecelem_finish	(vecelem *) noex ;
+    extern int vecelem_add	(vecelem *,cvoid *) noex ;
+    extern int vecelem_addlist	(vecelem *,cvoid *,int) noex ;
+    extern int vecelem_adduniq	(vecelem *,cvoid *) noex ;
+    extern int vecelem_sort	(vecelem *,vecelem_vcmp) noex ;
+    extern int vecelem_setsorted(vecelem *) noex ;
+    extern int vecelem_search	(vecelem *,vecelem_vcmp) noex ;
+    extern int vecelem_get	(vecelem *,int,void *) noex ;	/* pointer */
+    extern int vecelem_getval	(vecelem *,int,void *) noex ;	/* value */
+    extern int vecelem_getvec	(vecelem *,void **) noex ;
+    extern int vecelem_count	(vecelem *) noex ;
+    extern int vecelem_extent	(vecelem *) noex ;
+    extern int vecelem_del	(vecelem *,int) noex ;
+    extern int vecelem_delall	(vecelem *) noex ;
+    extern int vecelem_audit	(vecelem *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const vecelemms	vecelemm ;
+    extern const vecelemms	vecelemm ;
 #endif /* __cplusplus */
 
 
