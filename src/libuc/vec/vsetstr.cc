@@ -172,13 +172,13 @@ int vsetstr_add(VS *op,cchar *sp,int µsl) noex {
 	return rs ;
 } /* end subroutine (vsetstr_add) */
 
-int vsetstr_curbegin(VS *op,VS_CUR *curp) noex {
+int vsetstr_curbeg(VS *op,VS_CUR *curp) noex {
     	int		rs ;
 	if ((rs = vsetstr_magic(op,curp)) >= 0) ylikely {
 	    curp->i = -1 ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (vsetstr_curbegin) */
+} /* end subroutine (vsetstr_curbeg) */
 
 int vsetstr_curend(VS *op,VS_CUR *curp) noex {
     	int		rs ;
