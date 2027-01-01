@@ -1024,7 +1024,7 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -1365,7 +1365,7 @@ local int proclist(PROGINFO *pip,bfile *ofp,MAPSTRINT *nlp,cchar *dbfn)
 
 	if (rs >= 0) {
 	    if ((rs = tmpx_open(&ut,dbfn,O_RDONLY)) >= 0) {
-	        if ((rs = tmpx_curbegin(&ut,&ucur)) >= 0) {
+	        if ((rs = tmpx_curbeg(&ut,&ucur)) >= 0) {
 	            cchar	*fmt ;
 	            fmt = "T   ID %-12s %-12s %6s SN EX TIME\n" ;
 
