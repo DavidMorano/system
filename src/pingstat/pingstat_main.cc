@@ -1141,7 +1141,7 @@ badprogstart:
 	        debugprintf("main: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("main: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("main: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("main: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("main: MIreg.size=%u\n",reg.size) ;
@@ -1236,7 +1236,7 @@ local int procopts(PI *pip,keyopt *kop) noex {
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	v ;
 	        int	oi ;
 	        int	kl, vl ;
@@ -1646,7 +1646,7 @@ local int proclocnames_load(PI *pip) noex {
 	        hnp = (i == 0) ? pip->nodename : hbuf ;
 	        if ((rs1 = gethename(&he,hebuf,helen,hnp)) >= 0) {
 	            hostent_cur		cur ;
-	            if ((rs = hostent_curbegin(&he,&cur)) >= 0) {
+	            if ((rs = hostent_curbeg(&he,&cur)) >= 0) {
 	                cint	rsn = SR_NOTFOUND ;
 	    		cchar	*sp ;
 	                while ((rs = hostent_curenumname(&he,&cur,&sp)) > 0) {
