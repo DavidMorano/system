@@ -394,7 +394,7 @@ vecstr		*snp ;
 	    int		n = 0 ;
 	    cchar	*kp, *vp ;
 	    debugprintf("progwatch: varsubs¬\n") ;
-	    varsub_curbegin(slp,&c) ;
+	    varsub_curbeg(slp,&c) ;
 	    while (varsub_curenum(slp,&c,&kp,&vp) >= 0) {
 		n += 1 ;
 	        debugprintf("progwatch: k=%s v=%r\n",kp,
@@ -780,7 +780,7 @@ vecstr		*snp ;
 	    SVCFILE_CUR		cur ;
 	    char		vbuf[VBUFLEN + 1] ;
 
-	    if ((rs = svcfile_curbegin(sfp,&cur)) >= 0) {
+	    if ((rs = svcfile_curbeg(sfp,&cur)) >= 0) {
 
 	    while (svcfile_curenum(sfp,&cur,&ste,vbuf,VBUFLEN) >= 0) {
 
@@ -1379,7 +1379,7 @@ struct proginfo	*pip ;
 	    debugprintf("progwatch/procmorecheck: sfp{%p}\n",sfp) ;
 #endif
 
-	if ((rs = svcfile_curbegin(sfp,&cur)) >= 0) {
+	if ((rs = svcfile_curbeg(sfp,&cur)) >= 0) {
 	    struct svckey	sk ;
 	    SVCENTRY		*pep ;
 	    char		vbuf[VBUFLEN + 1] ;
@@ -1755,7 +1755,7 @@ local int procjobactive(proginfo *pip,cchar *name,svcentry **pepp) noex {
 	} /* end for */
 
 	if (! f) {
-	    if ((rs = cq_curbegin(&pcp->qcom,&cur)) >= 0) {
+	    if ((rs = cq_curbeg(&pcp->qcom,&cur)) >= 0) {
 	        while (cq_curenum(&pcp->qcom,&cur,&pep) >= 0) {
 	            f = (strcmp(pep->name,name) == 0) ;
 		    if (f) break ;
@@ -2185,7 +2185,7 @@ local int proclogjobs(progifo *pip) noex {
 /* wait-Q */
 
 	if (rs >= 0) {
-	    if ((rs = cq_curbegin(&sip->qcom,&cur)) >= 0) {
+	    if ((rs = cq_curbeg(&sip->qcom,&cur)) >= 0) {
 	        while (cq_curenum(&sip->qcom,&cur,&pep) >= 0) {
 		    if (pep == NULL) continue ;
 	            njobs += 1 ;
