@@ -397,7 +397,7 @@ local int progconfigreader(PROGINFO *pip,vecobj *tlp,char *pbuf,int plen)
 #endif
 
 	ckp = &pip->cooks ;
-	if ((rs = paramfile_curbegin(pfp,&cur)) >= 0) {
+	if ((rs = paramfile_curbeg(pfp,&cur)) >= 0) {
 
 	    while (rs >= 0) {
 		kl = paramfile_curenum(pfp,&cur,&pe,pbuf,plen) ;
