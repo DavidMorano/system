@@ -262,7 +262,7 @@ int progconf_read(PROGINFO *pip)
 	char		tbuf[MAXPATHLEN + 1] ;
 	char		pbuf[PBUFLEN + 1] ;
 	char		ebuf[EBUFLEN + 1] ;
-	if ((rs = paramfile_curbegin(&pip->params,&cur)) >= 0) {
+	if ((rs = paramfile_curbeg(&pip->params,&cur)) >= 0) {
 
 	while (rs >= 0) {
 
@@ -406,7 +406,7 @@ int progconf_read(PROGINFO *pip)
 	} /* end while (enumerating) */
 
 	        paramfile_curend(&pip->params,&cur) ;
-	    } /* end if (paramfile_curbegin) */
+	    } /* end if (paramfile_curbeg) */
 	} /* end if (pip->open.params) */
 
 	return rs ;
