@@ -2660,7 +2660,7 @@ int main(int argc,mainv argv,mainv envv) {
 		ACCTAB_CUR	ac ;
 		ACCTAB_ENT	*ep ;
 		debugprintf("main: netgroup machine user password\n") ;
-		acctab_curbegin(&pip->atab,&ac) ;
+		acctab_curbeg(&pip->atab,&ac) ;
 		while (acctab_curenum(&pip->atab,&ac,&ep) >= 0) {
 			if (ep == NULL) continue ;
 		debugprintf("main: %-20s %-20s %-8s %-8s\n",
