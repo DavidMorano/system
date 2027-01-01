@@ -939,7 +939,7 @@ badprogstart:
 	        debugprintf("b_sysdb: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("b_sysdb: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("b_sysdb: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("b_sysdb: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("b_sysdb: MIreg.size=%u\n",reg.size) ;
@@ -997,7 +997,7 @@ local int procopts(PI *pip,keyopt *kop) noex {
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
