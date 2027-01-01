@@ -1241,7 +1241,7 @@ keyopt		*kop ;
 
 /* process program options */
 
-	if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 
 	    while ((kl = keyopt_curenumkeys(kop,&kcur,&kp)) >= 0) {
 
