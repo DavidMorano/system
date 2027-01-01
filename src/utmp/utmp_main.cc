@@ -824,7 +824,7 @@ local int zaputx(utmpx *up) noex {
 	int		rs1 ;
 	int		ei = 0 ;
 	if (tmpx ut ; (rs = tmpx_open(&ut,np,O_RDWR)) >= 0) {
-	    if (tmpx_cur cur ; (rs = tmpx_curbegin(&ut,&cur)) >= 0) {
+	    if (tmpx_cur cur ; (rs = tmpx_curbeg(&ut,&cur)) >= 0) {
 		tmpx_ent	ue ;
 		bool		f = false ;
 	        while ((ei = tmpx_curenum(&ut,&cur,&ue)) >= 0) {
