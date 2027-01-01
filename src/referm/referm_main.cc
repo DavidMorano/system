@@ -1321,7 +1321,7 @@ int main(int argc,mainv argv,mainv envv) {
 #if	CF_DEBUG
 	if (pip->debuglevel > 1) {
 	    debugprintf("main: BIBDB enumerated keys\n") ;
-	    bdbcurbegin(&bdbl,&cur) ;
+	    bdbcurbeg(&bdbl,&cur) ;
 	    while (bdbgetname(&bdbl,&cur,&cp) >= 0) {
 	        if (cp == nullptr) continue ;
 	        debugprintf("main: db=%s\n",cp) ;
