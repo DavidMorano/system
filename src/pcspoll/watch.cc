@@ -1854,7 +1854,7 @@ PROGENTRY	**pepp ;
 	} /* end for */
 
 	if (rs < 0) {
-	    if ((rs = cq_curbegin(&pcp->qcom,&cur)) >= 0) {
+	    if ((rs = cq_curbeg(&pcp->qcom,&cur)) >= 0) {
 		void *vp ;
 	        while ((rs = cq_curenum(&pcp->qcom,&cur,&vp)) >= 0) {
 		    pep = voidpp(vp) ;
