@@ -158,7 +158,7 @@ PARAMOPT	*pp ;
 	        debugprintf("process: using file\n") ;
 #endif
 
-	    pwfile_curbegin(pfp,&cur) ;
+	    pwfile_curbeg(pfp,&cur) ;
 
 	    rs = SR_ACCESS ;
 	    while (pwfile_fetchuser(pfp,name,&cur,
