@@ -37,17 +37,17 @@ typedef	VSETSTR		vsetstr ;
 typedef	VSETSTR_CUR	vsetstr_cur ;
 
 EXTERNC_beg
-extern int vsetstr_start	(vsetstr *,int) noex ;
-extern int vsetstr_already	(vsetstr *,cchar *,int) noex ;
-extern int vsetstr_del		(vsetstr *,cchar *,int) noex ;
-extern int vsetstr_count	(vsetstr *) noex ;
-extern int vsetstr_extent	(vsetstr *) noex ;
-extern int vsetstr_curbegin	(vsetstr *,vsetstr_cur *) noex ;
-extern int vsetstr_curend	(vsetstr *,vsetstr_cur *) noex ;
-extern int vsetstr_curdel	(vsetstr *,vsetstr_cur *) noex ;
-extern int vsetstr_curenum	(vsetstr *,vsetstr_cur *,cchar **) noex ;
-extern int vsetstr_curnext	(vsetstr *,vsetstr_cur *) noex ;
-extern int vsetstr_finish	(vsetstr *) noex ;
+    extern int vsetstr_start	(vsetstr *,int) noex ;
+    extern int vsetstr_already	(vsetstr *,cchar *,int) noex ;
+    extern int vsetstr_del	(vsetstr *,cchar *,int) noex ;
+    extern int vsetstr_count	(vsetstr *) noex ;
+    extern int vsetstr_extent	(vsetstr *) noex ;
+    extern int vsetstr_curbeg	(vsetstr *,vsetstr_cur *) noex ;
+    extern int vsetstr_curend	(vsetstr *,vsetstr_cur *) noex ;
+    extern int vsetstr_curdel	(vsetstr *,vsetstr_cur *) noex ;
+    extern int vsetstr_curenum	(vsetstr *,vsetstr_cur *,cchar **) noex ;
+    extern int vsetstr_curnext	(vsetstr *,vsetstr_cur *) noex ;
+    extern int vsetstr_finish	(vsetstr *) noex ;
 EXTERNC_end
 
 
