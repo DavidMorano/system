@@ -1435,7 +1435,7 @@ char	*envv[] ;
 	        EIGENDB_CUR	cur ;
 
 
-	        eigendb_curbegin(&eigendb,&cur) ;
+	        eigendb_curbeg(&eigendb,&cur) ;
 
 	        while ((cl = eigendb_curenum(&eigendb,&cur,&cp)) >= 0) {
 
