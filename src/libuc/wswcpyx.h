@@ -30,7 +30,7 @@
 
 
 EXTERNC_beg
-extern int wswcpynarrow(wchar_t *,cchar *,int) noex ;
+    extern int wswcpynarrow(wchar_t *,cchar *,int) noex ;
 EXTERNC_end
 
 
