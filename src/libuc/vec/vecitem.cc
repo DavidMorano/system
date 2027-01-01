@@ -312,14 +312,14 @@ int vecitem_sort(vecitem *op,cmpf cf) noex {
 	return rs ;
 } /* end subroutine (vecitem_sort) */
 
-int vecitem_curbegin(vecitem *op,cur *curp) noex {
+int vecitem_curbeg(vecitem *op,cur *curp) noex {
 	int		rs = SR_FAULT ;
 	if (op && curp) ylikely {
 	    rs = SR_OK ;
 	    *curp = curdef ;
 	} /* end if (non-null) */
 	return rs ;
-} /* end subroutine (curbegin) */
+} /* end subroutine (curbeg) */
 
 int vecitem_curend(vecitem *op,cur *curp) noex {
 	int		rs = SR_FAULT ;
