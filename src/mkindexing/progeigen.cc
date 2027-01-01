@@ -151,15 +151,15 @@ int progeigen_end(PROGINFO *pip)
 /* end subroutine (progeigen_end) */
 
 
-int progeigen_curbegin(PROGINFO *pip,PROGEIGEN_CUR *curp)
+int progeigen_curbeg(PROGINFO *pip,PROGEIGEN_CUR *curp)
 {
 	int		rs = SR_OK ;
 	if (pip == NULL) return SR_FAULT ;
 	if (curp == NULL) return SR_FAULT ;
-	rs = eigendb_curbegin(&pip->eigendb,&curp->cur) ;
+	rs = eigendb_curbeg(&pip->eigendb,&curp->cur) ;
 	return rs ;
 }
-/* end subroutine (progeigen_curbegin) */
+/* end subroutine (progeigen_curbeg) */
 
 
 extern int progeigen_count(PROGINFO *pip)
