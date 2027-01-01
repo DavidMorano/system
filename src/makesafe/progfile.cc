@@ -436,7 +436,7 @@ cchar	fname[] ;
 
 	strcpy(argbuf,"-I") ;
 
-	if ((rs = dirlist_curbegin(&pip->incs,&cur)) >= 0) {
+	if ((rs = dirlist_curbeg(&pip->incs,&cur)) >= 0) {
 	    char	*ap = (argbuf + 2) ;
 	    int		al = MAXPATHLEN ;
 	    while (rs >= 0) {
