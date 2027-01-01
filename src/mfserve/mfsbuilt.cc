@@ -309,12 +309,12 @@ int mfsbuilt_count(MFSBUILT *op) noex {
 }
 /* end subroutine (mfsbuilt_count) */
 
-int mfsbuilt_curbegin(MFSBUILT *op,MFSBUILT_CUR *curp) noex {
+int mfsbuilt_curbeg(MFSBUILT *op,MFSBUILT_CUR *curp) noex {
 	hdb		*dbp ;
 	hdb_cur		*hcp ;
 	int		rs ;
 #if	CF_DEBUGS
-	debugprintf("mfsbuilt_curbegin: ent\n") ;
+	debugprintf("mfsbuilt_curbeg: ent\n") ;
 #endif
 	if (op == nullptr) return SR_FAULT ;
 	if (curp == nullptr) return SR_FAULT ;
@@ -325,11 +325,11 @@ int mfsbuilt_curbegin(MFSBUILT *op,MFSBUILT_CUR *curp) noex {
 	    curp->magic = MFSBUILT_MAGIC ;
 	}
 #if	CF_DEBUGS
-	debugprintf("mfsbuilt_curbegin: ret rs=%d\n",rs) ;
+	debugprintf("mfsbuilt_curbeg: ret rs=%d\n",rs) ;
 #endif
 	return rs ;
 }
-/* end subroutine (mfsbuilt_curbegin) */
+/* end subroutine (mfsbuilt_curbeg) */
 
 int mfsbuilt_curend(MFSBUILT *op,MFSBUILT_CUR *curp) noex {
 	hdb		*dbp ;
