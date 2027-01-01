@@ -589,7 +589,7 @@ char	*envv[] ;
 		paramopt_cur	cur ;
 
 
-	paramopt_curbegin(&param,&cur) ;
+	paramopt_curbeg(&param,&cur) ;
 
 	while (paramopt_curenumval(&aparams,PO_OPTION,&cur,&cp) >= 0) {
 
