@@ -982,7 +982,7 @@ local int procopts(SUBINFO *sip,keyopt *kop) noex {
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -1361,7 +1361,7 @@ local int procallcache(SUBINFO *sip) noex {
 	if ((rs = votdc_open(vcp,pr,nullptr,0)) >= 0) {
 	    VOTDC_VCUR	vc ;
 	    sip->open.vcache = true ;
-	    if ((rs = votdc_vcurbegin(vcp,&vc)) >= 0) {
+	    if ((rs = votdc_vcurbeg(vcp,&vc)) >= 0) {
 	        VOTDC_CITE	vcite ;
 	        cint	vlen = BVBUFLEN ;
 	        int		vl ;
@@ -1447,7 +1447,7 @@ local int procall(SUBINFO *sip) noex {
 	    bibleverse		*vdbp = &sip->vdb ;
 	    bibleverse_cur	cur ;
 	    bibleverse_q	q ;	/* result */
-	    if ((rs = bibleverse_curbegin(vdbp,&cur)) >= 0) {
+	    if ((rs = bibleverse_curbeg(vdbp,&cur)) >= 0) {
 	        cint	bvlen = BVBUFLEN ;
 	        int		bvl ;
 	        int		c = 0 ;
