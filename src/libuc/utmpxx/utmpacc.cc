@@ -570,7 +570,7 @@ void icur::dtor() noex {
 	} /* end if */
 } /* end method (icur::dtor) */
 
-int utmpacc_curbegin(utmpacc_cur *curp) noex {
+int utmpacc_curbeg(utmpacc_cur *curp) noex {
 	int		rs = SR_FAULT ;
 	DPRINTF("ent\n") ;
 	if (curp) ylikely {
@@ -606,7 +606,7 @@ int utmpacc_curbegin(utmpacc_cur *curp) noex {
 	} /* end if (non-null) */
 	DPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
-} /* end subroutine (utmpacc_curbegin) */
+} /* end subroutine (utmpacc_curbeg) */
 
 int utmpacc_curenum(utmpacc_cur *curp,utmpacc_ent *ep,char *eb,int el) noex {
 	int		rs = SR_FAULT ;
