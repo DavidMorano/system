@@ -265,11 +265,11 @@ local int	locinfo_start(LOCINFO *,PI *) noex ;
 local int	locinfo_finish(LOCINFO *) noex ;
 local int	locinfo_mboxadd(LOCINFO *,cchar *,int) noex ;
 local int	locinfo_mboxcount(LOCINFO *) noex ;
-int		locinfo_rncurbegin(LOCINFO *,LOCINFO_RNCUR *) noex ;
+int		locinfo_rncurbeg(LOCINFO *,LOCINFO_RNCUR *) noex ;
 int		locinfo_rncurend(LOCINFO *,LOCINFO_RNCUR *) noex ;
 int		locinfo_rnlook(LOCINFO *,LOCINFO_RNCUR *,cchar *,int) noex ;
 int		locinfo_rnread(LOCINFO *,LOCINFO_RNCUR *,char *,int) noex ;
-int		locinfo_gmcurbegin(LOCINFO *,LOCINFO_GMCUR *) noex ;
+int		locinfo_gmcurbeg(LOCINFO *,LOCINFO_GMCUR *) noex ;
 int		locinfo_gmcurend(LOCINFO *,LOCINFO_GMCUR *) noex ;
 int		locinfo_gmlook(LOCINFO *,LOCINFO_GMCUR *,cchar *,int) noex ;
 int		locinfo_gmread(LOCINFO *,LOCINFO_GMCUR *,char *,int) noex ;
@@ -1421,7 +1421,7 @@ local int procopts(PI *pip,keyopt *kop,paramopt *aop) noex {
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi, v ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -2033,7 +2033,7 @@ local int procmaildname_begin(PI *pip,paramopt *aop) noex {
 	        paramopt_cur	cur ;
 	        int		vl ;
 	        cchar		*vp ;
-	        if ((rs = paramopt_curbegin(aop,&cur)) >= 0) {
+	        if ((rs = paramopt_curbeg(aop,&cur)) >= 0) {
 	            cchar	*po = PO_MAILDIRS ;
 	            while ((vl = paramopt_curenumval(aop,po,&cur,&vp)) >= 0) {
 	                rs = procmaildname_add(pip,vp,vl) ;
@@ -2353,7 +2353,7 @@ local int loadrecip(PI *pip,vecobj *nlp,cchar np[],int nl) noex {
 	    }
 	    if (strnchr(np,nl,'.') != nullptr) {
 	        LOCINFO_RNCUR	rnc ;
-	        if ((rs = locinfo_rncurbegin(lip,&rnc)) >= 0) {
+	        if ((rs = locinfo_rncurbeg(lip,&rnc)) >= 0) {
 	            if ((rs = locinfo_rnlook(lip,&rnc,np,nl)) >= 0) {
 	                cint	ul = USERNAMELEN ;
 	                char		ub[USERNAMELEN+1] ;
@@ -2372,7 +2372,7 @@ local int loadrecip(PI *pip,vecobj *nlp,cchar np[],int nl) noex {
 	        LOCINFO_GMCUR	gc ;
 	        cchar		*gnp = (np+1) ;
 	        cint	gnl = (nl-1) ;
-	        if ((rs = locinfo_gmcurbegin(lip,&gc)) >= 0) {
+	        if ((rs = locinfo_gmcurbeg(lip,&gc)) >= 0) {
 	            if ((rs = locinfo_gmlook(lip,&gc,gnp,gnl)) >= 0) {
 	                cint	ul = USERNAMELEN ;
 	                char		ub[USERNAMELEN+1] ;
@@ -3612,7 +3612,7 @@ int locinfo_setentry(LOCINFO *lip,cchar **epp,cchar *vp,int vl) noex {
 /* end subroutine (locinfo_setentry) */
 #endif /* CF_LOCSETENT */
 
-int locinfo_gmcurbegin(LOCINFO *lip,LOCINFO_GMCUR *curp) noex {
+int locinfo_gmcurbeg(LOCINFO *lip,LOCINFO_GMCUR *curp) noex {
 	int		rs = SR_OK ;
 
 	if (curp == nullptr) return SR_FAULT ;
@@ -3625,12 +3625,12 @@ int locinfo_gmcurbegin(LOCINFO *lip,LOCINFO_GMCUR *curp) noex {
 	}
 
 	if (rs >= 0) {
-	    rs = grmems_curbegin(&lip->gm,&curp->gmcur) ;
+	    rs = grmems_curbeg(&lip->gm,&curp->gmcur) ;
 	}
 
 	return rs ;
 }
-/* end subroutine (locinfo_gmcurbegin) */
+/* end subroutine (locinfo_gmcurbeg) */
 
 int locinfo_gmcurend(LOCINFO *lip,LOCINFO_GMCUR *curp) noex {
 	int		rs = SR_OK ;
@@ -3671,7 +3671,7 @@ int locinfo_gmread(LOCINFO *lip,LOCINFO_GMCUR *curp,char *ubuf,int ulen) noex {
 }
 /* end subroutine (locinfo_gmread) */
 
-int locinfo_rncurbegin(LOCINFO *lip,LOCINFO_RNCUR *curp) noex {
+int locinfo_rncurbeg(LOCINFO *lip,LOCINFO_RNCUR *curp) noex {
 	int		rs = SR_OK ;
 
 	if (curp == nullptr) return SR_FAULT ;
@@ -3682,12 +3682,12 @@ int locinfo_rncurbegin(LOCINFO *lip,LOCINFO_RNCUR *curp) noex {
 	}
 
 	if (rs >= 0) {
-	    rs = sysrealname_curbegin(&lip->rn,&curp->rncur) ;
+	    rs = sysrealname_curbeg(&lip->rn,&curp->rncur) ;
 	}
 
 	return rs ;
 }
-/* end subroutine (locinfo_rncurbegin) */
+/* end subroutine (locinfo_rncurbeg) */
 
 int locinfo_rncurend(LOCINFO *lip,LOCINFO_RNCUR *curp) noex {
 	int		rs = SR_OK ;
