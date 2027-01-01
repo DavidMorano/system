@@ -142,7 +142,7 @@ char		name[] ;
 
 			debugprintf("process: fname=%s\n",fname) ;
 
-		lineindex_curbegin(&li,&cur) ;
+		lineindex_curbeg(&li,&cur) ;
 
 		line = 0 ;
 		while (lineindex_curenum(&li,&cur,&off) >= 0) {
