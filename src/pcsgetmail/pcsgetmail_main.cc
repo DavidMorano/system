@@ -1395,7 +1395,7 @@ local int procopts(proginfo *pip,keyopt *kop)
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -1524,7 +1524,7 @@ local int procpcsconf_begin(proginfo *pip,PCSCONF *pcp)
 #if	CF_DEBUG
 	    if (DEBUGLEVEL(3)) {
 	        PCSCONF_CUR	cur ;
-	        if ((rs = pcsconf_curbegin(pcp,&cur)) >= 0) {
+	        if ((rs = pcsconf_curbeg(pcp,&cur)) >= 0) {
 	            cint	klen = KBUFLEN ;
 	            cint	vlen = VBUFLEN ;
 	            int		vl ;
@@ -2014,7 +2014,7 @@ local int maildirs_arg(proginfo *pip,paramopt *app)
 	    paramopt_cur	cur ;
 	    int			vl ;
 	    cchar		*vp ;
-	    if ((rs = paramopt_curbegin(app,&cur)) >= 0) {
+	    if ((rs = paramopt_curbeg(app,&cur)) >= 0) {
 	        while ((vl = paramopt_curenumval(app,qn,&cur,&vp)) >= 0) {
 	            if (vp != nullptr) {
 	                rs = maildirs_add(pip,vp,vl) ;
@@ -2343,7 +2343,7 @@ local int mailusers_arg(proginfo *pip,paramopt *app)
 	    int			vl ;
 	    cchar		*vp ;
 
-	    if ((rs = paramopt_curbegin(app,&cur)) >= 0) {
+	    if ((rs = paramopt_curbeg(app,&cur)) >= 0) {
 
 	        while ((vl = paramopt_curenumval(app,qn,&cur,&vp)) >= 0) {
 	            if (vp == nullptr) continue ;
