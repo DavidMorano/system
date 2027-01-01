@@ -27,14 +27,14 @@
 
 
 EXTERNC_beg
-extern int	vstrkeydictcmpo(cchar **,cchar **) noex ;
-extern int	vstrkeydictcmpr(cchar **,cchar **) noex ;
+    extern int	vstrkeydictcmpo(cchar **,cchar **) noex ;
+    extern int	vstrkeydictcmpr(cchar **,cchar **) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int vstrkeydictcmp(cchar **s1pp,cchar **s2pp) noex {
+    local inline int vstrkeydictcmp(cchar **s1pp,cchar **s2pp) noex {
     	return vstrkeydictcmpo(s1pp,s2pp) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
