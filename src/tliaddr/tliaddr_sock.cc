@@ -290,7 +290,7 @@ local int gethostinfo(PI *pip,char *naddr,int af,ccp namespec,int *pp) noex {
 	hostinfo	hi ;
 	if ((rs = hostinfo_start(&hi,af,hostname)) >= 0) {
 	    hostinfo_cur	hc ;
-	    if ((rs = hostinfo_curbegin(&hi,&hc)) >= 0) {
+	    if ((rs = hostinfo_curbeg(&hi,&hc)) >= 0) {
 		cint		aflen = getaflen(af) ;
 		const uchar	*ap ;
 	        while ((rs = hostinfo_curenumaddr(&hi,&hc,&ap)) > 0) {
