@@ -183,11 +183,11 @@ local int	locinfo_start(LOCINFO *,PROGINFO *) ;
 local int	locinfo_finish(LOCINFO *) ;
 local int	locinfo_username(LOCINFO *) ;
 local int	locinfo_groupname(LOCINFO *) ;
-local int	locinfo_gmcurbegin(LOCINFO *,LOCINFO_GMCUR *) ;
+local int	locinfo_gmcurbeg(LOCINFO *,LOCINFO_GMCUR *) ;
 local int	locinfo_gmcurend(LOCINFO *,LOCINFO_GMCUR *) ;
 local int	locinfo_gmlook(LOCINFO *,LOCINFO_GMCUR *,cchar *,int) ;
 local int	locinfo_gmread(LOCINFO *,LOCINFO_GMCUR *,char *,int) ;
-local int	locinfo_rncurbegin(LOCINFO *,LOCINFO_RNCUR *) ;
+local int	locinfo_rncurbeg(LOCINFO *,LOCINFO_RNCUR *) ;
 local int	locinfo_rncurend(LOCINFO *,LOCINFO_RNCUR *) ;
 local int	locinfo_rnlook(LOCINFO *,LOCINFO_RNCUR *,cchar *,int) ;
 local int	locinfo_rnread(LOCINFO *,LOCINFO_RNCUR *,char *,int) ;
@@ -1013,7 +1013,7 @@ badprogstart:
 	        debugprintf("main: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("main: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("main: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("main: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("main: MIreg.size=%u\n",reg.size) ;
@@ -1097,7 +1097,7 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -1323,7 +1323,7 @@ local int procargs(PROGINFO *pip,ARGINFO *aip,bits *bop,void *ofp,cchar *afn)
 
 	    if (rs >= 0) {
 	        OSETSTR_CUR	cur ;
-	        if ((rs = setostr_curbegin(&ss,&cur)) >= 0) {
+	        if ((rs = setostr_curbeg(&ss,&cur)) >= 0) {
 	            while ((rs1 = setostr_curenum(&ss,&cur,&cp)) >= 0) {
 	                rs = procname(pip,ofp,cp) ;
 	                wlen += rs ;
@@ -1411,7 +1411,7 @@ local int procloadname(PROGINFO *pip,OSETSTR *nlp,cchar np[],int nl)
 	    }
 	    if (strnchr(np,nl,'.') != NULL) {
 	        LOCINFO_RNCUR	rnc ;
-	        if ((rs = locinfo_rncurbegin(lip,&rnc)) >= 0) {
+	        if ((rs = locinfo_rncurbeg(lip,&rnc)) >= 0) {
 	            if ((rs = locinfo_rnlook(lip,&rnc,np,nl)) > 0) {
 	                cint	ul = USERNAMELEN ;
 	                char		ub[USERNAMELEN+1] ;
@@ -1434,7 +1434,7 @@ local int procloadname(PROGINFO *pip,OSETSTR *nlp,cchar np[],int nl)
 		    gnp = lip->gnbuf ;
 		}
 		if (rs >= 0) {
-	            if ((rs = locinfo_gmcurbegin(lip,&gc)) >= 0) {
+	            if ((rs = locinfo_gmcurbeg(lip,&gc)) >= 0) {
 	                if ((rs = locinfo_gmlook(lip,&gc,gnp,gnl)) > 0) {
 	                    cint	ul = USERNAMELEN ;
 	                    char	ub[USERNAMELEN+1] ;
@@ -1818,7 +1818,7 @@ local int locinfo_groupname(LOCINFO *lip)
 /* end subroutine (locinfo_groupname) */
 
 
-int locinfo_gmcurbegin(LOCINFO *lip,LOCINFO_GMCUR *curp)
+int locinfo_gmcurbeg(LOCINFO *lip,LOCINFO_GMCUR *curp)
 {
 	int		rs = SR_OK ;
 
@@ -1832,12 +1832,12 @@ int locinfo_gmcurbegin(LOCINFO *lip,LOCINFO_GMCUR *curp)
 	}
 
 	if (rs >= 0) {
-	    rs = grmems_curbegin(&lip->gm,&curp->gmcur) ;
+	    rs = grmems_curbeg(&lip->gm,&curp->gmcur) ;
 	}
 
 	return rs ;
 }
-/* end subroutine (locinfo_gmcurbegin) */
+/* end subroutine (locinfo_gmcurbeg) */
 
 
 int locinfo_gmcurend(LOCINFO *lip,LOCINFO_GMCUR *curp)
@@ -1891,7 +1891,7 @@ int locinfo_gmread(LOCINFO *lip,LOCINFO_GMCUR *curp,char ubuf[],int ulen)
 /* end subroutine (locinfo_gmread) */
 
 
-int locinfo_rncurbegin(LOCINFO *lip,LOCINFO_RNCUR *curp)
+int locinfo_rncurbeg(LOCINFO *lip,LOCINFO_RNCUR *curp)
 {
 	int		rs = SR_OK ;
 
@@ -1903,11 +1903,11 @@ int locinfo_rncurbegin(LOCINFO *lip,LOCINFO_RNCUR *curp)
 	}
 
 	if (rs >= 0)
-	    rs = sysrealname_curbegin(&lip->rn,&curp->rncur) ;
+	    rs = sysrealname_curbeg(&lip->rn,&curp->rncur) ;
 
 	return rs ;
 }
-/* end subroutine (locinfo_rncurbegin) */
+/* end subroutine (locinfo_rncurbeg) */
 
 
 int locinfo_rncurend(LOCINFO *lip,LOCINFO_RNCUR *curp)
