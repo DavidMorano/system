@@ -413,7 +413,7 @@ int veclong_mkvec(veclong *op,VECLONG_TYPE *va) noex {
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (veclong_mkvec) */
 
-int veclong_curbegin(veclong *op,veclong_cur *curp) noex {
+int veclong_curbeg(veclong *op,veclong_cur *curp) noex {
 	int		rs ;
 	if ((rs = veclong_magic(op,curp)) >= 0) ylikely {
 	    curp->i = 0 ;
@@ -660,8 +660,8 @@ int veclong::mkvec(VECLONG_TYPE *rva) noex {
 	return veclong_mkvec(this,rva) ;
 } /* end method */
 
-int veclong::curbegin(veclong_cur *curp) noex {
-	return veclong_curbegin(this,curp) ;
+int veclong::curbeg(veclong_cur *curp) noex {
+	return veclong_curbeg(this,curp) ;
 } /* end method */
 
 int veclong::curend(veclong_cur *curp) noex {
