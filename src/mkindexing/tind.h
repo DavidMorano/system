@@ -105,7 +105,7 @@ extern int	txtindexes_count(TXTINDEXES *) ;
 extern int	txtindexes_neigen(TXTINDEXES *) ;
 extern int	txtindexes_info(TXTINDEXES *,TXTINDEXES_INFO *) ;
 extern int	txtindexes_iseigen(TXTINDEXES *,cchar *,int) ;
-extern int	txtindexes_curbegin(TXTINDEXES *,TXTINDEXES_CUR *) ;
+extern int	txtindexes_curbeg(TXTINDEXES *,TXTINDEXES_CUR *) ;
 extern int	txtindexes_lookup(TXTINDEXES *,TXTINDEXES_CUR *,
 			cchar **) ;
 extern int	txtindexes_read(TXTINDEXES *,TXTINDEXES_CUR *,
