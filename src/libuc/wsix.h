@@ -28,15 +28,15 @@
 
 
 EXTERNC_beg
+    extern int wsiochr	(const wchar_t *,int,int) noex ;
+    extern int wsirchr	(const wchar_t *,int,int) noex ;
+    extern int wsinul	(const wchar_t *) noex ;
+EXTERNC_end
 
-extern int wsiochr	(const wchar_t *,int,int) noex ;
-extern int wsirchr	(const wchar_t *,int,int) noex ;
-extern int wsinul	(const wchar_t *) noex ;
-
-local inline int wsichr(const wchar_t *wsp,int wsl,int sch) noex {
+EXTERNC_beg
+    local inline int wsichr(const wchar_t *wsp,int wsl,int sch) noex {
 	return wsiochr(wsp,wsl,sch) ;
-}
-
+    } /* end */
 EXTERNC_end
 
 
