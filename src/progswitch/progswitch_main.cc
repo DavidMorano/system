@@ -679,7 +679,7 @@ local int procfind_withmapper(PI *pip,varsub *sdp,char *pbuf)
 #endif
 	pbuf[0] = '\0' ;
 	if ((rs = kvsfile_open(&kf,20,pip->mfname)) >= 0) {
-	    if ((rs = kvsfile_curbegin(&kf,&cur)) >= 0) {
+	    if ((rs = kvsfile_curbeg(&kf,&cur)) >= 0) {
 	        cint	plen = MAXPATHLEN ;
 	        cint	vlen = MAXPATHLEN ;
 	        int		vl ;
