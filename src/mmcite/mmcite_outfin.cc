@@ -113,7 +113,7 @@ int progoutfin(PROGINFO *pip,BDB *bdbp,CITEDB *cdbp,cchar *ofname) noex {
 	    cchar	*lp ;
 	    char	lbuf[LINEBUFLEN + 1] ;
 
-	    if ((rs = citedb_curbegin(cdbp,&cur)) >= 0) {
+	    if ((rs = citedb_curbeg(cdbp,&cur)) >= 0) {
 		cint	biblen = BIBBUFLEN ;
 		char		bibbuf[BIBBUFLEN + 1] ;
 
