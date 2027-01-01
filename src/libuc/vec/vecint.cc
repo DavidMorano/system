@@ -413,7 +413,7 @@ int vecint_mkvec(vecint *op,VECINT_TYPE *va) noex {
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (vecint_mkvec) */
 
-int vecint_curbegin(vecint *op,vecint_cur *curp) noex {
+int vecint_curbeg(vecint *op,vecint_cur *curp) noex {
 	int		rs ;
 	if ((rs = vecint_magic(op,curp)) >= 0) ylikely {
 	    curp->i = 0 ;
@@ -660,8 +660,8 @@ int vecint::mkvec(VECINT_TYPE *rva) noex {
 	return vecint_mkvec(this,rva) ;
 } /* end method */
 
-int vecint::curbegin(vecint_cur *curp) noex {
-	return vecint_curbegin(this,curp) ;
+int vecint::curbeg(vecint_cur *curp) noex {
+	return vecint_curbeg(this,curp) ;
 } /* end method */
 
 int vecint::curend(vecint_cur *curp) noex {
