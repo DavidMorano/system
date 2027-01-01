@@ -380,7 +380,7 @@ cchar	*sargv[] ;
 
 /* list out the servers in the current server table file */
 
-	svcfile_curbegin(bip->sfp,&cur) ;
+	svcfile_curbeg(bip->sfp,&cur) ;
 
 	while ((i = svcfile_curenumsvc(bip->sfp,&cur,svcbuf,svclen)) >= 0) {
 
