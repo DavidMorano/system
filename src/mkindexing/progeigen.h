@@ -49,7 +49,7 @@ extern "C" {
 extern int progeigen_begin(PROGINFO *) ;
 extern int progeigen_end(PROGINFO *) ;
 extern int progeigen_count(PROGINFO *) ;
-extern int progeigen_curbegin(PROGINFO *,PROGEIGEN_CUR *) ;
+extern int progeigen_curbeg(PROGINFO *,PROGEIGEN_CUR *) ;
 extern int progeigen_curenum(PROGINFO *,PROGEIGEN_CUR *,cchar **) ;
 extern int progeigen_curend(PROGINFO *,PROGEIGEN_CUR *) ;
  
