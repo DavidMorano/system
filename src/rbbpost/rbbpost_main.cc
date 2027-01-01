@@ -1134,7 +1134,7 @@ badprogstart:
 	        debugprintf("main: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("main: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("main: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("main: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("main: MIreg.size=%u\n",reg.size) ;
@@ -1205,7 +1205,7 @@ local int procopts(PI *pip,keyopt *kop)
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -1361,7 +1361,7 @@ local int procpcsconf_begin(PI *pip,PCSCONF *pcp)
 #if	CF_DEBUG && CF_DEBUGCONF
 	    if (DEBUGLEVEL(3)) {
 	        PCSCONF_CUR	cur ;
-	        if ((rs = pcsconf_curbegin(pcp,&cur)) >= 0) {
+	        if ((rs = pcsconf_curbeg(pcp,&cur)) >= 0) {
 	            cint	klen = KBUFLEN ;
 	            cint	vlen = VBUFLEN ;
 	            int		vl ;
@@ -1921,7 +1921,7 @@ local int procnewsdname(PI *pip)
 	    PCSCONF_CUR	cur ;
 	    cint	vlen = VBUFLEN ;
 	    char	vbuf[VBUFLEN+1] ;
-	    if ((rs = pcsconf_curbegin(pcp,&cur)) >= 0) {
+	    if ((rs = pcsconf_curbeg(pcp,&cur)) >= 0) {
 	        cchar	*k = "bb:newsdir" ;
 	        if ((rs1 = pcsconf_fetch(pcp,k,-1,&cur,vbuf,vlen)) >= 0) {
 	            int		vl = rs1 ;
