@@ -749,7 +749,7 @@ int main(int argc,cchar **argv,cchar **envv)
 	    keyopt_cur	cur ;
 	    uint	v ;
 
-	    keyopt_curbegin(&akopts,&cur) ;
+	    keyopt_curbeg(&akopts,&cur) ;
 
 	    while ((sl = keyopt_curenumkeys(&akopts,&cur,&sp)) >= 0) {
 	        if (sp == NULL) continue ;
@@ -1054,7 +1054,7 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -2126,7 +2126,7 @@ local int debugsubs(PROGINFO *pip,VARSUB *vsp)
 	    int		vl ;
 	    cchar	*kp, *vp ;
 	    debugprintf("main: list-start\n") ;
-	    varsub_curbegin(&subs,&scur) ;
+	    varsub_curbeg(&subs,&scur) ;
 	    while ((vl = varsub_curenum(&subs,&scur,&kp,&vp)) >= 0) {
 	        debugprintf("main: VS k=%s\n",kp) ;
 	        if (vp != NULL)
