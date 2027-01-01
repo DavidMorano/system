@@ -251,7 +251,7 @@ int progaccopen(PROGINFO *pip) noex {
 	    ACCTAB_CUR	ac ;
 	    ACCTAB_ENT	*ep ;
 	    debugprintf("progaccopen: netgroup machine user password\n") ;
-	    acctab_curbegin(&pip->atab,&ac) ;
+	    acctab_curbeg(&pip->atab,&ac) ;
 	    while (acctab_curenum(&pip->atab,&ac,&ep) >= 0) {
 	        if (ep == NULL) continue ;
 	        debugprintf("progaccopen: %-20s %-20s\n",
