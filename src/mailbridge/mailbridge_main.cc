@@ -1138,7 +1138,7 @@ char	*envv[] ;
 	    SYSTEMS_CUR	cur ;
 	    SYSTEMS_ENT	*sep ;
 	    debugprintf("main: sysnames: \n") ;
-	    systems_curbegin(&sysdb,&cur) ;
+	    systems_curbeg(&sysdb,&cur) ;
 	    while (systems_curenum(&sysdb,&cur,&sep) >= 0)
 	        debugprintf("main: sysname=%s\n",sep->sysname) ;
 	    systems_curend(&sysdb,&cur) ;
@@ -1434,7 +1434,7 @@ vecstr		*setsp ;
 
 /* process all of the options that we have so far */
 
-	keyopt_curbegin(kop,&kcur) ;
+	keyopt_curbeg(kop,&kcur) ;
 
 	while ((kl = keyopt_curenumkeys(kop,&kcur,&kp)) >= 0) {
 
@@ -1444,7 +1444,7 @@ vecstr		*setsp ;
 /* get the first (non-zero length) value for this key */
 
 	    vl = -1 ;
-	    keyopt_curbegin(kop,&vcur) ;
+	    keyopt_curbeg(kop,&vcur) ;
 
 /* use only the first of any option with the same key */
 
