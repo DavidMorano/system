@@ -386,7 +386,7 @@ local int procmuc(PROGINFO *pip,paramopt *app,cchar *mup)
 	    debugprintf("progmailget/procmuc: ent\n") ;
 #endif
 
-	if ((rs = paramopt_curbegin(app,&cur)) >= 0) {
+	if ((rs = paramopt_curbeg(app,&cur)) >= 0) {
 	    USTAT	sb ;
 	    char	msfname[MAXPATHLEN+1] ;
 
