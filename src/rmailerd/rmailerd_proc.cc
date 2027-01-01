@@ -598,7 +598,7 @@ int		ofd, efd ;
 	hn = 0 ;
 	if (rs >= 0) {
 
-	recipient_hcurbegin(&recips,&hc) ;
+	recipient_hcurbeg(&recips,&hc) ;
 
 	while (recipient_hcurenum(&recips,&hc,&hp) >= 0) {
 	    RECIPIENT_VAL		*vep ;
@@ -622,7 +622,7 @@ int		ofd, efd ;
 #endif
 
 	    i = 0 ;
-	    recipient_vcurbegin(&recips,&vc) ;
+	    recipient_vcurbeg(&recips,&vc) ;
 
 	    while (recipient_fetchvalue(&recips,hp,&vc,&vep) >= 0) {
 
