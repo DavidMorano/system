@@ -171,7 +171,7 @@ cchar	*query ;
 #endif
 
 	    if ((rs = holidays_open(&h,pr,year,NULL)) >= 0) {
-		if ((rs = holidays_curbegin(&h,&c)) >= 0) {
+		if ((rs = holidays_curbeg(&h,&c)) >= 0) {
 		    cint	vlen = VBUFLEN ;
 		    int		vl ;
 		    char	vbuf[VBUFLEN+1] ;
