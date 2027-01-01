@@ -458,7 +458,7 @@ int vecobj_setsorted(vecobj *op) noex {
 	return rs ;
 } /* end subroutine (vecobj_setsorted) */
 
-int vecobj_curbegin(vecobj *op,vecobj_cur *curp) noex {
+int vecobj_curbeg(vecobj *op,vecobj_cur *curp) noex {
 	int		rs = SR_FAULT ;
 	if (op && curp) ylikely {
 	    rs = SR_NOTOPEN ;
@@ -469,7 +469,7 @@ int vecobj_curbegin(vecobj *op,vecobj_cur *curp) noex {
 	    } /* end if (open) */
 	} /* end if (non-null) */
 	return rs ;
-} /* end subroutine (vecobj_curbegin) */
+} /* end subroutine (vecobj_curbeg) */
 
 int vecobj_curend(vecobj *op,vecobj_cur *curp) noex {
 	int		rs = SR_FAULT ;
@@ -815,8 +815,8 @@ int vecobj::sort(vecobj_vcf vcf) noex {
 	return vecobj_sort(this,vcf) ;
 } /* end method */
 
-int vecobj::curbegin(vecobj_cur *curp) noex {
-	return vecobj_curbegin(this,curp) ;
+int vecobj::curbeg(vecobj_cur *curp) noex {
+	return vecobj_curbeg(this,curp) ;
 } /* end method */
 
 int vecobj::curend(vecobj_cur *curp) noex {
