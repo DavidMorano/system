@@ -82,7 +82,7 @@ enum subs {
 	sub_neigen,
 	sub_info,
 	sub_iseigen,
-	sub_curbegin,
+	sub_curbeg,
 	sub_curenum,
 	sub_curend,
 	sub_lookup,
@@ -98,7 +98,7 @@ constexpr cpcchar	subs[] = {
 	"neigen",
 	"info",
 	"iseigen",
-	"curbegin",
+	"curbeg",
 	"curenum",
 	"curend",
 	"lookup",
@@ -236,7 +236,7 @@ int txtindex_info(TXTINDEX *op,TXTINDEX_INFO *ip)
 /* end subroutine (txtindex_info) */
 
 
-int txtindex_curbegin(TXTINDEX *op,TXTINDEX_CUR *curp)
+int txtindex_curbeg(TXTINDEX *op,TXTINDEX_CUR *curp)
 {
 	int		rs = SR_NOSYS ;
 
@@ -247,11 +247,11 @@ int txtindex_curbegin(TXTINDEX *op,TXTINDEX_CUR *curp)
 
 	memset(curp,0,sizeof(TXTINDEX_CUR)) ;
 
-	if (op->call.curbegin != nullptr) {
+	if (op->call.curbeg != nullptr) {
 	    void	*p ;
 	    if ((rs = uc_malloc(op->cursize,&p)) >= 0) {
 		curp->scp = p ;
-		if ((rs = (*op->call.curbegin)(op->obj,curp->scp)) >= 0) {
+		if ((rs = (*op->call.curbeg)(op->obj,curp->scp)) >= 0) {
 	    	    curp->magic = TXTINDEX_MAGIC ;
 		}
 	        if (rs < 0) {
@@ -264,7 +264,7 @@ int txtindex_curbegin(TXTINDEX *op,TXTINDEX_CUR *curp)
 
 	return rs ;
 }
-/* end subroutine (txtindex_curbegin) */
+/* end subroutine (txtindex_curbeg) */
 
 
 int txtindex_curend(TXTINDEX *op,TXTINDEX_CUR *curp)
@@ -495,8 +495,8 @@ local int txtindex_loadcalls(TXTINDEX *op,cchar objname[])
 		    op->call.iseigen = (int (*)(void *,cchar *,int)) snp ;
 		    break ;
 
-		case sub_curbegin:
-		    op->call.curbegin = 
+		case sub_curbeg:
+		    op->call.curbeg = 
 			(int (*)(void *,void *)) snp ;
 		    break ;
 
@@ -539,7 +539,7 @@ local bool isrequired(int i) noex {
 	case sub_open:
 	case sub_neigen:
 	case sub_iseigen:
-	case sub_curbegin:
+	case sub_curbeg:
 	case sub_curenum:
 	case sub_curend:
 	case sub_lookup:
