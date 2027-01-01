@@ -1025,7 +1025,7 @@ local int procopts(PI *pip,KO *kop) noex {
 	}
 
 	if (rs >= 0) {
-	    if (KO_CUR kcur ; (rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if (KO_CUR kcur ; (rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
