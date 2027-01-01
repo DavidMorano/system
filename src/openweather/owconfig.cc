@@ -323,7 +323,7 @@ OWCONFIG	*cfp ;
 	    goto ret0 ;
 
 	ep = ebuf ;
-	if ((rs = paramfile_curbegin(pfp,&cur)) >= 0) {
+	if ((rs = paramfile_curbeg(pfp,&cur)) >= 0) {
 
 	    while (rs >= 0) {
 
