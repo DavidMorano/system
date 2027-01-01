@@ -1064,7 +1064,7 @@ local int process(PI *pip,cchar *dbfname,bfile *ofp,vecstr *rlp) noex {
 	f_done = FALSE ;
 	for (tc = 0 ; (! f_done) && (tc < 20) ; tc += 1) {
 
-	    msgid_curbegin(&db,&cur) ;
+	    msgid_curbeg(&db,&cur) ;
 
 	    while ((rs = msgid_curenum(&db,&cur,&e)) >= 0) {
 
