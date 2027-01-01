@@ -94,7 +94,7 @@ extern "C" {
 extern int	citedb_start(CITEDB *) ;
 extern int	citedb_finish(CITEDB *) ;
 extern int	citedb_adds(CITEDB *,int,uint,cchar *,int) ;
-extern int	citedb_curbegin(CITEDB *,CITEDB_CUR *) ;
+extern int	citedb_curbeg(CITEDB *,CITEDB_CUR *) ;
 extern int	citedb_curend(CITEDB *,CITEDB_CUR *) ;
 extern int	citedb_curenum(CITEDB *,CITEDB_CUR *,CITEDB_ENT *) ;
 extern int	citedb_fetch(CITEDB *,cchar *,

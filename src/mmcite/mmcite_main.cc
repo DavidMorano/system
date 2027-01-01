@@ -765,7 +765,7 @@ int main(int argc,cchar **argv,cchar **envv)
 	if (rs >= 0) {
 	    if ((rs = paramopt_havekey(&aparams,PO_OPTION)) > 0) {
 	        paramopt_cur	cur ;
-	        if ((rs = paramopt_curbegin(&aparams,&cur)) >= 0) {
+	        if ((rs = paramopt_curbeg(&aparams,&cur)) >= 0) {
 	            cchar	*po = PO_OPTION ;
 
 	            while (paramopt_curenumval(&aparams,po,&cur,&cp) >= 0) {
@@ -898,7 +898,7 @@ badprogstart:
 	        debugprintf("main: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("main: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("main: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("main: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("main: MIreg.size=%u\n",reg.size) ;
@@ -942,7 +942,7 @@ int findbibfile(PROGINFO *pip,paramopt *app,cchar *fname,char *tmpfname)
 
 	    rs = SR_NOENT ;
 	    tmpfname[0] = '\0' ;
-	    if ((paramopt_curbegin(app,&cur)) >= 0) {
+	    if ((paramopt_curbeg(app,&cur)) >= 0) {
 	        cchar	*po = PO_BIBDIR ;
 
 	        while (paramopt_curenumval(app,po,&cur,&cp) >= 0) {
@@ -1165,7 +1165,7 @@ local int loadbibfiles(PROGINFO *pip,paramopt *app,BDB *bdbp)
 
 	if ((rs = paramopt_havekey(app,po)) > 0) {
 	    paramopt_cur	cur ;
-	    if ((rs = paramopt_curbegin(app,&cur)) >= 0) {
+	    if ((rs = paramopt_curbeg(app,&cur)) >= 0) {
 		cchar		*cp ;
 		char		tmpfname[MAXPATHLEN + 1] ;
 	        while (paramopt_curenumval(app,po,&cur,&cp) >= 0) {
