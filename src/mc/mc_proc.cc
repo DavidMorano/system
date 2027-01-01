@@ -587,7 +587,7 @@ struct pollentry	*pep ;
 
 /* find the mailuser's target machine */
 
-	paramfile_curbegin(&pip->mbtab,&cur) ;
+	paramfile_curbeg(&pip->mbtab,&cur) ;
 
 	while (TRUE) {
 
