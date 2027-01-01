@@ -61,7 +61,7 @@ extern int mfsbuilt_have(MFSBUILT *,cchar *,int) ;
 extern int mfsbuilt_loadbegin(MFSBUILT *,MFSERVE_INFO *,cchar *,int) ;
 extern int mfsbuilt_loadend(MFSBUILT *,cchar *,int) ;
 extern int mfsbuilt_count(MFSBUILT *) ;
-extern int mfsbuilt_curbegin(MFSBUILT *,MFSBUILT_CUR *) ;
+extern int mfsbuilt_curbeg(MFSBUILT *,MFSBUILT_CUR *) ;
 extern int mfsbuilt_curend(MFSBUILT *,MFSBUILT_CUR *) ;
 extern int mfsbuilt_curenum(MFSBUILT *,MFSBUILT_CUR *,char *,int) ;
 extern int mfsbuilt_strsize(MFSBUILT *) ;
