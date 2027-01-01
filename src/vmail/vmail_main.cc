@@ -1389,7 +1389,7 @@ badprogstart:
 	        debugprintf("main: MIover=%u\n",mi[ucmallreg_over]) ;
 	        debugprintf("main: MInotalloc=%u\n",mi[ucmallreg_notalloc]) ;
 	        debugprintf("main: MInotfree=%u\n",mi[ucmallreg_notfree]) ;
-	        ucmallreg_curbegin(&cur) ;
+	        ucmallreg_curbeg(&cur) ;
 	        while (ucmallreg_curenum(&cur,&reg) >= 0) {
 	            debugprintf("main: MIreg.addr=%p\n",reg.addr) ;
 	            debugprintf("main: MIreg.size=%u\n",reg.size) ;
@@ -1658,7 +1658,7 @@ local int procpcsconf_begin(PROGINFO *pip,PCSCONF *pcp)
 #if	CF_DEBUG
 	    if (DEBUGLEVEL(3)) {
 	        PCSCONF_CUR	cur ;
-	        if ((rs = pcsconf_curbegin(pcp,&cur)) >= 0) {
+	        if ((rs = pcsconf_curbeg(pcp,&cur)) >= 0) {
 	            cint	klen = KBUFLEN ;
 	            cint	vlen = VBUFLEN ;
 	            int		vl ;
@@ -2042,7 +2042,7 @@ local int procmailusers_arg(PROGINFO *pip,paramopt *app)
 	if ((rs = paramopt_havekey(app,po)) > 0) {
 	    paramopt_cur	cur ;
 
-	    if ((rs = paramopt_curbegin(app,&cur)) >= 0) {
+	    if ((rs = paramopt_curbeg(app,&cur)) >= 0) {
 	        int	cl ;
 	        cchar	*cp ;
 
@@ -2224,7 +2224,7 @@ local int procmaildirs_report(PROGINFO *pip,paramopt *pop)
 	int		rs ;
 	int		rs1 ;
 	cchar		*po = PO_MAILDIRS ;
-	if ((rs = paramopt_curbegin(pop,&cur)) >= 0) {
+	if ((rs = paramopt_curbeg(pop,&cur)) >= 0) {
 	    cchar	*pn = pip->progname ;
 	    cchar	*fmt = "%s: md=%s\n" ;
 	    cchar	*cp ;
