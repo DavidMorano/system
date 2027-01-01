@@ -81,7 +81,7 @@ enum subs {
 	sub_open,
 	sub_setopts,
 	sub_get,
-	sub_curbegin,
+	sub_curbeg,
 	sub_curenum,
 	sub_curend,
 	sub_audit,
@@ -93,7 +93,7 @@ constexpr cpcchar	subs[] = {
 	"open",
 	"setopts",
 	"get",
-	"curbegin",
+	"curbeg",
 	"enum",
 	"curend",
 	"audit",
@@ -211,7 +211,7 @@ int mfsns_get(MFSNS *op,char *rbuf,int rlen,cchar *un,int w)
 /* end subroutine (mfsns_count) */
 
 
-int mfsns_curbegin(MFSNS *op,MFSNS_CUR *curp)
+int mfsns_curbeg(MFSNS *op,MFSNS_CUR *curp)
 {
 	int		rs = SR_OK ;
 
@@ -222,11 +222,11 @@ int mfsns_curbegin(MFSNS *op,MFSNS_CUR *curp)
 
 	memset(curp,0,sizeof(MFSNS_CUR)) ;
 
-	if (op->call.curbegin != nullptr) {
+	if (op->call.curbeg != nullptr) {
 	    void	*p ;
 	    if ((rs = uc_malloc(op->cursize,&p)) >= 0) {
 		curp->scp = p ;
-		if ((rs = (*op->call.curbegin)(op->obj,curp->scp)) >= 0) {
+		if ((rs = (*op->call.curbeg)(op->obj,curp->scp)) >= 0) {
 	    	    curp->magic = MFSNS_MAGIC ;
 		}
 		if (rs < 0) {
@@ -239,7 +239,7 @@ int mfsns_curbegin(MFSNS *op,MFSNS_CUR *curp)
 
 	return rs ;
 }
-/* end subroutine (mfsns_curbegin) */
+/* end subroutine (mfsns_curbeg) */
 
 
 int mfsns_curend(MFSNS *op,MFSNS_CUR *curp)
@@ -434,8 +434,8 @@ local int mfsns_loadcalls(MFSNS *op,cchar *objname)
 			(int (*)(void *,char *,int,cchar *,int)) snp ;
 		    break ;
 
-		case sub_curbegin:
-		    op->call.curbegin = 
+		case sub_curbeg:
+		    op->call.curbeg = 
 			(int (*)(void *,void *)) snp ;
 		    break ;
 
