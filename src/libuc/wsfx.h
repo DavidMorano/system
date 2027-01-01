@@ -28,10 +28,8 @@
 
 
 EXTERNC_beg
-
-extern int wsfnext	(const wchar_t *,int,const wchar_t **) noex ;
-extern int wswcpynarrow	(wchar_t *,cchar *,int) noex ;
-
+    extern int wsfnext		(const wchar_t *,int,const wchar_t **) noex ;
+    extern int wswcpynarrow	(wchar_t *,cchar *,int) noex ;
 EXTERNC_end
 
 
