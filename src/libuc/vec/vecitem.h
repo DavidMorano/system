@@ -174,7 +174,7 @@ struct vecitem : vecitem_head {
 	    count	(this,vecitemmem_count) ;
 	    audit	(this,vecitemmem_audit) ;
 	    finish	(this,vecitemmem_finish) ;
-	    va = nullptr ;
+	    va		= nullptr ;
 	} ; /* end ctor */
 	vecitem(const vecitem &) = delete ;
 	vecitem &operator = (const vecitem &) = delete ;
@@ -205,30 +205,30 @@ typedef VECITEM		vecitem ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-typedef int (*vecitem_cmpf)(cvoid **,cvoid **) noex ;
-typedef int (*vecitem_f)(cvoid **,cvoid **) noex ;
+    typedef int (*vecitem_cmpf)(cvoid **,cvoid **) noex ;
+    typedef int (*vecitem_f)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int vecitem_start	(vecitem *,int,int) noex ;
-extern int vecitem_finish	(vecitem *) noex ;
-extern int vecitem_add		(vecitem *,cvoid *,int) noex ;
-extern int vecitem_del		(vecitem *,int) noex ;
-extern int vecitem_count	(vecitem *) noex ;
-extern int vecitem_sort		(vecitem *,vecitem_cmpf) noex ;
-extern int vecitem_find		(vecitem *,cvoid *,int) noex ;
-extern int vecitem_fetch	(vecitem *,cvoid *,vecitem_cur *,
+    extern int vecitem_start	(vecitem *,int,int) noex ;
+    extern int vecitem_finish	(vecitem *) noex ;
+    extern int vecitem_add	(vecitem *,cvoid *,int) noex ;
+    extern int vecitem_del	(vecitem *,int) noex ;
+    extern int vecitem_count	(vecitem *) noex ;
+    extern int vecitem_sort	(vecitem *,vecitem_cmpf) noex ;
+    extern int vecitem_find	(vecitem *,cvoid *,int) noex ;
+    extern int vecitem_fetch	(vecitem *,cvoid *,vecitem_cur *,
 		vecitem_cmpf,void *) noex ;
-extern int vecitem_search	(vecitem *,cvoid *,vecitem_cmpf,void *) noex ;
-extern int vecitem_get		(vecitem *,int,void *) noex ;
-extern int vecitem_getvec	(vecitem *,void **) noex ;
-extern int vecitem_audit	(vecitem *) noex ;
-extern int vecitem_curbegin	(vecitem *,vecitem_cur *) noex ;
-extern int vecitem_curend	(vecitem *,vecitem_cur *) noex ;
+    extern int vecitem_search	(vecitem *,cvoid *,vecitem_cmpf,void *) noex ;
+    extern int vecitem_get	(vecitem *,int,void *) noex ;
+    extern int vecitem_getvec	(vecitem *,void **) noex ;
+    extern int vecitem_audit	(vecitem *) noex ;
+    extern int vecitem_curbeg	(vecitem *,vecitem_cur *) noex ;
+    extern int vecitem_curend	(vecitem *,vecitem_cur *) noex ;
 EXTERNC_end
 
 #if	__cplusplus
-extern const vecitemms		vecitemm ;
+    extern const vecitemms	vecitemm ;
 #endif /* __cplusplus */
 
 
