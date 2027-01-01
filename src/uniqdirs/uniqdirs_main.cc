@@ -887,7 +887,7 @@ local int procout(PROGINFO *pip,cchar *ofn)
 	    DIRDB_CUR	cur ;
 	    DIRDB_ENT	*ep ;
 
-	    if ((rs = dirdb_curbegin(dirp,&cur)) >= 0) {
+	    if ((rs = dirdb_curbeg(dirp,&cur)) >= 0) {
 	        while (dirdb_curenum(dirp,&cur,&ep) >= 0) {
 	            if (ep != NULL) {
 	                c += 1 ;
