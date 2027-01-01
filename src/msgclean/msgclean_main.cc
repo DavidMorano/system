@@ -892,7 +892,7 @@ int main(int argc,cchar **argv,cchar **envv)
 	        paramopt_cur	cur ;
 	        cchar	*vp ;
 
-	        if ((rs = paramopt_curbegin(pop,&cur)) >= 0) {
+	        if ((rs = paramopt_curbeg(pop,&cur)) >= 0) {
 
 	            while (paramopt_curenumval(pop,po,&cur,&vp) >= 0) {
 	                if (vp == NULL) continue ;
@@ -918,7 +918,7 @@ int main(int argc,cchar **argv,cchar **envv)
 	            paramopt_cur	cur ;
 	            cchar		*vp ;
 
-	            if ((rs = paramopt_curbegin(pop,&cur)) >= 0) {
+	            if ((rs = paramopt_curbeg(pop,&cur)) >= 0) {
 
 	                while (paramopt_curenumval(&aparams,po,&cur,&vp) >= 0) {
 	                    if (vp == NULL) continue ;
@@ -1085,7 +1085,7 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
