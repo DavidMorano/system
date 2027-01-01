@@ -949,7 +949,7 @@ local int procopts(PROGINFO *pip,keyopt *kop)
 
 	if (rs >= 0) {
 	    keyopt_cur	kcur ;
-	    if ((rs = keyopt_curbegin(kop,&kcur)) >= 0) {
+	    if ((rs = keyopt_curbeg(kop,&kcur)) >= 0) {
 	        int	oi ;
 	        int	kl, vl ;
 	        cchar	*kp, *vp ;
@@ -1204,7 +1204,7 @@ local int proclistall(PROGINFO *pip,USERPORTS *dbp,bfile *ofp) noex {
 
 	if (pip == NULL) return SR_FAULT ;
 
-	if ((rs = userports_curbegin(dbp,&cur)) >= 0) {
+	if ((rs = userports_curbeg(dbp,&cur)) >= 0) {
 	    cchar	*fmt = "%10u %16s %16s\n" ;
 	    while ((rs1 = userports_curenum(dbp,&cur,&ent)) >= 0) {
 		{
@@ -1239,7 +1239,7 @@ local int proclistusers(PROGINFO *pip,USERPORTS *dbp,bfile *ofp,VECPSTR *alp)
 
 	    if ((rs = getuid_user(up,-1)) >= 0) {
 	        uid = rs ;
-	        if ((rs = userports_curbegin(dbp,&cur)) >= 0) {
+	        if ((rs = userports_curbeg(dbp,&cur)) >= 0) {
 		    cchar	*fmt = "%10u %16s %16s\n" ;
 
 	            while ((rs1 = userports_fetch(dbp,&cur,uid,&ent)) >= 0) {
