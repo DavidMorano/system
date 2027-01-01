@@ -190,7 +190,7 @@ int process(PI *pip,PWFILE *pfp,bfile *ofp,cchar *name) noex {
 	        debugprintf("process: using file\n") ;
 #endif
 
-	    pwfile_curbegin(pfp,&cur) ;
+	    pwfile_curbeg(pfp,&cur) ;
 
 	    while (pwfile_fetchuser(pfp,name,&cur,&pw,pwbuf,pwlen) >= 0) {
 
