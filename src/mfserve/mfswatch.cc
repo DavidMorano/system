@@ -1987,7 +1987,7 @@ local int mfswatch_loadsvcs(PROGINFO *pip,SREQ *jep)
 	    if ((rs >= 0) && wip->open.svcfile) {
 	        SVCFILE		*sfp = &wip->tabs ;
 	        SVCFILE_CUR	cur ;
-	        if ((rs = svcfile_curbegin(sfp,&cur)) >= 0) {
+	        if ((rs = svcfile_curbeg(sfp,&cur)) >= 0) {
 	            SVCFILE_ENT 	e ;
 	            while ((rs1 = svcfile_curenum(sfp,&cur,&e,ebuf,elen)) >= 0) {
 #if	CF_DEBUG
@@ -2010,7 +2010,7 @@ local int mfswatch_loadsvcs(PROGINFO *pip,SREQ *jep)
 	    if ((rs >= 0) && wip->open.built) {
 		MFSBUILT	*blp = &wip->built ;
 		MFSBUILT_CUR	cur ;
-		if ((rs = mfsbuilt_curbegin(blp,&cur)) >= 0) {
+		if ((rs = mfsbuilt_curbeg(blp,&cur)) >= 0) {
 		    while ((rs = mfsbuilt_curenum(blp,&cur,ebuf,elen)) > 0) {
 #if	CF_DEBUG
 		if (DEBUGLEVEL(5))
@@ -2023,20 +2023,20 @@ local int mfswatch_loadsvcs(PROGINFO *pip,SREQ *jep)
 #if	CF_DEBUG
 		if (DEBUGLEVEL(5))
 		debugprintf("mfswatch_loadsvcs: "
-			"mfsbuilt_curbegin while-out rs=%d\n",rs) ;
+			"mfsbuilt_curbeg while-out rs=%d\n",rs) ;
 #endif
 		    rs1 = mfsbuilt_curend(blp,&cur) ;
 	    	    if (rs >= 0) rs = rs1 ;
 #if	CF_DEBUG
 		if (DEBUGLEVEL(5))
 		debugprintf("mfswatch_loadsvcs: "
-			"mfsbuilt_curbegin mfsbuilt_curend() rs=%d\n",rs) ;
+			"mfsbuilt_curbeg mfsbuilt_curend() rs=%d\n",rs) ;
 #endif
 		} /* end if (mfsbuilt-cur) */
 #if	CF_DEBUG
 		if (DEBUGLEVEL(5))
 		debugprintf("mfswatch_loadsvcs: "
-			"mfsbuilt_curbegin out rs=%d\n",rs) ;
+			"mfsbuilt_curbeg out rs=%d\n",rs) ;
 #endif
 	    } /* end if (f_built) */
 	    rs1 = uc_free(ebuf) ;
