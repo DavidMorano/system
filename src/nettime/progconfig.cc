@@ -366,7 +366,7 @@ struct config	*cfp ;
 	if (! cfp->fl.p)
 	    goto ret0 ;
 
-	if ((rs = paramfile_curbegin(pfp,&cur)) >= 0) {
+	if ((rs = paramfile_curbeg(pfp,&cur)) >= 0) {
 
 	    while (rs >= 0) {
 
