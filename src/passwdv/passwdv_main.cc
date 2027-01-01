@@ -770,7 +770,7 @@ local int procgather(PROGINFO *pip,paramopt *pop) noex {
 	paramopt_cur	cur ;
 	int		rs ;
 	int		rs1 ;
-	if ((rs = paramopt_curbegin(pop,&cur)) >= 0) {
+	if ((rs = paramopt_curbeg(pop,&cur)) >= 0) {
 	    cchar	*po = PO_OPTION ;
 	    cchar	*cp ;
 	    while ((rs1 = paramopt_curenumval(pop,po,&cur,&cp)) >= 0) {
