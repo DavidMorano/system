@@ -544,7 +544,7 @@ int main(int argc,mainv argv,mainv envv) {
 		paramopt_cur	cur ;
 
 
-	paramopt_curbegin(&param,&cur) ;
+	paramopt_curbeg(&param,&cur) ;
 
 	while (paramopt_curenumval(&param,PO_OPTION,&cur,&cp) >= 0) {
 
@@ -593,7 +593,7 @@ int main(int argc,mainv argv,mainv envv) {
 		PWFILE_ENT	pe ;
 		char	pebuf[PWFILE_RECLEN + 1] ;
 
-	            pwfile_curbegin(pfp,&cur) ;
+	            pwfile_curbeg(pfp,&cur) ;
 	        debugprintf("main: &pe %08lX pebuf %08lX\n",&pe,pebuf) ;
 
 	            while (pwfile_curenum(pfp,&cur,
