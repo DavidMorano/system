@@ -152,7 +152,7 @@ struct vecobj : vecobj_head {
 	int del		(int = -1) noex ;
 	int search	(cvoid *,vecobj_vcf,void **) noex ;
 	int sort	(vecobj_vcf) noex ;
-	int curbegin	(vecobj_cur *) noex ;
+	int curbeg	(vecobj_cur *) noex ;
 	int curfetch	(cvoid *,vecobj_cur *,vecobj_vcf,void **) noex ;
 	int curend	(vecobj_cur *) noex ;
 	void dtor() noex ;
@@ -166,35 +166,35 @@ typedef VECOBJ		vecobj ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-typedef int (*vecobj_vcf)(cvoid **,cvoid **) noex ;
+    typedef int (*vecobj_vcf)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int vecobj_start		(vecobj *,int,int,int) noex ;
-extern int vecobj_add		(vecobj *,cvoid *) noex ;
-extern int vecobj_adduniq	(vecobj *,cvoid *) noex ;
-extern int vecobj_store		(vecobj *,cvoid *,void **) noex ;
-extern int vecobj_inorder	(vecobj *,cvoid *,vecobj_vcf,int) noex ;
-extern int vecobj_del		(vecobj *,int) noex ;
-extern int vecobj_delall	(vecobj *) noex ;
-extern int vecobj_count		(vecobj *) noex ;
-extern int vecobj_sort		(vecobj *,vecobj_vcf) noex ;
-extern int vecobj_setsorted	(vecobj *) noex ;
-extern int vecobj_find		(vecobj *,cvoid *) noex ;
-extern int vecobj_curbegin	(vecobj *,vecobj_cur *) noex ;
-extern int vecobj_curfetch	(vecobj *,cvoid *,vecobj_cur *,
+    extern int vecobj_start	(vecobj *,int,int,int) noex ;
+    extern int vecobj_add	(vecobj *,cvoid *) noex ;
+    extern int vecobj_adduniq	(vecobj *,cvoid *) noex ;
+    extern int vecobj_store	(vecobj *,cvoid *,void **) noex ;
+    extern int vecobj_inorder	(vecobj *,cvoid *,vecobj_vcf,int) noex ;
+    extern int vecobj_del	(vecobj *,int) noex ;
+    extern int vecobj_delall	(vecobj *) noex ;
+    extern int vecobj_count	(vecobj *) noex ;
+    extern int vecobj_sort	(vecobj *,vecobj_vcf) noex ;
+    extern int vecobj_setsorted	(vecobj *) noex ;
+    extern int vecobj_find	(vecobj *,cvoid *) noex ;
+    extern int vecobj_curbeg	(vecobj *,vecobj_cur *) noex ;
+    extern int vecobj_curfetch	(vecobj *,cvoid *,vecobj_cur *,
 		vecobj_vcf,void **) noex ;
-extern int vecobj_curend	(vecobj *,vecobj_cur *) noex ;
-extern int vecobj_search	(vecobj *,cvoid *,vecobj_vcf,void **) noex ;
-extern int vecobj_get		(vecobj *,int,void **) noex ;
-extern int vecobj_getvec	(vecobj *,void ***) noex ;
-extern int vecobj_audit		(vecobj *) noex ;
-extern int vecobj_finish	(vecobj *) noex ;
-extern int vecobj_addnew	(vecobj *,void **) noex ;
+    extern int vecobj_curend	(vecobj *,vecobj_cur *) noex ;
+    extern int vecobj_search	(vecobj *,cvoid *,vecobj_vcf,void **) noex ;
+    extern int vecobj_get	(vecobj *,int,void **) noex ;
+    extern int vecobj_getvec	(vecobj *,void ***) noex ;
+    extern int vecobj_audit	(vecobj *) noex ;
+    extern int vecobj_finish	(vecobj *) noex ;
+    extern int vecobj_addnew	(vecobj *,void **) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const vecobjms	vecobjm ;
+    extern const vecobjms	vecobjm ;
 #endif /* __cplusplus */
 
 
