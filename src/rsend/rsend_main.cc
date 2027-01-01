@@ -961,7 +961,7 @@ char	*envv[] ;
 
 	    debugprintf("main: sysnames: \n") ;
 
-	    systems_curbegin(&sysdb,&cur) ;
+	    systems_curbeg(&sysdb,&cur) ;
 
 	    while (systems_curenum(&sysdb,&cur,&sep) >= 0) {
 
