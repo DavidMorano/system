@@ -46,7 +46,7 @@ struct mfsns_calls {
 	int	(*open)(void *,cchar *) ;
 	int	(*setopts)(void *,int) ;
 	int	(*get)(void *,char *,int,cchar *,int) ;
-	int	(*curbegin)(void *,void *) ;
+	int	(*curbeg)(void *,void *) ;
 	int	(*enumerate)(void *,void *,char *,int,int) ;
 	int	(*curend)(void *,void *) ;
 	int	(*audit)(void *) ;
@@ -71,7 +71,7 @@ EXTERNC_begin
 extern int mfsns_open(mfsns *,cchar *) noex ;
 extern int mfsns_setopts(mfsns *,int) noex ;
 extern int mfsns_get(mfsns *,char *,int,cchar *,int) noex ;
-extern int mfsns_curbegin(mfsns *,mfsns_cur *) noex ;
+extern int mfsns_curbeg(mfsns *,mfsns_cur *) noex ;
 extern int mfsns_curenum(mfsns *,mfsns_cur *,char *,int,int) noex ;
 extern int mfsns_curend(mfsns *,mfsns_cur *) noex ;
 extern int mfsns_audit(mfsns *) noex ;
