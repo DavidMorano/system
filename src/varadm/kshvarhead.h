@@ -42,7 +42,7 @@ EXTERNC_begin
 extern int	kshvar_start(KSHVAR *) noex ;
 extern int	kshvar_store(KSHVAR *,KSHVAR_VAR *) noex ;
 extern int	kshvar_fetch(KSHVAR *,KSHVAR_VAR *) noex ;
-extern int	kshvar_curbegin(KSHVAR *,KSHVAR_CUR *) noex ;
+extern int	kshvar_curbeg(KSHVAR *,KSHVAR_CUR *) noex ;
 extern int	kshvar_curenum(KSHVAR *,KSHVAR_CUR *,KSHVAR_VAR *) noex ;
 extern int	kshvar_curend(KSHVAR *,KSHVAR_CUR *) noex ;
 extern int	kshvar_finish(KSHVAR *) noex ;
