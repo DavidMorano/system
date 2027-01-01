@@ -472,7 +472,7 @@ char	*envv[] ;
 	if ((rs = paramopt_havekey(&param,PO_OPTION)) > 0) {
 	    paramopt_cur	cur ;
 
-	    paramopt_curbegin(&param,&cur) ;
+	    paramopt_curbeg(&param,&cur) ;
 
 	    while (paramopt_curenumval(&param,PO_OPTION,&cur,&cp) >= 0) {
 
