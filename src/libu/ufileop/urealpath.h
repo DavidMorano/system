@@ -36,9 +36,7 @@
 
 
 EXTERNC_beg
-
-extern int u_realpath(cchar *,char *,char **) noex ;
-
+    extern int u_realpath(cchar *,char *,char **) noex ;
 EXTERNC_end
 
 
