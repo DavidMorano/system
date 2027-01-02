@@ -111,7 +111,7 @@ struct hdb : hdb_head {
 	int fetchrec	(hdb_dat,hdb_cur *,hdb_dat *,hdb_dat *) noex ;
 	int getkeyrec	(hdb_dat,hdb_cur *,hdb_dat *,hdb_dat *) noex ;
 	int nextrec	(hdb_dat,hdb_cur *) noex ;
-	int curbegin	(hdb_cur *) noex ;
+	int curbeg	(hdb_cur *) noex ;
 	int curget	(hdb_cur *,hdb_dat *,hdb_dat *) noex ;
 	int curenum	(hdb_cur *,hdb_dat *,hdb_dat *) noex ;
 	int curnext	(hdb_cur *) noex ;
