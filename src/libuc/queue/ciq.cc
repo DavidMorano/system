@@ -358,7 +358,7 @@ local int ciq_findent(ciq *op,pq_ent **rpp,cvoid *vrp) noex {
 	int		rs ;
 	int		rs1 ;
 	int		f = false ;
-	if (pq_cur cur ; (rs = pq_curbegin(pqp,&cur)) >= 0) ylikely {
+	if (pq_cur cur ; (rs = pq_curbeg(pqp,&cur)) >= 0) ylikely {
 	    pq_ent *pep{} ; /* used-afterwards */
 	    while ((rs1 = pq_curenum(pqp,&cur,&pep)) >= 0) {
 		ciq_ent	*cep = (ciq_ent *) pep ;
