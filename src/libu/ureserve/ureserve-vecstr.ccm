@@ -104,7 +104,7 @@ export {
 	int findkey	(cchar *,int = -1,cchar ** = nullptr) noex ;
 	int get		(int,ccharpp) noex ;
 	int del		(int) noex ;
-	int curbegin	(vecstr_cur *) noex ;
+	int curbeg	(vecstr_cur *) noex ;
 	int curend	(vecstr_cur *) noex ;
 	int curenum	(vecstr_cur *,cchar **) noex ;
 	int icount() const noex ;
