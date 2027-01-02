@@ -281,7 +281,7 @@ int envs_substr(envs *op,cchar *kp,int kl,cchar *sp,int sl) noex {
 	return rs ;
 } /* end subroutine (envs_substr) */
 
-int envs_curbegin(envs *op,ENVS_CUR *curp) noex {
+int envs_curbeg(envs *op,ENVS_CUR *curp) noex {
 	int		rs ;
 	if ((rs = envs_magic(op,curp)) >= 0) ylikely {
 	    cint	osz = szof(hdb_cur) ;
@@ -297,7 +297,7 @@ int envs_curbegin(envs *op,ENVS_CUR *curp) noex {
 	    } /* end if (m-a) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (envs_curbegin) */
+} /* end subroutine (envs_curbeg) */
 
 int envs_curend(envs *op,ENVS_CUR *curp) noex {
 	int		rs ;
