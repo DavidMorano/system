@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int initnow(TIMEB *,char *,int) noex ;
-
+    extern int initnow(TIMEB *,char *,int) noex ;
 EXTERNC_end
 
 
