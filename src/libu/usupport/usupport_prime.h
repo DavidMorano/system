@@ -23,14 +23,14 @@
 #ifndef	SUBROUTINE_MSLEEP
 #define	SUBROUTINE_MSLEEP
 EXTERNC_beg
-extern int	msleep(int) noex ;
+    extern int		msleep(int) noex ;
 EXTERNC_end
 #endif
 
 #ifndef	SUBROUTINE_UMTIME
 #define	SUBROUTINE_UMTIME
 EXTERNC_beg
-extern mtime_t	umtime(void) noex ;
+    extern mtime_t	umtime(void) noex ;
 EXTERNC_end
 #endif
 
