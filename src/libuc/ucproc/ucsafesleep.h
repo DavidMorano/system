@@ -43,7 +43,7 @@
 
 
 EXTERNC_beg
-extern int uc_safesleep(int) noex ;
+    extern int uc_safesleep(int) noex ;
 EXTERNC_end
 
 
