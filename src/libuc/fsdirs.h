@@ -104,7 +104,7 @@ struct fsdirs_flags {
 } ; /* end struct (fsdirs_flags) */
 
 struct fsdirs_head {
-	cchar		**prunearr ;
+	mainv		prunearr ;
 	char		*bnbuf ;	/* base-name buffer */
 	char		*nbuf ;		/* "name" buffer */
 	char		*lbuf ;		/* "link" buffer */
@@ -150,7 +150,7 @@ struct fsdirs : fsdirs_head {
 	fsdirs(const fsdirs &) = delete ;
 	fsdirs &operator = (const fsdirs &) = delete ;
 	int open	(cchar *,int = 0) noex ;
-	int prune	(cchar **) noex ;
+	int prune	(mainv) noex ;
 	int read	(ustat *,char *,int) noex ;
 	void dtor	() noex ;
 	destruct fsdirs() {
@@ -165,7 +165,7 @@ typedef	FSDIRS_FL	fsdirs_fl ;
 
 EXTERNC_beg
     extern int fsdirs_open	(fsdirs *,cchar *,int) noex ;
-    extern int fsdirs_prune	(fsdirs *,cchar **) noex ;
+    extern int fsdirs_prune	(fsdirs *,mainv) noex ;
     extern int fsdirs_read	(fsdirs *,ustat *,char *,int) noex ;
     extern int fsdirs_close	(fsdirs *) noex ;
 EXTERNC_end
