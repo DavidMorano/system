@@ -33,10 +33,9 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
+
 EXTERNC_beg
-
-extern int u_connect(int,cvoid *,int) noex ;
-
+    extern int u_connect(int,cvoid *,int) noex ;
 EXTERNC_end
 
 
