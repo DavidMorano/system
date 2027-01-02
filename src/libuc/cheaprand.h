@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern ulong	cheaprand(ulong) noex ;
-
+    extern ulong	cheaprand(ulong) noex ;
 EXTERNC_end
 
 
