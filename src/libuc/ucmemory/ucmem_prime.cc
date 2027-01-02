@@ -325,8 +325,8 @@ int mem_free	(void *vp) noex {
     	return mem.free(vp) ;
 } /* end subroutine */
 
-int ucmem_curbegin(ucmem_cur *curp) noex {
-    	return mem.curbegin(curp) ;
+int ucmem_curbeg(ucmem_cur *curp) noex {
+    	return mem.curbeg(curp) ;
 } /* end subroutine */
 
 int ucmem_curend(ucmem_cur *curp) noex {
@@ -532,14 +532,14 @@ namespace libuc {
     int mems::mallpresent(cvoid *a) noex {
 	return submgr_data.trackpresent(a) ;
     } /* end method (mems::mallpresent) */
-    int mems::curbegin(ucmem_cur *curp) noex {
+    int mems::curbeg(ucmem_cur *curp) noex {
     	cnothrow	nt{} ;
 	int		rs = SR_FAULT ;
 	if (curp) ylikely {
 	    rs = SR_NOMEM ;
 	    if (addrset_cur *acp = new(nt) addrset_cur ; acp) ylikely {
 	        addrset		*aop = &submgr_data.mt ;
-		if ((rs = aop->curbegin(acp)) >= 0) ylikely {
+		if ((rs = aop->curbeg(acp)) >= 0) ylikely {
 		   curp->mcp = acp ;
 		} /* end if */
 		if (rs < 0) {
@@ -548,7 +548,7 @@ namespace libuc {
 	    } /* end if (new-addrset_cur) */
 	} /* end if (non-null) */
 	return rs ;
-    } /* end method (mems::curbegin) */
+    } /* end method (mems::curbeg) */
     int mems::curend(ucmem_cur *curp) noex {
 	int		rs = SR_FAULT ;
 	int		rs1 ;
