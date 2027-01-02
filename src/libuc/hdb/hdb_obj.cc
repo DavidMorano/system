@@ -189,7 +189,7 @@ int hdb::have(HDB_D key) noex {
 	return hdb_have(this,key) ;
 } /* end method */
 
-int hdb::curbegin(CUR *curp) noex {
+int hdb::curbeg(CUR *curp) noex {
 	return hdb_curbeg(this,curp) ;
 } /* end method */
 
