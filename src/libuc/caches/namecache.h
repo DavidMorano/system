@@ -54,13 +54,11 @@ typedef	NAMECACHE		namecache ;
 typedef	NAMECACHE_ST		namecache_st ;
 
 EXTERNC_beg
-
-extern int namecache_start(namecache *,cchar *,int,int) noex ;
-extern int namecache_add(namecache *,cchar *,cchar *,int) noex ;
-extern int namecache_lookup(namecache *,cchar *,cchar **) noex ;
-extern int namecache_stats(namecache *,namecache_st *) noex ;
-extern int namecache_finish(namecache *) noex ;
-
+    extern int namecache_start(namecache *,cchar *,int,int) noex ;
+    extern int namecache_add(namecache *,cchar *,cchar *,int) noex ;
+    extern int namecache_lookup(namecache *,cchar *,cchar **) noex ;
+    extern int namecache_stats(namecache *,namecache_st *) noex ;
+    extern int namecache_finish(namecache *) noex ;
 EXTERNC_end
 
 
