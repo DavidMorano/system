@@ -52,9 +52,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_mkfifo(cchar *,mode_t) noex ;
-
+    extern int	uc_mkfifo(cchar *,mode_t) noex ;
 EXTERNC_end
 
 
