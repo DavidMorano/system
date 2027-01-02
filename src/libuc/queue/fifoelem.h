@@ -89,7 +89,7 @@ struct fifoelem : fifoelem_head {
 	int get		(fifoelem_ent **) noex ;
 	int rem		(void *,int) noex ;
 	int present	(cvoid *,int,fifoelem_cmp) noex ;
-	int curbegin	(fifoelem_cur *) noex ;
+	int curbeg	(fifoelem_cur *) noex ;
 	int curend	(fifoelem_cur *) noex ;
 	int curdel	(fifoelem_cur *) noex ;
 	int curenum	(fifoelem_cur *,fifoelem_ent **) noex ;
@@ -112,7 +112,7 @@ EXTERNC_beg
     extern int fifoelem_del	     (fifoelem *) noex ;
     extern int fifoelem_count    (fifoelem *) noex ;
     extern int fifoelem_present  (fifoelem *,cvoid *,int,fifoelem_cmp) noex ;
-    extern int fifoelem_curbegin (fifoelem *,fifoelem_cur *) noex ;
+    extern int fifoelem_curbeg (fifoelem *,fifoelem_cur *) noex ;
     extern int fifoelem_curend   (fifoelem *,fifoelem_cur *) noex ;
     extern int fifoelem_curdel   (fifoelem *,fifoelem_cur *) noex ;
     extern int fifoelem_curenum  (fifoelem *,fifoelem_cur *,
