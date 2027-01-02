@@ -94,8 +94,8 @@ struct vechand_head {
 } ; /* end struct (vechand_head) */
 
 EXTERNC_beg
-typedef int (*vechand_vcmp)(cvoid **,cvoid **) noex ;
-typedef int (*vechand_f)(cvoid **,cvoid **) noex ;
+    typedef int (*vechand_vcmp)(cvoid **,cvoid **) noex ;
+    typedef int (*vechand_f)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
 typedef	VECHAND_FL	vechand_fl ;
@@ -140,7 +140,7 @@ struct vechand : vechand_head {
 	    extent	(this,vechandmem_extent) ;
 	    audit	(this,vechandmem_audit) ;
 	    finish	(this,vechandmem_finish) ;
-	    va = nullptr ;
+	    va		= nullptr ;
 	} ; /* end tcor */
 	vechand(const vechand &) = delete ;
 	vechand &operator = (const vechand &) = delete ;
@@ -154,8 +154,8 @@ struct vechand : vechand_head {
 	int del		(int = -1) noex ;
 	int delent	(cvoid *) noex ;
 	int sort	(vechand_f) noex ;
-	void dtor() noex ;
-	operator int () noex ;
+	void dtor	() noex ;
+	operator int	() noex ;
 	destruct vechand() {
 	    if (va) dtor() ;
 	} ; /* end */
@@ -165,27 +165,27 @@ typedef VECHAND		vechand ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-extern int vechand_start	(vechand *,int,int) noex ;
-extern int vechand_add		(vechand *,cvoid *) noex ;
-extern int vechand_count	(vechand *) noex ;
-extern int vechand_sort		(vechand *,vechand_vcmp) noex ;
-extern int vechand_setsorted	(vechand *) noex ;
-extern int vechand_get		(vechand *,int,void **) noex ; 
-extern int vechand_getlast	(vechand *,void **) noex ; 
-extern int vechand_search	(vechand *,cvoid *,vechand_vcmp,void **) noex ;
-extern int vechand_ent		(vechand *,cvoid *) noex ;
-extern int vechand_issorted	(vechand *) noex ;
-extern int vechand_del		(vechand *,int) noex ;
-extern int vechand_delent	(vechand *,cvoid *) noex ;
-extern int vechand_delall	(vechand *) noex ;
-extern int vechand_getvec	(vechand *,void *) noex ;
-extern int vechand_extent	(vechand *) noex ;
-extern int vechand_audit	(vechand *) noex ;
-extern int vechand_finish	(vechand *) noex ;
+    extern int vechand_start	(vechand *,int,int) noex ;
+    extern int vechand_add	(vechand *,cvoid *) noex ;
+    extern int vechand_count	(vechand *) noex ;
+    extern int vechand_sort	(vechand *,vechand_vcmp) noex ;
+    extern int vechand_setsorted(vechand *) noex ;
+    extern int vechand_get	(vechand *,int,void **) noex ; 
+    extern int vechand_getlast	(vechand *,void **) noex ; 
+    extern int vechand_search	(vechand *,cvoid *,vechand_vcmp,void **) noex ;
+    extern int vechand_ent	(vechand *,cvoid *) noex ;
+    extern int vechand_issorted	(vechand *) noex ;
+    extern int vechand_del	(vechand *,int) noex ;
+    extern int vechand_delent	(vechand *,cvoid *) noex ;
+    extern int vechand_delall	(vechand *) noex ;
+    extern int vechand_getvec	(vechand *,void *) noex ;
+    extern int vechand_extent	(vechand *) noex ;
+    extern int vechand_audit	(vechand *) noex ;
+    extern int vechand_finish	(vechand *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const vechandms	vechandm ;
+    extern const vechandms	vechandm ;
 #endif /* __cplusplus */
 
 
