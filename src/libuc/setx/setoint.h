@@ -40,7 +40,7 @@ EXTERNC_beg
     extern int setoint_count	(setoint *) noex ;
     extern int setoint_mkvec	(setoint *,int *) noex ;
     extern int setoint_extent	(setoint *) noex ;
-    extern int setoint_curbegin	(setoint *,setoint_cur *) noex ;
+    extern int setoint_curbeg	(setoint *,setoint_cur *) noex ;
     extern int setoint_curenum	(setoint *,setoint_cur *,int *) noex ;
     extern int setoint_curend	(setoint *,setoint_cur *) noex ;
     extern int setoint_find	(setoint *,int) noex ;
