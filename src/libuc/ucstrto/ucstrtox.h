@@ -27,37 +27,33 @@
 
 
 EXTERNC_beg
-
-extern int uc_strtosi	(cchar *,cchar **,int,sint *)		noex ;
-extern int uc_strtosl	(cchar *,cchar **,int,slong *)		noex ;
-extern int uc_strtosll	(cchar *,cchar **,int,slonglong *)	noex ;
-extern int uc_strtoui	(cchar *,cchar **,int,uint *)		noex ;
-extern int uc_strtoul	(cchar *,cchar **,int,ulong *)		noex ;
-extern int uc_strtoull	(cchar *,cchar **,int,ulonglong *)	noex ;
-
+    extern int uc_strtosi	(cchar *,cchar **,int,sint *)		noex ;
+    extern int uc_strtosl	(cchar *,cchar **,int,slong *)		noex ;
+    extern int uc_strtosll	(cchar *,cchar **,int,slonglong *)	noex ;
+    extern int uc_strtoui	(cchar *,cchar **,int,uint *)		noex ;
+    extern int uc_strtoul	(cchar *,cchar **,int,ulong *)		noex ;
+    extern int uc_strtoull	(cchar *,cchar **,int,ulonglong *)	noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline int uc_strto(cchar *sp,cchar **endpp,int b,sint *rp)		noex {
+    inline int uc_strto(cchar *sp,cchar **endpp,int b,sint *rp)		noex {
 	return uc_strtosi(sp,endpp,b,rp) ;
-} /* end */
-inline int uc_strto(cchar *sp,cchar **endpp,int b,slong *rp)		noex {
+    } /* end */
+    inline int uc_strto(cchar *sp,cchar **endpp,int b,slong *rp)	noex {
 	return uc_strtosl(sp,endpp,b,rp) ;
-} /* end */
-inline int uc_strto(cchar *sp,cchar **endpp,int b,slonglong *rp) 	noex {
+    } /* end */
+    inline int uc_strto(cchar *sp,cchar **endpp,int b,slonglong *rp) 	noex {
 	return uc_strtosll(sp,endpp,b,rp) ;
-} /* end */
-inline int uc_strto(cchar *sp,cchar **endpp,int b,uint *rp)		noex {
+    } /* end */
+    inline int uc_strto(cchar *sp,cchar **endpp,int b,uint *rp)		noex {
 	return uc_strtoui(sp,endpp,b,rp) ;
-} /* end */
-inline int uc_strto(cchar *sp,cchar **endpp,int b,ulong *rp)		noex {
+    } /* end */
+    inline int uc_strto(cchar *sp,cchar **endpp,int b,ulong *rp)	noex {
 	return uc_strtoul(sp,endpp,b,rp) ;
-} /* end */
-inline int uc_strto(cchar *sp,cchar **endpp,int b,ulonglong *rp)	noex {
+    } /* end */
+    inline int uc_strto(cchar *sp,cchar **endpp,int b,ulonglong *rp)	noex {
 	return uc_strtoull(sp,endpp,b,rp) ;
-} /* end */
-
+    } /* end */
 #endif /* __cplusplus */
 
 
