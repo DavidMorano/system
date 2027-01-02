@@ -56,7 +56,7 @@ typedef KVSFILE_CUR	kvsfile_cur ;
 EXTERNC_beg
     extern int kvsfile_open(kvsfile *,int,cchar *) noex ;
     extern int kvsfile_fileadd(kvsfile *,cchar *) noex ;
-    extern int kvsfile_curbegin(kvsfile *,kvsfile_cur *) noex ;
+    extern int kvsfile_curbeg(kvsfile *,kvsfile_cur *) noex ;
     extern int kvsfile_curend(kvsfile *,kvsfile_cur *) noex ;
     extern int kvsfile_curenumkey(kvsfile *,kvsfile_cur *,char *,int) noex ;
     extern int kvsfile_curenum(kvsfile *,kvsfile_cur *,char *,int,
