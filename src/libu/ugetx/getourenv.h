@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern cchar	*getourenv(con mainv,cchar *) noex ;
-
+    extern cchar	*getourenv(con mainv,cchar *) noex ;
 EXTERNC_end
 
 
