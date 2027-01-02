@@ -37,19 +37,21 @@
 
 
 EXTERNC_beg
+    extern int uc_open		(cchar *,int,mode_t)		noex ;
+    extern int uc_opene		(cchar *,int,mode_t,int)	noex ;
+    extern int uc_openenv	(cchar *,int,mode_t,mainv,int)	noex ;
+EXTERNC_end
 
-extern int uc_open	(cchar *,int,mode_t)			noex ;
-extern int uc_opene	(cchar *,int,mode_t,int)		noex ;
-extern int uc_openenv	(cchar *,int,mode_t,con mainv,int)	noex ;
+EXTERNC_beg
+    extern int uc_socket	(int,int,int)			noex ;
+    extern int uc_dupmin	(int,int)			noex ;
+    extern int uc_dupmince	(int,int)			noex ;
+EXTERNC_end
 
-extern int uc_socket	(int,int,int)				noex ;
-extern int uc_dupmin	(int,int)				noex ;
-extern int uc_dupmince	(int,int)				noex ;
-
-local inline int uc_dup	(int fd) noex {
+EXTERNC_beg
+    local inline int uc_dup	(int fd)			noex {
 	return uc_dupmin(fd,0) ;
-}
-
+    } /* end */
 EXTERNC_end
 
 
