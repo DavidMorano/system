@@ -27,9 +27,7 @@
 
 
 EXTERNC_beg
-
-extern char	*timevalstr_ulog(TIMEVAL *,char *) noex ;
-
+    extern char	*timevalstr_ulog(TIMEVAL *,char *) noex ;
 EXTERNC_end
 
 
