@@ -23,10 +23,9 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
+
 EXTERNC_beg
-
-extern int	uc_recvmsge(int,MSGHDR *,int,int,int) noex ;
-
+    extern int	uc_recvmsge(int,MSGHDR *,int,int,int) noex ;
 EXTERNC_end
 
 
