@@ -329,8 +329,8 @@ local int subinfo_ndber(SI *sip,cchar *nfn) noex {
         if (nodedb st ; (rs = nodedb_open(&st,nfn)) >= 0) ylikely {
 	    cint	elen = st.entbuflen ;
 	    if (char *ebuf ; (rs = lm_mall((elen + 1),&ebuf)) >= 0) ylikely {
-		cauto curbegin = nodedb_curbegin ;
-                if (nodedb_cur cur ; (rs = curbegin(&st,&cur)) >= 0) ylikely {
+		cauto curbeg = nodedb_curbeg ;
+                if (nodedb_cur cur ; (rs = curbeg(&st,&cur)) >= 0) ylikely {
                     nodedb_ent  ste ;
                     while (rs >= 0) {
                         rs1 = nodedb_fetch(&st,nn,&cur,&ste,ebuf,elen) ;
