@@ -238,13 +238,13 @@ int dirseen_count(dirseen *op) noex {
 	return rs ;
 } /* end subroutine (dirseen_count) */
 
-int dirseen_curbegin(dirseen *op,dirseen_cur *curp) noex {
+int dirseen_curbeg(dirseen *op,dirseen_cur *curp) noex {
 	int		rs ;
 	if ((rs = dirseen_magic(op,curp)) >= 0) ylikely {
 	    memclear(curp) ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (dirseen_curbegin) */
+} /* end subroutine (dirseen_curbeg) */
 
 int dirseen_curend(dirseen *op,dirseen_cur *curp) noex {
 	int		rs ;
@@ -287,8 +287,8 @@ int dirseen::havedevino(ustat *sbp) noex {
 	return dirseen_havedevino(this,sbp) ;
 } /* end method */
 
-int dirseen::curbegin(dirseen_cur *curp) noex {
-	return dirseen_curbegin(this,curp) ;
+int dirseen::curbeg(dirseen_cur *curp) noex {
+	return dirseen_curbeg(this,curp) ;
 } /* end method */
 
 int dirseen::curend(dirseen_cur *curp) noex {
