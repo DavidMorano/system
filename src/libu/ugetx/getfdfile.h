@@ -39,17 +39,13 @@
 
 
 EXTERNC_beg
-
-extern int	getfdfile(cchar *,int) noex ;
-
+    extern int	getfdfile(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline int	getfdfile(cchar *sp) noex {
+    inline int	getfdfile(cchar *sp) noex {
 	return getfdfile(sp,-1) ;
-}
-
+    } /* end */
 #endif /* __cplusplus */
 
 
