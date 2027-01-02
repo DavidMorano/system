@@ -36,20 +36,18 @@
 
 
 EXTERNC_beg
-
-extern int itimerval_load(mut ITIMERVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
-
+    extern int itimerval_load(mut ITIMERVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const itimerval operator - (con itimerval &,con itimerval &) noex ;
-extern const itimerval operator - (con itimerval &,con time_t) noex ;
-extern bool operator == (con itimerval &,con itimerval &) noex ;
-extern ordcmp_weak operator <=> (con itimerval &,con itimerval &) noex ;
-extern bool operator == (con itimerval &,int) noex ;
-extern ordcmp_weak operator <=> (con itimerval &,int) noex ;
-extern bool operator == (con itimerval &,time_t) noex ;
-extern ordcmp_weak operator <=> (con itimerval &,time_t) noex ;
+    extern const itimerval operator - (con itimerval &,con itimerval &) noex ;
+    extern const itimerval operator - (con itimerval &,con time_t) noex ;
+    extern bool operator == (con itimerval &,con itimerval &) noex ;
+    extern ordcmp_weak operator <=> (con itimerval &,con itimerval &) noex ;
+    extern bool operator == (con itimerval &,int) noex ;
+    extern ordcmp_weak operator <=> (con itimerval &,int) noex ;
+    extern bool operator == (con itimerval &,time_t) noex ;
+    extern ordcmp_weak operator <=> (con itimerval &,time_t) noex ;
 #endif /* __cplusplus */
 
 
