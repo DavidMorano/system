@@ -80,7 +80,7 @@ struct cq : cq_head {
 	int ins		(void *) noex ;
 	int rem		(void *) noex ;
 	int unlink	(void *) noex ;
-	int curbegin	(cq_cur *) noex ;
+	int curbeg	(cq_cur *) noex ;
 	int curend	(cq_cur *) noex ;
 	int curenum	(cq_cur *,void *) noex ;
 	void dtor	() noex ;
@@ -100,7 +100,7 @@ EXTERNC_beg
     extern int cq_rem		(cq *,void *) noex ;
     extern int cq_unlink	(cq *,void *) noex ;
     extern int cq_count		(cq *) noex ;
-    extern int cq_curbegin	(cq *,cq_cur *) noex ;
+    extern int cq_curbeg	(cq *,cq_cur *) noex ;
     extern int cq_curend	(cq *,cq_cur *) noex ;
     extern int cq_curenum	(cq *,cq_cur *,void *) noex ;
 EXTERNC_end
