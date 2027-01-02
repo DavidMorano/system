@@ -68,7 +68,7 @@ typedef NODEDB_ENT	nodedb_ent ;
 EXTERNC_beg
     extern int nodedb_open(nodedb *,cchar *) noex ;
     extern int nodedb_fileadd(nodedb *,cchar *) noex ;
-    extern int nodedb_curbegin(nodedb *,nodedb_cur *) noex ;
+    extern int nodedb_curbeg(nodedb *,nodedb_cur *) noex ;
     extern int nodedb_curend(nodedb *,nodedb_cur *) noex ;
     extern int nodedb_curenum(nodedb *,nodedb_cur *,nodedb_ent *,
 		char *,int) noex ;
