@@ -43,35 +43,33 @@ struct prefixfn_co {
 	void operator () (prefixfn *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (prefixfn_co) */
 struct prefixfn : prefixfn_head {
 	prefixfn_co	finish ;
 	prefixfn() noex {
 	    finish(this,prefixfnmem_finish) ;
 	    as = nullptr ;
-	} ;
+	} ; /* end */
 	prefixfn(const prefixfn &) = delete ;
 	prefixfn &operator = (const prefixfn &) = delete ;
 	int start(cchar *sp,int sl,cchar **) noex ;
 	void dtor() noex ;
 	destruct prefixfn() {
 	    if (as) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (prefixfn) */
 #else /* __cplusplus */
 typedef PREFIXFN	prefixfn ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int	prefixfn_start(prefixfn *,cchar *,int,cchar **) noex ;
-extern int	prefixfn_finish(prefixfn *) noex ;
-
+    extern int	prefixfn_start(prefixfn *,cchar *,int,cchar **) noex ;
+    extern int	prefixfn_finish(prefixfn *) noex ;
 EXTERNC_end
 
 
