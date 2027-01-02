@@ -25,11 +25,9 @@
 
 
 EXTERNC_beg
-
-extern int tmstrsday	(cchar *,int) noex ;
-extern int tmstrsmonth	(cchar *,int) noex ;
-extern int tmstrsyear	(cchar *,int) noex ;
-
+    extern int tmstrsday	(cchar *,int) noex ;
+    extern int tmstrsmonth	(cchar *,int) noex ;
+    extern int tmstrsyear	(cchar *,int) noex ;
 EXTERNC_end
 
 
