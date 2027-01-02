@@ -25,14 +25,15 @@
 
 
 EXTERNC_beg
+    extern int	uc_pipe(int *) noex ;
+    extern int	uc_pipes(int *,int) noex ;
+    extern int	uc_piper(int *,int,int) noex ;
+EXTERNC_end
 
-extern int	uc_pipe(int *) noex ;
-extern int	uc_pipes(int *,int) noex ;
-extern int	uc_piper(int *,int,int) noex ;
-local inline int uc_pipe2(int *pipes,int of) noex {
+EXTERNC_beg
+    local inline int uc_pipe2(int *pipes,int of) noex {
 	return uc_pipes(pipes,of) ;
-}
-
+    } /* end */
 EXTERNC_end
 
 
