@@ -87,7 +87,7 @@ int tmpx_getuserlines(tmpx *op,vecstr *lp,cchar *un) noex {
 	if (op && lp && un) ylikely {
 	    rs = SR_INVALID ;
 	    if (un[0]) ylikely {
-	        if (tmpx_cur cur ; (rs = tmpx_curbegin(op,&cur)) >= 0) {
+	        if (tmpx_cur cur ; (rs = tmpx_curbeg(op,&cur)) >= 0) {
 	            tmpx_ent	ue ;
 	            cint	llen = TMPX_LLINE ;
 	            bool	f ;
