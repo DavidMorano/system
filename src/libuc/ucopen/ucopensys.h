@@ -38,9 +38,7 @@
 
 
 EXTERNC_beg
-
-extern int uc_opensys(cchar *,int,mode_t,con mainv,int,int) noex ;
-
+    extern int uc_opensys(cchar *,int,mode_t,con mainv,int,int) noex ;
 EXTERNC_end
 
 
