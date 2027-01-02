@@ -20,8 +20,8 @@
 
 
 EXTERNC_beg
-extern int	cmpstrpre	(cchar *,cchar *) noex ;
-extern int	cmpstrpreø	(cchar *,cchar *) noex ;
+    extern int	cmpstrpre	(cchar *,cchar *) noex ;
+    extern int	cmpstrpreø	(cchar *,cchar *) noex ;
 EXTERNC_end
 
 
