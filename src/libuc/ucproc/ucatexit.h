@@ -48,7 +48,7 @@
 
 
 EXTERNC_beg
-extern int uc_atexit(void_f func) noex ;
+    extern int uc_atexit(void_f func) noex ;
 EXTERNC_end
 
 
