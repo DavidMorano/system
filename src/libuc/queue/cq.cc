@@ -178,13 +178,13 @@ int cq_count(cq *op) noex {
 	return rs ;
 } /* end subroutine (cq_count) */
 
-int cq_curbegin(cq *op,cq_cur *curp) noex {
+int cq_curbeg(cq *op,cq_cur *curp) noex {
 	int		rs ;
 	if ((rs = cq_magic(op,curp)) >= 0) ylikely {
 	    curp->i = -1 ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (cq_curbegin) */
+} /* end subroutine (cq_curbeg) */
 
 int cq_curend(cq *op,cq_cur *curp) noex {
 	int		rs ;
@@ -219,8 +219,8 @@ int cq::unlink(void *rpp) noex {
 	return cq_unlink(this,rpp) ;
 } /* end method */
 
-int cq::curbegin(cq_cur *curp) noex {
-	return cq_curbegin(this,curp) ;
+int cq::curbeg(cq_cur *curp) noex {
+	return cq_curbeg(this,curp) ;
 } /* end method */
 
 int cq::curend(cq_cur *curp) noex {
