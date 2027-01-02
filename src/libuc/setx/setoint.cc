@@ -196,7 +196,7 @@ int setoint_mkvec(setoint *op,int *va) noex {
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (setoint_mkvec) */
 
-int setoint_curbegin(setoint *op,setoint_cur *curp) noex {
+int setoint_curbeg(setoint *op,setoint_cur *curp) noex {
 	cnullptr	np{} ;
 	int		rs = SR_FAULT ;
 	if (op && curp) ylikely {
@@ -213,7 +213,7 @@ int setoint_curbegin(setoint *op,setoint_cur *curp) noex {
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
-} /* end subroutine (setoint_curbegin) */
+} /* end subroutine (setoint_curbeg) */
 
 int setoint_curend(setoint *op,setoint_cur *curp) noex {
 	int		rs = SR_FAULT ;
