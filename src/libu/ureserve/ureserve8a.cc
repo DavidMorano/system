@@ -218,7 +218,7 @@ int vecstr::findkey(cchar *sp,int sl,cchar **rpp) noex {
 	int		rs1 ;
 	int		rl = -1 ;
 	if (sp) ylikely {
-	    if (vecstr_cur cur ; (rs = curbegin(&cur)) >= 0) {
+	    if (vecstr_cur cur ; (rs = curbeg(&cur)) >= 0) {
 		for (cc *ep ; (rs = curenum(&cur,&ep)) >= 0 ; ) {
 		    if (cmpstrkn(ep,sp,sl) == 0) {
 			if (cc *tp = strochr(ep,'=') ; tp) {
@@ -240,7 +240,7 @@ int vecstr::findkey(cchar *sp,int sl,cchar **rpp) noex {
 	return (rs >= 0) ? rl : rs ;
 } /* end method (vecstr::findkey) */
 
-int vecstr::curbegin(vecstr_cur *curp) noex {
+int vecstr::curbeg(vecstr_cur *curp) noex {
     	int		rs = SR_FAULT ;
 	if (curp) ylikely {
 	    rs = SR_NOTOPEN ;
@@ -250,7 +250,7 @@ int vecstr::curbegin(vecstr_cur *curp) noex {
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
-} /* end method (vecstr::curbegin) */
+} /* end method (vecstr::curbeg) */
 
 int vecstr::curend(vecstr_cur *curp) noex {
     	int		rs = SR_FAULT ;
