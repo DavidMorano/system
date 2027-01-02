@@ -46,9 +46,7 @@
 
 
 EXTERNC_beg
-
-typedef int (*uctim_f)(void *objp,int timid,int notarg) noex ;
-
+    typedef int (*uctim_f)(void *objp,int timid,int notarg) noex ;
 EXTERNC_end
 
 struct uctimnote_head {
@@ -67,15 +65,15 @@ typedef	UCTIMNOTE	uctimnote ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
+    extern int uctimnote_load	(uctimnote *,void *,psem *,uctim_f,int) noex ;
+EXTERNC_end
 
-extern int uctimnote_load	(uctimnote *,void *,psem *,uctim_f,int) noex ;
-
-extern int uc_timcreate		(con uctimnote *) noex ;
-extern int uc_timdestroy	(int) noex ;
-extern int uc_timset		(int,mut ITIMERVAL *,CITIMERVAL *) noex ;
-extern int uc_timget		(int,mut ITIMERVAL *) noex ;
-extern int uc_timover		(int) noex ;
-
+EXTERNC_beg
+    extern int uc_timcreate	(uctimnote *) noex ;
+    extern int uc_timdestroy	(int) noex ;
+    extern int uc_timset	(int,mut ITIMERVAL *,CITIMERVAL *) noex ;
+    extern int uc_timget	(int,mut ITIMERVAL *) noex ;
+    extern int uc_timover	(int) noex ;
 EXTERNC_end
 
 
