@@ -35,10 +35,8 @@
 
 
 EXTERNC_beg
-
-extern int u_readextdesc(int,int) noex ;
-extern int u_readextfile(int,cchar *) noex ;
-
+    extern int u_readextdesc(int,int) noex ;
+    extern int u_readextfile(int,cchar *) noex ;
 EXTERNC_end
 
 
