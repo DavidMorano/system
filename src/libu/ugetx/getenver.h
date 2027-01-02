@@ -36,15 +36,13 @@
 
 
 EXTERNC_beg
-
-extern cchar	*getenver(cchar *,int) noex ;
-
+    extern cchar	*getenver(cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline cchar *getenver(cchar *key) noex {
+    inline cchar *getenver(cchar *key) noex {
     	return getenver(key,-1) ;
-}
+    } /* end */
 #endif /* __cplusplus */
 
 
