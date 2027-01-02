@@ -20,7 +20,7 @@
 
 
 EXTERNC_beg
-extern int	cmpstrdictk	(cchar *,cchar *) noex ;
+    extern int	cmpstrdictk	(cchar *,cchar *) noex ;
 EXTERNC_end
 
 
