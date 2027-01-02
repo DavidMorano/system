@@ -143,7 +143,7 @@ int envs_subs(envs *nlp,expcook *clp,vecstr *pvp,vecstr *evp) noex {
 	        si.clp = clp ;
 	        si.pvp = pvp ;
 	        si.nlp = nlp ;
-	        if (envs_cur cur ; (rs = envs_curbegin(nlp,&cur)) >= 0) {
+	        if (envs_cur cur ; (rs = envs_curbeg(nlp,&cur)) >= 0) {
 	            int		kl ;
 	            cchar	*kp{} ;
 	            while (rs >= 0) {
@@ -184,7 +184,7 @@ int subinfo::procvarnorm(cchar *kp,int kl) noex {
 	int		rs1 ;
 	int		c = 0 ;
 	if (buffer b ; (rs = b.start(var.elen)) >= 0) ylikely {
-	    if (envs_cur cur ; (rs = envs_curbegin(nlp,&cur)) >= 0) ylikely {
+	    if (envs_cur cur ; (rs = envs_curbeg(nlp,&cur)) >= 0) ylikely {
 	        int	vl ;
 	        cchar	*vp ;
 	        while (rs >= 0) {
@@ -220,7 +220,7 @@ int subinfo::procvarpath(cchar *kp,int kl) noex {
 	if (vecstr paths ; (rs = paths.start(vn,vo)) >= 0) ylikely {
 	    cint	bslen = var.maxpathlen ;
 	    if (buffer b ; (rs = b.start(bslen)) >= 0) ylikely {
-		if (envs_cur cur ; (rs = envs_curbegin(nlp,&cur)) >= 0) {
+		if (envs_cur cur ; (rs = envs_curbeg(nlp,&cur)) >= 0) {
 		    int		vl, bl ;
 		    cchar	*vp, *bp ;
 	            while (rs >= 0) {
