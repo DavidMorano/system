@@ -86,7 +86,7 @@ struct dirlist : dirlist_head {
 	dirlist &operator = (const dirlist &) = delete ;
 	int adds	(cchar *,int) noex ;
 	int add		(cchar *,int) noex ;
-	int curbegin	(dirlist_cur *) noex ;
+	int curbeg	(dirlist_cur *) noex ;
 	int curenum	(dirlist_cur *,char *,int) noex ;
 	int curget	(dirlist_cur *,cchar **) noex ;
 	int curend	(dirlist_cur *) noex ;
@@ -109,7 +109,7 @@ EXTERNC_beg
     extern int dirlist_adds	(dirlist *,cchar *,int) noex ;
     extern int dirlist_count	(dirlist *) noex ;
     extern int dirlist_strsize	(dirlist *) noex ;
-    extern int dirlist_curbegin	(dirlist *,dirlist_cur *) noex ;
+    extern int dirlist_curbeg	(dirlist *,dirlist_cur *) noex ;
     extern int dirlist_curend	(dirlist *,dirlist_cur *) noex ;
     extern int dirlist_curenum	(dirlist *,dirlist_cur *,char *,int) noex ;
     extern int dirlist_curget	(dirlist *,dirlist_cur *,cchar **) noex ;
