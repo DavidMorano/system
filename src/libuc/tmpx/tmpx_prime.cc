@@ -241,7 +241,7 @@ int tmpx_check(tmpx *op,time_t dt) noex {
 	return (rs >= 0) ? f_ch : rs ;
 } /* end subroutine (tmpx_check) */
 
-int tmpx_curbegin(tmpx *op,tmpx_cur *curp) noex {
+int tmpx_curbeg(tmpx *op,tmpx_cur *curp) noex {
 	int		rs ;
 	if ((rs = tmpx_magic(op,curp)) >= 0) ylikely {
 	    curp->i = -1 ;
@@ -254,7 +254,7 @@ int tmpx_curbegin(tmpx *op,tmpx_cur *curp) noex {
 	    if (rs >= 0) op->ncursors += 1 ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (tmpx_curbegin) */
+} /* end subroutine (tmpx_curbeg) */
 
 int tmpx_curend(tmpx *op,tmpx_cur *curp) noex {
 	int		rs ;
