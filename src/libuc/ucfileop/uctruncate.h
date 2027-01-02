@@ -45,9 +45,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_truncate(cchar *,off_t) noex ;
-
+    extern int	uc_truncate(cchar *,off_t) noex ;
 EXTERNC_end
 
 
