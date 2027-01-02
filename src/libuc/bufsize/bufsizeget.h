@@ -43,9 +43,7 @@
 
 
 EXTERNC_beg
-
-extern int	bufsizeget(int) noex ;
-
+    extern int	bufsizeget(int) noex ;
 EXTERNC_end
 
 
