@@ -45,11 +45,11 @@ struct dayspec_co {
 	void operator () (dayspec *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (dayspec_co) */
 struct dayspec : dayspec_head {
 	dayspec_co	def ;
@@ -67,11 +67,9 @@ typedef DAYSPEC		dayspec ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int dayspec_def	(dayspec *) noex ;
-extern int dayspec_load	(dayspec *,cchar *,int) noex ;
-extern int dayspec_yday	(dayspec *) noex ;
-
+    extern int dayspec_def	(dayspec *) noex ;
+    extern int dayspec_load	(dayspec *,cchar *,int) noex ;
+    extern int dayspec_yday	(dayspec *) noex ;
 EXTERNC_end
 
 
