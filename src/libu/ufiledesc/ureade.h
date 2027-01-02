@@ -37,9 +37,7 @@
 
 
 EXTERNC_beg
-
-extern int	u_reade(int,void *,int,int,int) noex ;
-
+    extern int	u_reade(int,void *,int,int,int) noex ;
 EXTERNC_end
 
 
