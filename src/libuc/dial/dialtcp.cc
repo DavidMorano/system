@@ -337,7 +337,7 @@ local int try_inet4(SI *sip) noex {
 	    uchar	da[2] = {} ; /* dummy address */
 	    if ((rs = sockaddress_start(&server,af,da,sip->port,0)) >= 0) {
 		hostinfo_cur	hc ;
-	        if ((rs = hostinfo_curbegin(&hi,&hc)) >= 0) {
+	        if ((rs = hostinfo_curbeg(&hi,&hc)) >= 0) {
 		    SOCKADDR	*sap ;
 	            int		c = 0 ;
 		    cuchar	*ap ;
@@ -379,7 +379,7 @@ local int try_inet6(SI *sip) noex {
 	    uchar	dummy[2] = {} ;
 	    if ((rs = sockaddress_start(&server,af,dummy,sip->port,0)) >= 0) {
 	        hostent_cur	hc ;
-	        if ((rs = hostent_curbegin(hep,&hc)) >= 0) {
+	        if ((rs = hostent_curbeg(hep,&hc)) >= 0) {
 	    	    SOCKADDR	*sap ;
 	            int		c = 0 ;
 	    	    cuchar	*ap ;
@@ -451,7 +451,7 @@ local int try_inet(SI *sip) noex {
 	    cchar	*ps = sip->ps ;
 	    if (hostaddr ha ; (rs = hostaddr_start(&ha,hn,ps,&hint)) >= 0) {
 	        hostaddr_cur	cur ;
-	        if ((rs = hostaddr_curbegin(&ha,&cur)) >= 0) {
+	        if ((rs = hostaddr_curbeg(&ha,&cur)) >= 0) {
 	            int		c = 0 ;
 	            while ((rs1 = hostaddr_curenum(&ha,&cur,&aip)) >= 0) {
 	                cint	aif = aip->ai_family ; /* PF */
