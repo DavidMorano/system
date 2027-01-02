@@ -201,7 +201,7 @@ int setostr_count(setostr *op) noex {
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (setostr_count) */
 
-int setostr_curbegin(setostr *op,setostr_cur *curp) noex {
+int setostr_curbeg(setostr *op,setostr_cur *curp) noex {
 	cnullptr	np{} ;
 	int		rs ;
 	if ((rs = setostr_magic(op,curp)) >= 0) ylikely {
@@ -214,7 +214,7 @@ int setostr_curbegin(setostr *op,setostr_cur *curp) noex {
 	    }
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (setostr_curbegin) */
+} /* end subroutine (setostr_curbeg) */
 
 int setostr_curend(setostr *op,setostr_cur *curp) noex {
 	int		rs ;
@@ -264,8 +264,8 @@ int setostr::del(cchar *sp,int sl) noex {
 	return setostr_del(this,sp,sl) ;
 } /* end method */
 
-int setostr::curbegin(setostr_cur *curp) noex {
-    	return setostr_curbegin(this,curp) ;
+int setostr::curbeg(setostr_cur *curp) noex {
+    	return setostr_curbeg(this,curp) ;
 } /* end method */
 
 int setostr::curend(setostr_cur *curp) noex {
