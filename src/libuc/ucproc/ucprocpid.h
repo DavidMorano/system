@@ -25,7 +25,7 @@
 
 
 EXTERNC_beg
-extern int uc_procpid(cchar *,uid_t) noex ;
+    extern int uc_procpid(cchar *,uid_t) noex ;
 EXTERNC_end
 
 
