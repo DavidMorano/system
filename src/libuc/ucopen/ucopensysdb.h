@@ -26,9 +26,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_opensysdb(sysdbfiles,int,mode_t) noex ;
-
+    extern int	uc_opensysdb(sysdbfiles,int,mode_t) noex ;
 EXTERNC_end
 
 
