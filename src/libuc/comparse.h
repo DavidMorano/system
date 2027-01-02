@@ -57,18 +57,18 @@ struct comparse_co {
 	void operator () (comparse *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (comparse_co) */
 struct comparse : comparse_head {
 	comparse_co	finish ;
 	comparse() noex {
 	    finish	(this,comparsemem_finish) ;
 	    magval = 0 ;
-	} ;
+	} ; /* end */
 	comparse(const comparse &) = delete ;
 	comparse &operator = (const comparse &) = delete ;
 	int start(cchar *,int = -1) noex ;
@@ -77,19 +77,17 @@ struct comparse : comparse_head {
 	void dtor() noex ;
 	destruct comparse() {
 	    if (magval) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (comparse) */
 #else	/* __cplusplus */
 typedef COMPARSE	comparse ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int comparse_start	(comparse *,cchar *,int) noex ;
-extern int comparse_getval	(comparse *,cchar **) noex ;
-extern int comparse_getcom	(comparse *,cchar **) noex ;
-extern int comparse_finish	(comparse *) noex ;
-
+    extern int comparse_start	(comparse *,cchar *,int) noex ;
+    extern int comparse_getval	(comparse *,cchar **) noex ;
+    extern int comparse_getcom	(comparse *,cchar **) noex ;
+    extern int comparse_finish	(comparse *) noex ;
 EXTERNC_end
 
 
