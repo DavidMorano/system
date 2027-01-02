@@ -56,13 +56,11 @@ typedef	CHARTRANS_FL	chartrans_fl ;
 typedef	CHARTRANS_SET	chartrans_set ;
 
 EXTERNC_beg
-
-extern int chartrans_open(chartrans *,cc *,int) noex ;
-extern int chartrans_close(chartrans *) noex ;
-extern int chartrans_transbegin(chartrans *,time_t,cc *,int) noex ;
-extern int chartrans_transend(chartrans *,int) noex ;
-extern int chartrans_transread(chartrans *,int,wchar_t *,int,cc *,int) noex ;
-
+    extern int chartrans_open(chartrans *,cc *,int) noex ;
+    extern int chartrans_close(chartrans *) noex ;
+    extern int chartrans_beg(chartrans *,time_t,cc *,int) noex ;
+    extern int chartrans_end(chartrans *,int) noex ;
+    extern int chartrans_read(chartrans *,int,wchar_t *,int,cc *,int) noex ;
 EXTERNC_end
 
 
