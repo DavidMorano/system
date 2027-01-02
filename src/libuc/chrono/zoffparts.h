@@ -62,11 +62,9 @@ typedef ZOFFPARTS	zoffparts ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int zoffparts_set	(zoffparts *,int) noex ;
-extern int zoffparts_get	(zoffparts *,int *) noex ;
-extern int zoffparts_mkstr	(zoffparts *,char *,int) noex ;
-
+    extern int zoffparts_set	(zoffparts *,int) noex ;
+    extern int zoffparts_get	(zoffparts *,int *) noex ;
+    extern int zoffparts_mkstr	(zoffparts *,char *,int) noex ;
 EXTERNC_end
 
 
