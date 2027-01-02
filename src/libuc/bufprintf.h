@@ -26,10 +26,8 @@
 
 
 EXTERNC_beg
-
-extern int bufprintf	(char *,int,cchar *,...) noex ;
-extern int bufvprintf	(char *,int,cchar *,va_list) noex ;
-
+    extern int bufprintf	(char *,int,cchar *,...) noex ;
+    extern int bufvprintf	(char *,int,cchar *,va_list) noex ;
 EXTERNC_end
 
 
