@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int checkbase(cchar *,int,int) noex ;
-
+    extern int checkbase(cchar *,int,int) noex ;
 EXTERNC_end
 
 
