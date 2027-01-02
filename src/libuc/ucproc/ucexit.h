@@ -25,7 +25,7 @@
 
 
 EXTERNC_beg
-extern int uc_exit(int) noex ;
+    extern int uc_exit(int) noex ;
 EXTERNC_end
 
 
