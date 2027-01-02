@@ -26,51 +26,51 @@
 
 
 EXTERNC_beg
-extern int ctbinsi	(char *,int,sint)		noex ;
-extern int ctbinsl	(char *,int,slong)		noex ;
-extern int ctbinsll	(char *,int,slonglong)		noex ;
+    extern int ctbinsi	(char *,int,sint)		noex ;
+    extern int ctbinsl	(char *,int,slong)		noex ;
+    extern int ctbinsll	(char *,int,slonglong)		noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int ctbinui	(char *,int,uint)		noex ;
-extern int ctbinul	(char *,int,ulong)		noex ;
-extern int ctbinull	(char *,int,ulonglong)		noex ;
+    extern int ctbinui	(char *,int,uint)		noex ;
+    extern int ctbinul	(char *,int,ulong)		noex ;
+    extern int ctbinull	(char *,int,ulonglong)		noex ;
 EXTERNC_end
 
 EXTERNC_beg
-inline int ctbini(char *bp,int bl,int v)			noex {
+    inline int ctbini(char *bp,int bl,int v)		noex {
 	return ctbinsi(bp,bl,v) ;
-} /* end */
-inline int ctbinl(char *bp,int bl,long v)		noex {
+    } /* end */
+    inline int ctbinl(char *bp,int bl,long v)		noex {
 	return ctbinsl(bp,bl,v) ;
-} /* end */
-inline int ctbinll(char *bp,int bl,longlong v)		noex {
+    } /* end */
+    inline int ctbinll(char *bp,int bl,longlong v)	noex {
 	return ctbinsll(bp,bl,v) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int ctbin(char *bp,int bl,int v)			noex {
+    inline int ctbin(char *bp,int bl,int v)		noex {
 	return ctbini(bp,bl,v) ;
-} /* end */
-inline int ctbin(char *bp,int bl,long v)		noex {
+    } /* end */
+    inline int ctbin(char *bp,int bl,long v)		noex {
 	return ctbinl(bp,bl,v) ;
-} /* end */
-inline int ctbin(char *bp,int bl,longlong v)		noex {
+    } /* end */
+    inline int ctbin(char *bp,int bl,longlong v)	noex {
 	return ctbinll(bp,bl,v) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
-inline int ctbin(char *bp,int bl,uint v)		noex {
+    inline int ctbin(char *bp,int bl,uint v)		noex {
 	return ctbinui(bp,bl,v) ;
-} /* end */
-inline int ctbin(char *bp,int bl,ulong v)		noex {
+    } /* end */
+    inline int ctbin(char *bp,int bl,ulong v)		noex {
 	return ctbinul(bp,bl,v) ;
-} /* end */
-inline int ctbin(char *bp,int bl,ulonglong v)		noex {
+    } /* end */
+    inline int ctbin(char *bp,int bl,ulonglong v)	noex {
 	return ctbinull(bp,bl,v) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
