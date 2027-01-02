@@ -115,9 +115,9 @@ EXTERNC_beg
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int u_nice(int incr) noex {
+    inline int u_nice(int incr) noex {
 	return u_nice(incr,nullptr) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
@@ -133,7 +133,7 @@ namespace libu {
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
-extern libu::ungrouper	ungroups ;
+    extern libu::ungrouper	ungroups ;
 #endif /* __cplusplus */
 
 
