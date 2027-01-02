@@ -81,8 +81,8 @@ int tmpx::check(time_t dt) noex {
 	return tmpx_check(this,dt) ;
 } /* end method */
 
-int tmpx::curbegin(tmpx_cur *curp) noex {
-	return tmpx_curbegin(this,curp) ;
+int tmpx::curbeg(tmpx_cur *curp) noex {
+	return tmpx_curbeg(this,curp) ;
 } /* end method */
 
 int tmpx::curend(tmpx_cur *curp) noex {
