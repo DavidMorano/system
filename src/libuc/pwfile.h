@@ -62,7 +62,7 @@ typedef	PWFILE_ENT	pwfile_ent ;
 
 EXTERNC_beg
     extern int pwfile_open(pwfile *,cchar *) noex ;
-    extern int pwfile_curbegin(pwfile *,pwfile_cur *) noex ;
+    extern int pwfile_curbeg(pwfile *,pwfile_cur *) noex ;
     extern int pwfile_curend(pwfile *,pwfile_cur *) noex ;
     extern int pwfile_curenum(pwfile *,pwfile_cur *,pwfile_ent *,
 		char *,int) noex ;
