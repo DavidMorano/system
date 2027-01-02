@@ -200,7 +200,7 @@ int subinfo::entget() noex {
 	int		c = 0 ;
 	if ((rs = vecobj_start(elp,esz,vne,vo)) >= 0) {
 	    bool	f ;
-	    if (tmpx_cur cur ; (rs = tmpx_curbegin(op,&cur)) >= 0) {
+	    if (tmpx_cur cur ; (rs = tmpx_curbeg(op,&cur)) >= 0) {
 	        tmpx_ent	ue ;
 	    	cint		utl_line = TMPX_LLINE ;
 	        while (rs >= 0) {
