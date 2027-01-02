@@ -58,7 +58,7 @@ EXTERNC_beg
     extern int fifoitem_rem	(fifoitem *,void *,int) noex ;
     extern int fifoitem_del	(fifoitem *) noex ;
     extern int fifoitem_count	(fifoitem *) noex ;
-    extern int fifoitem_curbegin(fifoitem *,fifoitem_cur *) noex ;
+    extern int fifoitem_curbeg(fifoitem *,fifoitem_cur *) noex ;
     extern int fifoitem_curend	(fifoitem *,fifoitem_cur *) noex ;
     extern int fifoitem_curdel	(fifoitem *,fifoitem_cur *) noex ;
     extern int fifoitem_curenum	(fifoitem *,fifoitem_cur *,cvoid **) noex ;
