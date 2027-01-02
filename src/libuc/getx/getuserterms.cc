@@ -230,7 +230,7 @@ int userterms::proc() noex {
 	int		rs1 ;
 	int		c = 0 ;
 	if (tmpx tx ; (rs = tmpx_open(&tx,nullptr,of)) >= 0) ylikely {
-	    if (tmpx_cur cur ; (rs = tmpx_curbegin(&tx,&cur)) >= 0) ylikely {
+	    if (tmpx_cur cur ; (rs = tmpx_curbeg(&tx,&cur)) >= 0) ylikely {
 	        tmpx_ent	ue ;
 		char		*bp = (tbuf + tl) ;
 	        while ((rs1 = tmpx_fetchuser(&tx,&cur,&ue,un)) > 0) {
