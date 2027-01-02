@@ -34,9 +34,7 @@
 #include	<usysbase.h>
 
 EXTERNC_beg
-
-extern int u_linker(int,int) noex ;
-
+    extern int u_linker(int,int) noex ;
 EXTERNC_end
 
 
