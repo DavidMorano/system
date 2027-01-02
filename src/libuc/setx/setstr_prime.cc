@@ -191,9 +191,9 @@ int setstr_count(setstr *op) noex {
 	return hdb_count(op) ;
 } /* end subroutine (setstr_count) */
 
-int setstr_curbegin(setstr *op,setstr_cur *curp) noex {
+int setstr_curbeg(setstr *op,setstr_cur *curp) noex {
 	return hdb_curbeg(op,curp) ;
-} /* end subroutine (setstr_curbegin) */
+} /* end subroutine (setstr_curbeg) */
 
 int setstr_curend(setstr *op,setstr_cur *curp) noex {
 	return hdb_curend(op,curp) ;
@@ -229,8 +229,8 @@ int setstr::del(cchar *sp,int sl) noex {
 	return setstr_del(this,sp,sl) ;
 } /* end method */
 
-int setstr::curbegin(setstr_cur *curp) noex {
-	return setstr_curbegin(this,curp) ;
+int setstr::curbeg(setstr_cur *curp) noex {
+	return setstr_curbeg(this,curp) ;
 } /* end method */
 
 int setstr::curend(setstr_cur *curp) noex {
