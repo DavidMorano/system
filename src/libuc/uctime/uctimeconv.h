@@ -38,12 +38,10 @@
 
 
 EXTERNC_beg
-
-extern int	uc_timelocal	(custime *,mut TM *) noex ;
-extern int	uc_timegm	(custime *,mut TM *) noex ;
-extern int	uc_timex	(custime *,mut TM *,int) noex ;
-extern int	uc_mktime	(mut TM *,mut time_t *) noex ;
-
+    extern int	uc_timelocal	(custime *,mut TM *) noex ;
+    extern int	uc_timegm	(custime *,mut TM *) noex ;
+    extern int	uc_timex	(custime *,mut TM *,int) noex ;
+    extern int	uc_mktime	(mut TM *,mut time_t *) noex ;
 EXTERNC_end
 
 
