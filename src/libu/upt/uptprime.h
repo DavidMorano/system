@@ -27,27 +27,27 @@
 
 
 EXTERNC_beg
+    typedef int (*uptsub_f)(void *) noex ;
+EXTERNC_end
 
-typedef int (*uptsub_f)(void *) noex ;
-
-extern int uptcreate(pthread_t *,pthread_attr_t *,uptsub_f,void *) noex ;
-extern int uptexit(int) noex ;
-extern int uptonce(pthread_once_t *,void_f) noex ;
-extern int uptjoin(pthread_t,int *) noex ;
-extern int uptdetach(pthread_t) noex ;
-extern int uptcancel(pthread_t) noex ;
-extern int uptkill(pthread_t,int) noex ;
-extern int uptsetschedparam(pthread_t,int,SCHEDPARAM *) noex ;
-extern int uptgetschedparam(pthread_t,int *,SCHEDPARAM *) noex ;
-extern int uptgetconcurrency() noex ;
-extern int uptsetconcurrency(int) noex ;
-extern int uptsetcancelstate(int,int *) noex ;
-extern int uptsetcanceltype(int,int *) noex ;
-extern int upttestcancel() noex ;
-extern int uptequal(pthread_t,pthread_t) noex ;
-extern int uptself(pthread_t *) noex ;
-extern int uptncpus(int) noex ;
-
+EXTERNC_beg
+    extern int uptcreate(pthread_t *,pthread_attr_t *,uptsub_f,void *) noex ;
+    extern int uptexit(int) noex ;
+    extern int uptonce(pthread_once_t *,void_f) noex ;
+    extern int uptjoin(pthread_t,int *) noex ;
+    extern int uptdetach(pthread_t) noex ;
+    extern int uptcancel(pthread_t) noex ;
+    extern int uptkill(pthread_t,int) noex ;
+    extern int uptsetschedparam(pthread_t,int,SCHEDPARAM *) noex ;
+    extern int uptgetschedparam(pthread_t,int *,SCHEDPARAM *) noex ;
+    extern int uptgetconcurrency() noex ;
+    extern int uptsetconcurrency(int) noex ;
+    extern int uptsetcancelstate(int,int *) noex ;
+    extern int uptsetcanceltype(int,int *) noex ;
+    extern int upttestcancel() noex ;
+    extern int uptequal(pthread_t,pthread_t) noex ;
+    extern int uptself(pthread_t *) noex ;
+    extern int uptncpus(int) noex ;
 EXTERNC_end
 
 
