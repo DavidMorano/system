@@ -76,7 +76,7 @@ typedef GRMEMS_ST	grmems_st ;
 
 EXTERNC_beg
     extern int grmems_start	(grmems *,int,int) noex ;
-    extern int grmems_curbegin	(grmems *,grmems_cur *) noex ;
+    extern int grmems_curbeg	(grmems *,grmems_cur *) noex ;
     extern int grmems_lookup	(grmems *,grmems_cur *,cchar *,int) noex ;
     extern int grmems_lookread	(grmems *,grmems_cur *,char *,int) noex ;
     extern int grmems_curend	(grmems *,grmems_cur *) noex ;
