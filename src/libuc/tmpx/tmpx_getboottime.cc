@@ -83,7 +83,7 @@ int tmpx_getboottime(tmpx *op,time_t *rp) noex {
 	int		n = 0 ; /* return-value */
 	if (op && rp) ylikely {
 	    *rp = 0 ;
-	    if (tmpx_cur uc ; (rs = tmpx_curbegin(op,&uc)) >= 0) {
+	    if (tmpx_cur uc ; (rs = tmpx_curbeg(op,&uc)) >= 0) {
 	        tmpx_ent	ue ;
 	        while (rs >= 0) {
 	            rs1 = tmpx_curenum(op,&uc,&ue) ;
