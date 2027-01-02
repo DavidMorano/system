@@ -92,7 +92,7 @@ struct plainq : plainq_head {
 	int rem		(plainq_ent **) noex ;
 	int remtail	(plainq_ent **) noex ;
 	int unlink	(plainq_ent *) noex ;
-	int curbegin	(plainq_cur *) noex ;
+	int curbeg	(plainq_cur *) noex ;
 	int curend	(plainq_cur *) noex ;
 	int curenum	(plainq_cur *,plainq_ent **) noex ;
 	void dtor	() noex ;
