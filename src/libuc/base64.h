@@ -24,12 +24,10 @@
 extern cuchar	base64_et[] ;
 
 EXTERNC_beg
-
-extern int	base64_e(cchar *,int,char *) noex ;
-extern int	base64_d(cchar *,int,char *) noex ;
-extern int	base64_enc(int) noex ;
-extern int	base64_dec(int) noex ;
-
+    extern int	base64_e(cchar *,int,char *) noex ;
+    extern int	base64_d(cchar *,int,char *) noex ;
+    extern int	base64_enc(int) noex ;
+    extern int	base64_dec(int) noex ;
 EXTERNC_end
 
 
