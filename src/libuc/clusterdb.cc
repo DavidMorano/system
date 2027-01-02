@@ -222,7 +222,7 @@ int clusterdb_fileadd(clusterdb *op,cchar *fname) noex {
 	return rs ;
 } /* end subroutine (clusterdb_fileadd) */
 
-int clusterdb_curbegin(CD *op,CD_CUR *curp) noex {
+int clusterdb_curbeg(CD *op,CD_CUR *curp) noex {
 	int		rs ;
 	int		rsc = 0 ;
 	if ((rs = clusterdb_magic(op,curp)) >= 0) ylikely {
@@ -231,7 +231,7 @@ int clusterdb_curbegin(CD *op,CD_CUR *curp) noex {
 	    if ((rs = lm_mall(kcurlen,&vp)) >= 0) ylikely {
 		curp->kcurp = (kvsfile_cur *) vp ;
 		{
-	            rs = kvsfile_curbegin(op->ctp,curp->kcurp) ;
+	            rs = kvsfile_curbeg(op->ctp,curp->kcurp) ;
 		    rsc = rs ;
 		    if (rs < 0) {
 		        lm_free(vp) ;
@@ -241,7 +241,7 @@ int clusterdb_curbegin(CD *op,CD_CUR *curp) noex {
 	    } /* end if (memory-acquire) */
 	} /* end if (magic) */
 	return (rs >= 0) ? rsc : rs ;
-} /* end subroutine (clusterdb_curbegin) */
+} /* end subroutine (clusterdb_curbeg) */
 
 int clusterdb_curend(CD *op,CD_CUR *curp) noex {
 	int		rs ;
@@ -357,7 +357,7 @@ fetcher::operator int () noex {
 	    kvsfile_cur		*kcp = curp->kcurp ;
 	    bool		f_match = false ;
 	    while ((rs = kvsfile_curenumkey(kop,kcp,kbuf,klen)) >= 0) {
-	        if ((rs = kvsfile_curbegin(kop,&vcur)) >= 0) {
+	        if ((rs = kvsfile_curbeg(kop,&vcur)) >= 0) {
 	            while (rs >= 0) {
 	                rs1 = kvsfile_fetch(kop,kbuf,&vcur,nbuf,nlen) ;
 	                if (rs1 == nrs) break ;
@@ -374,7 +374,7 @@ fetcher::operator int () noex {
 	        if (rs < 0) break ;
 	    } /* end while (enumerating keys) */
 	} else {
-	    if ((rs = kvsfile_curbegin(kop,&vcur)) >= 0) {
+	    if ((rs = kvsfile_curbeg(kop,&vcur)) >= 0) {
 	        while (rs >= 0) {
 	            rs = kvsfile_curenum(kop,&vcur,kbuf,klen,nbuf,nlen) ;
 	            if ((rs >= 0) && (cmpstr(nn,nbuf) == 0)) break ;
