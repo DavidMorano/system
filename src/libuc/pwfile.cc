@@ -264,7 +264,7 @@ int pwfile_fetchuser(PF *op,cc *un,PF_CUR *curp,PWE *uep,char *rb,int rl) noex {
 	return rs ;
 } /* end subroutine (pwfile_fetchuser) */
 
-int pwfile_curbegin(PF *op,PF_CUR *curp) noex {
+int pwfile_curbeg(PF *op,PF_CUR *curp) noex {
 	int		rs ;
 	if ((rs = pwfile_magic(op,curp)) >= 0) ylikely {
 	    if ((rs = pwfile_checkopen(op)) >= 0) ylikely {
@@ -298,7 +298,7 @@ int pwfile_curbegin(PF *op,PF_CUR *curp) noex {
 	    } /* end if (pwfile_checkopen) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (pwfile_curbegin) */
+} /* end subroutine (pwfile_curbeg) */
 
 int pwfile_curend(PF *op,PF_CUR *curp) noex {
 	int		rs ;
