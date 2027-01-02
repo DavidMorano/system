@@ -70,7 +70,7 @@ struct setstr : setstr_head {
 	int already	(cchar *,int = -1) noex ;
 	int add		(cchar *,int = -1) noex ;
 	int del		(cchar *,int = -1) noex ;
-	int curbegin	(setstr_cur *) noex ;
+	int curbeg	(setstr_cur *) noex ;
 	int curenum	(setstr_cur *,cchar **) noex ;
 	int curend	(setstr_cur *) noex ;
 	void dtor() noex ;
@@ -90,7 +90,7 @@ EXTERNC_beg
     extern int setstr_del	(setstr *,cchar *,int) noex ;
     extern int setstr_delall	(setstr *) noex ;
     extern int setstr_count	(setstr *) noex ;
-    extern int setstr_curbegin	(setstr *,setstr_cur *) noex ;
+    extern int setstr_curbeg	(setstr *,setstr_cur *) noex ;
     extern int setstr_curenum	(setstr *,setstr_cur *,cchar **) noex ;
     extern int setstr_curend	(setstr *,setstr_cur *) noex ;
     extern int setstr_finish	(setstr *) noex ;
