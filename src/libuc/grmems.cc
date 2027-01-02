@@ -305,7 +305,7 @@ int grmems_finish(grmems *op) noex {
 	return rs ;
 } /* end subroutine (grmems_finish) */
 
-int grmems_curbegin(grmems *op,grmems_cur *curp) noex {
+int grmems_curbeg(grmems *op,grmems_cur *curp) noex {
 	int		rs ;
 	if ((rs = grmems_magic(op,curp)) >= 0) ylikely {
 	    rs = memclear(curp) ;	/* dangerous */
@@ -315,7 +315,7 @@ int grmems_curbegin(grmems *op,grmems_cur *curp) noex {
 	    curp->magval = GRMEMS_CURMAGIC ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (grmems_curbegin) */
+} /* end subroutine (grmems_curbeg) */
 
 int grmems_curend(grmems *op,grmems_cur *curp) noex {
 	int		rs ;
