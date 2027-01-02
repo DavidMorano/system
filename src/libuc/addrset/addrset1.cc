@@ -27,7 +27,7 @@
 	addrset::rem
 	addrset::present
 	addrset::get
-	addrset::curbegin
+	addrset::curbeg
 	addrset::curenum
 	addrset::curend
 
@@ -193,7 +193,7 @@ int addrset::get(cvoid *addr,addrset_ent *ep) noex {
 	return rs ;
 } /* end method (addrset::get) */
 
-int addrset::curbegin(cur *curp) noex {
+int addrset::curbeg(cur *curp) noex {
 	int		rs = SR_NOTOPEN ;
 	if (magval == addrset_magval) ylikely {
 	    rs = SR_FAULT ;
@@ -222,7 +222,7 @@ int addrset::curbegin(cur *curp) noex {
 	    } /* end if (non-null) */
 	} /* end if (magic) */
 	return rs ;
-} /* end method (addrset::curbegin) */
+} /* end method (addrset::curbeg) */
 
 int addrset::curend(cur *curp) noex {
 	int		rs = SR_NOTOPEN ;
