@@ -34,10 +34,8 @@
 #include	<usysbase.h>
 
 EXTERNC_beg
-
-extern int u_sockaddrrem(int,void *,int *) noex ;
-extern int u_sockaddrloc(int,void *,int *) noex ;
-
+    extern int u_sockaddrrem(int,void *,int *) noex ;
+    extern int u_sockaddrloc(int,void *,int *) noex ;
 EXTERNC_end
 
 
