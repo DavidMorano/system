@@ -25,7 +25,7 @@
 
 
 EXTERNC_beg
-extern int uc_forkdet() noex ;
+    extern int uc_forkdet() noex ;
 EXTERNC_end
 
 
