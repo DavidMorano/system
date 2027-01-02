@@ -261,7 +261,7 @@ int fifoelem_present(FE *op,cv *vsp,int vsl,fifoelem_cmp scmp) noex {
 		f = f && scmp(sp,ep->dp) ;
 		return f ;
 	    } ; /* end lambda */
-	    if (FE_CUR cur ; (rs = fifoelem_curbegin(op,&cur)) >= 0) ylikely {
+	    if (FE_CUR cur ; (rs = fifoelem_curbeg(op,&cur)) >= 0) ylikely {
 	        FE_ENT	*ep ;
 	        while ((rs = fifoelem_curenum(op,&cur,&ep)) >= 0) {
 		    if (entcmp(ep)) {
@@ -276,13 +276,13 @@ int fifoelem_present(FE *op,cv *vsp,int vsl,fifoelem_cmp scmp) noex {
 	return (rs >= 0) ? dl : rs ;
 } /* end subroutine (fifoelem_present) */
 
-int fifoelem_curbegin(FE *op,FE_CUR *curp) noex {
+int fifoelem_curbeg(FE *op,FE_CUR *curp) noex {
     	int		rs ;
 	if ((rs = fifoelem_magic(op,curp)) >= 0) ylikely {
 	    curp->current = nullptr ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (fifoelem_curbegin) */
+} /* end subroutine (fifoelem_curbeg) */
 
 int fifoelem_curend(FE *op,FE_CUR *curp) noex {
     	int		rs ;
@@ -405,8 +405,8 @@ int fifoelem::rem(void *rbuf,int rlen) noex {
 	return fifoelem_rem(this,rbuf,rlen) ;
 } /* end method */
 
-int fifoelem::curbegin(fifoelem_cur *curp) noex {
-	return fifoelem_curbegin(this,curp) ;
+int fifoelem::curbeg(fifoelem_cur *curp) noex {
+	return fifoelem_curbeg(this,curp) ;
 } /* end method */
 
 int fifoelem::curend(fifoelem_cur *curp) noex {
