@@ -236,7 +236,7 @@ int fifoitem_present(fifoitem *op,cv *sp,int sl,fifoitem_cmp scmp) noex {
 		f = f && scmp(sp,ep->dp) ;
 		return f ;
 	    } ; /* end lambda */
-	    if (FI_CUR cur ; (rs = fifoitem_curbegin(op,&cur)) >= 0) ylikely {
+	    if (FI_CUR cur ; (rs = fifoitem_curbeg(op,&cur)) >= 0) ylikely {
 	        FI_ENT	*ep ;
 	        while ((rs = fifoitem_curfetch(op,&cur,&ep)) >= 0) {
 		    if (entcmp(ep)) {
@@ -251,13 +251,13 @@ int fifoitem_present(fifoitem *op,cv *sp,int sl,fifoitem_cmp scmp) noex {
 	return (rs >= 0) ? dl : rs ;
 } /* end subroutine (fifoitem_present) */
 
-int fifoitem_curbegin(fifoitem *op,fifoitem_cur *curp) noex {
+int fifoitem_curbeg(fifoitem *op,fifoitem_cur *curp) noex {
 	int		rs ;
 	if ((rs = fifoitem_magic(op,curp)) >= 0) ylikely {
 	    curp->current = nullptr ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (fifoitem_curbegin) */
+} /* end subroutine (fifoitem_curbeg) */
 
 int fifoitem_curend(fifoitem *op,fifoitem_cur *curp) noex {
 	int		rs ;
