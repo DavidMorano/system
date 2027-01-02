@@ -25,7 +25,7 @@
 
 
 EXTERNC_beg
-extern int	ctdecf(char *,int,double,int,int,int,int) noex ;
+    extern int	ctdecf(char *,int,double,int,int,int,int) noex ;
 EXTERNC_end
 
 
