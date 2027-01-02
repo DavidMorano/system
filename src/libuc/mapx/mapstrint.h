@@ -49,7 +49,7 @@ EXTERNC_beg
     extern int mapstrint_curdel(mapstrint *,mapstrint_cur *,int) noex ;
     extern int mapstrint_curnext(mapstrint *,mapstrint_cur *) noex ;
     extern int mapstrint_nextkey(mapstrint *,cchar *,int,mapstrint_cur *) noex ;
-    extern int mapstrint_curbegin(mapstrint *,mapstrint_cur *) noex ;
+    extern int mapstrint_curbeg(mapstrint *,mapstrint_cur *) noex ;
     extern int mapstrint_curend(mapstrint *,mapstrint_cur *) noex ;
     extern int mapstrint_cursetval(mapstrint *,mapstrint_cur *,int) noex ;
     extern int mapstrint_finish(mapstrint *) noex ;
