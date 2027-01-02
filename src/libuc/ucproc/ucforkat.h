@@ -60,24 +60,24 @@
 
 
 EXTERNC_beg
-extern int ucforkat_init() noex ;
-extern int ucforkat_fini() noex ;
-extern int ucforkat_trackbeg() noex ;
-extern int ucforkat_trackend() noex ;
+    extern int ucforkat_init() noex ;
+    extern int ucforkat_fini() noex ;
+    extern int ucforkat_trackbeg() noex ;
+    extern int ucforkat_trackend() noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int uc_forkatrec(void_f b,void_f p,void_f c) noex ;
-extern int uc_forkatexp(void_f b,void_f p,void_f c) noex ;
+    extern int uc_forkatrec(void_f b,void_f p,void_f c) noex ;
+    extern int uc_forkatexp(void_f b,void_f p,void_f c) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int uc_forkatrecord(void_f b,void_f p,void_f c) noex {
+    local inline int uc_forkatrecord(void_f b,void_f p,void_f c) noex {
 	return uc_forkatrec(b,p,c) ;
-} /* end */
-local inline int uc_forkatexpunge(void_f b,void_f p,void_f c) noex {
+    } /* end */
+    local inline int uc_forkatexpunge(void_f b,void_f p,void_f c) noex {
 	return uc_forkatexp(b,p,c) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
