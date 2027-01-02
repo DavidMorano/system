@@ -245,13 +245,13 @@ int hostaddr_getcanonical(hostaddr *op,cchar **rpp) noex {
 	return rs ;
 } /* end subroutine (hostaddr_cannonical) */
 
-int hostaddr_curbegin(hostaddr *op,hostaddr_cur *curp) noex {
+int hostaddr_curbeg(hostaddr *op,hostaddr_cur *curp) noex {
 	int		rs ;
 	if ((rs = hostaddr_magic(op,curp)) >= 0) ylikely {
 	    curp->i = -1 ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (hostaddr_curbegin) */
+} /* end subroutine (hostaddr_curbeg) */
 
 int hostaddr_curend(hostaddr *op,hostaddr_cur *curp) noex {
 	int		rs ;
