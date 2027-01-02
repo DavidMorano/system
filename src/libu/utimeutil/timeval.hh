@@ -90,11 +90,9 @@
 
 
 EXTERNC_beg
-
-extern int timeval_load	(mut TIMEVAL *,time_t,int) noex ;
-extern int timeval_add	(mut TIMEVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
-extern int timeval_sub	(mut TIMEVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
-
+    extern int timeval_load	(mut TIMEVAL *,time_t,int) noex ;
+    extern int timeval_add	(mut TIMEVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
+    extern int timeval_sub	(mut TIMEVAL *,CTIMEVAL *,CTIMEVAL *) noex ;
 EXTERNC_end
 
 extern timeval operator + (con timeval &,const timeval &) noex ;
