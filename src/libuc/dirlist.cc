@@ -328,13 +328,13 @@ int dirlist_strsize(dirlist *op) noex {
 	return rs ;
 } /* end subroutine (dirlist_strsize) */
 
-int dirlist_curbegin(dirlist *op,dirlist_cur *curp) noex {
+int dirlist_curbeg(dirlist *op,dirlist_cur *curp) noex {
 	int		rs ;
 	if ((rs = dirlist_magic(op,curp)) >= 0) ylikely {
 	    curp->i = -1 ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (dirlist_curbegin) */
+} /* end subroutine (dirlist_curbeg) */
 
 int dirlist_curend(dirlist *op,dirlist_cur *curp) noex {
 	int		rs ;
@@ -453,8 +453,8 @@ int dirlist::add(cchar *sp,int sl) noex {
 	return dirlist_add(this,sp,sl) ;
 } /* end method */
 
-int dirlist::curbegin(dirlist_cur *curp) noex {
-	return dirlist_curbegin(this,curp) ;
+int dirlist::curbeg(dirlist_cur *curp) noex {
+	return dirlist_curbeg(this,curp) ;
 } /* end method */
 
 int dirlist::curend(dirlist_cur *curp) noex {
