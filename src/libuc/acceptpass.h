@@ -36,9 +36,7 @@
 
 
 EXTERNC_beg
-
-extern int	acceptpass(int,STRRECVFD *,int) noex ;
-
+    extern int	acceptpass(int,STRRECVFD *,int) noex ;
 EXTERNC_end
 
 
