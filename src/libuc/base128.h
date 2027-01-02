@@ -22,12 +22,10 @@
 
 
 EXTERNC_beg
-
-extern int	base128_e(cchar *,int,char *) noex ;
-extern int	base128_d(cchar *,int,char *) noex ;
-extern int	base128_enc(int) noex ;
-extern int	base128_dec(int) noex ;
-
+    extern int	base128_e(cchar *,int,char *) noex ;
+    extern int	base128_d(cchar *,int,char *) noex ;
+    extern int	base128_enc(int) noex ;
+    extern int	base128_dec(int) noex ;
 EXTERNC_end
 
 
