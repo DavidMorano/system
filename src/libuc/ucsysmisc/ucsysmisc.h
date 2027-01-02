@@ -59,8 +59,8 @@ namespace libuc {
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
-extern libuc::ucpagesizer	ucpagesize ;
-extern libuc::ucnprocesser	ucnprocessors ;
+    extern libuc::ucpagesizer	ucpagesize ;
+    extern libuc::ucnprocesser	ucnprocessors ;
 #endif /* __cplusplus */
 
 
