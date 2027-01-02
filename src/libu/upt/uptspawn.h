@@ -25,13 +25,14 @@
 
 
 EXTERNC_beg
-
-typedef int (*objsub_t)(void *,void *) noex ;
-
-extern int uptspawn(pthread_t *,pthread_attr_t *,objsub_t,
-		void *,void *) noex ;
-
+    typedef int (*objsub_t)(void *,void *) noex ;
 EXTERNC_end
+
+EXTERNC_beg
+    extern int uptspawn(pthread_t *,pthread_attr_t *,objsub_t,
+		void *,void *) noex ;
+EXTERNC_end
+
 
 #endif /* UPTSPAWN_INCLUDE */
 
