@@ -35,9 +35,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_detach(cchar *) noex ;
-
+    extern int	uc_detach(cchar *) noex ;
 EXTERNC_end
 
 
