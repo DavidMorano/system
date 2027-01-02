@@ -381,7 +381,7 @@ int kvsfile_fileadd(kvsfile *op,cchar *atfname) noex {
 	return (rs >= 0) ? fi : rs ;
 } /* end subroutine (kvsfile_fileadd) */
 
-int kvsfile_curbegin(kvsfile *op,KF_CUR *curp) noex {
+int kvsfile_curbeg(kvsfile *op,KF_CUR *curp) noex {
 	int		rs ;
 	if ((rs = kvsfile_magic(op,curp)) >= 0) ylikely {
 	    rs = SR_NOMEM ;
@@ -391,7 +391,7 @@ int kvsfile_curbegin(kvsfile *op,KF_CUR *curp) noex {
 	    } /* end if (new-hdb_cur) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (kvsfile_curbegin) */
+} /* end subroutine (kvsfile_curbeg) */
 
 int kvsfile_curend(kvsfile *op,KF_CUR *curp) noex {
 	int		rs ;
