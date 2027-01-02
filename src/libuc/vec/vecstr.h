@@ -320,7 +320,7 @@ EXTERNC_beg
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const vecstrms	vecstrm ;
+    extern const vecstrms	vecstrm ;
 #endif /* __cplusplus */
 
 
