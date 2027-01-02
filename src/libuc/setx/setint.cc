@@ -189,7 +189,7 @@ int setint_mkvec(setint *op,int *va) noex {
 	return (rs >= 0) ? c : rs ;
 } /* end subroutine (setint_mkvec) */
 
-int setint_curbegin(setint *op,setint_cur *curp) noex {
+int setint_curbeg(setint *op,setint_cur *curp) noex {
 	cnullptr	np{} ;
 	cnothrow	nt{} ;
 	int		rs = SR_FAULT ;
@@ -207,7 +207,7 @@ int setint_curbegin(setint *op,setint_cur *curp) noex {
 	    } /* end if (valid) */
 	} /* end if (non-null) */
 	return rs ;
-} /* end subroutine (setint_curbegin) */
+} /* end subroutine (setint_curbeg) */
 
 int setint_curend(setint *op,setint_cur *curp) noex {
 	int		rs = SR_FAULT ;
