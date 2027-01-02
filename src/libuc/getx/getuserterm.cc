@@ -153,7 +153,7 @@ int suber::tmpenum() noex {
 	int		rs1 ;
 	int		len = 0 ;
 	if (tmpx ut ; (rs = ut.open(np,to)) >= 0) ylikely {
-	    if (tmpx_cur cur ; (rs = ut.curbegin(&cur)) >= 0) ylikely {
+	    if (tmpx_cur cur ; (rs = ut.curbeg(&cur)) >= 0) ylikely {
 	        tmpx_ent	ue ;
 	        while (rs >= 0) {
 		    bool	f = true ;
