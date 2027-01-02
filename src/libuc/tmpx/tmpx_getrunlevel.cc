@@ -89,7 +89,7 @@ int tmpx_getrunlevel(tmpx *op) noex {
 	    if_constexpr (f_darwin) {
 		runlevel = 3 ;
 	    } else {
-	        if (tmpx_cur cur ; (rs = tmpx_curbegin(op,&cur)) >= 0) ylikely {
+	        if (tmpx_cur cur ; (rs = tmpx_curbeg(op,&cur)) >= 0) ylikely {
 	            tmpx_ent	ue{} ;
 	            while (rs >= 0) {
 		        rs1 = tmpx_curenum(op,&cur,&ue) ;
