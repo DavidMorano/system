@@ -36,9 +36,7 @@
 
 
 EXTERNC_beg
-
-extern int	getev(con mainv,cchar *,int,cchar **) noex ;
-
+    extern int	getev(con mainv,cchar *,int,cchar **) noex ;
 EXTERNC_end
 
 
