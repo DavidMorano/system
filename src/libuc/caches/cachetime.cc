@@ -215,7 +215,7 @@ int cachetime_lookup(CT *op,cchar *sp,int µsl,time_t *timep) noex {
 	return (rs >= 0) ? rv : rs ;
 } /* end subroutine (cachetime_lookup) */
 
-int cachetime_curbegin(CT *op,CT_CUR *curp) noex {
+int cachetime_curbeg(CT *op,CT_CUR *curp) noex {
     	cnullptr	np{} ;
 	cnothrow	nt{} ;
 	int		rs ;
@@ -237,7 +237,7 @@ int cachetime_curbegin(CT *op,CT_CUR *curp) noex {
 	    } /* end if (new-hdb_cur) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (cachetime_curbegin) */
+} /* end subroutine (cachetime_curbeg) */
 
 int cachetime_curend(CT *op,CT_CUR *curp) noex {
 	int		rs ;
