@@ -429,13 +429,13 @@ int hostinfo_getcanonical(hostinfo *op,cchar **rpp) noex {
 	return (rs >= 0) ? nlen : rs ;
 } /* end subroutine (hostinfo_getcanonical) */
 
-int hostinfo_curbegin(hostinfo *op,hostinfo_cur *curp) noex {
+int hostinfo_curbeg(hostinfo *op,hostinfo_cur *curp) noex {
 	int		rs ;
 	if ((rs = hostinfo_magic(op,curp)) >= 0) ylikely {
 	curp->i = -1 ;
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (hostinfo_curbegin) */
+} /* end subroutine (hostinfo_curbeg) */
 
 int hostinfo_curend(hostinfo *op,hostinfo_cur *curp) noex {
 	int		rs ;
@@ -456,7 +456,7 @@ int hostinfo_curenumname(hostinfo *op,hostinfo_cur *curp,cchar **rpp) noex {
 	    if (curp == nullptr) {
 	        curp = &dcur ;
 	        f_cur = true ;
-	        rs = hostinfo_curbegin(op,&dcur) ;
+	        rs = hostinfo_curbeg(op,&dcur) ;
 	    } /* end if (user supplied no cursor) */
 	    if (rs >= 0) ylikely {
 	        vecobj	*nlp = op->nlp ;
@@ -516,7 +516,7 @@ int hostinfo_curenumaddr(hostinfo *op,hostinfo_cur *curp,cuchar **rpp) noex {
 	    if (curp == nullptr) {
 	        curp = &dcur ;
 	        f_cur = true ;
-	        rs = hostinfo_curbegin(op,&dcur) ;
+	        rs = hostinfo_curbeg(op,&dcur) ;
 	    } /* end if (user supplied no cursor) */
 	    if (rs >= 0) {
 	        vecobj	*alp = op->alp ;
@@ -828,7 +828,7 @@ local int hostinfo_loadaddrs(hostinfo *op,int af,HOSTENT *hep) noex {
 	    cint	alen = rs ;
 	    a.af = af ;
 	    a.addrlen = alen ;
-	    if ((rs = hostent_curbegin(hep,&hc)) >= 0) ylikely {
+	    if ((rs = hostent_curbeg(hep,&hc)) >= 0) ylikely {
 	        vecobj		*alp = op->alp ;
 	        const uchar	*ap ;
 	        while ((rs = hostent_curenumaddr(hep,&hc,&ap)) > 0) ylikely {
@@ -873,7 +873,7 @@ local int hostinfo_loadnames(hostinfo *op,int af,HOSTENT *hep) noex {
 	} /* end if */
 	/* get all of the "alias" name(s) */
 	if (rs >= 0) ylikely {
-	    if ((rs = hostent_curbegin(hep,&hc)) >= 0) ylikely {
+	    if ((rs = hostent_curbeg(hep,&hc)) >= 0) ylikely {
 	        while ((rs = hostent_curenumname(hep,&hc,&sp)) > 0) {
 	            rs = hostinfo_addname(op,sp,rs,af) ;
 	            c += rs ;
