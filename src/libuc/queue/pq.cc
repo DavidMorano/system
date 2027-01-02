@@ -382,14 +382,14 @@ int pq_audit(pq *qhp) noex {
 	return rs ;
 } /* end subroutine (pq_audit) */
 
-int pq_curbegin(pq *qhp,pq_cur *curp) noex {
+int pq_curbeg(pq *qhp,pq_cur *curp) noex {
 	int		rs = SR_FAULT ;
 	if (qhp && curp) ylikely {
 	    rs = SR_OK ;
 	    curp->entp = nullptr ;
 	} /* end if (non-null) */
 	return rs ;
-} /* end subroutine (pq_curbegin) */
+} /* end subroutine (pq_curbeg) */
 
 int pq_curend(pq *qhp,pq_cur *curp) noex {
 	int		rs = SR_FAULT ;
@@ -452,8 +452,8 @@ int pq::unlink(pq_ent *ep) noex {
 	return pq_unlink(this,ep) ;
 } /* end method */
 
-int pq::curbegin(pq_cur *curp) noex {
-	return pq_curbegin(this,curp) ;
+int pq::curbeg(pq_cur *curp) noex {
+	return pq_curbeg(this,curp) ;
 } /* end method */
 
 int pq::curend(pq_cur *curp) noex {
