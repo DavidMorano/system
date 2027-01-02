@@ -71,16 +71,14 @@ typedef DATE		date ;
 #endif /* __cplusplus */
 
 EXTERNC_beg
-
-extern int date_start		(date *,time_t,int,int,cchar *,int) noex ;
-extern int date_setzname	(date *,cchar *,int) noex ;
-extern int date_copy		(date *,date *) noex ;
-extern int date_gettime		(date *,time_t *) noex ;
-extern int date_getzoff		(date *,int *) noex ;
-extern int date_getisdst	(date *,int *) noex ;
-extern int date_getzname	(date *,char *,int) noex ;
-extern int date_finish		(date *) noex ;
-
+    extern int date_start	(date *,time_t,int,int,cchar *,int) noex ;
+    extern int date_setzname	(date *,cchar *,int) noex ;
+    extern int date_copy	(date *,date *) noex ;
+    extern int date_gettime	(date *,time_t *) noex ;
+    extern int date_getzoff	(date *,int *) noex ;
+    extern int date_getisdst	(date *,int *) noex ;
+    extern int date_getzname	(date *,char *,int) noex ;
+    extern int date_finish	(date *) noex ;
 EXTERNC_end
 
 
