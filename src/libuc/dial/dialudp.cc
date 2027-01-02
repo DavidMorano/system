@@ -171,7 +171,7 @@ local int opendialudp_hint(ADDRINFO *hip,cchar *hs,cchar *ps,int to) noex {
 	int		fd = -1 ;
 	if (hostaddr ha ; (rs = hostaddr_start(&ha,hs,ps,hip)) >= 0) ylikely {
 	    hostaddr_cur	cur ;
-	    if ((rs = hostaddr_curbegin(&ha,&cur)) >= 0) ylikely {
+	    if ((rs = hostaddr_curbeg(&ha,&cur)) >= 0) ylikely {
 	        ADDRINFO	*aip ;
 	        int		c = 0 ;
 	        while ((rs1 = hostaddr_curenum(&ha,&cur,&aip)) >= 0) {
