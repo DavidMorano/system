@@ -359,7 +359,7 @@ int nodedb_fileadd(ND *op,cchar *fname) noex {
 	return (rs >= 0) ? rc : rs ;
 } /* end subroutine (nodedb_fileadd) */
 
-int nodedb_curbegin(ND *op,nodedb_cur *curp) noex {
+int nodedb_curbeg(ND *op,nodedb_cur *curp) noex {
 	int		rs ;
 	if ((rs = nodedb_magic(op,curp)) >= 0) ylikely {
 	    rs = SR_NOMEM ;
@@ -375,7 +375,7 @@ int nodedb_curbegin(ND *op,nodedb_cur *curp) noex {
 	    } /* end if (new-hdb_cur) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (nodedb_curbegin) */
+} /* end subroutine (nodedb_curbeg) */
 
 int nodedb_curend(ND *op,nodedb_cur *curp) noex {
 	int		rs ;
