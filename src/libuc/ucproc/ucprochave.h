@@ -25,13 +25,13 @@
 
 
 EXTERNC_beg
-extern int uc_prochave(pid_t) noex ;
+    extern int uc_prochave(pid_t) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-local inline int isproc(pid_t pid) noex {
+    local inline int isproc(pid_t pid) noex {
 	return uc_prochave(pid) ;
-} /* end */
+    } /* end */
 EXTERNC_end
 
 
