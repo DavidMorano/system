@@ -94,21 +94,21 @@ namespace libuc {
 	operator int () noex ;
 	int operator () () noex {
 	    return operator int () ;
-	} ;
+	} ; /* end */
     } ; /* end struct (uxmaxliner) */
     struct ucmaxgrouper {
     	int		ng ;
 	operator int () noex ;
 	int operator () () noex {
 	    return operator int () ;
-	} ;
+	} ; /* end */
     } ; /* end struct (ucmaxgrouper) */
 } /* end namespace (libuc) */
 #endif /* __cplusplus */
 
 #ifdef	__cplusplus
-extern libuc::ucmaxliner	ucmaxline ;
-extern libuc::ucmaxgrouper	ucmaxgroups ;
+    extern libuc::ucmaxliner	ucmaxline ;
+    extern libuc::ucmaxgrouper	ucmaxgroups ;
 #endif /* __cplusplus */
 
 
