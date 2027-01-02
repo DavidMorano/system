@@ -89,7 +89,7 @@ struct pq : pq_head {
 	int rem		(pq_ent **) noex ;
 	int remtail	(pq_ent **) noex ;
 	int unlink	(pq_ent *) noex ;
-	int curbegin	(pq_cur *) noex ;
+	int curbeg	(pq_cur *) noex ;
 	int curend	(pq_cur *) noex ;
 	int curenum	(pq_cur *,pq_ent **) noex ;
 	void dtor	() noex ;
@@ -111,7 +111,7 @@ EXTERNC_beg
     extern int pq_rem		(pq *,pq_ent **) noex ;
     extern int pq_remtail	(pq *,pq_ent **) noex ;
     extern int pq_unlink	(pq *,pq_ent *) noex ;
-    extern int pq_curbegin	(pq *,pq_cur *) noex ;
+    extern int pq_curbeg	(pq *,pq_cur *) noex ;
     extern int pq_curend	(pq *,pq_cur *) noex ;
     extern int pq_curenum	(pq *,pq_cur *,pq_ent **) noex ;
     extern int pq_count		(pq *) noex ;
