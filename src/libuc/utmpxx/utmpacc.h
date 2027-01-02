@@ -103,35 +103,35 @@ typedef	UTMPACC_CUR	utmpacc_cur ;
 typedef	UTMPACC_ENT	utmpacc_ent ;
 
 EXTERNC_beg
+    extern int utmpacc_init	() noex ;
+    extern int utmpacc_boottime	(time_t *) noex ;
+    extern int utmpacc_runlevel	() noex ;
+    extern int utmpacc_users	(int) noex ;
+    extern int utmpacc_entsid	(utmpacc_ent *,char *,int,pid_t) noex ;
+    extern int utmpacc_entstat	(utmpacc_ent *,char *,int,pid_t) noex ;
+    extern int utmpacc_entline	(utmpacc_ent *,char *,int,cchar *,int) noex ;
+    extern int utmpacc_getstats	(utmpacc_sb *) noex ;
+    extern int utmpacc_extract	(int) noex ;
+    extern int utmpacc_fini	() noex ;
+EXTERNC_end
 
-extern int utmpacc_init		() noex ;
-extern int utmpacc_boottime	(time_t *) noex ;
-extern int utmpacc_runlevel	() noex ;
-extern int utmpacc_users	(int) noex ;
-extern int utmpacc_entsid	(utmpacc_ent *,char *,int,pid_t) noex ;
-extern int utmpacc_entstat	(utmpacc_ent *,char *,int,pid_t) noex ;
-extern int utmpacc_entline	(utmpacc_ent *,char *,int,cchar *,int) noex ;
-extern int utmpacc_getstats	(utmpacc_sb *) noex ;
-extern int utmpacc_extract	(int) noex ;
-extern int utmpacc_fini		() noex ;
-
-extern int utmpacc_curbegin	(utmpacc_cur *) noex ;
-extern int utmpacc_curenum	(utmpacc_cur *,utmpacc_ent *,char *,int) noex ;
-extern int utmpacc_curend	(utmpacc_cur *) noex ;
-
+EXTERNC_beg
+    extern int utmpacc_curbeg	(utmpacc_cur *) noex ;
+    extern int utmpacc_curenum	(utmpacc_cur *,utmpacc_ent *,char *,int) noex ;
+    extern int utmpacc_curend	(utmpacc_cur *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
 struct utmpacc_enter {
     	operator int () noex ;
 	int operator () () noex {
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (utmpacc_enter) */
+#endif /* __cplusplus */
 
-extern utmpacc_enter	utmpacc_entbuflen ;
-
+#ifdef	__cplusplus
+    extern utmpacc_enter	utmpacc_entbuflen ;
 #endif /* __cplusplus */
 
 
