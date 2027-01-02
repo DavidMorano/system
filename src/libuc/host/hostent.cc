@@ -145,14 +145,14 @@ int hostent_getalen(HE *hep) noex {
 	return rs ;
 } /* end subroutine (hostent_getalen) */
 
-int hostent_curbegin(HE *hep,hostent_cur *curp) noex {
+int hostent_curbeg(HE *hep,hostent_cur *curp) noex {
 	int		rs = SR_FAULT ;
 	if (hep && curp) ylikely {
 	    curp->i = -1 ;
 	    rs = SR_OK ;
 	} /* end if (non-null) */
 	return rs ;
-} /* end subroutine (hostent_curbegin) */
+} /* end subroutine (hostent_curbeg) */
 
 int hostent_curend(HE *hep,hostent_cur *curp) noex {
 	int		rs = SR_FAULT ;
