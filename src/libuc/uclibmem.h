@@ -47,14 +47,14 @@
 
 
 EXTERNC_beg
-extern int uc_libmemallocstrw(cchar *,int,cchar **) noex ;
-extern int uc_libmemallocitem(cvoid *,int,voidpp) noex ;
-extern int uc_libmemalloc(int,void *) noex ;
-extern int uc_libmemvalloc(int,void *) noex ;
-extern int uc_libmemcalloc(int,int,void *) noex ;
-extern int uc_libmemrealloc(void *,int,void *) noex ;
-extern int uc_libmemfree(void *) noex ;
-extern int uc_libmemrsfree(int,void *) noex ;
+    extern int uc_libmemallocstrw(cchar *,int,cchar **) noex ;
+    extern int uc_libmemallocitem(cvoid *,int,voidpp) noex ;
+    extern int uc_libmemalloc(int,void *) noex ;
+    extern int uc_libmemvalloc(int,void *) noex ;
+    extern int uc_libmemcalloc(int,int,void *) noex ;
+    extern int uc_libmemrealloc(void *,int,void *) noex ;
+    extern int uc_libmemfree(void *) noex ;
+    extern int uc_libmemrsfree(int,void *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
