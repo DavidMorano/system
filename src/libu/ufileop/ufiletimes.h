@@ -38,17 +38,17 @@
 
 
 EXTERNC_beg
+    extern int u_filetime(cchar *,CUTIMBUF *) noex ;
+    extern int u_filetimes(cchar *,CTIMEVAL *) noex ;
+EXTERNC_end
 
-extern int u_filetime(cchar *,CUTIMBUF *) noex ;
-extern int u_filetimes(cchar *,CTIMEVAL *) noex ;
-
-local inline int u_utime(cchar *fn,CUTIMBUF *tbp) noex {
+EXTERNC_beg
+    local inline int u_utime(cchar *fn,CUTIMBUF *tbp) noex {
     	return u_filetime(fn,tbp) ;
-}
-local inline int u_utimes(cchar *fn,CTIMEVAL *tvp) noex {
+    } /* end */
+    local inline int u_utimes(cchar *fn,CTIMEVAL *tvp) noex {
     	return u_filetimes(fn,tvp) ;
-}
-
+    } /* end */
 EXTERNC_end
 
 
