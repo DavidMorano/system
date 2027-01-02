@@ -305,9 +305,9 @@ int subinfo::addstrw(cchar *sp,int sl) noex {
 	    ml = min(sl,rlen) ;
 	    if (ml > 0) {
 	        char	*bp = (ubuf + len) ;
-	        memcpy(bp,sp,ml) ;
+	        memcopy(bp,sp,ml) ;
 	        len += ml ;
-	    }
+	    } /* end if */
 	    if (f.ov) rs = SR_OVERFLOW ;
 	} /* end if (noy overflow) */
 	return (rs >= 0) ? ml : rs ;
