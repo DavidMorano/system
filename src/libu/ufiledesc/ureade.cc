@@ -409,7 +409,7 @@ int subinfo::setmode(mode_t fm) noex {
 	    ft.socket = true ;
 	} else {
 	    ft.other = true ;
-	}
+	} /* end */
 	return SR_OK ;
 } /* end subroutine (subinfo::setmode) */
 
