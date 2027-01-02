@@ -84,7 +84,7 @@ int tmpx_getsessions(tmpx *op,vecint *vip,cchar *un) noex {
 	if ((rs = tmpx_magic(op,vip,un)) >= 0) ylikely {
 	    rs = SR_INVALID ;
 	    if (un[0]) ylikely {
-	        if (tmpx_cur cur{} ; (rs = tmpx_curbegin(op,&cur)) >= 0) {
+	        if (tmpx_cur cur{} ; (rs = tmpx_curbeg(op,&cur)) >= 0) {
 	            tmpx_ent	ue{} ;
 	            bool	f ;
 	            while (rs >= 0) {
