@@ -63,7 +63,7 @@
 
 /* forward references */
 
-local int dircounts(cchar *) noex ;
+local int dircounter(cchar *) noex ;
 
 
 /* local variables */
@@ -77,10 +77,10 @@ local int dircounts(cchar *) noex ;
 int dircount(cchar *dname) noex {
 	int		rs = SR_FAULT ;
 	int		c = 0 ;
-	if (dname) {
+	if (dname) ylikely {
 	    rs = SR_FAULT ;
-	    if (dname[0]) {
-		rs = dircounts(dname) ;
+	    if (dname[0]) ylikely {
+		rs = dircounter(dname) ;
 		c = rs ;
 	    } /* end if (valid) */
 	} /* end if (magic) */
@@ -90,13 +90,13 @@ int dircount(cchar *dname) noex {
 
 /* local subroutines */
 
-local int dircounts(cchar *dname) noex {
+local int dircounter(cchar *dname) noex {
     	int		rs ;
 	int		rs1 ;
 	int		c = 0 ;
-        if (char *nbuf ; (rs = lm_mn(&nbuf)) >= 0) {
+        if (char *nbuf ; (rs = lm_mn(&nbuf)) >= 0) ylikely {
             cint        nlen = rs ;
-            if (fsdir d ; (rs = d.open(dname)) >= 0) {
+            if (fsdir d ; (rs = d.open(dname)) >= 0) ylikely {
 		for (fsdir_ent de ; (rs = d.read(&de,nbuf,nlen)) > 0 ; ) {
                     if (hasNotDots(nbuf,rs)) {
                         c += 1 ;
@@ -109,6 +109,6 @@ local int dircounts(cchar *dname) noex {
             if (rs >= 0) rs = rs1 ;
         } /* end if (m-a-f) */
 	return (rs >= 0) ? c : rs ;
-} /* end subroutine (dircounts) */
+} /* end subroutine (dircounter) */
 
 
