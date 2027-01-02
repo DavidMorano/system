@@ -45,7 +45,7 @@ EXTERNC_beg
     extern int envs_store	(envs *,cchar *,int,cchar *,int) noex ;
     extern int envs_present	(envs *,cchar *,int) noex ;
     extern int envs_substr	(envs *,cchar *,int,cchar *,int) noex ;
-    extern int envs_curbegin	(envs *,envs_cur *) noex ;
+    extern int envs_curbeg	(envs *,envs_cur *) noex ;
     extern int envs_curend	(envs *,envs_cur *) noex ;
     extern int envs_curenumkey	(envs *,envs_cur *,cchar **) noex ;
     extern int envs_curenum	(envs *,envs_cur *,cchar **,cchar **) noex ;
