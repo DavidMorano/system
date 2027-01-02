@@ -68,7 +68,7 @@ typedef	USERPORTS_FI	userports_fi ;
 EXTERNC_beg
     extern int userports_open(userports *,cchar *) noex ;
     extern int userports_query(userports *,uid_t,cchar *,int) noex ;
-    extern int userports_curbegin(userports *,userports_cur *) noex ;
+    extern int userports_curbeg(userports *,userports_cur *) noex ;
     extern int userports_curenum(userports *,userports_cur *,
 		userports_ent *) noex ;
     extern int userports_fetch(userports *,userports_cur *,uid_t,
