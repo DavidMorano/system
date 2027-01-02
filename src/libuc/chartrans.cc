@@ -144,7 +144,7 @@ int chartrans_open(CT *op ,cchar *pr,int maxtx) noex {
 	                op->sets = (chartrans_set *) p ;
 	                op->nmax = maxtx ;
 	                op->magval = CHARTRANS_MAGIC ;
-	                memset(p,0,asize) ;
+	                memclear(p,asize) ;
 	            } /* end if (memory-acquire) */
 	            if (rs < 0) {
 			void *vp = voidp(op->pr) ;
@@ -193,7 +193,7 @@ int chartrans_close(CT *op) noex {
 	return rs ;
 } /* end subroutine (chartrans_close) */
 
-int chartrans_transbegin(CT *op,time_t dt,cchar *sp,int sl) noex {
+int chartrans_beg(CT *op,time_t dt,cchar *sp,int sl) noex {
 	int		rs ;
 	int		txid = 0 ;
 	if ((rs = chartrans_magic(op,sp)) >= 0) ylikely {
@@ -210,21 +210,21 @@ int chartrans_transbegin(CT *op,time_t dt,cchar *sp,int sl) noex {
 	               txid = rs ;
 	               if (setp->name != nullptr) {
 	                   rs = chartrans_setclose(op,txid) ;
-	               }
+	               } /* end */
 	               if (rs >= 0) {
 			   auto		ct_so = chartrans_setopen ;
 	                   if ((rs = ct_so(op,dt,txid,sp,sl)) >= 0) {
 	                       op->sets[txid].uc += 1 ;
 	                   }
-	               }
+	               } /* end if (ok) */
 	           } /* end if (chartrans_setfind) */
 	       } /* end if (have it) */
 	    } /* end if (valid) */
 	} /* end if (magic) */
 	return (rs >= 0) ? txid : rs ;
-} /* end subroutine (chartrans_transbegin) */
+} /* end subroutine (chartrans_beg) */
 
-int chartrans_transend(CT *op,int txid) noex {
+int chartrans_send(CT *op,int txid) noex {
 	int		rs ;
 	if ((rs = chartrans_magic(op)) >= 0) ylikely {
 	    rs = SR_INVALID ;
@@ -235,9 +235,9 @@ int chartrans_transend(CT *op,int txid) noex {
 	    } /* end if (valid) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (chartrans_transend) */
+} /* end subroutine (chartrans_send) */
 
-int chartrans_transread(CT *op,int txid,wchr *rcp,int rcl,cc *sp,int sl) noex {
+int chartrans_read(CT *op,int txid,wchr *rcp,int rcl,cc *sp,int sl) noex {
 	int		rs ;
 	if ((rs = chartrans_magic(op,rcp,sp)) >= 0) ylikely {
 	    rs = SR_INVALID ;
@@ -271,7 +271,7 @@ int chartrans_transread(CT *op,int txid,wchr *rcp,int rcl,cc *sp,int sl) noex {
 	    } /* end if (valid) */
 	} /* end if (magic) */
 	return rs ;
-} /* end subroutine (chartrans_transread) */
+} /* end subroutine (chartrans_read) */
 
 
 /* private subroutines */
@@ -298,7 +298,7 @@ local int chartrans_setopen(CT *op,time_t dt,int txid,cc *sp,int sl) noex {
 	memclear(setp) ; /* dangerous */
 	if (cchar *name ; (rs = libmem.strw(sp,sl,&name)) >= 0) ylikely {
             setp->name = name ;		/* <- store allocation */
-            if (int pc ; (pc = matcasestr(charsets,sp,sl)) >= 0) {
+            if (int pc ; (pc = matstric(charsets,sp,sl)) >= 0) {
                 setp->pc = pc ;
             } else {
                 if (char *tbuf ; (rs = lm_mp(&tbuf)) >= 0) ylikely {
@@ -315,12 +315,12 @@ local int chartrans_setopen(CT *op,time_t dt,int txid,cc *sp,int sl) noex {
                 setp->ti_access = dt ;
                 setp->acount = op->acount++ ;       /* time-stamp */
                 op->nsets += 1 ;
-            }
+            } /* end if (ok) */
             if (rs < 0) {
 		void *vp = voidp(name) ;
                 libmem.free(vp) ;
                 setp->name = nullptr ;
-            }
+            } /* end if (error) */
         } /* end if (memory-acquire) */
 	return rs ;
 } /* end subroutine (chartrans_setopen) */
@@ -333,15 +333,17 @@ local int chartrans_setclose(CT *op,int txid) noex {
 	    if (setp->pc < 0) {
 	        rs1 = uiconv_close(&setp->id) ;
 	        if (rs >= 0) rs = rs1 ;
-	    }
+	    } /* end */
 	    {
 		void *vp = voidp(setp->name) ;
 	        rs1 = libmem.free(vp) ;
 	        if (rs >= 0) rs = rs1 ;
 	        setp->name = nullptr ;
-	    }
-	    if (op->nsets > 0) op->nsets -= 1 ;
-	}
+	    } /* end */
+	    if (op->nsets > 0) {
+		op->nsets -= 1 ;
+	    } /* end */
+	} /* end */
 	return rs ;
 } /* end subroutine (chartrans_setclose) */
 
@@ -410,7 +412,7 @@ local int chartrans_checkdecoder(CT *op) noex {
                 if (rs < 0) {
                     libmem.free(p) ;
                     op->utf8decoder = nullptr ;
-                }
+                } /* end if (error) */
             } /* end if (a-m) */
         } /* end if (needed initialization) */
 	return rs ;
