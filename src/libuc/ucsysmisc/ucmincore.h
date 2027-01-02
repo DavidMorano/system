@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int	uc_mincoreset(void *,size_t,char *) noex ;
-
+    extern int	uc_mincoreset(void *,size_t,char *) noex ;
 EXTERNC_end
 
 
