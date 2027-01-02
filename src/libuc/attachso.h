@@ -25,9 +25,7 @@
 
 
 EXTERNC_beg
-
-extern int attachso(mainv,cchar *,mainv,mainv,int,void **) noex ;
-
+    extern int attachso(mainv,cchar *,mainv,mainv,int,void **) noex ;
 EXTERNC_end
 
 
