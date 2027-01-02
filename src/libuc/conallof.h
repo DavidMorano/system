@@ -25,7 +25,7 @@
 
 
 EXTERNC_beg
-extern int	conallof(cchar *,int,cchar *) noex ;
+    extern int	conallof(cchar *,int,cchar *) noex ;
 EXTERNC_end
 
 
