@@ -117,7 +117,7 @@ struct dirseen : dirseen_head {
 	int havedevino	(ustat *) noex ;
 	int notseen	(ustat *,cchar *,int) noex ;
 	int notadd	(ustat *,cchar *,int) noex ;
-	int curbegin	(dirseen_cur *) noex ;
+	int curbeg	(dirseen_cur *) noex ;
 	int curend	(dirseen_cur *) noex ;
 	int curenum	(dirseen_cur *,char *,int) noex ;
 	void dtor() noex ;
@@ -135,7 +135,7 @@ EXTERNC_beg
     extern int dirseen_havename	(dirseen *,cchar *,int) noex ;
     extern int dirseen_havedevino(dirseen *,ustat *) noex ;
     extern int dirseen_count	(dirseen *) noex ;
-    extern int dirseen_curbegin	(dirseen *,dirseen_cur *) noex ;
+    extern int dirseen_curbeg	(dirseen *,dirseen_cur *) noex ;
     extern int dirseen_curend	(dirseen *,dirseen_cur *) noex ;
     extern int dirseen_curenum	(dirseen *,dirseen_cur *,char *,int) noex ;
     extern int dirseen_notseen	(dirseen *,ustat *,cchar *,int) noex ;
