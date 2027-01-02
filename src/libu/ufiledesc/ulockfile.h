@@ -35,9 +35,7 @@
 
 
 EXTERNC_beg
-
-extern int u_lockfile(int,int,off_t,off_t,int) noex ;
-
+    extern int u_lockfile(int,int,off_t,off_t,int) noex ;
 EXTERNC_end
 
 
