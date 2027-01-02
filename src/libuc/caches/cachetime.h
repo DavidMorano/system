@@ -64,16 +64,14 @@ typedef CACHETIME_ENT		cachetime_ent ;
 typedef CACHETIME_ST		cachetime_st ;
 
 EXTERNC_beg
-
-extern int cachetime_start(cachetime *) noex ;
-extern int cachetime_lookup(cachetime *,cchar *,int,time_t *) noex ;
-extern int cachetime_curbegin(cachetime *,cachetime_cur *) noex ;
-extern int cachetime_curend(cachetime *,cachetime_cur *) noex ;
-extern int cachetime_curenum(cachetime *,cachetime_cur *,char *,int,
+    extern int cachetime_start(cachetime *) noex ;
+    extern int cachetime_lookup(cachetime *,cchar *,int,time_t *) noex ;
+    extern int cachetime_curbeg(cachetime *,cachetime_cur *) noex ;
+    extern int cachetime_curend(cachetime *,cachetime_cur *) noex ;
+    extern int cachetime_curenum(cachetime *,cachetime_cur *,char *,int,
 		time_t *) noex ;
-extern int cachetime_stats(cachetime *,cachetime_st *) noex ;
-extern int cachetime_finish(cachetime *) noex ;
-
+    extern int cachetime_stats(cachetime *,cachetime_st *) noex ;
+    extern int cachetime_finish(cachetime *) noex ;
 EXTERNC_end
 
 
