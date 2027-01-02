@@ -56,11 +56,11 @@ struct tmz_co {
 	void operator () (tmz *p,int m) noex {
 	    op = p ;
 	    w = m ;
-	} ;
+	} ; /* end */
 	operator int () noex ;
 	int operator () () noex { 
 	    return operator int () ;
-	} ;
+	} ; /* end */
 } ; /* end struct (tmz_co) */
 
 struct tmz {
@@ -105,34 +105,32 @@ struct tmz {
 	void dtor() noex ;
 	destruct tmz() {
 	    if (zname) dtor() ;
-	} ;
+	} ; /* end */
 } ; /* end struct (tmz) */
 
 typedef TMZ_FL		tmz_fl ;
 
 EXTERNC_beg
-
-extern int	tmz_init	(tmz *) noex ;
-extern int	tmz_xstd	(tmz *,cchar *,int) noex ;
-extern int	tmz_xmsg	(tmz *,cchar *,int) noex ;
-extern int	tmz_xtouch	(tmz *,cchar *,int) noex ;
-extern int	tmz_xtoucht	(tmz *,cchar *,int) noex ;
-extern int	tmz_xstrdig	(tmz *,cchar *,int) noex ;
-extern int	tmz_xlogz	(tmz *,cchar *,int) noex ;
-extern int	tmz_xday	(tmz *,cchar *,int) noex ;
-extern int	tmz_isset	(tmz *) noex ;
-extern int	tmz_hasyear	(tmz *) noex ;
-extern int	tmz_haszoff	(tmz *) noex ;
-extern int	tmz_haszone	(tmz *) noex ;
-extern int	tmz_setday	(tmz *,int,int,int) noex ;
-extern int	tmz_setyear	(tmz *,int) noex ;
-extern int	tmz_setzone	(tmz *,cchar *,int) noex ;
-extern int	tmz_gettm	(tmz *,TM *) noex ;
-extern int	tmz_getdst	(tmz *) noex ;
-extern int	tmz_getzoff	(tmz *,short *) noex ;
-extern int	tmz_getzone	(tmz *,char *,int) noex ;
-extern int	tmz_fini	(tmz *) noex ;
-
+    extern int	tmz_init	(tmz *) noex ;
+    extern int	tmz_xstd	(tmz *,cchar *,int) noex ;
+    extern int	tmz_xmsg	(tmz *,cchar *,int) noex ;
+    extern int	tmz_xtouch	(tmz *,cchar *,int) noex ;
+    extern int	tmz_xtoucht	(tmz *,cchar *,int) noex ;
+    extern int	tmz_xstrdig	(tmz *,cchar *,int) noex ;
+    extern int	tmz_xlogz	(tmz *,cchar *,int) noex ;
+    extern int	tmz_xday	(tmz *,cchar *,int) noex ;
+    extern int	tmz_isset	(tmz *) noex ;
+    extern int	tmz_hasyear	(tmz *) noex ;
+    extern int	tmz_haszoff	(tmz *) noex ;
+    extern int	tmz_haszone	(tmz *) noex ;
+    extern int	tmz_setday	(tmz *,int,int,int) noex ;
+    extern int	tmz_setyear	(tmz *,int) noex ;
+    extern int	tmz_setzone	(tmz *,cchar *,int) noex ;
+    extern int	tmz_gettm	(tmz *,TM *) noex ;
+    extern int	tmz_getdst	(tmz *) noex ;
+    extern int	tmz_getzoff	(tmz *,short *) noex ;
+    extern int	tmz_getzone	(tmz *,char *,int) noex ;
+    extern int	tmz_fini	(tmz *) noex ;
 EXTERNC_end
 
 
