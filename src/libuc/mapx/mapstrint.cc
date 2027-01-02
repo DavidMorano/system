@@ -348,9 +348,9 @@ int mapstrint_curdel(MSI *dbp,mapstrint_cur *curp,int f_adv) noex {
 	return rs ;
 } /* end subroutine (mapstrint_curdel) */
 
-int mapstrint_curbegin(MSI *dbp,mapstrint_cur *curp) noex {
+int mapstrint_curbeg(MSI *dbp,mapstrint_cur *curp) noex {
 	return hdb_curbeg(dbp,curp) ;
-} /* end subroutine (mapstrint_curbegin) */
+} /* end subroutine (mapstrint_curbeg) */
 
 int mapstrint_curend(MSI *dbp,mapstrint_cur *curp) noex {
 	return hdb_curend(dbp,curp) ;
