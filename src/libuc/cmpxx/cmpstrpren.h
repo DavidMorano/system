@@ -20,13 +20,13 @@
 
 
 EXTERNC_beg
-extern int	cmpstrpren	(cchar *,cchar *,int) noex ;
+    extern int	cmpstrpren	(cchar *,cchar *,int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-inline int	cmpstrpren	(cchar *s1,cchar *s2) noex {
+    inline int	cmpstrpren	(cchar *s1,cchar *s2) noex {
     	return cmpstrpren(s1,s2,-1) ;
-} /* end */
+    } /* end */
 #endif /* __cplusplus */
 
 
