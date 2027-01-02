@@ -95,30 +95,30 @@ typedef	RECARR		recarr ;
 typedef	RECARR_FL	recarr_fl ;
 
 EXTERNC_beg
-typedef int (*recarr_cf)(cvoid **,cvoid **) noex ;
+    typedef int (*recarr_cf)(cvoid **,cvoid **) noex ;
 EXTERNC_end
 
 EXTERNC_beg
-extern int recarr_start		(recarr *,int,int) noex ;
-extern int recarr_add		(recarr *,cvoid *) noex ;
-extern int recarr_count		(recarr *) noex ;
-extern int recarr_sort		(recarr *,recarr_cf) noex ;
-extern int recarr_setsorted	(recarr *) noex ;
-extern int recarr_get		(recarr *,int,cvoid *) noex ; 
-extern int recarr_getlast	(recarr *,cvoid *) noex ; 
-extern int recarr_ent		(recarr *,cvoid *) noex ;
-extern int recarr_search	(recarr *,cvoid *,recarr_cf,void *) noex ;
-extern int recarr_del		(recarr *,int) noex ;
-extern int recarr_delhand	(recarr *,cvoid *) noex ;
-extern int recarr_delall	(recarr *) noex ;
-extern int recarr_getvec	(recarr *,void *) noex ;
-extern int recarr_extent	(recarr *) noex ;
-extern int recarr_audit		(recarr *) noex ;
-extern int recarr_finish	(recarr *) noex ;
+    extern int recarr_start	(recarr *,int,int) noex ;
+    extern int recarr_add	(recarr *,cvoid *) noex ;
+    extern int recarr_count	(recarr *) noex ;
+    extern int recarr_sort	(recarr *,recarr_cf) noex ;
+    extern int recarr_setsorted	(recarr *) noex ;
+    extern int recarr_get	(recarr *,int,cvoid *) noex ; 
+    extern int recarr_getlast	(recarr *,cvoid *) noex ; 
+    extern int recarr_ent	(recarr *,cvoid *) noex ;
+    extern int recarr_search	(recarr *,cvoid *,recarr_cf,void *) noex ;
+    extern int recarr_del	(recarr *,int) noex ;
+    extern int recarr_delhand	(recarr *,cvoid *) noex ;
+    extern int recarr_delall	(recarr *) noex ;
+    extern int recarr_getvec	(recarr *,void *) noex ;
+    extern int recarr_extent	(recarr *) noex ;
+    extern int recarr_audit	(recarr *) noex ;
+    extern int recarr_finish	(recarr *) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-extern const recarrms	recarrm ;
+    extern const recarrms	recarrm ;
 #endif /* __cplusplus */
 
 
