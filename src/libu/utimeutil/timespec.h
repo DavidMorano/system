@@ -35,9 +35,7 @@
 
 
 EXTERNC_beg
-
-extern int	timespec_load(TIMESPEC *,time_t,long) noex ;
-
+    extern int	timespec_load(TIMESPEC *,time_t,long) noex ;
 EXTERNC_end
 
 
