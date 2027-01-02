@@ -75,40 +75,38 @@ extern const short		char_dictorder[] ;
 #define	CHARINIT_DICTORDER(c)	(char_dictorder[(c) & 0xff])
 
 EXTERNC_beg
+    extern bool char_iswhite(int) noex ;
+    extern bool char_islc(int) noex ;
+    extern bool char_isuc(int) noex ;
+EXTERNC_end
 
-extern bool char_iswhite(int) noex ;
-extern bool char_islc(int) noex ;
-extern bool char_isuc(int) noex ;
-
-local inline bool char_isblank(int ch) noex {
+EXTERNC_beg
+    local inline bool char_isblank(int ch) noex {
 	return (ch == ' ') || (ch == '\t') ;
-}
-local inline bool char_iswht(int ch) noex {
+    } /* end */
+    local inline bool char_iswht(int ch) noex {
 	return char_iswhite(ch) ;
-}
-local inline bool char_isblk(int ch) noex {
+    } /* end */
+    local inline bool char_isblk(int ch) noex {
 	return char_isblank(ch) ;
-}
+    } /* end */
+EXTERNC_end
 
-extern int char_tolc(int) noex ;
-extern int char_touc(int) noex ;
-extern int char_tofc(int) noex ;
-extern int char_toval(int) noex ;
-
+EXTERNC_beg
+    extern int char_tolc(int) noex ;
+    extern int char_touc(int) noex ;
+    extern int char_tofc(int) noex ;
+    extern int char_toval(int) noex ;
 EXTERNC_end
 
 #ifdef	__cplusplus
-
-inline bool char_isdig(int ch) noex {
+    inline bool char_isdig(int ch) noex {
 	return ((ch >= '0') && (ch <= '9')) ;
-}
-
+    } /* end */
 #else /* __cplusplus */
-
-local inline bool char_isdig(int ch) noex {
+    local inline bool char_isdig(int ch) noex {
 	return ((ch >= '0') && (ch <= '9')) ;
-}
-
+     /* end */
 #endif /* __cplusplus */
 
 
