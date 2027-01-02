@@ -35,9 +35,7 @@
 #include	<usysbase.h>
 
 EXTERNC_beg
-
-extern int u_select	(int,fdset *,fdset *,fdset *) noex ;
-
+    extern int u_select	(int,fdset *,fdset *,fdset *) noex ;
 EXTERNC_end
 
 
