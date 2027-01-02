@@ -34,12 +34,11 @@
 #include	<clanguage.h>
 #include	<usysbase.h>
 
+
 EXTERNC_beg
-
-extern int	u_terminal(int) noex ;
-extern int	u_termattrget(int,TERMIOS *) noex ;
-extern int	u_termattrset(int,int,const TERMIOS *) noex ;
-
+    extern int	u_terminal(int) noex ;
+    extern int	u_termattrget(int,TERMIOS *) noex ;
+    extern int	u_termattrset(int,int,const TERMIOS *) noex ;
 EXTERNC_end
 
 
