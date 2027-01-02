@@ -35,9 +35,7 @@
 
 
 EXTERNC_beg
-
-extern int u_getdents(int,void *,int) noex ;
-
+    extern int u_getdents(int,void *,int) noex ;
 EXTERNC_end
 
 
