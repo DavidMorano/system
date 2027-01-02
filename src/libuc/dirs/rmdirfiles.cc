@@ -107,14 +107,14 @@ int rmdirfiles(cchar *dname,cchar *pre,int to) noex {
 	int		rs = SR_FAULT ;
 	int		rs1 ;
 	int		c = 0 ;
-	if (dname) {
+	if (dname) ylikely {
 	    cchar *dn ;
-	    if (prefixfn pf ; (rs = pf.start(dname,-1,&dn)) > 0) {
-	        if (vecstr fs ; (rs = fs.start(0,0)) >= 0) {
-	            if ((rs = vecstr_load(&fs,dn,pre,to)) > 0) {
+	    if (prefixfn pf ; (rs = pf.start(dname,-1,&dn)) > 0) ylikely {
+	        if (vecstr fs ; (rs = fs.start(0,0)) >= 0) ylikely {
+	            if ((rs = vecstr_load(&fs,dn,pre,to)) > 0) ylikely {
 	                rs = vecstr_dirsdel(&fs) ;
 	                c += rs ;
-	            }
+	            } /* end */
 	            rs1 = fs.finish ;
 	            if (rs >= 0) rs = rs1 ;
 	        } /* end if (files) */
@@ -135,14 +135,14 @@ local int vecstr_load(vecstr *flp,cchar *dn,cchar *pre,int to) noex {
 	int		prelen = 0 ;
 	int		c = 0 ;
 	if (pre) prelen = lenstr(pre) ;
-	if (char *rbuf ; (rs = lm_mp(&rbuf)) >= 0) {
-	    if ((rs = mkpath1(rbuf,dn)) >= 0) {
+	if (char *rbuf ; (rs = lm_mp(&rbuf)) >= 0) ylikely {
+	    if ((rs = mkpath(rbuf,dn)) >= 0) ylikely {
 	        cint	rl = rs ;
-		if (char *nbuf ; (rs = lm_mn(&nbuf)) >= 0) {
+		if (char *nbuf ; (rs = lm_mn(&nbuf)) >= 0) ylikely {
 		    cint	nlen = rs ;
-		    if (fsdir dir ; (rs = fsdir_open(&dir,dn)) >= 0) {
+		    if (fsdir dir ; (rs = dir.open(dn)) >= 0) ylikely {
 		        fsdir_ent	de ;
-	                while ((rs = fsdir_read(&dir,&de,nbuf,nlen)) > 0) {
+	                while ((rs = dir.read(&de,nbuf,nlen)) > 0) {
 	                    cchar	*sp = de.name ;
 	                    cint	sl = rs ;
 	                    if (hasNotDots(sp,sl)) {
@@ -164,7 +164,7 @@ local int vecstr_load(vecstr *flp,cchar *dn,cchar *pre,int to) noex {
 	                    } /* end if (hasNotDots) */
 	                    if (rs < 0) break ;
 	                } /* end while (fsdir_read) */
-	                rs1 = fsdir_close(&dir) ;
+	                rs1 = dir.close ;
 	                if (rs >= 0) rs = rs1 ;
 	            } /* end if (fsdir) */
 	    	    rs1 = lm_free(nbuf) ;
@@ -184,10 +184,10 @@ local int vecstr_dirsdel(vecstr *flp) noex {
 	int		c = 0 ;
 	cchar		*fp{} ;
 	for (int i = 0 ; (rs1 = flp->get(i,&fp)) >= 0 ; i += 1) {
-	    if ((fp != nullptr) && (fp[0] != '\0')) {
+	    if (fp && fp[0]) {
 	        c += 1 ;
 	        rs = u_unlink(fp) ;
-	    }
+	    } /* end */
 	    if (rs < 0) break ;
 	} /* end for */
 	if ((rs >= 0) && (rs1 != rsn)) rs = rs1 ;
@@ -196,10 +196,10 @@ local int vecstr_dirsdel(vecstr *flp) noex {
 
 local bool premat(cchar *prefix,int prelen,cchar *sp,int sl) noex {
 	bool		f = true ;
-	if ((prefix != nullptr) && (prefix[0] != '\0')) {
+	if (prefix && prefix[0]) ylikely {
 	    cint	m = nleadstr(prefix,sp,sl) ;
 	    f = (m == prelen) ;
-	}
+	} /* end */
 	return f ;
 } /* end subroutine (premat) */
 
